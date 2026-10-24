@@ -1,0 +1,222 @@
+/**
+ * Google PageSpeed Insights API client (server-side only).
+ *
+ * Docs: https://developers.google.com/speed/docs/insights/v5/get-started
+ *
+ * This client performs a REAL Lighthouse + CrUX analysis on Google's
+ * infrastructure. It never fabricates TTFB, scores, Core Web Vitals,
+ * accessibility, or SEO values: every number below comes from the live
+ * `runPagespeed` response (or is honestly absent when the API cannot provide
+ * it).
+ *
+ * The API key (PAGESPEED_API_KEY) is read ONLY on the server and is
+ * intentionally never embedded in any client payload or logged.
+ *
+ * The integration is OPTIONAL. When no key is configured we return
+ * `{ configured: false }` — we never stub a fake score, never "invent" a
+ * passing audit, and never substitute the local direct-fetch checker's result
+ * for the Lighthouse result.
+ */
+
+import { env } from '@/lib/env';
+
+const PSI_ENDPOINT =
+  process.env.PAGESPEED_API_BASE_URL ||
+  'https://www.googleapis.com/pagespeedonline/v5/runPagespeed';
+
+export type PageSpeedStrategy = 'mobile' | 'desktop';
+
+export interface PageSpeedMetric {
+  /** Lab value from lighthouseResult.audits[<metric>].numericValue (ms or unit). */
+  value: number | null;
+  /** Human label from the audit (e.g. "1.2 s"). */
+  label: string | null;
+  /** Display unit from the audit. */
+  unit?: string;
+}
+
+export interface PageSpeedScores {
+  performance: number | null;
+  accessibility: number | null;
+  bestPractices: number | null;
+  seo: number | null;
+}
+
+export interface PageSpeedFieldExperience {
+  /** overall_category, e.g. "FAST" / "AVERAGE" / "SLOW" (or absent). */
+  overallCategory: string | null;
+  /** Real CrUX metrics, keyed by metric name. */
+  metrics: Record<string, { percentile: number | null; category: string | null }>;
+}
+
+export interface PageSpeedResult {
+  configured: boolean;
+  url: string;
+  strategy: PageSpeedStrategy;
+  fetchedAt: string;
+  /** Lighthouse category scores (0-100), null when the category was not run. */
+  scores: PageSpeedScores;
+  /** Lab metrics: LCP, INP, CLS, TBT, FCP, Speed Index, TTFB. */
+  lab: {
+    lcp: PageSpeedMetric;
+    inp: PageSpeedMetric;
+    cls: PageSpeedMetric;
+    tbt: PageSpeedMetric;
+    fcp: PageSpeedMetric;
+    speedIndex: PageSpeedMetric;
+    ttfb: PageSpeedMetric;
+  };
+  /** Real-user field data (CrUX) and origin-level field data. */
+  field: PageSpeedFieldExperience;
+  originField: PageSpeedFieldExperience;
+  /** Raw Lighthouse audit ids whose score failed (truthful signal for UIs). */
+  failingAudits: string[];
+}
+
+export function isPageSpeedConfigured(): boolean {
+  return !!env('PAGESPEED_API_KEY') || !!env('GOOGLE_PAGESPEED_API_KEY');
+}
+
+/**
+ * Run a real PageSpeed Insights analysis for a URL + strategy.
+ *
+ * Throws `PageSpeedUnavailableError` when the API rejects the request so the
+ * route can map it to an honest HTTP status. Returns a normal result when the
+ * analysis succeeds, and a `{ configured: false }` result when no key is set.
+ */
+export async function measurePageSpeed(
+  url: string,
+  strategy: PageSpeedStrategy = 'mobile',
+): Promise<PageSpeedResult> {
+  const key = env('PAGESPEED_API_KEY') || env('GOOGLE_PAGESPEED_API_KEY');
+  if (!key) {
+    return {
+      configured: false,
+      url,
+      strategy,
+      fetchedAt: new Date().toISOString(),
+      scores: { performance: null, accessibility: null, bestPractices: null, seo: null },
+      lab: emptyLab(),
+      field: { overallCategory: null, metrics: {} },
+      originField: { overallCategory: null, metrics: {} },
+      failingAudits: [],
+    };
+  }
+
+  const params = new URLSearchParams({
+    url,
+    strategy,
+    key,
+  });
+  // Request all four categories in one call to conserve quota/server load.
+  for (const c of ['performance', 'accessibility', 'best-practices', 'seo']) {
+    params.append('category', c);
+  }
+
+  const res = await fetch(`${PSI_ENDPOINT}?${params.toString()}`, {
+    method: 'GET',
+    // PSI genuinely loads the page in a browser; a short timeout is the most
+    // common reason a first attempt seems to fail. Allow up to 90s.
+    signal: AbortSignal.timeout(90_000),
+    headers: { Accept: 'application/json' },
+  });
+
+  if (res.status === 400) {
+    const body = await res.json().catch(() => ({}));
+    const errMsg =
+      body?.error?.message ||
+      'PageSpeed Insights rejected the request — check the URL is public and well-formed.';
+    throw new PageSpeedUnavailableError(errMsg, 400);
+  }
+  if (res.status === 403) {
+    throw new PageSpeedUnavailableError(
+      'PageSpeed Insights API key invalid or quota exceeded (HTTP 403).',
+      503,
+    );
+  }
+  if (res.status === 429) {
+    throw new PageSpeedUnavailableError(
+      'PageSpeed Insights rate limit reached. Try again shortly.',
+      429,
+    );
+  }
+  if (!res.ok) {
+    throw new PageSpeedUnavailableError(
+      `PageSpeed Insights API error (HTTP ${res.status}).`,
+      503,
+    );
+  }
+
+  const data = await res.json();
+  const lighthouse = data?.lighthouseResult;
+  const categories = lighthouse?.categories || {};
+  const audits = lighthouse?.audits || {};
+
+  const score = (key: string): number | null => {
+    const s = categories[key]?.score;
+    return typeof s === 'number' ? Math.round(s * 100) : null;
+  };
+
+  const metric = (id: string): PageSpeedMetric => {
+    const a = audits[id];
+    if (!a) return { value: null, label: null };
+    const numeric = typeof a.numericValue === 'number' ? a.numericValue : null;
+    return { value: numeric, label: a.displayValue ?? null, unit: a?.details?.type };
+  };
+
+  const fieldOf = (obj: any): PageSpeedFieldExperience => {
+    if (!obj) return { overallCategory: null, metrics: {} };
+    const metrics: PageSpeedFieldExperience['metrics'] = {};
+    for (const [k, v] of Object.entries<any>(obj.metrics || {})) {
+      metrics[k] = {
+        percentile: typeof v?.percentile === 'number' ? v.percentile : null,
+        category: v?.category ?? null,
+      };
+    }
+    return { overallCategory: obj.overall_category ?? null, metrics };
+  };
+
+  const failingAudits = Object.values<any>(audits)
+    .filter((a) => a && a.score === 0 && a.scoreDisplayMode !== 'notApplicable')
+    .slice(0, 25)
+    .map((a) => a.id);
+
+  return {
+    configured: true,
+    url,
+    strategy,
+    fetchedAt: new Date().toISOString(),
+    scores: {
+      performance: score('performance'),
+      accessibility: score('accessibility'),
+      bestPractices: score('best-practices'),
+      seo: score('seo'),
+    },
+    lab: {
+      lcp: metric('largest-contentful-paint'),
+      inp: metric('interaction-to-next-paint'),
+      cls: metric('cumulative-layout-shift'),
+      tbt: metric('total-blocking-time'),
+      fcp: metric('first-contentful-paint'),
+      speedIndex: metric('speed-index'),
+      ttfb: metric('server-response-time'),
+    },
+    field: fieldOf(data?.loadingExperience),
+    originField: fieldOf(data?.originLoadingExperience),
+    failingAudits,
+  };
+}
+
+function emptyLab(): PageSpeedResult['lab'] {
+  const m: PageSpeedMetric = { value: null, label: null };
+  return { lcp: m, inp: m, cls: m, tbt: m, fcp: m, speedIndex: m, ttfb: m };
+}
+
+export class PageSpeedUnavailableError extends Error {
+  status: number;
+  constructor(message: string, status = 503) {
+    super(message);
+    this.name = 'PageSpeedUnavailableError';
+    this.status = status;
+  }
+}

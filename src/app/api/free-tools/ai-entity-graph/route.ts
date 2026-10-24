@@ -1,0 +1,259 @@
+import { NextResponse } from 'next/server';
+import { z } from 'zod';
+import { validateFetchUrl } from '@/lib/url-validator';
+import { safeFetch } from '@/lib/safe-fetch';
+import { apiError } from '@/lib/utils';
+import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
+import { checkTextLength, checkUrlLength, checkBodySize } from '@/lib/input-limits';
+import { generateTextChecked, isGeminiConfigured, isOpenRouterConfigured } from '@/lib/gemini';
+
+const bodySchema = z
+  .object({
+    text: z.string().optional(),
+    url: z.string().url().max(2048).optional(),
+  })
+  .refine((b) => (b.text ? true : !!b.url) && !(b.text && b.url), {
+    message: 'Provide either text or url, not both.',
+  });
+
+export interface EntityNode {
+  name: string;
+  type: string;
+  mentions: number;
+}
+
+export interface EntityEdge {
+  source: string;
+  relation: string;
+  target: string;
+  count: number;
+}
+
+export interface EntityGraphResult {
+  entities: EntityNode[];
+  edges: EntityEdge[];
+  totalRelations: number;
+  providersUsed: string[];
+  samplesAnalyzed: number;
+  source: 'text' | 'url';
+  recommendations: string[];
+}
+
+interface RawTriple {
+  source?: string;
+  sourceType?: string;
+  relation?: string;
+  target?: string;
+  targetType?: string;
+}
+
+const CHUNK_SIZE = 6000;
+const CHUNK_OVERLAP = 400;
+const EXPECTED_TYPES = new Set(['Person', 'Organization', 'Topic', 'Place', 'Product', 'Other']);
+
+function extractMainText(html: string): string {
+  const noScript = html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ');
+  const text = noScript
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return text;
+}
+
+function chunkText(text: string): string[] {
+  if (text.length <= CHUNK_SIZE) return [text];
+  const chunks: string[] = [];
+  let i = 0;
+  while (i < text.length) {
+    chunks.push(text.slice(i, i + CHUNK_SIZE));
+    i += CHUNK_SIZE - CHUNK_OVERLAP;
+  }
+  return chunks;
+}
+
+function parseTriples(raw: string | undefined | null): RawTriple[] {
+  if (!raw) return [];
+  const start = raw.indexOf('[');
+  const end = raw.lastIndexOf(']');
+  if (start === -1 || end === -1 || end <= start) return [];
+  try {
+    const parsed = JSON.parse(raw.slice(start, end + 1));
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (t): t is RawTriple =>
+        t &&
+        typeof t === 'object' &&
+        typeof (t as RawTriple).source === 'string' &&
+        typeof (t as RawTriple).relation === 'string' &&
+        typeof (t as RawTriple).target === 'string',
+    );
+  } catch {
+    return [];
+  }
+}
+
+async function extractChunk(chunk: string): Promise<{ triples: RawTriple[]; model: string }> {
+  const prompt =
+    `Extract the defining entities and the semantic relations between them from the text below. ` +
+    `Return ONLY a JSON array (no commentary, no markdown) of up to 30 objects, each shaped exactly: ` +
+    `{"source":"Entity A","sourceType":"Person|Organization|Topic|Place|Product|Other","relation":"short verb phrase, lowercase, e.g. \\"works at\\" or \\"founded\\" or \\"is about\\"","target":"Entity B","targetType":"Person|Organization|Topic|Place|Product|Other"}. ` +
+    `Make sure to include the article's main subject as a source or target entity. ` +
+    `Skip generic fillers like "the article", "this text", or "the author".\n\nTEXT:\n${chunk}`;
+  const out = await generateTextChecked(prompt, 900);
+  return { triples: parseTriples(out.text), model: out.model };
+}
+
+const cleanName = (s: string) => s.trim().replace(/\s+/g, ' ').slice(0, 120);
+
+export async function POST(req: Request) {
+  const ip = getClientIp(req);
+  const rl = await checkRateLimit(`free-tool:${ip}`, RATE_LIMITS.publicAnalyzer);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { ok: false, error: 'Too many requests. Please wait a moment and try again.' },
+      { status: 429, headers: { 'Retry-After': String(Math.ceil((rl.resetAt - Date.now()) / 1000)) } },
+    );
+  }
+  const aiDaily = await checkRateLimit(`free-ai:${ip}`, RATE_LIMITS.freeAiDaily);
+  if (!aiDaily.allowed) {
+    return NextResponse.json(
+      { ok: false, error: 'Daily free AI limit reached. Try again tomorrow or subscribe for higher limits.' },
+      { status: 429, headers: { 'Retry-After': String(Math.ceil((aiDaily.resetAt - Date.now()) / 1000)) } },
+    );
+  }
+  const sizeCheck = await checkBodySize(req);
+  if (!sizeCheck.ok) return NextResponse.json({ ok: false, error: sizeCheck.error }, { status: 413 });
+
+  let body: any;
+  try { body = await req.json(); } catch { return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 }); }
+  const parse = bodySchema.safeParse(body);
+  if (!parse.success) {
+    return NextResponse.json({ error: 'Invalid input', details: parse.error.flatten() }, { status: 400 });
+  }
+
+  const aiConfigured = isGeminiConfigured() || isOpenRouterConfigured();
+  if (!aiConfigured) {
+    return NextResponse.json(
+      { ok: false, error: 'AI entity extraction is not configured yet. Enable at least one AI provider to use this tool.' },
+      { status: 503 },
+    );
+  }
+
+  try {
+    let text = parse.data.text ? parse.data.text.trim() : '';
+    let source: 'text' | 'url' = text ? 'text' : 'url';
+
+    if (!text && parse.data.url) {
+      const urlCheck = await validateFetchUrl(parse.data.url);
+      if (!urlCheck.ok) return NextResponse.json({ error: urlCheck.error }, { status: 400 });
+      const urlSize = checkUrlLength(parse.data.url);
+      if (!urlSize.ok) return NextResponse.json({ ok: false, error: urlSize.error }, { status: 413 });
+
+      const res = await safeFetch(parse.data.url, {
+        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; BlogPilotEntityBot/1.0)', Accept: 'text/html,*/*' },
+        signal: AbortSignal.timeout(20000),
+      }).catch(() => null);
+      if (!res || res.status >= 400) {
+        return NextResponse.json({ error: 'Could not fetch the page to extract its content.' }, { status: 422 });
+      }
+      text = extractMainText((await res.text()).slice(0, 1500000)).slice(0, 24000);
+      if (!text) return NextResponse.json({ error: 'No readable text found on that page.' }, { status: 422 });
+    }
+
+    const limit = checkTextLength(text);
+    if (!limit.ok) return NextResponse.json({ ok: false, error: limit.error }, { status: 413 });
+
+    const chunks = chunkText(text.slice(0, 20000));
+    const parsedChunks: RawTriple[][] = [];
+    const providers = new Set<string>();
+    let failedSamples = 0;
+    for (const chunk of chunks) {
+      try {
+        const { triples, model } = await extractChunk(chunk);
+        if (model) providers.add(model.includes('openrouter/') ? 'OpenRouter' : 'Gemini');
+        if (triples.length === 0) failedSamples += 1;
+        parsedChunks.push(triples);
+      } catch {
+        failedSamples += 1;
+        parsedChunks.push([]);
+      }
+    }
+
+    if (parsedChunks.every((c) => c.length === 0)) {
+      return NextResponse.json(
+        { ok: false, error: 'AI could not extract entities from this content. Try a longer or less technical text.' },
+        { status: 422 },
+      );
+    }
+
+    // Aggregate entities (case-insensitive identity, first-seen casing wins).
+    const entityMap = new Map<string, EntityNode>();
+    const edgeMap = new Map<string, EntityEdge>();
+
+    const upsertEntity = (rawName: string, type: string) => {
+      const key = rawName.toLowerCase();
+      const existing = entityMap.get(key);
+      if (existing) {
+        existing.mentions += 1;
+        return existing.name;
+      }
+      const name = cleanName(rawName);
+      const node: EntityNode = { name, type: EXPECTED_TYPES.has(type) ? type : 'Other', mentions: 1 };
+      entityMap.set(key, node);
+      return name;
+    };
+
+    for (const triples of parsedChunks) {
+      for (const t of triples) {
+        if (!t.source || !t.target || !t.relation) continue;
+        const src = upsertEntity(t.source, t.sourceType || 'Other');
+        const tgt = upsertEntity(t.target, t.targetType || 'Other');
+        const rel = t.relation.trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 80);
+        if (!rel || src.toLowerCase() === tgt.toLowerCase()) continue;
+        const edgeKey = `${src.toLowerCase()}|${rel}|${tgt.toLowerCase()}`;
+        const existing = edgeMap.get(edgeKey);
+        if (existing) existing.count += 1;
+        else edgeMap.set(edgeKey, { source: src, relation: rel, target: tgt, count: 1 });
+      }
+    }
+
+    // If sample text came from a URL, the main subject (title) is unknown to
+    // the model output; the top-mention entity is still surfaced separately.
+    const entities = [...entityMap.values()].sort((a, b) => b.mentions - a.mentions).slice(0, 40);
+    const edges = [...edgeMap.values()]
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 50);
+    const totalRelations = edges.reduce((s, e) => s + e.count, 0);
+
+    const samplesAnalyzed = chunks.length;
+    const recommendations: string[] = [];
+    if (failedSamples > 0) {
+      recommendations.push(`One or more content sections produced no entities — the graph is based on the ${samplesAnalyzed - failedSamples} section(s) that succeeded.`);
+    }
+    if (entities.length >= 30) {
+      recommendations.push('Rich entity set detected — paginate topic clusters around your top 5 entities to capture more ranking surface.');
+    }
+    const scattered = entities.filter((e) => e.mentions <= 2).length;
+    if (scattered > entities.length / 2) {
+      recommendations.push('Most entities appear only once — your content may lack a focused central subject. Tie each section back to one core entity.');
+    }
+    if (recommendations.length === 0) {
+      recommendations.push('Healthy entity density — search engines can reliably map this content to its topics. Cover unanswered subtopics to deepen the graph.');
+    }
+
+    return NextResponse.json({
+      ok: true,
+      result: {
+        entities,
+        edges,
+        totalRelations,
+        providersUsed: [...providers],
+        samplesAnalyzed,
+        source,
+        recommendations,
+      },
+    });
+  } catch (err) {
+    return apiError('free-tools/ai-entity-graph', err);
+  }
+}

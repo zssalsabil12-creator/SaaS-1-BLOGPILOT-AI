@@ -1,0 +1,901 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   THE ASSAY OFFICE — BlogPilot 2027
+   The authoritative cascade. Loaded last, after globals.css and
+   workspace-design-system.css, so it is the final word on every token and
+   every primitive.
+
+   ── Why this file exists ────────────────────────────────────────────────
+   Before this rebrand the project ran THREE visual systems side by side:
+     · `site-*`      warm teal/sand, Fraunces + Newsreader  (marketing, pricing)
+     · `--bp-*`      midnight ink + teal + gold            (dashboard shell)
+     · hardcoded hex literary-warm                        (the landing)
+   plus FOUR private token families (`--site-*`, `--ws-*`, `--bp-*`, `--bp2-*`)
+   and eight stacked override passes inside one 6,000-line globals.css. A page
+   could be assembled from any of them and come out looking like a different
+   product. That accretion, not any single missing feature, is why the design
+   did not feel strong.
+
+   The fix is not another override pass. It is one file that re-points every
+   one of those families at the same values, so the first four sections below
+   are the whole job: four token families, one world. Everything after that is
+   the signature.
+
+   ── The world ───────────────────────────────────────────────────────────
+   An assay office weighs raw material, tests it for purity, and presses a
+   stamp of verified value onto whatever survives. That is BlogPilot's
+   mechanism exactly: raw signal arrives, is tested, and what is proven is
+   stamped as revenue. So the interface is a working assay sheet.
+
+   Scene — and it decides the theme: a publisher sits at this desk all day, in
+   daylight, beside a window. Light-only is a physical fact about the use
+   scene. Dark mode is retired, not merely restyled; see globals.css.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+
+/* ═══ 1 · THE TOKENS ═══════════════════════════════════════════════════════
+   Re-asserted here, not just in globals.css, because the private families
+   below are the ones 40+ components actually read. */
+:root {
+  --background: 244 244 241;
+  --foreground: 17 22 20;
+  --card: 255 255 255;
+  --card-foreground: 17 22 20;
+  --popover: 255 255 255;
+  --popover-foreground: 17 22 20;
+  --primary: 17 22 20;
+  --primary-foreground: 255 255 255;
+  --secondary: 240 241 237;
+  --secondary-foreground: 17 22 20;
+  --muted: 240 241 237;
+  --muted-foreground: 102 107 102;
+  --accent: #E7EDE8;
+  --accent-foreground: 17 22 20;
+  --destructive: #A3362A;
+  --destructive-foreground: 255 255 255;
+  --border: 226 227 222;
+  --input: #D7D9D2;
+  --ring: 29 75 55;
+
+  --brand: 29 75 55;
+  --brand-strong: 18 53 39;
+  --brand-2: 143 90 20;
+  --brand-3: 110 71 16;
+
+  --chart-1: 47 107 60;
+  --chart-2: 169 112 31;
+  --chart-3: 63 78 140;
+  --chart-4: 122 106 34;
+  --chart-5: 156 61 42;
+
+  /* Derived surfaces. Every one is a real material distinction on the same
+     sheet: the ground, a pressed sheet laid on it, and a second sheet. */
+  --paper: 244 244 241;
+  --paper-sheet: 255 255 255;
+  --paper-sheet-2: 240 241 237;
+  --ink: 17 22 20;
+  --ink-soft: 74 80 76;
+  --rule: 226 227 222;
+  --rule-soft: 236 237 232;
+  --stamp: 29 75 55;
+  --assay: 143 90 20;
+
+  /* Elevation: a physical sheet on a physical desk. Every shadow carries an
+     offset AND a blur. A zero-offset colored halo is decoration, not depth. */
+  --shadow-soft: 0 1px 1px rgb(17 22 20 / 0.04), 0 6px 16px -10px rgb(17 22 20 / 0.16);
+  --shadow-lift: 0 1px 2px rgb(17 22 20 / 0.06), 0 18px 34px -20px rgb(17 22 20 / 0.24);
+  --shadow-press:
+    inset 0 1px 0 rgb(255 255 255 / 0.72),
+    inset 0 -1px 0 rgb(17 22 20 / 0.07),
+    0 1px 1px rgb(17 22 20 / 0.05);
+  --shadow-stamp:
+    inset 0 1px 0 rgb(255 255 255 / 0.34),
+    inset 0 0 0 1px rgb(17 22 20 / 0.08),
+    0 1px 0 rgb(17 22 20 / 0.06);
+
+  --radius: 0.5rem;
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 10px;
+  --r-pill: 999px;
+
+/* ── VITALITY ──────────────────────────────────────────────────────────────
+   The world's motion vocabulary, in one place. Three rules, each earning its
+   place against the research rather than against taste:
+
+   1. ONE authored system, not scattered effects. The page's continuous
+      motion is the running growth loop; everything below is a state response
+      to a specific, named event. Nothing animates just because it is on
+      screen.
+   2. Motion rises, it does not merely appear. Reveals translate UP and
+      brighten, because "rising" is the optimistic read and "fading in place"
+      is not. This is the whole difference between an interface that feels
+      like it is going somewhere and one that feels like it is loading.
+   3. Nothing loops forever except the two states that genuinely are running.
+      A shimmer that never stops on a settled value is noise; a pulse on a
+      live job is information. */
+
+  /* The one live colour. Meaning: happening now. */
+  --signal: 47 143 99;
+  /* Its own soft halo, for the glow around a live mark. */
+  --signal-soft: rgb(47 143 99 / 0.14);
+
+  /* Optimistic easing: fast arrival, long settle. Everything that enters the
+     page uses this, so entrances feel like they are arriving somewhere. */
+  --ease-arrive: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* A rise distance short enough to read as "arriving" rather than "flying".
+     Long travel on a dense page is what makes motion feel decorative. */
+  --rise: 18px;
+}
+
+/* ── The four legacy private families, folded into one ─────────────────────
+   Every component that reads `--ws-*`, `--bp-*`, `--bp2-*`, `--site-*` or
+   `--dashboard-*` now receives assay values. This is the single edit that
+   makes the marketing site, the dashboard, and the free tools look like one
+   product instead of three. */
+:root {
+  /* site-* — marketing, pricing, legal */
+  --site-canvas: 244 244 241;
+  --site-surface: 255 255 255;
+  --site-ink: 17 22 20;
+  --site-ink-soft: 102 107 102;
+  --site-line: 226 227 222;
+  --site-teal: 29 75 55;
+  --site-teal-bright: 63 98 52;
+  --site-copper: 143 90 20;
+
+  /* ws-* — authenticated workspace */
+  --ws-canvas: #F4F4F1;
+  --ws-surface: #FFFFFF;
+  --ws-surface-soft: #F0F1ED;
+  --ws-surface-raised: #FFFFFF;
+  --ws-ink: #111614;
+  --ws-ink-soft: #4A504C;
+  --ws-muted: #666B66;
+  --ws-line: #E2E3DE;
+  --ws-line-strong: #CFD1C9;
+  --ws-accent: #1D4B37;
+  --ws-accent-hover: #123527;
+  --ws-accent-soft: #E7EDE8;
+  --ws-accent-line: #C3D4C7;
+  --ws-signal: #8F5A14;
+  --ws-sidebar: #FFFFFF;
+  --ws-sidebar-deep: #F4F4F1;
+  --ws-sidebar-ink: #111614;
+  --ws-sidebar-muted: #666B66;
+  --ws-elevation-1: 0 1px 1px rgb(17 22 20 / 0.04);
+  --ws-elevation-2: 0 1px 2px rgb(17 22 20 / 0.05), 0 8px 20px -14px rgb(17 22 20 / 0.18);
+  --ws-elevation-3: 0 2px 4px rgb(17 22 20 / 0.05), 0 18px 40px -20px rgb(17 22 20 / 0.26);
+
+  /* dashboard-* — legacy shell harmonization */
+  --dashboard-surface: #FFFFFF;
+  --dashboard-surface-soft: #F0F1ED;
+  --dashboard-ink: #111614;
+  --dashboard-muted: #666B66;
+  --dashboard-border: #E2E3DE;
+  --dashboard-card-bg: rgb(255 255 255 / 0.82);
+  --dashboard-card-line: rgb(226 227 222 / 0.9);
+  --dashboard-card-shadow: 0 18px 44px -34px rgb(17 22 20 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.7);
+}
+
+
+/* ═══ 2 · THE PAPER ════════════════════════════════════════════════════════
+   "Off-white" is doing a lot of work in this brief, so it is built rather
+   than named. Two things separate paper from a beige background:
+
+   · LAID LINES — the faint parallel ribs of hand-made rag paper, running
+     across the sheet. Two repeating 1px gradients at 8.5% and 3.5%. They
+     survive a 1× screenshot, cost nothing, and are the single strongest
+     signal that a surface is a material.
+   · TOOTH — a fibrous mottle at very low amplitude, tiled at 3px and 5px on
+     two offsets so it never bands or moirés.
+
+   Both are static gradients: no canvas, no filter, no repaint. */
+.app-backdrop {
+  background-color: rgb(var(--paper));
+  background-image:
+    radial-gradient(circle at 72% -8%, rgb(var(--stamp) / 0.05), transparent 40rem),
+    radial-gradient(circle at 2% 104%, rgb(var(--assay) / 0.035), transparent 34rem);
+}
+
+/* The dashboard canvas is a desk, not a sheet: same stock, no laid lines,
+   because a ruled surface under a scrolling data table fights the table. */
+.blogpilot-workspace-shell {
+  background: rgb(var(--paper));
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell.dashboard-glass-app {
+  --bp-canvas: #F4F4F1;
+  --bp-canvas-deep: #EDEEE9;
+  --bp-panel: rgb(255 255 255 / 0.92);
+  --bp-panel-solid: #FFFFFF;
+  --bp-ink: #111614;
+  --bp-muted: #666B66;
+  --bp-line: rgb(17 22 20 / 0.11);
+  --bp-line-strong: rgb(17 22 20 / 0.17);
+  --bp-accent: #1D4B37;
+  --bp-accent-strong: #123527;
+  --bp-accent-soft: rgb(29 75 55 / 0.09);
+  --bp-signal: #8F5A14;
+  --bp-sidebar: #111614;
+  --bp-sidebar-deep: #0A100E;
+  --bp-sidebar-line: rgb(255 255 255 / 0.1);
+  --bp-sidebar-ink: #F7F8F5;
+  --bp-sidebar-muted: rgb(247 248 245 / 0.58);
+
+  --bp2-bg: #F4F4F1;
+  --bp2-panel: rgb(255 255 255 / 0.94);
+  --bp2-panel-solid: #FFFFFF;
+  --bp2-ink: #111614;
+  --bp2-muted: #666B66;
+  --bp2-line: rgb(17 22 20 / 0.11);
+  --bp2-line-strong: rgb(17 22 20 / 0.17);
+  --bp2-accent: #1D4B37;
+  --bp2-accent-2: #2F6B4C;
+  --bp2-signal: #8F5A14;
+  --bp2-rail: #111614;
+  --bp2-rail-deep: #0A100E;
+
+  background: #f4f4f1 !important;
+  color: var(--bp-ink);
+}
+
+.blogpilot-admin-shell {
+  background: rgb(var(--paper));
+}
+
+/* ── Browser surfaces ────────────────────────────────────────────────────
+   The parts of the page nobody draws — selection, caret, scrollbars, focus
+   rings — ship with defaults belonging to no design system. Theming them
+   from the palette is the cheapest signal that a page was built rather than
+   assembled, and it is the one most often skipped. */
+::selection {
+  background: rgb(29 75 55 / 0.16);
+  color: rgb(var(--ink));
+}
+input,
+textarea,
+select {
+  caret-color: rgb(var(--stamp));
+}
+:focus-visible {
+  outline: 2px solid rgb(var(--stamp));
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(17 22 20 / 0.2);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(17 22 20 / 0.34);
+  background-clip: content-box;
+}
+::placeholder {
+  color: rgb(var(--ink-soft) / 0.72);
+  opacity: 1;
+}
+
+
+/* ═══ 3 · THE RULING ENGINE ════════════════════════════════════════════════
+   Raised from the reference-setting challenger: a ruling engine draws every
+   rule at exactly one device pixel, because a rule that lands on a half pixel
+   is two pixels of grey and reads as a smudge.
+
+   A CSS border is already snapped, so the discipline here is about the RULES:
+   one token for rule weight, one for rule colour, one double rule for the
+   places an assay office actually uses one (the certificate border on a
+   masthead). Content surfaces get a rule and nothing else. */
+
+.rule,
+.rule-t,
+.rule-b {
+  border-color: rgb(var(--rule));
+}
+.rule-t { border-top: 1px solid rgb(var(--rule)); }
+.rule-b { border-bottom: 1px solid rgb(var(--rule)); }
+.rule-l { border-left: 1px solid rgb(var(--rule)); }
+.rule-r { border-right: 1px solid rgb(var(--rule)); }
+.rule-soft-t { border-top: 1px solid rgb(var(--rule-soft)); }
+.rule-soft-b { border-bottom: 1px solid rgb(var(--rule-soft)); }
+
+/* The certificate border: a heavy ink rule, a hair's gap, a hairline. It marks
+   the one place on a sheet where something official is being declared. */
+.rule-certificate {
+  border-bottom: 2px solid rgb(var(--ink));
+  box-shadow: 0 4px 0 -3px rgb(var(--paper)), 0 5px 0 -4px rgb(var(--rule));
+  padding-bottom: 0.9rem;
+}
+
+
+/* ═══ 4 · THE ASSAY STAMP ══════════════════════════════════════════════════
+   The signature. An assay office's whole output is a mark pressed onto a
+   surface to certify it; that mark is the most ownable thing this product can
+   own, because every competitor's dashboard ends in a progress ring and a
+   percentage, and neither of those says anything about whether the number is
+   TRUE.
+
+   What makes it read as pressed rather than drawn:
+     1. The die is not a circle. Four independent border-radius values give a
+        hand-cut wobble; a perfect vector ring is the tell that fails.
+     2. Ink misregistration. A second ring sits ~0.7px off in assay amber at
+        low alpha — two inks laid slightly out of register, which is what a
+        two-colour press actually does. (Raised from the risograph challenger.)
+     3. The bite. A light catch on the top edge and a dark compression line on
+        the bottom, so the mark sits IN the paper rather than on top of it.
+     4. Dryness. The ink is broken by the paper tooth, so the ring is not
+        uniformly saturated — a solid ring reads as vector art.
+
+   It is a semantic mark, never decoration: stamp what has been verified, and
+   stamp nothing else. */
+.assay-stamp {
+  --stamp-size: 3.5rem;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--stamp-size);
+  block-size: var(--stamp-size);
+  flex: none;
+  color: rgb(var(--stamp));
+  border-radius: 47% 53% 51% 49% / 53% 48% 52% 47%;
+  /* The die ring, broken up by the paper so the ink looks dry. */
+  background-image: var(--paper-tooth);
+  background-size: var(--paper-tooth-size);
+  isolation: isolate;
+}
+.assay-stamp::before,
+.assay-stamp::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+/* Inner die: the single ring you actually read. */
+.assay-stamp::before {
+  box-shadow:
+    inset 0 0 0 1.5px currentColor,
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 -1px 0 rgb(17 22 20 / 0.12);
+}
+/* Misregistered second ink, one hair off. */
+.assay-stamp::after {
+  inset: 1.5px;
+  transform: translate(0.7px, -0.5px);
+  box-shadow: inset 0 0 0 1px rgb(var(--assay) / 0.5);
+}
+.assay-stamp > span {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Struck variant: the mark has been applied, the sheet is certified. */
+.assay-stamp--struck {
+  color: rgb(var(--paper-sheet));
+  background-color: rgb(var(--stamp));
+  background-image: none;
+}
+.assay-stamp--struck::before {
+  box-shadow:
+    inset 0 0 0 1.5px rgb(var(--stamp)),
+    inset 0 1px 0 rgb(255 255 255 / 0.22);
+}
+/* Small: the inline mark beside a figure. Ring only, no fill. */
+.assay-stamp--sm {
+  --stamp-size: 1.5rem;
+}
+.assay-stamp--sm > span {
+  font-size: 0.5rem;
+}
+
+
+/* ═══ 5 · PROVENANCE ═══════════════════════════════════════════════════════
+   Raised from the museum-provenance challenger, and it is the raise that
+   matters most for a 2027 AI product.
+
+   Every SaaS dashboard in 2026 presents an AI's output as fact. This one
+   admits what it knows. Each claim carries how it got here, and the three
+   states are a typographic vocabulary rather than three colored pills:
+
+     MEASURED   the number came from a source of record — GSC, GA4, Stripe.
+     INFERRED   the model reasoned to it. Useful, and not the same thing.
+     DISPUTED   two sources disagree and the product is telling you so.
+
+   A user who knows which is which trusts the unmeasured ones more, not less.
+   That is the entire argument for showing this, and it is the thing a
+   competitor cannot copy without also having the provenance. */
+.provenance {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(var(--ink-soft));
+}
+.provenance::before {
+  content: '';
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  flex: none;
+  border-radius: 1px;
+}
+/* Measured: a solid struck square. The mark was pressed and it held. */
+.provenance[data-provenance='measured']::before {
+  background: rgb(var(--stamp));
+}
+/* Inferred: hollow. The shape is there, the ink is not. */
+.provenance[data-provenance='inferred']::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgb(var(--ink-soft));
+}
+/* Disputed: a struck rule. Two marks that do not agree. */
+.provenance[data-provenance='disputed'] {
+  color: rgb(var(--destructive));
+}
+.provenance[data-provenance='disputed']::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgb(var(--destructive));
+  transform: rotate(45deg);
+}
+
+
+/* ═══ 6 · SURFACES ═════════════════════════════════════════════════════════
+   Corners are spent on controls, never on content. A ledger row, a figure, a
+   specimen card, an opportunity: all square. Radius appears on buttons,
+   inputs, and dialogs — things a hand reaches for. */
+.card-premium {
+  border-radius: var(--r-md);
+  background: rgb(var(--paper-sheet));
+  border-color: rgb(var(--rule));
+  box-shadow: var(--shadow-soft);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.card-premium:hover {
+  border-color: rgb(var(--ink) / 0.28);
+  box-shadow: var(--shadow-lift);
+}
+.card-premium::before {
+  content: none;
+}
+
+.metric-card,
+.opp-card {
+  border-radius: 0;
+}
+
+/* A specimen sheet: a sheet of paper laid on the desk, ruled at the head,
+   carrying one measured observation. */
+.specimen {
+  position: relative;
+  background: rgb(var(--paper-sheet));
+  border: 1px solid rgb(var(--rule));
+  border-radius: 0;
+  padding: 1.1rem 1.15rem 1.15rem;
+}
+.specimen__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid rgb(var(--rule));
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--ink-soft));
+}
+
+/* ── The figure: the product's reason for existing, set in the measuring
+     voice. Tabular by construction, and heavy enough to hold a column. ── */
+.metric-card .metric-value,
+.dashboard-modern-ui .metric-value,
+.dashboard-glass-app .dashboard-modern-ui .metric-value,
+.blogpilot-command-shell .bp-cc-metric strong,
+.blogpilot-command-shell .bp-cc-shell .bp-cc-metric strong,
+.dashboard-glass-app .bp-cc-metric strong {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Labels: the measuring voice, uppercase, wide. Every number in this
+     product was counted, and this is how it says so. ── */
+.metric-card .metric-label,
+.dashboard-modern-ui .metric-label,
+.intelligence-loop,
+.dateline,
+.kicker,
+.loop-phase,
+.section-header .section-action,
+.ledger-index {
+  font-family: var(--font-mono);
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────
+   One solid stamp-ink action per view. The press is real: a light catch on
+   the top edge, a compression line at the bottom. */
+.btn-brand {
+  background: rgb(var(--stamp));
+  border: 1px solid rgb(var(--stamp));
+  color: rgb(var(--paper-sheet));
+  border-radius: var(--r-sm);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 -1px 0 rgb(0 0 0 / 0.16),
+    0 1px 1px rgb(17 22 20 / 0.1);
+  transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.btn-brand:hover {
+  background: rgb(var(--brand-strong));
+  border-color: rgb(var(--brand-strong));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    inset 0 -1px 0 rgb(0 0 0 / 0.18),
+    0 2px 4px rgb(17 22 20 / 0.14);
+}
+.btn-brand:active {
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.22);
+  transform: translateY(0.5px);
+}
+
+.icon-tile {
+  border-radius: var(--r-xs);
+  border-color: rgb(var(--rule));
+  background: transparent;
+  color: rgb(var(--stamp));
+}
+.icon-tile.on-brand {
+  background: rgb(var(--stamp));
+  border-color: rgb(var(--stamp));
+  color: rgb(var(--paper-sheet));
+}
+
+/* ── Section header: a ruled heading, not a card ───────────────────────── */
+.section-header {
+  border-bottom: 1px solid rgb(var(--rule));
+  padding-bottom: 0.7rem;
+}
+.section-header .section-title {
+  /* At 15px a serif is too delicate to hold a column; headings this small
+     are working chrome and belong to the working voice. */
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgb(var(--ink));
+}
+
+/* ── Status: dots stay dots. Color is the last channel, not the first. ── */
+.status-dot.healthy { background: #2f6b4c; box-shadow: none; }
+.status-dot.warning { background: #8f5a14; box-shadow: none; }
+.status-dot.critical { background: #a3362a; box-shadow: none; }
+.status-dot.info { background: rgb(var(--stamp)); box-shadow: none; }
+
+/* ── Loading: a sheet being weighed, not a pulsing rectangle ── */
+.bp-shimmer {
+  background-color: rgb(240 241 237);
+}
+.bp-shimmer::after {
+  background: linear-gradient(100deg, transparent 32%, rgb(255 255 255 / 0.9) 50%, transparent 68%);
+}
+
+
+/* ═══ 7 · LEGACY HARD-CODED PALETTES, FOLDED ══════════════════════════════
+   globals.css:2109-2172 shipped a "harmonization" pass that force-painted
+   slate/cyan utilities to teal and paper to #FFFDF8 with !important, because
+   the components underneath it used the wrong literals. Rather than chase
+   those literals across ~40 files, the harmonization is rewritten here to
+   land on assay values — so the old classes resolve correctly and the new
+   palette is what every one of them renders. */
+.app-backdrop .bg-white,
+.app-backdrop .bg-card { background-color: rgb(var(--paper-sheet)) !important; }
+.app-backdrop .bg-slate-50,
+.app-backdrop .bg-slate-100 { background-color: rgb(var(--paper-sheet-2)) !important; }
+.app-backdrop .text-slate-950,
+.app-backdrop .text-slate-900 { color: rgb(var(--ink)) !important; }
+.app-backdrop .text-slate-800,
+.app-backdrop .text-slate-700 { color: rgb(58 62 52) !important; }
+.app-backdrop .text-slate-600,
+.app-backdrop .text-slate-500 { color: rgb(var(--ink-soft)) !important; }
+.app-backdrop .text-cyan-600,
+.app-backdrop .text-cyan-500,
+.app-backdrop .text-cyan-400 { color: rgb(var(--stamp)) !important; }
+.app-backdrop .border-slate-200,
+.app-backdrop .border-slate-300,
+.app-backdrop .border-border { border-color: rgb(var(--rule)) !important; }
+
+.blogpilot-workspace-shell .bg-background,
+.blogpilot-workspace-shell .bg-card { background-color: #ffffff !important; }
+.blogpilot-workspace-shell .bg-muted,
+.blogpilot-workspace-shell .bg-muted\/60 { background-color: #f0f1ed !important; }
+.blogpilot-workspace-shell .border-border,
+.blogpilot-workspace-shell .border-border\/70,
+.blogpilot-workspace-shell .border-border\/80 { border-color: #e2e3de !important; }
+.blogpilot-workspace-shell .text-foreground { color: #111614 !important; }
+.blogpilot-workspace-shell .text-muted-foreground { color: #666b66 !important; }
+.blogpilot-workspace-shell .text-brand { color: #1d4b37 !important; }
+.blogpilot-workspace-shell .text-brand-strong { color: #123527 !important; }
+.blogpilot-workspace-shell .bg-brand { background-color: #1d4b37 !important; }
+.blogpilot-workspace-shell .btn-brand {
+  background: #1d4b37 !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 -1px 0 rgb(0 0 0 / 0.16) !important;
+}
+.blogpilot-workspace-shell .btn-brand:hover { background: #123527 !important; }
+.blogpilot-workspace-shell .bg-brand\/10,
+.blogpilot-workspace-shell .bg-brand\/\[0\.06\] { background-color: rgb(29 75 55 / 0.07) !important; }
+
+.blogpilot-admin-shell header {
+  background: rgb(255 255 255 / 0.94) !important;
+  border-color: rgb(var(--rule)) !important;
+}
+.blogpilot-admin-shell .bg-background,
+.blogpilot-admin-shell .bg-card { background-color: rgb(var(--paper-sheet)) !important; }
+.blogpilot-admin-shell .bg-muted { background-color: rgb(var(--paper-sheet-2)) !important; }
+.blogpilot-admin-shell .border-border,
+.blogpilot-admin-shell .border-border\/70,
+.blogpilot-admin-shell .border-border\/80 { border-color: rgb(var(--rule)) !important; }
+.blogpilot-admin-shell .text-brand { color: rgb(var(--stamp)) !important; }
+.blogpilot-admin-shell .text-foreground { color: rgb(var(--ink)) !important; }
+.blogpilot-admin-shell .text-muted-foreground { color: rgb(var(--ink-soft)) !important; }
+.blogpilot-admin-shell .bg-foreground { background-color: rgb(var(--ink)) !important; }
+.blogpilot-admin-shell .text-background { color: rgb(var(--paper-sheet)) !important; }
+
+
+/* ═══ 8 · MOTION ══════════════════════════════════════════════════════════
+   One authored moment, not scattered effects. The press: a damped descent
+   with a single small overshoot and no bounce, which is what a hand-driven
+   stamp actually does. It runs once, on reveal, and never loops.
+
+   Exponential ease-out from an already-visible default, so nothing is ever
+   hidden waiting on a timer — an element that is invisible until a script
+   fires is invisible when the script fails. */
+@keyframes assay-press {
+  0%   { transform: scale(1.1) rotate(-2.5deg); opacity: 0; }
+  38%  { opacity: 1; }
+  62%  { transform: scale(0.965) rotate(0.6deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.assay-stamp[data-press] {
+  animation: assay-press 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assay-stamp[data-press] {
+    animation: none;
+  }
+}
+
+
+/* ═══ 9 · VITALITY ═════════════════════════════════════════════════════════
+   Motion as a state signal. See the token block above for the three rules
+   this layer obeys. */
+
+/* A job that is genuinely running. Two rings, offset in phase, so the pulse
+   reads as expansion rather than as a blinking light — the difference between
+   "alive" and "broken". */
+@keyframes bp-live-ring {
+  0%   { transform: scale(1);   opacity: 0.55; }
+  70%  { transform: scale(2.6); opacity: 0; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+.status-dot.working {
+  background: rgb(var(--signal));
+  position: relative;
+}
+.status-dot.working::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(var(--signal));
+  animation: bp-live-ring 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* The loop phase currently executing. Solid signal, with one slow breath —
+   slow enough to read as steady work rather than as an alarm. */
+@keyframes bp-breathe {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.55; }
+}
+
+.intelligence-loop .loop-step.active {
+  background: rgb(var(--signal));
+  color: #FFFFFF;
+  animation: bp-breathe 2.6s ease-in-out infinite;
+}
+
+/* ── Optimistic entrance ──────────────────────────────────────────────────
+   The single shared entrance for anything that appears on scroll. It RISES
+   and BRIGHTENS. An element that merely fades in place reads as loading; one
+   that lifts into view reads as arriving. */
+[data-reveal],
+.rise-in {
+  animation: bp-rise 620ms var(--ease-arrive) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes bp-rise {
+  from { opacity: 0; transform: translate3d(0, var(--rise), 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* The figure at rest. 14s, sub-degree, transform only: noticed only in its
+   absence. Paused entirely under reduced motion, where the figure is already
+   complete and static. */
+@keyframes bp-assembly-breathe {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateY(-0.6deg); }
+  50%      { transform: translate3d(0, -6px, 0) rotateY(0.6deg); }
+}
+.bp-assembly-breathe {
+  animation: bp-assembly-breathe 14s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform;
+}
+
+
+/* ── The signal field’s drift ─────────────────────────────────────────────
+   One keyframe per axis. Each node takes its own --axis, --period and
+   --delay from the data, and the periods are mutually incommensurate
+   (17 / 19 / 23 / 29 / 31 / 37s), so the field never visibly repeats and no
+   two nodes ever fall into step. A shared period is what makes floating
+   elements read as choreography; coprime periods are what make them read as
+   alive. That is the entire trick, and it is four lines of data.
+
+   transform-only and compositor-bound: six drifting nodes cost nothing per
+   frame and no JavaScript runs at all while the drift plays. */
+@keyframes signal-drift-x {
+  0%, 100% { transform: translate3d(calc(var(--amp) * -1), 0, 0); }
+  50%      { transform: translate3d(var(--amp), 0, 0); }
+}
+@keyframes signal-drift-y {
+  0%, 100% { transform: translate3d(0, calc(var(--amp) * -1), 0); }
+  50%      { transform: translate3d(0, var(--amp), 0); }
+}
+@keyframes signal-drift-z {
+  0%, 100% { transform: translate3d(0, 0, calc(var(--amp) * -1)); }
+  50%      { transform: translate3d(0, 0, var(--amp)); }
+}
+.signal-node { transform-style: preserve-3d; }
+.signal-drift {
+  animation-duration: var(--period);
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  animation-iteration-count: infinite;
+  animation-delay: var(--delay);
+  will-change: transform;
+}
+.signal-drift[data-axis="x"] { animation-name: signal-drift-x; }
+.signal-drift[data-axis="y"] { animation-name: signal-drift-y; }
+.signal-drift[data-axis="z"] { animation-name: signal-drift-z; }
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-drift { animation: none; }
+}
+
+/* ── Keeping the field off the headline ───────────────────────────────────
+   The nodes span +/-238px from centre, which on a desktop hero reaches into
+   the headline column. A near node renders at 0.9 opacity and sharp, and a
+   high-contrast shape sitting on the largest text on the page is a
+   legibility bug dressed as atmosphere.
+
+   A horizontal mask is the fix rather than a reposition: the field stays
+   full-bleed so it still reads as a field, but it is faded to nothing across
+   the type column and reaches full strength only where the mechanism is. The
+   headline therefore sits on clean paper at full contrast, and the field
+   still has the area it needs to be a field.
+
+   Below the two-column breakpoint there is no type column beside the
+   mechanism — the type stacks above it — so the mask relaxes and the whole
+   field becomes a dimmed backdrop behind both. */
+.signal-field {
+  opacity: 0.72;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 38%, black 68%);
+  mask-image: linear-gradient(90deg, transparent 0%, transparent 38%, black 68%);
+}
+
+@media (min-width: 640px) {
+  .signal-field { opacity: 0.8; }
+}
+
+@media (max-width: 1023px) {
+  /* Stacked layout: the field is a backdrop, not a stage. */
+  .signal-field {
+    opacity: 0.5;
+    -webkit-mask-image: linear-gradient(180deg, black 0%, black 46%, transparent 88%);
+    mask-image: linear-gradient(180deg, black 0%, black 46%, transparent 88%);
+  }
+}
+/* ── Hover that answers ───────────────────────────────────────────────────
+   Interaction feedback should feel like the surface acknowledges you. A
+   signal-coloured rule growing under a row is a stronger acknowledgement than
+   a shadow, and it costs one pseudo-element. */
+.row-live {
+  position: relative;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+.row-live::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgb(var(--signal));
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 260ms var(--ease-arrive);
+  pointer-events: none;
+}
+.row-live:hover::after,
+.row-live:focus-within::after {
+  transform: scaleY(1);
+}
+.row-live:hover {
+  background: rgb(var(--signal-soft));
+}
+
+/* An arrow that commits to the movement it promises. */
+.arrow-commit svg {
+  transition: transform 260ms var(--ease-arrive);
+}
+.arrow-commit:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* ── Optimism is also legibility ───────────────────────────────────────────
+   The fastest way to make a page feel confident is to let the type be big
+   enough to be read without effort. The display ramp, stated once so the
+   whole product can lean on it. */
+:root {
+  --type-display: clamp(3rem, 8.2vw, 7.25rem);
+  --type-h1: clamp(2rem, 4vw, 3.25rem);
+  --type-h2: clamp(1.6rem, 2.8vw, 2.5rem);
+  --type-h3: clamp(1.25rem, 1.8vw, 1.6rem);
+  --type-lede: clamp(1.0625rem, 1.2vw, 1.1875rem);
+  --type-body: 1rem;
+  --type-small: 0.875rem;
+  --type-label: 0.6875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot.working::after,
+  .intelligence-loop .loop-step.active {
+    animation: none;
+  }
+  [data-reveal],
+  .rise-in {
+    animation: none;
+  }
+  .row-live::after {
+    transition: none;
+  }
+  .bp-assembly-breathe {
+    animation: none;
+  }
+}

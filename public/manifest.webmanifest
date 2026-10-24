@@ -1,0 +1,18 @@
+{
+  "name": "BlogPilot AI — AI SEO Growth Agent",
+  "short_name": "BlogPilot",
+  "description": "AI SEO platform for organic traffic, free SEO tools, GEO, affiliate revenue tracking, and WordPress publishing. Start free — no credit card.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#12333e",
+  "theme_color": "#0d8f84",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "blogpilot-ai-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-26",
+  "compatibility_flags": ["nodejs_compat"],
+  // Binds Workers AI to this Worker via env.AI — no third-party API key, no
+  // expiry/rotation to manage. Uses the account's free 10,000 Neurons/day pool.
+  "ai": {
+    "binding": "AI"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

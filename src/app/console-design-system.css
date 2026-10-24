@@ -1,0 +1,1082 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   THE CONSOLE — the BlogPilot workspace (2026-10)
+
+   This is the last stylesheet in the cascade, so it is the final word on
+   every token and every surface inside the authenticated workspace.
+
+   The workspace was a split brain: `workspace-design-system.css` declared a
+   teal `--ws-*` family ON the shell element while `paper-design-system.css`
+   declared a forest/paper family on `:root`. Element declarations beat
+   inheritance, so the teal won — the workspace was a different brand from
+   the site it sits inside, and `globals.css` still carried a 660-line glass
+   system from a retired direction.
+
+   The console resolves all of it in one place:
+
+   - ONE accent (pine). Copper is reserved for money. No mint, no teal, no
+     violet, no gradient.
+   - The rail is INK. The workspace is where you operate; the marketing site
+     is where you read. A dark instrument rail against a paper canvas makes
+     that difference visible the moment you sign in.
+   - The canvas is the same graph paper the public site sits on, so the
+     product and its marketing are visibly the same company.
+   - Content surfaces are cut sheets (3px), not floating rounded cards.
+   - Every figure is a tabular mono numeral, and every chart is drawn from
+     the same five-colour series palette.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.blogpilot-workspace-shell {
+  /* ── paper canvas ─────────────────────────────────────────────────── */
+  --ws-canvas: #f1ede3;
+  --ws-surface: #ffffff;
+  --ws-surface-soft: #f5f2ea;
+  --ws-surface-raised: #ffffff;
+
+  /* ── ink ───────────────────────────────────────────────────────────── */
+  --ws-ink: #14171a;
+  --ws-ink-soft: #43443d;
+  --ws-muted: #75736a;
+  --ws-line: #e2ded2;
+  --ws-line-strong: #cec9b8;
+
+  /* ── the one accent ────────────────────────────────────────────────── */
+  --ws-accent: #1d4b37;
+  --ws-accent-hover: #123527;
+  --ws-accent-soft: #e6ede7;
+  --ws-accent-line: #bdd0c2;
+
+  /* ── money ─────────────────────────────────────────────────────────── */
+  --ws-signal: #8f5620;
+
+  /* ── the ink rail ──────────────────────────────────────────────────── */
+  --ws-sidebar: #0e1216;
+  --ws-sidebar-deep: #080b0e;
+  --ws-sidebar-ink: #ece7dc;
+  --ws-sidebar-muted: rgba(236, 231, 220, 0.52);
+  --ws-sidebar-line: rgba(236, 231, 220, 0.1);
+  --ws-sidebar-accent: #7fc9a0;
+
+  /* ── elevation: two layers, never a halo ───────────────────────────── */
+  --ws-elevation-1: 0 1px 2px rgb(28 24 16 / 0.05);
+  --ws-elevation-2: 0 1px 2px rgb(28 24 16 / 0.05), 0 10px 26px -16px rgb(28 24 16 / 0.22);
+  --ws-elevation-3: 0 2px 4px rgb(28 24 16 / 0.06), 0 20px 46px -22px rgb(28 24 16 / 0.3);
+
+  /* ── the chart series ──────────────────────────────────────────────── */
+  --chart-1: #1d4b37; /* pine — the signal */
+  --chart-2: #a4681f; /* copper — the money */
+  --chart-3: #2b3238; /* ink — the structure */
+  --chart-4: #7a6a4e; /* clay */
+  --chart-5: #9d3b40; /* red — the loss */
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   the shell
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.blogpilot-workspace-shell {
+  background: var(--ws-canvas) !important;
+  color: var(--ws-ink);
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell.dashboard-glass-app {
+  --bp-canvas: var(--ws-canvas);
+  --bp-canvas-deep: #e9e4d8;
+  --bp-panel: var(--ws-surface);
+  --bp-panel-solid: #ffffff;
+  --bp-ink: var(--ws-ink);
+  --bp-muted: var(--ws-muted);
+  --bp-line: var(--ws-line);
+  --bp-line-strong: var(--ws-line-strong);
+  --bp-accent: var(--ws-accent);
+  --bp-accent-strong: var(--ws-accent-hover);
+  --bp-accent-soft: var(--ws-accent-soft);
+  --bp-signal: var(--ws-signal);
+  --bp-sidebar: var(--ws-sidebar);
+  --bp-sidebar-deep: var(--ws-sidebar-deep);
+  --bp-sidebar-line: var(--ws-sidebar-line);
+  --bp-sidebar-ink: var(--ws-sidebar-ink);
+  --bp-sidebar-muted: var(--ws-sidebar-muted);
+  --bp2-bg: var(--ws-canvas);
+  --bp2-panel: var(--ws-surface);
+  --bp2-panel-solid: #ffffff;
+  --bp2-ink: var(--ws-ink);
+  --bp2-muted: var(--ws-muted);
+  --bp2-line: var(--ws-line);
+  --bp2-line-strong: var(--ws-line-strong);
+  --bp2-accent: var(--ws-accent);
+  --bp2-accent-2: var(--ws-accent-hover);
+  --bp2-signal: var(--ws-signal);
+  background: var(--ws-canvas) !important;
+  color: var(--ws-ink) !important;
+}
+
+/* The two drifting colour blobs are a retired direction. */
+.blogpilot-workspace-shell .dashboard-glass-app > .pointer-events-none {
+  display: none !important;
+}
+
+/* The canvas is the same drafting table the public site sits on. */
+.blogpilot-workspace-shell .main-scroll {
+  background-color: var(--ws-canvas) !important;
+  background-image:
+    linear-gradient(to right, rgb(109 122 128 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(109 122 128 / 0.035) 1px, transparent 1px);
+  background-size: 26px 26px;
+  background-attachment: local, local;
+}
+
+.blogpilot-workspace-shell .bp-command-page-wrap {
+  max-width: 1560px !important;
+  padding: 26px 30px 64px !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui {
+  --bp-canvas: var(--ws-canvas);
+  --bp-canvas-deep: #e9e4d8;
+  --bp-panel: var(--ws-surface);
+  --bp-panel-solid: #ffffff;
+  --bp-ink: var(--ws-ink);
+  --bp-muted: var(--ws-muted);
+  --bp-line: var(--ws-line);
+  --bp-line-strong: var(--ws-line-strong);
+  --bp-accent: var(--ws-accent);
+  --bp-accent-strong: var(--ws-accent-hover);
+  --bp-accent-soft: var(--ws-accent-soft);
+  --bp-signal: var(--ws-signal);
+  color: var(--ws-ink);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   the rail — an ink instrument
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.blogpilot-workspace-shell .bp-workspace-sidebar {
+  background: var(--ws-sidebar) !important;
+  border-right: 1px solid rgba(236, 231, 220, 0.09) !important;
+  box-shadow: 1px 0 0 rgb(236 231 220 / 0.03) inset !important;
+  color: var(--ws-sidebar-ink) !important;
+}
+
+.blogpilot-workspace-shell .bp-workspace-sidebar .sticky.top-0,
+.blogpilot-workspace-shell .bp-workspace-sidebar .sticky.bottom-0 {
+  background: var(--ws-sidebar) !important;
+  border-color: rgba(236, 231, 220, 0.09) !important;
+  backdrop-filter: none !important;
+}
+
+.blogpilot-workspace-shell .bp-workspace-sidebar .bp-sidebar-logo {
+  border: 1px solid rgba(236, 231, 220, 0.16) !important;
+  border-radius: 9px !important;
+  background: linear-gradient(150deg, #245b42, #163d2c 60%, #10301f) !important;
+  box-shadow: 0 8px 20px -12px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.16) !important;
+}
+
+/* Group captions */
+.blogpilot-workspace-shell .bp-workspace-sidebar nav button[aria-expanded] {
+  color: rgba(236, 231, 220, 0.42) !important;
+  letter-spacing: 0.16em !important;
+  font-size: 10px !important;
+}
+
+.blogpilot-workspace-shell .bp-workspace-sidebar nav button[aria-expanded]:hover {
+  color: var(--ws-sidebar-ink) !important;
+}
+
+.blogpilot-workspace-shell .bp-workspace-sidebar nav button[aria-expanded] .bg-brand {
+  background: var(--ws-sidebar-accent) !important;
+}
+
+/* Navigation items */
+.blogpilot-workspace-shell .bp-workspace-sidebar .bp-nav-item {
+  min-height: 36px;
+  border: 1px solid transparent !important;
+  border-radius: 6px !important;
+  color: rgba(236, 231, 220, 0.6) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: background-color 130ms ease, color 130ms ease, border-color 130ms ease !important;
+}
+
+.blogpilot-workspace-shell .bp-workspace-sidebar .bp-nav-item:hover {
+  color: var(--ws-sidebar-ink) !important;
+  background: rgba(236, 231, 220, 0.07) !important;
+  border-color: transparent !important;
+  transform: none !important;
+}
+
+.blogpilot-workspace-shell .bp-workspace-sidebar .bp-nav-item[aria-current='page'] {
+  color: #f4f1e8 !important;
+  background: rgba(127, 201, 160, 0.12) !important;
+  border-color: rgba(127, 201, 160, 0.24) !important;
+  box-shadow: inset 2px 0 0 var(--ws-sidebar-accent) !important;
+}
+
+.blogpilot-workspace-shell .bp-workspace-sidebar .bp-nav-item[aria-current='page'] svg {
+  color: var(--ws-sidebar-accent) !important;
+}
+
+/* The framer-motion active surface and rail */
+.blogpilot-workspace-shell .bp-workspace-sidebar .bp-nav-item > span {
+  box-shadow: none !important;
+}
+
+/* The active SURFACE: a faint pine wash, not a solid chip. */
+.blogpilot-workspace-shell .bp-workspace-sidebar .bp-nav-item > span[class*='bg-brand/'] {
+  background: rgba(127, 201, 160, 0.1) !important;
+  border-color: rgba(127, 201, 160, 0.22) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+
+/* The active RAIL: the one solid pine mark on the rail. */
+.blogpilot-workspace-shell .bp-workspace-sidebar .bp-nav-item > span[class*='w-[3px]'] {
+  background: var(--ws-sidebar-accent) !important;
+  border-radius: 0 2px 2px 0 !important;
+}
+
+.blogpilot-workspace-shell .bp-workspace-sidebar .sticky.bottom-0 button {
+  color: rgba(236, 231, 220, 0.55) !important;
+  background: transparent !important;
+}
+
+.blogpilot-workspace-shell .bp-workspace-sidebar .sticky.bottom-0 button:hover {
+  color: var(--ws-sidebar-ink) !important;
+  background: rgba(236, 231, 220, 0.07) !important;
+}
+
+.blogpilot-workspace-shell .bp-workspace-sidebar .sidebar-scroll {
+  scrollbar-color: rgba(236, 231, 220, 0.16) transparent !important;
+}
+
+.blogpilot-workspace-shell .bp-workspace-sidebar .sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.blogpilot-workspace-shell .bp-workspace-sidebar .sidebar-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(236, 231, 220, 0.14) !important;
+}
+
+/* The wordmark and the site switcher sit on ink */
+.blogpilot-workspace-shell .bp-workspace-sidebar .text-muted-foreground {
+  color: var(--ws-sidebar-muted) !important;
+}
+
+.blogpilot-workspace-shell .bp-workspace-sidebar .text-foreground {
+  color: var(--ws-sidebar-ink) !important;
+}
+
+.blogpilot-workspace-shell .bp-workspace-sidebar .text-brand {
+  color: var(--ws-sidebar-accent) !important;
+}
+
+/* The wordmark is the one place the workspace CSS forced ink; on the ink
+   rail it has to be bone. */
+.blogpilot-workspace-shell .bp-workspace-sidebar .sticky.top-0 p:first-child {
+  color: var(--ws-sidebar-ink) !important;
+}
+
+.blogpilot-workspace-shell .bp-workspace-sidebar .sticky.top-0 p:first-child .text-brand {
+  color: var(--ws-sidebar-accent) !important;
+}
+
+/* The site switcher is a surface on the rail, not a hole punched in it. */
+.blogpilot-workspace-shell .bp-workspace-sidebar [role='combobox'],
+.blogpilot-workspace-shell .bp-workspace-sidebar .select-trigger,
+.blogpilot-workspace-shell .bp-workspace-sidebar button:has(> span.truncate) {
+  border-color: rgba(236, 231, 220, 0.12) !important;
+  background: rgba(236, 231, 220, 0.06) !important;
+  color: var(--ws-sidebar-ink) !important;
+}
+
+.blogpilot-workspace-shell .bp-workspace-sidebar [role='combobox']:hover {
+  background: rgba(236, 231, 220, 0.1) !important;
+}
+
+.blogpilot-workspace-shell .bp-workspace-sidebar input,
+.blogpilot-workspace-shell .bp-workspace-sidebar select,
+.blogpilot-workspace-shell .bp-workspace-sidebar button[class*='bg-white'],
+.blogpilot-workspace-shell .bp-workspace-sidebar .bp-mobile-nav-glass {
+  color: var(--ws-sidebar-ink) !important;
+  background: rgba(236, 231, 220, 0.07) !important;
+  border-color: rgba(236, 231, 220, 0.12) !important;
+}
+
+/* The mobile "Ask AI" plate on the rail */
+.blogpilot-workspace-shell .bp-workspace-sidebar button[class*='border-brand'] {
+  border-color: rgba(127, 201, 160, 0.26) !important;
+  background: rgba(127, 201, 160, 0.1) !important;
+  color: var(--ws-sidebar-ink) !important;
+}
+
+.blogpilot-workspace-shell .bp-workspace-sidebar button[class*='border-brand'] svg {
+  color: var(--ws-sidebar-accent) !important;
+}
+
+.blogpilot-workspace-shell .bp-mobile-nav-glass {
+  background: var(--ws-sidebar) !important;
+  border-right-color: rgba(236, 231, 220, 0.1) !important;
+  box-shadow: 22px 0 60px -32px rgb(0 0 0 / 0.7) !important;
+  backdrop-filter: none !important;
+}
+
+.blogpilot-workspace-shell .bp-mobile-nav-glass .text-muted-foreground {
+  color: var(--ws-sidebar-muted) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   the topbar
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.blogpilot-workspace-shell .bp-command-topbar {
+  min-height: 60px !important;
+  background: rgb(250 248 243 / 0.92) !important;
+  border-bottom: 1px solid var(--ws-line) !important;
+  backdrop-filter: blur(18px) saturate(130%) !important;
+  box-shadow: none !important;
+}
+
+.blogpilot-workspace-shell .bp-command-topbar > div {
+  min-height: 60px !important;
+  padding: 10px 24px !important;
+}
+
+.blogpilot-workspace-shell .bp-command-topbar h1 {
+  color: var(--ws-ink) !important;
+  font-size: 15.5px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.024em !important;
+}
+
+.blogpilot-workspace-shell .bp-command-topbar .text-muted-foreground {
+  color: var(--ws-muted) !important;
+}
+
+.blogpilot-workspace-shell .bp-command-topbar button {
+  min-height: 34px;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.blogpilot-workspace-shell .bp-command-topbar button[aria-label='Search workspace'] {
+  border-color: var(--ws-line) !important;
+  background: var(--ws-surface) !important;
+  color: var(--ws-muted) !important;
+}
+
+.blogpilot-workspace-shell .bp-command-topbar button[aria-label='Search workspace']:hover {
+  border-color: var(--ws-line-strong) !important;
+  color: var(--ws-ink) !important;
+}
+
+.blogpilot-workspace-shell .bp-command-topbar button[aria-label='Ask AI'] {
+  border-color: var(--ws-accent-line) !important;
+  background: var(--ws-accent-soft) !important;
+  color: var(--ws-accent-hover) !important;
+}
+
+.blogpilot-workspace-shell .bp-command-topbar button.btn-brand {
+  min-height: 36px;
+  border: 1px solid var(--ws-accent) !important;
+  border-radius: 6px !important;
+  background: var(--ws-accent) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 18px -12px rgb(29 75 55 / 0.7) !important;
+}
+
+.blogpilot-workspace-shell .bp-command-topbar button.btn-brand:hover {
+  background: var(--ws-accent-hover) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   type — one grotesk, one serif, one mono
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.blogpilot-workspace-shell .dashboard-modern-ui h1,
+.blogpilot-workspace-shell .dashboard-modern-ui h2,
+.blogpilot-workspace-shell .dashboard-modern-ui h3 {
+  color: var(--ws-ink) !important;
+  letter-spacing: -0.028em !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui .font-display {
+  font-family: var(--font-display) !important;
+  letter-spacing: -0.036em !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui .font-story {
+  font-family: var(--font-serif) !important;
+}
+
+/* The masthead of every tab */
+.blogpilot-workspace-shell .masthead-rule {
+  padding: 0 0 18px !important;
+  margin-bottom: 22px !important;
+  border-bottom: 1px solid var(--ws-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.blogpilot-workspace-shell .masthead-rule::before {
+  display: none !important;
+}
+
+.blogpilot-workspace-shell .masthead-rule h1 {
+  max-width: 46ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.3vw, 2.15rem) !important;
+  line-height: 1.12 !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.04em !important;
+  color: var(--ws-ink) !important;
+}
+
+.blogpilot-workspace-shell .masthead-rule .dateline p:first-child {
+  color: var(--ws-accent) !important;
+  letter-spacing: 0.16em !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   surfaces — cut sheets
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.blogpilot-workspace-shell .dashboard-modern-ui .card-premium,
+.blogpilot-workspace-shell .dashboard-modern-ui .opp-card,
+.blogpilot-workspace-shell .dashboard-modern-ui .chart-card,
+.blogpilot-workspace-shell .dashboard-modern-ui .data-card,
+.blogpilot-workspace-shell .card-premium,
+.blogpilot-workspace-shell .opp-card,
+.blogpilot-workspace-shell .chart-card,
+.blogpilot-workspace-shell .data-card {
+  border: 1px solid var(--ws-line) !important;
+  border-radius: 3px !important;
+  background: var(--ws-surface) !important;
+  box-shadow: var(--ws-elevation-2) !important;
+  backdrop-filter: none !important;
+}
+
+.blogpilot-workspace-shell .card-premium:hover,
+.blogpilot-workspace-shell .opp-card:hover {
+  border-color: var(--ws-accent-line) !important;
+  box-shadow: var(--ws-elevation-3) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Metric tiles */
+.blogpilot-workspace-shell .dashboard-modern-ui .metric-card,
+.blogpilot-workspace-shell .metric-card {
+  min-height: 0 !important;
+  padding: 16px 16px 15px !important;
+  border: 1px solid var(--ws-line) !important;
+  border-radius: 3px !important;
+  background: var(--ws-surface) !important;
+  box-shadow: var(--ws-elevation-1) !important;
+  backdrop-filter: none !important;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui .metric-card::before,
+.blogpilot-workspace-shell .metric-card::before {
+  display: none !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui .metric-card:hover,
+.blogpilot-workspace-shell .metric-card:hover {
+  border-color: var(--ws-accent-line) !important;
+  box-shadow: var(--ws-elevation-2) !important;
+  transform: translateY(-1px) !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui .metric-icon,
+.blogpilot-workspace-shell .metric-icon {
+  width: 30px !important;
+  height: 30px !important;
+  border: 1px solid var(--ws-accent-line) !important;
+  border-radius: 3px !important;
+  background: var(--ws-accent-soft) !important;
+  color: var(--ws-accent) !important;
+  box-shadow: none !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui .metric-value,
+.blogpilot-workspace-shell .metric-value {
+  color: var(--ws-ink) !important;
+  font-family: var(--font-plex-mono) !important;
+  font-size: clamp(1.35rem, 1.8vw, 1.7rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.03em !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui .metric-label,
+.blogpilot-workspace-shell .metric-label {
+  color: var(--ws-muted) !important;
+  font-family: var(--font-plex-mono) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui .metric-trust,
+.blogpilot-workspace-shell .metric-trust {
+  color: var(--ws-muted) !important;
+  font-family: var(--font-plex-mono) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.08em !important;
+}
+
+/* Section headers */
+.blogpilot-workspace-shell .dashboard-modern-ui .section-header,
+.blogpilot-workspace-shell .section-header {
+  padding-bottom: 10px !important;
+  margin-bottom: 14px !important;
+  border-bottom: 1px solid var(--ws-line) !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui .section-title,
+.blogpilot-workspace-shell .section-title {
+  color: var(--ws-ink) !important;
+  font-family: var(--font-plex-mono) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+}
+
+/* Ledger rows */
+.blogpilot-workspace-shell .dashboard-modern-ui .ledger-row,
+.blogpilot-workspace-shell .ledger-row {
+  border-bottom-color: var(--ws-line) !important;
+  border-radius: 0 !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui .ledger-row:hover,
+.blogpilot-workspace-shell .ledger-row:hover {
+  background: var(--ws-accent-soft) !important;
+  transform: none !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui .ledger-index,
+.blogpilot-workspace-shell .ledger-index {
+  color: var(--ws-signal) !important;
+  font-family: var(--font-plex-mono) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.1em !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   controls
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.blogpilot-workspace-shell .dashboard-modern-ui .btn-brand,
+.blogpilot-workspace-shell .btn-brand,
+.blogpilot-workspace-shell button.bg-foreground {
+  border: 1px solid var(--ws-accent) !important;
+  border-radius: 4px !important;
+  background: var(--ws-accent) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14) !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui .btn-brand:hover,
+.blogpilot-workspace-shell .btn-brand:hover,
+.blogpilot-workspace-shell button.bg-foreground:hover {
+  background: var(--ws-accent-hover) !important;
+  border-color: var(--ws-accent-hover) !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui .icon-tile,
+.blogpilot-workspace-shell .icon-tile {
+  border: 1px solid var(--ws-line) !important;
+  border-radius: 3px !important;
+  background: var(--ws-surface-soft) !important;
+  color: var(--ws-accent) !important;
+  box-shadow: none !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui input,
+.blogpilot-workspace-shell .dashboard-modern-ui textarea,
+.blogpilot-workspace-shell .dashboard-modern-ui select,
+.blogpilot-workspace-shell input,
+.blogpilot-workspace-shell textarea,
+.blogpilot-workspace-shell select {
+  min-height: 36px;
+  border: 1px solid var(--ws-line-strong) !important;
+  border-radius: 4px !important;
+  background: var(--ws-surface) !important;
+  color: var(--ws-ink) !important;
+  box-shadow: none !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui input:focus,
+.blogpilot-workspace-shell .dashboard-modern-ui select:focus,
+.blogpilot-workspace-shell .dashboard-modern-ui textarea:focus {
+  border-color: var(--ws-accent) !important;
+  box-shadow: 0 0 0 3px rgb(29 75 55 / 0.12) !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui input::placeholder {
+  color: var(--ws-muted) !important;
+}
+
+/* Focus */
+.blogpilot-workspace-shell .dashboard-modern-ui :focus-visible,
+.blogpilot-workspace-shell .bp-command-topbar :focus-visible,
+.blogpilot-workspace-shell .bp-workspace-sidebar :focus-visible {
+  outline: 2px solid var(--ws-accent) !important;
+  outline-offset: 2px !important;
+  border-radius: 3px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   the command center widgets
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.1vw, 2.9rem) !important;
+  line-height: 1.04 !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.042em !important;
+  color: var(--ws-ink) !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-subtitle {
+  color: var(--ws-ink-soft) !important;
+  font-size: 15px !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-eyebrow,
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-mini-label,
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-group-label {
+  color: var(--ws-muted) !important;
+  font-family: var(--font-plex-mono) !important;
+  letter-spacing: 0.15em !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-live-dot {
+  background: var(--ws-accent) !important;
+  box-shadow: 0 0 0 3px rgb(29 75 55 / 0.12) !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-next,
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-resume,
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-onboarding,
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-signal-strip,
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-plan,
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-opportunities,
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-side-block,
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-clear-state {
+  border: 1px solid var(--ws-line) !important;
+  border-radius: 3px !important;
+  background: var(--ws-surface) !important;
+  box-shadow: var(--ws-elevation-1) !important;
+  backdrop-filter: none !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-next::before,
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-brief::before {
+  display: none !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-next-title {
+  color: var(--ws-ink) !important;
+  font-family: var(--font-display) !important;
+  letter-spacing: -0.028em !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-next-copy,
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-metric small,
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-activity small {
+  color: var(--ws-muted) !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-section-head {
+  border-color: var(--ws-line) !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-section-head h2 {
+  color: var(--ws-ink) !important;
+  font-family: var(--font-plex-mono) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-count {
+  color: var(--ws-muted) !important;
+  font-family: var(--font-plex-mono) !important;
+}
+
+./* The signal strip is two rows: a caption with its action, then the full
+   ten-step rail on its own line, so the rail is never clipped by a
+   neighbouring column. */
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-signal-strip {
+  display: block !important;
+  padding: 14px 16px 12px !important;
+  border-top: 1px solid var(--ws-line) !important;
+  border-bottom: 1px solid var(--ws-line) !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-signal-strip .loop-rail {
+  padding: 0 !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-signal-strip .loop-phase {
+  display: none !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-signal-strip > div:last-child {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ws-line-strong) transparent;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-signal-strip > div:last-child::-webkit-scrollbar {
+  height: 5px;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-signal-strip > div:last-child::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--ws-line-strong);
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-metric {
+  border: 1px solid var(--ws-line) !important;
+  border-radius: 3px !important;
+  background: var(--ws-surface) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-metric::after {
+  display: none !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-metric:hover {
+  border-color: var(--ws-accent-line) !important;
+  transform: translateY(-1px) !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-metric strong {
+  color: var(--ws-ink) !important;
+  font-family: var(--font-plex-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -0.03em !important;
+}
+
+/* The featured metric is money — copper, not a dark slab. */
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-metric-featured {
+  border: 1px solid rgba(143 86 32 / 0.3) !important;
+  background: linear-gradient(165deg, #fdf6ec, #ffffff 62%) !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-metric-featured strong {
+  color: var(--ws-signal) !important;
+}
+
+/* The brief is the one panel that may be ink — it is the "instrument". */
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-brief {
+  border: 1px solid rgba(236 231 220 / 0.12) !important;
+  border-radius: 3px !important;
+  background: linear-gradient(168deg, #18221d, #0e1216 72%) !important;
+  box-shadow: 0 24px 54px -30px rgb(0 0 0 / 0.7) !important;
+  backdrop-filter: none !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-brief .bp-cc-mini-label,
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-brief h2 {
+  color: #f1ece1 !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-brief p {
+  color: rgba(241 236 225 / 0.66) !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-brief-orb {
+  background: radial-gradient(circle, rgb(127 201 160 / 0.22), transparent 68%) !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-brief-actions .btn-brand,
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-brief-actions button {
+  border-radius: 4px !important;
+  background: #f1ece1 !important;
+  color: #0e1216 !important;
+  border-color: #f1ece1 !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-brief-actions button:hover {
+  background: #ffffff !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-progress {
+  background: var(--ws-surface-soft) !important;
+  border-radius: 999px !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-progress span {
+  background: var(--ws-accent) !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-step {
+  border: 1px solid var(--ws-line) !important;
+  border-radius: 3px !important;
+  background: var(--ws-surface-soft) !important;
+  color: var(--ws-ink-soft) !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-step.is-done {
+  border-color: var(--ws-accent-line) !important;
+  color: var(--ws-accent) !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-plan-row strong {
+  color: var(--ws-ink) !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-plan-row {
+  border-color: var(--ws-line) !important;
+}
+
+.blogpilot-workspace-shell .dashboard-glass-app .bp-cc-plan-row:hover {
+  background: var(--ws-accent-soft) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   the intelligence loop rail
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.blogpilot-workspace-shell .dashboard-modern-ui .loop-rail {
+  gap: 2px !important;
+  overflow-x: auto !important;
+  white-space: nowrap !important;
+  scrollbar-width: none;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui .loop-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui .loop-phase {
+  color: var(--ws-muted) !important;
+  border-bottom-color: var(--ws-accent-line) !important;
+  font-family: var(--font-plex-mono) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui .loop-step-num {
+  color: var(--ws-muted) !important;
+  font-family: var(--font-plex-mono) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.1em !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui .intelligence-loop .loop-step {
+  border-radius: 3px !important;
+  font-size: 12px !important;
+  letter-spacing: -0.008em !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui .intelligence-loop .loop-step.bg-brand {
+  background: var(--ws-accent) !important;
+  color: #ffffff !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   the charts
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.blogpilot-workspace-shell .recharts-cartesian-axis-tick text {
+  fill: var(--ws-muted) !important;
+  font-family: var(--font-plex-mono) !important;
+  font-size: 10px !important;
+}
+
+.blogpilot-workspace-shell .recharts-cartesian-grid line {
+  stroke: rgb(20 23 26 / 0.07) !important;
+}
+
+.blogpilot-workspace-shell .recharts-surface {
+  overflow: visible;
+}
+
+.blogpilot-workspace-shell .recharts-tooltip-wrapper {
+  outline: none;
+}
+
+.blogpilot-workspace-shell .recharts-default-tooltip {
+  border: 1px solid var(--ws-line) !important;
+  border-radius: 3px !important;
+  background: #ffffff !important;
+  box-shadow: var(--ws-elevation-2) !important;
+  font-family: var(--font-plex-mono) !important;
+  font-size: 11px !important;
+}
+
+.blogpilot-workspace-shell .recharts-legend-item-text {
+  color: var(--ws-ink-soft) !important;
+  font-size: 12px !important;
+}
+
+.blogpilot-workspace-shell .recharts-pie-sector:focus,
+.blogpilot-workspace-shell .recharts-surface:focus {
+  outline: none;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   tables, badges, misc
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.blogpilot-workspace-shell .dashboard-modern-ui table th {
+  color: var(--ws-muted) !important;
+  font-family: var(--font-plex-mono) !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  border-bottom-color: var(--ws-line) !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui table td {
+  border-bottom-color: var(--ws-line) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui table tr:hover td {
+  background: var(--ws-accent-soft) !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui .status-dot {
+  box-shadow: none !important;
+}
+
+.blogpilot-workspace-shell .dashboard-modern-ui .bp-shimmer {
+  background-color: var(--ws-surface-soft) !important;
+  border-radius: 3px !important;
+}
+
+/* Scrollbars inside the workspace */
+.blogpilot-workspace-shell .main-scroll {
+  scrollbar-color: var(--ws-line-strong) transparent !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   the utility harmonisers — the workspace's own Tailwind palette
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.blogpilot-workspace-shell .bg-background,
+.blogpilot-workspace-shell .bg-card {
+  background-color: var(--ws-surface) !important;
+}
+
+.blogpilot-workspace-shell .bg-muted,
+.blogpilot-workspace-shell .bg-muted\/60 {
+  background-color: var(--ws-surface-soft) !important;
+}
+
+.blogpilot-workspace-shell .text-foreground {
+  color: var(--ws-ink) !important;
+}
+
+.blogpilot-workspace-shell .text-muted-foreground {
+  color: var(--ws-muted) !important;
+}
+
+.blogpilot-workspace-shell .text-brand {
+  color: var(--ws-accent) !important;
+}
+
+.blogpilot-workspace-shell .text-brand-strong {
+  color: var(--ws-accent-hover) !important;
+}
+
+.blogpilot-workspace-shell .bg-brand {
+  background-color: var(--ws-accent) !important;
+}
+
+.blogpilot-workspace-shell .bg-brand\/10,
+.blogpilot-workspace-shell .bg-brand\/\[0\.06\] {
+  background-color: var(--ws-accent-soft) !important;
+}
+
+.blogpilot-workspace-shell .border-brand\/30,
+.blogpilot-workspace-shell .border-brand\/20 {
+  border-color: var(--ws-accent-line) !important;
+}
+
+.blogpilot-workspace-shell .text-brand-2,
+.blogpilot-workspace-shell .text-brand-3 {
+  color: var(--ws-signal) !important;
+}
+
+/* the retired teal ramp resolves to pine, so no mint survives */
+.blogpilot-workspace-shell .text-cyan-300,
+.blogpilot-workspace-shell .text-cyan-400,
+.blogpilot-workspace-shell .text-cyan-500 {
+  color: var(--ws-accent) !important;
+}
+
+.blogpilot-workspace-shell .text-cyan-600,
+.blogpilot-workspace-shell .text-cyan-700 {
+  color: var(--ws-accent-hover) !important;
+}
+
+.blogpilot-workspace-shell .border-cyan-400\/20,
+.blogpilot-workspace-shell .border-cyan-500\/20,
+.blogpilot-workspace-shell .border-cyan-500\/15 {
+  border-color: var(--ws-accent-line) !important;
+}
+
+.blogpilot-workspace-shell .bg-cyan-400,
+.blogpilot-workspace-shell .bg-cyan-500 {
+  background-color: var(--ws-accent) !important;
+}
+
+.blogpilot-workspace-shell .text-violet-400,
+.blogpilot-workspace-shell .text-violet-500,
+.blogpilot-workspace-shell .text-violet-600 {
+  color: var(--ws-signal) !important;
+}
+
+.blogpilot-workspace-shell .rounded-2xl,
+.blogpilot-workspace-shell .rounded-3xl {
+  border-radius: 3px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   responsive
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1023px) {
+  .blogpilot-workspace-shell .bp-command-page-wrap {
+    padding: 22px 20px 48px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .blogpilot-workspace-shell .bp-command-topbar {
+    min-height: 56px !important;
+  }
+  .blogpilot-workspace-shell .bp-command-topbar > div {
+    min-height: 56px !important;
+    padding: 9px 14px !important;
+  }
+  .blogpilot-workspace-shell .bp-command-page-wrap {
+    padding: 18px 14px 40px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blogpilot-workspace-shell * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

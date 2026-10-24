@@ -1,0 +1,737 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String?   @unique
+  name          String?
+  passwordHash  String?
+  image         String?
+  role          String    @default("user")
+  credits       Int       @default(10)
+  totalCreditsUsed Int    @default(0)
+  freeCreditsUsed Int     @default(0)
+  preferredLanguage String @default("en")
+  brandVoice      String?  @map("brand_voice")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  subscription  Subscription?
+  affiliateKeys AffiliateKey[]
+  articles      Article[]
+  connectedSites ConnectedSite[]
+  ownedWorkspaces Workspace[] @relation("WorkspaceOwner")
+  memberships Membership[]
+  refundReviews RefundReview[]
+  creditTransactions CreditTransaction[]
+  googleTokens  GoogleToken[]
+  links         Link[]
+  affiliateCampaigns AffiliateCampaign[]
+  agentActivities    AgentActivity[]
+  aiUsage       AiUsage[]
+  growthOpportunities GrowthOpportunity[]
+  opportunityActions  OpportunityAction[]
+  gscSnapshots GscSnapshot[]
+  revenueEvents RevenueEvent[]
+  competitors Competitor[]
+  competitorInsights CompetitorInsight[]
+}
+
+model Subscription {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  plan            String   @default("free")
+  status          String   @default("active")
+  stripeCustomerId String?
+  stripeSubscriptionId String?
+  stripePriceId   String?
+  stripeProductId String?
+  paypalSubscriptionId String?
+  paddleCustomerId String?
+  paddleSubscriptionId String?
+  currentPeriodEnd DateTime?
+  cancelAtPeriodEnd Boolean @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([stripeSubscriptionId])
+  @@index([paypalSubscriptionId])
+  @@index([paddleSubscriptionId])
+  @@index([stripeCustomerId])
+}
+
+model AffiliateKey {
+  id        String   @id @default(cuid())
+  userId    String
+  platform  String
+  apiKey    String?
+  apiSecret String?
+  trackingId String?
+  isActive  Boolean  @default(true)
+  status    String   @default("connected")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Article {
+  id            String   @id @default(cuid())
+  userId        String
+  title         String
+  slug          String?
+  content       String
+  excerpt       String?
+  status        String   @default("draft")
+  targetKeyword String?
+  seoScore      Int?
+  wordCount     Int?
+  siteId        String?
+  language      String   @default("en")
+  intent        String   @default("informational")
+  tone          String?
+  length        String?
+  model         String?
+  tokensUsed    Int?
+  publishedAt   DateTime?
+  scheduledAt   DateTime?
+  // E-E-A-T attribution
+  authorName    String?
+  reviewerName  String?
+  reviewedAt    DateTime?
+  // Final live URL after successful publish (exact-match for refresh agent)
+  publishedUrl  String?
+  // Idempotency for publish retries — same key replays original result
+  lastPublishExecutionId String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  site     ConnectedSite? @relation(fields: [siteId], references: [id])
+  versions ArticleVersion[]
+  revenueEvents RevenueEvent[]
+
+  @@index([userId])
+  @@index([status])
+  @@index([siteId])
+  @@index([userId, slug])
+  @@index([userId, updatedAt])
+}
+
+model ConnectedSite {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  url       String
+  platform  String
+  apiKey    String?
+  username  String?
+  isActive  Boolean  @default(true)
+  lastSyncAt DateTime?
+  // Google Search Console property bound to this site (sc-https://... format)
+  gscProperty String?
+  // Automation level for the SEO agent: assist | review | autopilot
+  automationLevel String @default("review")
+  // Per-action guardrail overrides. Shape:
+  // { internalLinks: 'auto'|'ask', brokenAffiliates: 'auto'|'ask', metadata: 'auto'|'ask' }
+  // Publishing/deleting/redirects are ALWAYS human-approved regardless of policy.
+  agentPermissions Json?
+  // GSC snapshot sync status (Phase 4). Written by the sync service only —
+  // no separate Sync table: lastSync fields + row counts are enough.
+  gscLastSyncAt     DateTime?
+  gscLastSyncStatus String?   // ok | error | never (null = never synced)
+  gscLastError      String?
+  gscSnapshotRows   Int       @default(0)
+  // Agency layer (Phase 11, optional): null = personal site (legacy path).
+  workspaceId String?
+  clientId    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  articles Article[]
+  gscSnapshots GscSnapshot[]
+  competitors Competitor[]
+  workspace Workspace? @relation(fields: [workspaceId], references: [id], onDelete: SetNull)
+  client    Client?    @relation(fields: [clientId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([workspaceId])
+  @@index([clientId])
+}
+
+model CreditTransaction {
+  id          String   @id @default(cuid())
+  userId      String
+  amount      Int
+  reason      String
+  description String?
+  articleId   String?
+  balanceAfter Int
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([createdAt])
+  @@index([userId, createdAt])
+}
+
+model GoogleToken {
+  id              String   @id @default(cuid())
+  userId          String
+  googleEmail     String?
+  googleUserId    String?
+  accessToken     String?
+  refreshToken    String
+  scope           String   @default("")
+  tokenType       String   @default("Bearer")
+  expiresAt       DateTime?
+  isActive        Boolean  @default(true)
+  status          String   @default("connected")
+  lastRefreshedAt DateTime?
+  lastUsedAt      DateTime?
+  services        String   @default("")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([googleEmail])
+  @@index([isActive])
+}
+
+model Link {
+  id                 String       @id @default(cuid())
+  userId             String
+  url                String
+  urlNormalized      String
+  title              String?
+  description        String?
+  category           String?
+  linkType           LinkType     @default(GENERAL)
+  affiliate          Boolean      @default(false)
+  affiliateProvider  String?
+  anchorText         String?
+  targetKeyword      String?
+  preferredPlacement String?
+  active             Boolean      @default(true)
+  safetyStatus       SafetyStatus @default(UNKNOWN)
+  safetyReason       String?
+  productInfo        Json?
+  campaignId         String?
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime @updatedAt
+  user               User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  campaign           AffiliateCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  clicks             AffiliateClick[]
+  revenueEvents      RevenueEvent[]
+
+  @@unique([userId, urlNormalized])
+  @@index([userId])
+  @@index([url])
+  @@index([campaignId])
+}
+
+model AffiliateCampaign {
+  id              String   @id @default(cuid())
+  userId          String
+  name            String
+  productName     String
+  affiliateUrl    String
+  merchantUrl     String?
+  network         String?
+  commission      String?
+  country         String?
+  intent          String   @default("commercial")
+  targetAudience  String?
+  notes           String?
+  isActive        Boolean  @default(true)
+  // User-calibrated EPC (Phase 5): dollars earned per click, observed by the
+  // user in their network dashboard. Overrides generic EPC-band assumptions
+  // in estimates and is always labeled "user-provided". Never set by AI.
+  epcOverride     Float?
+  epcCurrency     String?
+  epcUpdatedAt    DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  links  Link[]
+  clicks AffiliateClick[]
+  revenueEvents RevenueEvent[]
+
+  @@index([userId])
+}
+
+model AffiliateClick {
+  id         String   @id @default(cuid())
+  userId     String
+  linkId     String
+  campaignId String?
+  articleId  String?
+  referrer   String?
+  createdAt  DateTime @default(now())
+
+  link     Link              @relation(fields: [linkId], references: [id], onDelete: Cascade)
+  campaign AffiliateCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([linkId])
+  @@index([campaignId])
+}
+
+enum LinkType {
+  GENERAL
+  ARTICLE
+  TOOL
+  SOFTWARE
+  SERVICE
+  PRODUCT
+  AFFILIATE
+  RESOURCE
+  OTHER
+}
+
+enum SafetyStatus {
+  UNKNOWN
+  SAFE
+  UNSAFE
+  REVIEW
+}
+
+enum ArticleStatus {
+  DRAFT
+  PUBLISHED
+  SCHEDULED
+}
+
+model ProcessedEvent {
+  id        String   @id @default(cuid())
+  eventId   String   @unique
+  eventType String
+  createdAt DateTime @default(now())
+
+  @@index([eventId])
+  @@index([createdAt])
+}
+
+model RevokedSession {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  // Owner of the revoked token (audit + logout-all). Null for legacy rows.
+  userId    String?
+
+  @@index([expiresAt])
+  @@index([userId])
+}
+
+// Server-side AI usage ledger. Records every AI operation attempt with its
+// outcome, model, output size, credits charged and duration. Never stores
+// provider secrets or request payloads.
+model AiUsage {
+  id             String   @id @default(cuid())
+  userId         String
+  operation      String
+  model          String?
+  requestedChars Int?
+  outputChars    Int?
+  success        Boolean
+  creditsCharged Int      @default(0)
+  durationMs     Int
+  errorCode      String?
+  createdAt      DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([operation, createdAt])
+}
+
+// ── Agent governance (Phase 7) ──
+
+model AgentActivity {
+  id           String   @id @default(cuid())
+  userId       String
+  siteId       String?
+  executionId  String
+  agent        String   // seo | affiliate | content | system
+  action       String   // internal-links | disable-affiliate | refresh-recommendation | publish | ...
+  targetType   String?
+  targetId     String?
+  targetLabel  String?
+  reason       String?
+  beforeState  Json?
+  afterState   Json?
+  // pending_approval rows carry `payload` describing the queued action
+  status       String   @default("success") // success | failed | pending_approval | rejected
+  payload      Json?
+  error        String?
+  createdAt    DateTime @default(now())
+  decidedAt    DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([userId, status])
+  @@index([executionId])
+}
+
+model ArticleVersion {
+  id         String   @id @default(cuid())
+  articleId  String
+  userId     String
+  version    Int
+  label      String   @default("snapshot")
+  title      String
+  content    String
+  createdAt  DateTime @default(now())
+
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+  @@unique([articleId, version])
+  @@index([userId])
+}
+
+// ── GSC historical snapshots (Phase 4) ──
+// One row = one logical observation. `dimension` is 'query' | 'page' | 'site'
+// and `key` is the query text, page URL, or 'site' respectively.
+// `windowDays` = 1 for single-day observations (UTC day in `date`), or 7/28
+// for trailing aggregates (window ending on `date`). Aggregates exist so
+// trends work even before 28 daily rows accumulate; daily rows are the
+// long-term source of truth. Raw rows are never overwritten by derived
+// values — trend math lives in src/lib/gsc-trends.ts.
+
+model GscSnapshot {
+  id          String   @id @default(cuid())
+  userId      String
+  siteId      String
+  date        DateTime
+  dimension   String
+  key         String
+  windowDays  Int      @default(1)
+  clicks      Int      @default(0)
+  impressions Int      @default(0)
+  ctr         Float    @default(0)
+  position    Float    @default(0)
+  createdAt   DateTime @default(now())
+
+  user User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  site ConnectedSite @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@unique([siteId, date, dimension, key, windowDays])
+  @@index([userId, siteId, dimension, date])
+  @@index([siteId, dimension, key, date])
+}
+
+// ── Verified revenue events (Phase 5) ──
+// Real money records from CSV/manual import. Money is stored as integer
+// minor units (amountCents) so financial math is exact and deterministic.
+// AI NEVER writes here and NEVER computes from here: all validation,
+// currency handling, and duplicate identity are application code.
+// Duplicate identity = (userId, source, externalId) for rows WITH an
+// external id; NULL externalIds are never considered duplicates of each
+// other (Postgres/SQLite treat NULLs as distinct — by design, documented).
+
+model RevenueEvent {
+  id         String   @id @default(cuid())
+  userId     String
+  campaignId String?
+  linkId     String?
+  articleId  String?
+  occurredAt DateTime
+  // ISO 4217 uppercase (USD, EUR, ...). No conversion is ever performed:
+  // totals are reported per currency.
+  currency   String
+  amountCents Int
+  // 'csv-import' | 'manual'
+  source     String
+  externalId String?
+  note       String?
+  createdAt  DateTime @default(now())
+
+  user     User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  campaign AffiliateCampaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  link     Link?              @relation(fields: [linkId], references: [id], onDelete: SetNull)
+  article  Article?           @relation(fields: [articleId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, source, externalId])
+  @@index([userId, occurredAt])
+  @@index([userId, campaignId])
+  @@index([userId, articleId])
+}
+
+// ── Persistent growth opportunities (Phase 3) ──
+// Ephemeral detector output (src/lib/growth/detector.ts) is normalized into
+// these rows via a deterministic key (scope + category + action + target),
+// so re-detection upserts instead of duplicating. Status is a String by
+// project convention (cf. Article.status); transitions are validated in
+// src/lib/growth/lifecycle.ts — never write status without it.
+
+model GrowthOpportunity {
+  id            String   @id @default(cuid())
+  userId        String
+  siteId        String?
+  // Deterministic identity, e.g. "global:seo:optimize:article:cm123abc".
+  key           String
+  category      String
+  actionType    String
+  title         String
+  description   String
+  priority      String   @default("medium") // critical|high|medium|low
+  priorityScore Int      @default(0)
+  impact        Int      @default(0)
+  confidence    String   @default("medium") // high|medium|low
+  effort        String   @default("medium") // low|medium|high
+  // NEW|SEEN|SNOOZED|IN_PROGRESS|COMPLETED|DISMISSED|EXPIRED
+  status        String   @default("NEW")
+  source        String   @default("system")
+  targetKind    String?
+  targetId      String?
+  // Extensible detector payload: factors, supportingData, recommendedAction,
+  // actionLabel, isEstimate. Never stores secrets or PII beyond own content.
+  payload       Json?
+  snoozedUntil  DateTime?
+  snoozeCount   Int      @default(0)
+  dismissReason String?
+  detectedAt    DateTime @default(now())
+  lastSeenAt    DateTime @default(now())
+  decidedAt     DateTime?
+  completedAt   DateTime?
+  expiresAt     DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user    User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  actions OpportunityAction[]
+
+  @@unique([userId, key])
+  @@index([userId, status])
+  @@index([userId, siteId, status])
+  @@index([userId, status, priorityScore])
+  @@index([userId, detectedAt])
+  @@index([snoozedUntil])
+}
+
+// Audit trail for the opportunity lifecycle (view/snooze/dismiss/start/
+// execute/complete/expire). Consumed later by one-click execution (Phase 10)
+// and Autopilot (Phase 13) to distinguish requested/started/succeeded/failed.
+
+model OpportunityAction {
+  id            String   @id @default(cuid())
+  opportunityId String
+  userId        String
+  // SEEN|SNOOZE|DISMISS|START|EXECUTE|COMPLETE|EXPIRE|REFRESH
+  action        String
+  fromStatus    String?
+  toStatus      String?
+  result        Json?
+  error         String?
+  createdAt     DateTime @default(now())
+
+  opportunity GrowthOpportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([opportunityId])
+  @@index([userId, createdAt])
+}
+
+// ── Competitor intelligence (Phase 7) ──
+// A tracked competitor domain in a user/site context. Evidence lives in
+// CompetitorInsight (one row per competitor+keyword, refreshed in place with
+// previous-position tracking); opportunities live in GrowthOpportunity —
+// there is deliberately no CompetitorOpportunity/Counterattack/History table.
+
+model Competitor {
+  id        String   @id @default(cuid())
+  userId    String
+  siteId    String?
+  // Normalized host (lowercase, no protocol/www/port/path).
+  domain    String
+  name      String?
+  enabled   Boolean  @default(true)
+  lastAnalyzedAt     DateTime?
+  // ok | error (null = never analyzed)
+  lastAnalysisStatus String?
+  lastAnalysisError  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user     User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  site     ConnectedSite? @relation(fields: [siteId], references: [id], onDelete: SetNull)
+  insights CompetitorInsight[]
+
+  // One tracking row per domain per user (site-independent on purpose:
+  // the same rival analyzed for two sites would double crawl cost).
+  @@unique([userId, domain])
+  @@index([userId, siteId])
+}
+
+// Structured evidence for ONE competitor on ONE keyword. Refreshed in place;
+// previousPosition/previousCapturedAt preserve the last observed movement
+// without an unbounded history table. Never stores full HTML.
+
+model CompetitorInsight {
+  id          String   @id @default(cuid())
+  userId      String
+  siteId      String?
+  competitorId String
+  keyword     String
+  competitorUrl String?
+  // SERP position of the competitor result (null = not found in results).
+  position    Int?
+  // User's own GSC avg position for the keyword at capture time (null = unknown).
+  userPosition Float?
+  title       String?
+  // Capped heading texts for structural comparison (never full content).
+  headings    Json?
+  wordCount   Int?
+  hasFaq      Boolean  @default(false)
+  hasTable    Boolean  @default(false)
+  hasComparison Boolean @default(false)
+  hasPricing  Boolean  @default(false)
+  hasCta      Boolean  @default(false)
+  // high | medium | low | null (unknown)
+  commercialIntent String?
+  // SERP_PROVIDER | DIRECT_PAGE_FETCH | USER_INPUT | GSC_SNAPSHOT | DERIVED
+  source      String   @default("SERP_PROVIDER")
+  capturedAt  DateTime @default(now())
+  previousPosition Int?
+  previousCapturedAt DateTime?
+  // Machine-readable evidence detail (matched sections, term overlap, ...).
+  evidenceJson Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  competitor Competitor @relation(fields: [competitorId], references: [id], onDelete: Cascade)
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([competitorId, keyword])
+  @@index([userId, competitorId])
+  @@index([userId, siteId])
+}
+
+// Anonymous free-tool funnel events (Phase 10 acquisition analytics).
+// Deliberately minimal: tool slug + event name + random ref only — no PII,
+// no user link, no input content. The signup page stores the same random
+// `ref` so signup_completed joins the anonymous journey without cookies.
+model ToolEvent {
+  id        String   @id @default(cuid())
+  tool      String
+  // tool_view | tool_run | result_generated | cta_clicked | signup_started | signup_completed
+  event     String
+  // Random client-generated journey id (bp_ref), shared across the funnel.
+  ref       String?
+  createdAt DateTime @default(now())
+
+  @@index([tool, event])
+  @@index([ref])
+}
+
+// Agency workspace foundation (Phase 11). Optional layer: sites WITHOUT a
+// workspaceId behave exactly as before (personal, owner = user). Workspace
+// sites are owned by the workspace owner's account; members operate under
+// that tenancy with server-enforced roles. Never a CRM — clients + sites +
+// roles + reports only.
+model Workspace {
+  id        String   @id @default(cuid())
+  ownerId   String
+  name      String
+  // White-label report identity (admin+ managed).
+  brandName String?
+  brandLogoUrl String?
+  brandAccent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  owner       User         @relation("WorkspaceOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  clients     Client[]
+  sites       ConnectedSite[]
+  memberships Membership[]
+  invitations Invitation[]
+
+  @@index([ownerId])
+}
+
+model Client {
+  id          String   @id @default(cuid())
+  workspaceId String
+  name        String
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  workspace Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  sites     ConnectedSite[]
+
+  @@index([workspaceId])
+}
+
+// owner | admin | manager | viewer. Owner is implicit (workspace.ownerId);
+// rows exist for invited members. Least privilege, server-enforced.
+model Membership {
+  id          String   @id @default(cuid())
+  workspaceId String
+  userId      String
+  role        String   @default("viewer")
+  createdAt   DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+  @@index([userId])
+}
+
+// Signed, expiring, one-time invitations. Only the sha256 hash is stored;
+// the raw token is shown once at creation (later pluggable into email).
+model Invitation {
+  id          String    @id @default(cuid())
+  workspaceId String
+  role        String    @default("viewer")
+  email       String?
+  tokenHash   String    @unique
+  expiresAt   DateTime
+  consumedAt  DateTime?
+  createdById String
+  createdAt   DateTime  @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId])
+}
+
+// Manual refund review queue (Phase 13). Providers with verified refund
+// webhooks record here automatically; providers without one are reconciled
+// by recording rows through support tooling. One row per provider event
+// (externalId unique) — duplicates can never double-apply.
+model RefundReview {
+  id          String    @id @default(cuid())
+  userId      String?
+  provider    String
+  externalId  String    @unique
+  amountCents Int?
+  currency    String?
+  // pending (needs human review) | applied (clawback/effects done) | rejected (no action)
+  status      String    @default("pending")
+  note        String?
+  createdAt   DateTime  @default(now())
+  decidedAt   DateTime?
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([status])
+}

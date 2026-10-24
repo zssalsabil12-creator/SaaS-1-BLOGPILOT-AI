@@ -1,0 +1,71 @@
+# ════════════════════════════════════════════════════════════════════════════
+# .dockerignore — keeps the Docker build context small
+# ════════════════════════════════════════════════════════════════════════════
+# Anything listed here is NOT sent to the Docker daemon, which speeds up
+# builds and prevents leaking secrets / dev-only files into the image.
+# ════════════════════════════════════════════════════════════════════════════
+
+# VCS
+.git
+.gitignore
+.gitattributes
+
+# Node / Bun
+node_modules
+**/node_modules
+
+# Build outputs
+.next
+out
+build
+dist
+
+# Dev / test artifacts
+tests
+scripts
+tool-results
+download
+mini-services
+skills
+examples
+
+# Env files (real secrets — must be injected via runtime env vars, not baked in)
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+dev.log
+server.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Database files (dev only — prod uses Postgres)
+db
+*.db
+*.db-journal
+
+# IDE / OS
+.vscode
+.idea
+.DS_Store
+*.swp
+*.swo
+
+# Docker
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+# CI
+.github
+
+# Docs (not needed at runtime)
+README.md
+docs
+CLAUDE.md
+
+# Vercel
+.vercel

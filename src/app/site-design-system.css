@@ -1,0 +1,543 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   THE SURVEY — the public site shell
+
+   This file is the last stylesheet in the cascade, so it wins over every
+   earlier system. It does three things:
+
+   1. Re-points the `--site-*` tokens from the retired teal/ink world to the
+      current one: broken paper, warm ink, pine, copper. Every public page
+      that consumes those tokens changes character in one edit.
+   2. Puts the whole public site on the same material as the landing — a
+      sheet of graph paper under a studio light, with white assay sheets
+      laid on it.
+   3. Squares off the surfaces. The landing is a ledger of cut sheets, not a
+      set of floating rounded cards; 24px radii and glassy teal shadows
+      belong to a different product.
+
+   Nothing here changes behaviour. It is a restyle.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── the world ──────────────────────────────────────────────────────── */
+  --site-canvas: 243 239 230; /* broken paper */
+  --site-surface: 255 254 250; /* the white sheet */
+  --site-ink: 20 23 26; /* warm ink */
+  --site-ink-soft: 67 68 61;
+  --site-line: 214 208 192; /* hairline */
+  --site-teal: 29 75 55; /* pine — identity (the token name is historical) */
+  --site-teal-bright: 47 107 76; /* lit pine */
+  --site-copper: 143 86 32; /* money only */
+
+  --site-rule: rgb(20 23 26 / 0.14);
+  --site-rule-soft: rgb(20 23 26 / 0.07);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   the table — the page itself is a sheet of graph paper
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.app-backdrop {
+  background-color: rgb(var(--site-canvas));
+  background-image:
+    /* the fine graph grid */
+    linear-gradient(to right, rgb(109 122 128 / 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(109 122 128 / 0.028) 1px, transparent 1px),
+    /* the heavy rule every sixth cell */
+    linear-gradient(to right, rgb(109 122 128 / 0.042) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(109 122 128 / 0.042) 1px, transparent 1px),
+    /* the studio light, low and warm */
+    radial-gradient(90rem 48rem at 78% -6%, rgb(196 150 92 / 0.1), transparent 62%),
+    radial-gradient(70rem 40rem at 10% 4%, rgb(47 107 76 / 0.06), transparent 64%);
+  background-size:
+    22px 22px,
+    22px 22px,
+    132px 132px,
+    132px 132px,
+    100% 100%,
+    100% 100%;
+  background-attachment: fixed, fixed, fixed, fixed, scroll, scroll;
+}
+
+/* The paper tooth. Multiplied over the whole page so no surface reads as a
+   flat digital fill. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: -24px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.1;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23p)' opacity='0.28'/%3E%3C/svg%3E");
+}
+
+/* Everything above the tooth keeps a click-through. */
+.app-backdrop > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   the hero — a printed masthead, not an empty gradient band
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.site-hero-mesh {
+  position: relative;
+  isolation: isolate;
+}
+
+/* The old aurora wash read as a large empty band on every page. It is
+   replaced by a single quiet corner light and a printed rule under the
+   masthead. */
+.site-hero-mesh::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(52rem 30rem at 88% -14%, rgb(196 150 92 / 0.11), transparent 68%),
+    radial-gradient(38rem 26rem at 4% 10%, rgb(47 107 76 / 0.06), transparent 70%);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   type — grotesk leads, mono records
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.site-display,
+.site-display--muted,
+.site-h2,
+.site-h2--sm {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-wrap: balance;
+  letter-spacing: -0.038em;
+  color: rgb(var(--site-ink));
+}
+
+.site-display {
+  font-size: clamp(2.35rem, 5vw, 4.15rem);
+  line-height: 1.02;
+}
+
+.site-display--muted {
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.034em;
+}
+
+.site-h2 {
+  font-size: clamp(1.85rem, 3.9vw, 2.9rem);
+  line-height: 1.08;
+}
+
+.site-h2--sm {
+  font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+  line-height: 1.1;
+}
+
+.site-h3 {
+  font-size: 1.4rem;
+  line-height: 1.24;
+  letter-spacing: -0.026em;
+}
+
+.site-card-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: rgb(var(--site-ink));
+}
+
+/* The italic serif is the certifying voice: verdict lines, pull quotes and
+   the "eyebrow" above a masthead. */
+.site-eyebrow {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  color: rgb(var(--site-copper));
+}
+
+.site-kicker {
+  font-family: var(--font-plex-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(var(--site-teal));
+}
+
+.site-meta {
+  font-size: 0.8125rem;
+  line-height: 1.5rem;
+  color: rgb(var(--site-ink-soft));
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   surfaces — cut sheets, not floating cards
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.site-card {
+  position: relative;
+  border: 1px solid rgb(var(--site-line));
+  border-radius: 3px;
+  background: rgb(var(--site-surface));
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 1px 2px rgb(60 52 36 / 0.04),
+    0 22px 50px -34px rgb(60 52 36 / 0.42);
+  transition:
+    transform 420ms var(--ease-out-expo),
+    box-shadow 420ms ease,
+    border-color 420ms ease;
+}
+
+.site-card:hover {
+  border-color: rgb(var(--site-teal) / 0.4);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 1px 2px rgb(60 52 36 / 0.05),
+    0 28px 56px -32px rgb(60 52 36 / 0.5);
+}
+
+.site-section {
+  padding-block: clamp(3.25rem, 6vw, 5.5rem);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   cut, do not float
+   The public pages were built with pill buttons. A ledger of cut sheets does
+   not have pills on it. Genuinely circular icon buttons keep their circle.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.app-backdrop a.rounded-full,
+.app-backdrop button.rounded-full {
+  border-radius: 2px;
+}
+
+.app-backdrop :is(a, button).rounded-full:is([class*='size-8'], [class*='size-9'], [class*='size-10'], [class*='size-11'], [class*='size-12'], [class*='h-8'], [class*='h-9'], [class*='h-10']) {
+  border-radius: 999px;
+}
+
+/* Content surfaces are cut sheets. Only controls keep a soft radius. */
+.app-backdrop :where(div, article, section, ul, ol, li, form, details, summary, header, footer, aside, nav, blockquote, dl, table).rounded-xl,
+.app-backdrop :where(div, article, section, ul, ol, li, form, details, summary, header, footer, aside, nav, blockquote, dl, table).rounded-2xl,
+.app-backdrop :where(div, article, section, ul, ol, li, form, details, summary, header, footer, aside, nav, blockquote, dl, table).rounded-3xl,
+.app-backdrop :where(div, article, section, ul, ol, li, form, details, summary, header, footer, aside, nav, blockquote, dl, table).rounded-\[10px\],
+.app-backdrop :where(div, article, section, ul, ol, li, form, details, summary, header, footer, aside, nav, blockquote, dl, table).rounded-\[28px\],
+.app-backdrop :where(div, article, section, ul, ol, li, form, details, summary, header, footer, aside, nav, blockquote, dl, table).rounded-\[30px\] {
+  border-radius: 3px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   the masthead — one dateline, one title, one rule, on every public page
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.masthead {
+  position: relative;
+  padding-top: clamp(1.25rem, 2.4vw, 2rem);
+  padding-bottom: clamp(1.5rem, 2.6vw, 2.25rem);
+}
+
+.masthead__dateline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgb(var(--site-line));
+  font-family: var(--font-plex-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(117 115 106);
+}
+
+.masthead__title {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  max-width: 46rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 4.8vw, 3.9rem);
+  line-height: 1;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+  color: rgb(var(--site-ink));
+}
+
+.masthead__title--serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.032em;
+}
+
+.masthead__lede {
+  margin-top: 1.35rem;
+  max-width: 58ch;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: rgb(var(--site-ink-soft));
+}
+
+.masthead__actions {
+  margin-top: 1.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.masthead__rule {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  height: 1px;
+  background: rgb(var(--site-ink) / 0.2);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.8);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   the ledger — a list of entries separated by hairlines
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.ledger {
+  border-top: 1px solid rgb(var(--site-line));
+}
+
+.ledger__row {
+  display: grid;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.35rem;
+  border-bottom: 1px solid rgb(var(--site-line));
+}
+
+@media (min-width: 760px) {
+  .ledger__row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) auto;
+    align-items: baseline;
+  }
+}
+
+/* The pricing ledger: the plan entry, its price, its action. */
+.ledger__row--price {
+  gap: 1rem 2rem;
+}
+
+@media (min-width: 760px) {
+  .ledger__row--price {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+  }
+}
+
+.ledger__index {
+  font-family: var(--font-plex-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--site-copper));
+}
+
+.ledger__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: rgb(var(--site-ink));
+}
+
+.ledger__body {
+  font-size: 0.9375rem;
+  line-height: 1.68;
+  color: rgb(var(--site-ink-soft));
+}
+
+.ledger__aside {
+  font-family: var(--font-plex-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(117 115 106);
+  white-space: nowrap;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   actions — solid ink, hairline ghost
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.site-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 2.9rem;
+  padding-inline: 1.4rem;
+  border: 1px solid rgb(var(--site-ink));
+  border-radius: 2px;
+  background: rgb(var(--site-ink));
+  color: rgb(var(--site-surface));
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition:
+    transform 220ms var(--ease-out-expo),
+    background 220ms ease,
+    border-color 220ms ease;
+}
+
+.site-action:hover {
+  transform: translateY(-2px);
+  background: rgb(var(--site-teal));
+  border-color: rgb(var(--site-teal));
+}
+
+.site-action--ghost {
+  border-color: rgb(var(--site-ink) / 0.28);
+  background: rgb(var(--site-surface) / 0.6);
+  color: rgb(var(--site-ink));
+}
+
+.site-action--ghost:hover {
+  border-color: rgb(var(--site-ink) / 0.55);
+  background: rgb(var(--site-surface));
+  color: rgb(var(--site-ink));
+}
+
+.site-action--pine {
+  border-color: rgb(var(--site-teal));
+  background: rgb(var(--site-teal));
+  color: rgb(var(--site-surface));
+}
+
+.site-action--pine:hover {
+  background: rgb(var(--site-teal-bright));
+  border-color: rgb(var(--site-teal-bright));
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   questions — a ledger of disclosures, not a grid of pills
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.qa {
+  border-top: 1px solid rgb(var(--site-line));
+}
+
+.qa__item {
+  border-bottom: 1px solid rgb(var(--site-line));
+}
+
+.qa__item summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.15rem;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  letter-spacing: -0.014em;
+  color: rgb(var(--site-ink));
+  transition: color 200ms ease;
+}
+
+.qa__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.qa__item summary:hover {
+  color: rgb(var(--site-teal));
+}
+
+.qa__mark {
+  flex: none;
+  margin-top: 0.3rem;
+  color: rgb(var(--site-teal));
+  transition: transform 300ms var(--ease-out-expo);
+}
+
+.qa__item[open] .qa__mark {
+  transform: rotate(45deg);
+}
+
+.qa__answer {
+  max-width: 70ch;
+  padding-bottom: 1.35rem;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: rgb(var(--site-ink-soft));
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   the footer
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.site-footer {
+  border-top: 1px solid rgb(var(--site-line));
+  background: rgb(248 245 238 / 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.site-footer__link {
+  color: rgb(var(--site-ink-soft));
+  transition: color 180ms ease;
+}
+
+.site-footer__link:hover {
+  color: rgb(var(--site-ink));
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   motion — the reveal still works, but the paper does not slide
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.site-motion [data-reveal] {
+  transition:
+    opacity 700ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+    transform 700ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+    filter 700ms var(--ease-out-expo) var(--reveal-delay, 0ms);
+}
+
+/* The pointer spotlight is a teal wash from the retired world. On paper it
+   reads as a smudge; it is replaced by a faint warm lift. */
+.site-spotlight {
+  background: radial-gradient(
+    560px circle at var(--mx, 50%) var(--my, 12%),
+    rgb(196 150 92 / 0.05),
+    transparent 72%
+  );
+}
+
+.site-progress__fill {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--site-teal)),
+    rgb(var(--site-teal-bright)) 55%,
+    rgb(var(--site-copper))
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   reduced motion
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  .site-card,
+  .site-action {
+    transition: none;
+  }
+  .site-card:hover,
+  .site-action:hover {
+    transform: none;
+  }
+}

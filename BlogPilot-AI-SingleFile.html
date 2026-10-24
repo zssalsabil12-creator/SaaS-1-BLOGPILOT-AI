@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BlogPilot AI — Autonomous SEO & Affiliate Blogging | Interactive Showcase</title>
+<meta name="description" content="BlogPilot AI — AI-powered SEO & affiliate blogging automation. Interactive single-file showcase of every feature: landing page, auth, dashboard, SEO tools, billing and rich-text editor." />
+<style>
+/* ============================================================
+   BlogPilot AI — Single-File Interactive Showcase
+   Design system matches the real app: dark-first, cyan/violet/fuchsia,
+   glassmorphism, aurora backdrops, gradient rings, grid textures.
+   ============================================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #03060f;
+  --card: #0b1224;
+  --card2: #101932;
+  --border: #1e2942;
+  --border2: #27324f;
+  --fg: #e2e8f0;
+  --muted: #94a3b8;
+  --cyan: #22d3ee;
+  --violet: #8b5cf6;
+  --fuchsia: #d946ef;
+  --green: #4ade80;
+  --orange: #fb923c;
+  --red: #f87171;
+  --amber: #fbbf24;
+  --ring: rgba(34,211,238,0.5);
+}
+
+.light {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --card2: #f1f5f9;
+  --border: #e2e8f0;
+  --border2: #cbd5e1;
+  --fg: #0f172a;
+  --muted: #64748b;
+  --cyan: #0891b2;
+  --violet: #6d28d9;
+  --fuchsia: #c026d3;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--fg);
+  background:
+    radial-gradient(1200px 800px at 85% -10%, rgba(34,211,238,0.10), transparent 60%),
+    radial-gradient(1000px 700px at -10% 20%, rgba(139,92,246,0.10), transparent 60%),
+    radial-gradient(900px 600px at 50% 120%, rgba(217,70,239,0.07), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  transition: background .3s;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+input, select, textarea { font-family: inherit; }
+
+/* ---------- helpers ---------- */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.text-gradient {
+  background: linear-gradient(90deg,#22d3ee,#8b5cf6 50%,#d946ef);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.glass { background: rgba(11,18,36,0.6); backdrop-filter: blur(14px); }
+.light .glass { background: rgba(255,255,255,0.7); }
+.glass-strong { background: rgba(11,18,36,0.85); backdrop-filter: blur(18px); }
+.light .glass-strong { background: rgba(255,255,255,0.9); }
+.bg-grid::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(34,211,238,0.04) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(34,211,238,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 60%, transparent 100%);
+}
+.card-premium {
+  background: var(--card); border: 1px solid var(--border); border-radius: 1rem;
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+  position: relative;
+}
+.card-premium:hover { border-color: var(--border2); transform: translateY(-3px);
+  box-shadow: 0 20px 45px -20px rgba(34,211,238,0.25); }
+.gradient-ring { position: relative; }
+.gradient-ring::before {
+  content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1px;
+  background: linear-gradient(135deg,#22d3ee,#8b5cf6,#d946ef);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+}
+.btn {
+  display:inline-flex; align-items:center; gap:8px; justify-content:center;
+  border-radius: .65rem; font-weight:600; font-size:.9rem; padding: 10px 18px;
+  border:1px solid transparent; transition: all .2s; white-space:nowrap;
+}
+.btn-primary { background: linear-gradient(90deg,#22d3ee,#8b5cf6);
+  color:#03060f; box-shadow: 0 8px 25px -10px rgba(34,211,238,0.6); }
+.btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.btn-outline { background:transparent; border:1px solid var(--border2); color:var(--fg); }
+.btn-outline:hover { border-color:var(--cyan); color:var(--cyan); }
+.btn-ghost { background:transparent; color:var(--muted); }
+.btn-ghost:hover { color:var(--fg); background:rgba(255,255,255,0.06); }
+.btn-danger { background:rgba(248,113,113,0.12); color:var(--red); border:1px solid rgba(248,113,113,0.3); }
+.btn-sm { padding:6px 12px; font-size:.8rem; border-radius:.5rem; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:.72rem; font-weight:600;
+  padding:3px 10px; border-radius:999px; border:1px solid var(--border); }
+.badge-cyan { color:var(--cyan); border-color:rgba(34,211,238,0.35); background:rgba(34,211,238,0.08); }
+.badge-violet { color:var(--violet); border-color:rgba(139,92,246,0.4); background:rgba(139,92,246,0.1); }
+.badge-fuchsia { color:var(--fuchsia); border-color:rgba(217,70,239,0.4); background:rgba(217,70,239,0.1); }
+.badge-green { color:var(--green); border-color:rgba(74,222,128,0.35); background:rgba(74,222,128,0.08); }
+.badge-amber { color:var(--amber); border-color:rgba(251,191,36,0.4); background:rgba(251,191,36,0.1); }
+.badge-slate { color:var(--muted); border-color:var(--border); background:var(--card2); }
+
+/* ---------- aurora background ---------- */
+.aurora { position:fixed; inset:0; z-index:-1; overflow:hidden; }
+.aurora span { position:absolute; border-radius:50%; filter:blur(90px); opacity:.22; animation:float 18s ease-in-out infinite; }
+.aurora span:nth-child(1){ width:500px; height:500px; background:#0891b2; top:-120px; left:-100px; }
+.aurora span:nth-child(2){ width:450px; height:450px; background:#7c3aed; top:10%; right:-120px; animation-delay:-6s; }
+.aurora span:nth-child(3){ width:400px; height:400px; background:#a21caf; bottom:-120px; left:35%; animation-delay:-12s; }
+@keyframes float { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(40px,-30px) scale(1.08)} }
+
+/* ---------- navbar ---------- */
+.nav { position:sticky; top:0; z-index:100; border-bottom:1px solid var(--border);
+  background: rgba(3,6,15,0.7); backdrop-filter: blur(14px); }
+.light .nav { background: rgba(248,250,252,0.75); }
+.nav-inner { display:flex; align-items:center; justify-content:space-between; height:64px; }
+.logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.05rem; }
+.logo-mark { width:34px;height:34px;border-radius:9px; flex-shrink:0;
+  background:linear-gradient(135deg,#22d3ee,#8b5cf6); display:grid;place-items:center;
+  color:#03060f; font-weight:900; box-shadow:0 6px 18px -8px rgba(34,211,238,0.6); }
+.nav-links { display:flex; gap:24px; align-items:center; }
+.nav-links a { color:var(--muted); font-size:.9rem; font-weight:500; transition:color .2s; }
+.nav-links a:hover { color:var(--fg); }
+.nav-actions { display:flex; gap:10px; align-items:center; }
+.nav-burger { display:none; background:none; border:none; color:var(--fg); font-size:1.6rem; }
+.mobile-menu { display:none; flex-direction:column; background:var(--card); border-bottom:1px solid var(--border); padding:16px 24px; gap:14px; }
+.mobile-menu.open { display:flex; }
+.mobile-menu a { color:var(--muted); padding:8px 0; border-bottom:1px solid var(--border); }
+.mobile-menu a:last-child{ border:none; }
+
+/* ---------- hero ---------- */
+.hero { position:relative; padding:80px 0 60px; text-align:center; overflow:hidden; }
+.hero .eyebrow { display:inline-flex; align-items:center; gap:8px; color:var(--cyan);
+  font-size:.8rem; font-weight:600; border:1px solid rgba(34,211,238,0.3);
+  background:rgba(34,211,238,0.08); padding:6px 14px; border-radius:999px; margin-bottom:22px; }
+.hero h1 { font-size:clamp(2.2rem,5vw,3.6rem); line-height:1.12; font-weight:800; letter-spacing:-.02em; margin-bottom:22px; }
+.hero p.sub { color:var(--muted); font-size:1.1rem; max-width:640px; margin:0 auto 30px; line-height:1.6; }
+.hero-cta { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+.trust { margin-top:20px; color:var(--muted); font-size:.85rem; display:flex; gap:18px; justify-content:center; flex-wrap:wrap; }
+.trust span { display:inline-flex; align-items:center; gap:6px; }
+
+/* ---------- hero mockup ---------- */
+.dashmock { position:relative; margin:50px auto 0; max-width:900px; border-radius:1rem;
+  border:1px solid var(--border2); background:var(--card); overflow:hidden;
+  box-shadow:0 40px 90px -40px rgba(0,0,0,0.7); text-align:left; }
+.mock-top { display:flex; align-items:center; gap:8px; padding:12px 16px; border-bottom:1px solid var(--border);
+  background:var(--card2); }
+.mock-top .dot { width:11px;height:11px;border-radius:50%; }
+.mock-body { display:grid; grid-template-columns: 200px 1fr; min-height:340px; }
+.mock-side { border-right:1px solid var(--border); padding:16px; background:rgba(255,255,255,0.02); }
+.mock-side .m-item { display:flex; align-items:center; gap:9px; padding:8px 10px; border-radius:8px; font-size:.8rem; color:var(--muted); margin-bottom:4px; }
+.mock-side .m-item.active { background:rgba(34,211,238,0.1); color:var(--cyan); }
+.mock-main { padding:22px; }
+.mock-chart { display:flex; align-items:flex-end; gap:10px; height:140px; margin-top:14px; }
+.mock-bar { flex:1; border-radius:6px 6px 0 0;
+  background:linear-gradient(180deg,#22d3ee,#8b5cf6); opacity:.85; }
+.mock-stat { display:flex; gap:18px; margin-bottom:8px; }
+.mock-stat .s { flex:1; padding:12px; border-radius:10px; border:1px solid var(--border); background:var(--card); }
+.mock-stat .s small { display:block; color:var(--muted); font-size:.7rem; margin-bottom:4px; }
+.mock-stat .s strong { font-size:1.2rem; }
+
+/* ---------- sections ---------- */
+.section { padding:64px 0; }
+.section-head { text-align:center; max-width:620px; margin:0 auto 44px; }
+.section-head .kicker { color:var(--cyan); font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.12em; margin-bottom:10px; }
+.section-head h2 { font-size:clamp(1.6rem,3vw,2.4rem); font-weight:800; letter-spacing:-.02em; margin-bottom:12px; }
+.section-head p { color:var(--muted); line-height:1.6; }
+
+.features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.feature-card { padding:26px; }
+.feature-card .ico { width:46px;height:46px;border-radius:12px; display:grid;place-items:center; margin-bottom:16px;
+  background:linear-gradient(135deg,rgba(34,211,238,0.15),rgba(139,92,246,0.15)); color:var(--cyan); font-size:1.3rem; }
+.feature-card h3 { font-size:1.05rem; margin-bottom:8px; font-weight:700; }
+.feature-card p { color:var(--muted); font-size:.9rem; line-height:1.6; }
+.feature-card.featured { grid-row: span 1; }
+
+/* ---------- pricing ---------- */
+.pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; align-items:start; }
+.price-card { padding:28px; text-align:center; }
+.price-card .p-name { font-weight:700; font-size:1rem; }
+.price-card .p-price { font-size:2.6rem; font-weight:800; margin:14px 0 4px; }
+.price-card .p-price small { font-size:.9rem; color:var(--muted); font-weight:500; }
+.price-card .p-desc { color:var(--muted); font-size:.85rem; margin-bottom:18px; }
+.price-card ul { list-style:none; text-align:left; margin:20px 0; display:grid; gap:10px; }
+.price-card ul li { display:flex; gap:9px; align-items:flex-start; font-size:.85rem; color:var(--fg); }
+.price-card ul li::before { content:"✓"; color:var(--green); font-weight:700; }
+.popular { transform: scale(1.03); }
+
+/* ---------- footer ---------- */
+.footer { border-top:1px solid var(--border); padding:44px 0 30px; margin-top:40px; }
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:30px; }
+.footer h5 { font-size:.85rem; margin-bottom:14px; color:var(--fg); }
+.footer .f-col a, .footer .f-col span { display:block; color:var(--muted); font-size:.85rem; margin-bottom:9px; }
+.footer .f-col a:hover { color:var(--cyan); }
+.foot-bottom { margin-top:30px; padding-top:20px; border-top:1px solid var(--border);
+  color:var(--muted); font-size:.8rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+
+/* ============================================================
+   AUTH PAGES
+   ============================================================ */
+.auth-wrap { display:grid; grid-template-columns:46% 54%; min-height:calc(100vh - 64px); }
+.auth-brand { position:relative; padding:60px 48px; display:flex; flex-direction:column; justify-content:center;
+  border-right:1px solid var(--border); background:linear-gradient(160deg, rgba(34,211,238,0.06), rgba(139,92,246,0.08)); }
+.auth-brand h2 { font-size:2rem; font-weight:800; margin-bottom:14px; max-width:360px; }
+.auth-brand ul { list-style:none; display:grid; gap:14px; margin-top:22px; }
+.auth-brand ul li { display:flex; gap:11px; color:var(--muted); font-size:.9rem; align-items:center; }
+.auth-brand ul li::before { content:"✓"; color:var(--green); font-weight:800; }
+.auth-form { display:flex; align-items:center; justify-content:center; padding:48px 24px; }
+.auth-box { width:100%; max-width:390px; }
+.auth-box h2 { font-size:1.6rem; font-weight:800; margin-bottom:6px; }
+.auth-box .sub { color:var(--muted); margin-bottom:26px; font-size:.9rem; }
+.field { margin-bottom:16px; }
+.field label { display:block; font-size:.82rem; font-weight:600; margin-bottom:6px; color:var(--fg); }
+.field input { width:100%; padding:11px 14px; border-radius:.6rem; border:1px solid var(--border2);
+  background:var(--card); color:var(--fg); font-size:.9rem; transition:border-color .2s, box-shadow .2s; }
+.field input:focus { outline:none; border-color:var(--cyan); box-shadow:0 0 0 3px var(--ring); }
+.google-btn { width:100%; display:flex; align-items:center; justify-content:center; gap:10px;
+  padding:11px; border-radius:.6rem; border:1px solid var(--border2); background:var(--card); color:var(--fg);
+  font-weight:600; font-size:.9rem; margin-bottom:12px; transition:border-color .2s; }
+.google-btn:hover { border-color:var(--cyan); }
+.or-divider { display:flex; align-items:center; gap:14px; color:var(--muted); font-size:.8rem; margin:18px 0; }
+.or-divider::before, .or-divider::after { content:""; flex:1; height:1px; background:var(--border); }
+.switch-text { text-align:center; margin-top:20px; color:var(--muted); font-size:.88rem; }
+.switch-text a { color:var(--cyan); font-weight:600; }
+.err-box { background:rgba(248,113,113,0.1); border:1px solid rgba(248,113,113,0.3); color:var(--red);
+  padding:11px 14px; border-radius:.6rem; font-size:.85rem; margin-bottom:16px; display:none; }
+.err-box.show { display:block; }
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+.dash { display:flex; min-height:100vh; }
+.sidebar { width:264px; flex-shrink:0; border-right:1px solid var(--border); background:rgba(11,18,36,0.5);
+  backdrop-filter:blur(14px); padding:20px 14px; position:sticky; top:0; height:100vh; overflow:auto; }
+.light .sidebar { background:rgba(255,255,255,0.6); }
+.sidebar .logo { padding:0 8px 18px; border-bottom:1px solid var(--border); margin-bottom:14px; }
+.side-label { font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); font-weight:700;
+  padding:14px 10px 6px; }
+.side-item { width:100%; display:flex; align-items:center; gap:11px; padding:9px 10px; border-radius:.6rem;
+  border:none; background:none; color:var(--muted); font-size:.88rem; font-weight:500; transition:all .15s; text-align:left; }
+.side-item:hover { background:rgba(255,255,255,0.05); color:var(--fg); }
+.side-item .kbd { margin-left:auto; font-size:.66rem; color:var(--muted); border:1px solid var(--border); border-radius:4px; padding:1px 5px; }
+.side-item.active { background:rgba(34,211,238,0.1); color:var(--cyan); }
+.side-btn { padding:12px 14px; margin-top:14px; border-radius:.7rem; border:1px solid rgba(139,92,246,0.35);
+  background:linear-gradient(135deg,rgba(139,92,246,0.15),rgba(217,70,239,0.1)); text-align:left; cursor:pointer; }
+.side-btn small{ color:var(--muted); font-size:.72rem; }
+.side-btn strong{ display:block; font-size:.85rem; margin:2px 0; }
+.side-btn .bar { height:6px; border-radius:99px; background:rgba(255,255,255,0.1); margin-top:8px; overflow:hidden; }
+.side-btn .bar i{ display:block; height:100%; background:linear-gradient(90deg,#22d3ee,#8b5cf6); }
+
+.dash-main { flex:1; min-width:0; }
+.dash-top { position:sticky; top:0; z-index:50; display:flex; align-items:center; gap:14px; padding:14px 26px;
+  border-bottom:1px solid var(--border); background:rgba(3,6,15,0.7); backdrop-filter:blur(14px); }
+.light .dash-top { background:rgba(248,250,252,0.7); }
+.dash-top .search { flex:1; max-width:380px; display:flex; align-items:center; gap:9px; padding:9px 13px;
+  border-radius:.6rem; border:1px solid var(--border2); background:var(--card); color:var(--muted); font-size:.86rem; cursor:pointer; }
+.dash-top .spacer { flex:1; }
+.av { width:36px;height:36px;border-radius:50%; background:linear-gradient(135deg,#22d3ee,#8b5cf6);
+  display:grid;place-items:center; color:#03060f; font-weight:700; font-size:.9rem; cursor:pointer; position:relative; }
+.avmenu { position:absolute; right:0; top:46px; width:220px; background:var(--card); border:1px solid var(--border2);
+  border-radius:.7rem; box-shadow:0 20px 50px -20px rgba(0,0,0,.6); padding:8px; display:none; z-index:200; }
+.avmenu.open { display:block; }
+.avmenu button { width:100%; display:flex; align-items:center; gap:10px; padding:10px; background:none; border:none;
+  color:var(--fg); font-size:.86rem; border-radius:.5rem; text-align:left; }
+.avmenu button:hover { background:rgba(255,255,255,0.06); }
+
+.page { padding:30px 26px 60px; max-width:1200px; margin:0 auto; }
+.page-kicker { color:var(--cyan); font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.12em; }
+.page h1 { font-size:1.7rem; font-weight:800; margin:6px 0 6px; }
+.page .page-sub { color:var(--muted); font-size:.92rem; margin-bottom:24px; }
+
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px; margin-bottom:26px; }
+.stat-card { padding:18px; }
+.stat-card small{ color:var(--muted); font-size:.78rem; }
+.stat-card .val { font-size:1.7rem; font-weight:800; margin-top:4px; }
+
+.section-title { font-size:1.05rem; font-weight:700; margin-bottom:14px; display:flex; align-items:center; gap:10px; }
+.section-title .dot { width:8px;height:8px;border-radius:50%; background:var(--cyan); }
+
+.panel { padding:22px; margin-bottom:22px; }
+.panel h3 { font-size:1rem; font-weight:700; margin-bottom:6px; }
+.panel .hint { color:var(--muted); font-size:.85rem; margin-bottom:16px; }
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
+.grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+
+/* charts */
+.chart-bars { display:flex; align-items:flex-end; gap:10px; height:160px; margin-top:8px; position:relative; }
+.chart-bars .cb { flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end; }
+.chart-bars .cb .bar { width:100%; max-width:38px; border-radius:6px 6px 0 0;
+  background:linear-gradient(180deg,#22d3ee,#8b5cf6); transition:height 1s ease; min-height:4px; }
+.chart-bars .cb span { font-size:.68rem; color:var(--muted); }
+.donut { position:relative; width:150px; height:150px; margin:0 auto; }
+.donut svg { transform:rotate(-90deg); width:150px; height:150px; }
+.donut .center { position:absolute; inset:0; display:grid; place-items:center; text-align:center; }
+.donut .center strong{ font-size:1.4rem; display:block; }
+.donut .center small{ color:var(--muted); font-size:.7rem; }
+
+/* opportunity cards */
+.opp-card { padding:20px; }
+.opp-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.opp-card h4 { font-size:1rem; margin:8px 0 6px; }
+.opp-meta { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+.opp-card p.why { color:var(--muted); font-size:.84rem; line-height:1.55; }
+.opp-card .go { margin-top:14px; }
+.gauge { width:56px;height:56px; position:relative; flex-shrink:0; }
+.gauge svg { width:56px;height:56px; transform:rotate(-90deg); }
+.gauge .gv { position:absolute; inset:0; display:grid; place-items:center; font-size:.85rem; font-weight:800; }
+
+/* tables */
+.table { width:100%; border-collapse:collapse; font-size:.86rem; }
+.table th { text-align:left; color:var(--muted); font-size:.74rem; text-transform:uppercase; letter-spacing:.06em;
+  padding:10px 12px; border-bottom:1px solid var(--border); font-weight:600; }
+.table td { padding:12px; border-bottom:1px solid var(--border); }
+.table tr:last-child td { border-bottom:none; }
+.table tr:hover td { background:rgba(255,255,255,0.02); }
+
+/* tabs */
+.tabs { display:flex; gap:6px; border-bottom:1px solid var(--border); margin-bottom:20px; overflow-x:auto; }
+.tab-btn { background:none; border:none; padding:11px 16px; color:var(--muted); font-weight:600; font-size:.88rem;
+  border-bottom:2px solid transparent; margin-bottom:-1px; white-space:nowrap; }
+.tab-btn:hover { color:var(--fg); }
+.tab-btn.active { color:var(--cyan); border-color:var(--cyan); }
+
+/* editor toolbar */
+.ed-toolbar { display:flex; flex-wrap:wrap; gap:4px; padding:8px 12px; border:1px solid var(--border2);
+  border-bottom:none; border-radius:.8rem .8rem 0 0; background:var(--card2); position:sticky; top:0; z-index:10; }
+.ed-toolbar button { width:32px;height:32px; border-radius:.45rem; border:none; background:none; color:var(--muted);
+  font-size:.9rem; display:grid; place-items:center; }
+.ed-toolbar button:hover, .ed-toolbar button.active { background:rgba(34,211,238,0.12); color:var(--cyan); }
+.ed-area { border:1px solid var(--border2); border-radius:0 0 .8rem .8rem; padding:30px 34px; min-height:420px;
+  background:var(--card); font-size:1rem; line-height:1.8; }
+.ed-area:focus { outline:none; }
+.ed-area h1{font-size:1.9rem;margin-bottom:12px;} .ed-area h2{font-size:1.4rem;margin:22px 0 10px;}
+.ed-area h3{font-size:1.15rem;margin:18px 0 8px;} .ed-area p{margin-bottom:12px;}
+.ed-area ul,.ed-area ol{margin:0 0 14px 22px;} .ed-area blockquote{border-left:3px solid var(--cyan);
+  padding-left:14px;color:var(--muted);font-style:italic;margin:14px 0;}
+
+/* content score checklist */
+.score-total { display:flex; align-items:center; gap:18px; padding:18px; border:1px solid var(--border);
+  border-radius:.8rem; margin-bottom:18px; }
+.score-ring{ width:74px;height:74px; position:relative; flex-shrink:0; }
+.score-ring svg{ transform:rotate(-90deg); width:74px;height:74px; }
+.score-ring .sv{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:1.3rem;}
+.check-list{ display:grid; gap:8px; }
+.check-item{ display:flex; align-items:center; gap:10px; padding:9px 12px; border:1px solid var(--border);
+  border-radius:.6rem; font-size:.86rem; }
+.check-item.pass{ border-color:rgba(74,222,128,0.3); }
+.check-item .st{ width:20px;height:20px;border-radius:50%; display:grid;place-items:center; font-size:.72rem; flex-shrink:0; }
+.st-pass{ background:rgba(74,222,128,0.15); color:var(--green); }
+.st-fail{ background:rgba(248,113,113,0.12); color:var(--red); }
+
+/* toast */
+#toasts{ position:fixed; bottom:22px; right:22px; z-index:500; display:flex; flex-direction:column; gap:10px; }
+.toast{ background:var(--card); border:1px solid var(--border2); border-left:3px solid var(--green);
+  border-radius:.7rem; padding:13px 18px; font-size:.88rem; box-shadow:0 20px 50px -20px rgba(0,0,0,.6);
+  display:flex; gap:10px; align-items:center; animation:slideIn .3s ease; max-width:340px; }
+@keyframes slideIn { from{opacity:0; transform:translateX(30px);} to{opacity:1; transform:none;} }
+.toast.info{ border-left-color:var(--cyan); }
+
+/* modal */
+.overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.6); backdrop-filter:blur(4px); z-index:300;
+  display:none; align-items:center; justify-content:center; padding:20px; }
+.overlay.open{ display:flex; }
+.modal{ background:var(--card); border:1px solid var(--border2); border-radius:1rem; max-width:520px; width:100%;
+  padding:28px; box-shadow:0 40px 90px -40px rgba(0,0,0,.8); animation:pop .25s ease; max-height:90vh; overflow:auto; }
+@keyframes pop{ from{transform:scale(.96); opacity:0;} to{transform:none; opacity:1;} }
+.modal h3{ font-size:1.2rem; margin-bottom:8px; }
+.modal .m-hint{ color:var(--muted); font-size:.88rem; margin-bottom:20px; }
+.modal .close-x{ float:right; background:none; border:none; color:var(--muted); font-size:1.3rem; }
+
+/* search palette */
+.palette{ position:fixed; inset:0; z-index:400; display:none; align-items:flex-start; justify-content:center; padding-top:16vh; }
+.palette.open{ display:flex; }
+.palette .box{ width:100%; max-width:560px; background:var(--card); border:1px solid var(--border2);
+  border-radius:1rem; box-shadow:0 40px 100px -40px rgba(0,0,0,.8); overflow:hidden; }
+.palette input{ width:100%; padding:18px 22px; font-size:1rem; border:none; border-bottom:1px solid var(--border);
+  background:transparent; color:var(--fg); }
+.palette input:focus{ outline:none; }
+.pal-list{ max-height:340px; overflow:auto; padding:8px; }
+.pal-item{ display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:.6rem; cursor:pointer; font-size:.9rem; }
+.pal-item:hover, .pal-item.active{ background:rgba(34,211,238,0.1); }
+.pal-item .ink{ color:var(--muted); font-size:.72rem; border:1px solid var(--border); border-radius:4px; padding:1px 6px; margin-left:auto; }
+
+/* toggle switch */
+.switch{ position:relative; width:38px;height:22px; background:var(--border2); border-radius:99px; cursor:pointer; transition:background .25s; }
+.switch::after{ content:""; position:absolute; top:3px; left:3px; width:16px;height:16px; border-radius:50%; background:#fff; transition:left .25s; }
+.switch.on{ background:linear-gradient(90deg,#22d3ee,#8b5cf6); }
+.switch.on::after{ left:19px; }
+
+/* free tools grid */
+.tools-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px; }
+
+/* responsive */
+@media (max-width:900px){
+  .features-grid{ grid-template-columns:repeat(2,1fr); }
+  .pricing-grid{ grid-template-columns:1fr; }
+  .popular{ transform:none; }
+  .footer-grid{ grid-template-columns:1fr 1fr; }
+  .auth-wrap{ grid-template-columns:1fr; }
+  .auth-brand{ display:none; }
+  .mock-body{ grid-template-columns:1fr; }
+  .mock-side{ display:none; }
+  .nav-links{ display:none; }
+  .nav-burger{ display:block; }
+}
+@media (max-width:640px){
+  .features-grid{ grid-template-columns:1fr; }
+  .footer-grid{ grid-template-columns:1fr; }
+  .grid2,.grid3{ grid-template-columns:1fr; }
+  .sidebar{ display:none; }
+  .dash-top .search{ max-width:180px; }
+}
+.burger-side{ position:fixed; top:0;left:0; z-index:150; height:100vh; width:264px; background:var(--card);
+  border-right:1px solid var(--border); padding-top:70px; display:none; overflow:auto; }
+</style>
+</head>
+<body>
+<div class="aurora"><span></span><span></span><span></span></div>
+<div id="toasts"></div>
+
+<!-- ============ NAVBAR (public) ============ -->
+<nav class="nav" id="publicNav">
+  <div class="container nav-inner">
+    <a href="#" class="logo" onclick="go('landing')"><span class="logo-mark">B</span> BlogPilot <span class="text-gradient">AI</span></a>
+    <div class="nav-links">
+      <a href="#" onclick="go('landing')">Home</a>
+      <a href="#" onclick="goTools('all')">Free Tools</a>
+      <a href="#" onclick="scrollTo('pricing')">Pricing</a>
+      <a href="#" onclick="scrollTo('features')">Features</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-ghost btn-sm" onclick="toggleTheme()">Theme</button>
+      <button class="btn btn-outline btn-sm" onclick="go('login')">Log in</button>
+      <button class="btn btn-primary btn-sm" onclick="go('signup')">Get Started</button>
+    </div>
+    <button class="nav-burger" onclick="toggleMobileMenu()">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#" onclick="go('landing')">Home</a>
+    <a href="#" onclick="goTools('all')">Free Tools</a>
+    <a href="#" onclick="go('login')">Log in</a>
+    <a href="#" onclick="go('signup')">Get Started</a>
+  </div>
+</nav>
+
+<!-- ============ PAGE: LANDING ============ -->
+<div id="view-landing" class="view">
+  <section class="hero bg-grid container" style="position:relative">
+    <div>
+      <span class="eyebrow">✦ New: Free SEO research tools are live</span>
+      <h1>Your AI SEO Growth Agent,<br>not just another AI writer</h1>
+      <p class="sub">Error Research competitors, generate SEO-optimized articles, and publish to WordPress in one workflow. Live fact-checking. 9 languages. Real affiliate monetization.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" onclick="go('signup')">Start Free Trial →</button>
+        <button class="btn btn-outline" onclick="goTools('all')">Explore Free Tools</button>
+      </div>
+      <div class="trust">
+        <span>✓ No card required</span>
+        <span>✓ 3-article trial</span>
+        <span>✓ Cancel anytime</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="dashmock">
+      <div class="mock-top">
+        <span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#4ade80"></span>
+        <span style="margin-left:12px;color:var(--muted);font-size:.8rem">app.blogpilot.ai/dashboard</span>
+      </div>
+      <div class="mock-body bg-grid">
+        <div class="mock-side">
+          <div class="m-item">◆ Growth</div>
+          <div class="m-item active">◎ SEO Opportunities</div>
+          <div class="m-item">◎ Content Strategy</div>
+          <div class="m-item">📊 Analytics</div>
+          <div class="m-item" style="margin-top:10px">⚡ Workspace</div>
+          <div class="m-item">✍ Generate Article</div>
+          <div class="m-item">📚 History</div>
+          <div class="m-item" style="margin-top:10px">🚀 Publishing</div>
+          <div class="m-item">🌐 Connected Sites</div>
+          <div class="m-item" style="margin-top:10px">💰 Monetization</div>
+          <div class="m-item">📣 Affiliate Campaigns</div>
+          <div class="m-item">💳 Billing</div>
+        </div>
+        <div class="mock-main">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><div style="font-size:.75rem;color:var(--cyan);font-weight:700">SEO OPPORTUNITIES</div>
+            <div style="font-weight:800;font-size:1.2rem">What to do next</div></div>
+            <span class="badge badge-cyan">+18 ideas</span>
+          </div>
+          <div class="mock-stat">
+            <div class="s"><small>Total Articles</small><strong>142</strong></div>
+            <div class="s"><small>Published</small><strong>118</strong></div>
+            <div class="s"><small>Avg SEO Score</small><strong>87</strong></div>
+            <div class="s"><small>Credits Left</small><strong>34</strong></div>
+          </div>
+          <div class="section-title"><span class="dot"></span>Articles this month</div>
+          <div class="mock-chart">
+            <div class="mock-bar" style="height:40%"></div><div class="mock-bar" style="height:62%"></div>
+            <div class="mock-bar" style="height:48%"></div><div class="mock-bar" style="height:78%"></div>
+            <div class="mock-bar" style="height:60%"></div><div class="mock-bar" style="height:88%"></div>
+            <div class="mock-bar" style="height:72%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- stats band -->
+  <div style="padding:26px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-top:46px">
+    <div class="container" style="display:flex;justify-content:space-around;flex-wrap:wrap;gap:20px;text-align:center">
+      <div><div style="font-size:2rem;font-weight:800" class="text-gradient">24</div><div style="color:var(--muted);font-size:.85rem">Free SEO tools</div></div>
+      <div><div style="font-size:2rem;font-weight:800" class="text-gradient">9</div><div style="color:var(--muted);font-size:.85rem">Languages</div></div>
+      <div><div style="font-size:2rem;font-weight:800" class="text-gradient">10+</div><div style="color:var(--muted);font-size:.85rem">Publishing platforms</div></div>
+      <div><div style="font-size:2rem;font-weight:800" class="text-gradient">$0</div><div style="color:var(--muted);font-size:.85rem">To get started</div></div>
+    </div>
+  </div>
+
+  <!-- features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Features</div>
+        <h2>Everything you need to grow with content</h2>
+        <p>A complete SEO content pipeline: research, write, optimize, publish, and monetize from a single dashboard.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card card-premium"><div class="ico">✍️</div><h3>AI Article Generation</h3><p>Google Gemini-powered writing with automatic fallback, live fact-checking, and a full usage ledger.</p></div>
+        <div class="feature-card card-premium"><div class="ico">🔎</div><h3>Competitor Research</h3><p>Analyze SERPs and competitors with Serper and Jina to find content gaps and quick wins.</p></div>
+        <div class="feature-card card-premium"><div class="ico">📊</div><h3>SEO Scoring</h3><p>0–100 score with actionable recommendations: headings, keyword density, images, links, entities.</p></div>
+        <div class="feature-card card-premium"><div class="ico">🚀</div><h3>One-Click Publishing</h3><p>Publish to WordPress, Blogger, or custom CMS with scheduling and idempotent retries.</p></div>
+        <div class="feature-card card-premium"><div class="ico">💰</div><h3>Affiliate Monetization</h3><p>Auto-inject product tables and tracked links from Amazon, eBay, CJ, ShareASale, and more.</p></div>
+        <div class="feature-card card-premium"><div class="ico">🛡️</div><h3>Enterprise Security</h3><p>Rate limiting, AES-256-GCM credential encryption, SSRF protection, and signed webhooks.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- how it works -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">How it works</div>
+        <h2>From keyword to published in minutes</h2>
+      </div>
+      <div class="grid3">
+        <div class="card-premium panel" style="text-align:center"><div style="font-size:2rem">1️⃣</div><h3 style="margin:10px 0 8px">Connect</h3><p class="hint" style="text-align:center">Link your WordPress/Blogger site and grant Search Console access.</p></div>
+        <div class="card-premium panel" style="text-align:center"><div style="font-size:2rem">2️⃣</div><h3 style="margin:10px 0 8px">Generate</h3><p class="hint" style="text-align:center">Pick a keyword. Review the outline. Generate a fact-checked, SEO-optimized article.</p></div>
+        <div class="card-premium panel" style="text-align:center"><div style="font-size:2rem">3️⃣</div><h3 style="margin:10px 0 8px">Publish</h3><p class="hint" style="text-align:center">Pass the quality gate and publish live — now, or on a schedule.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- pricing -->
+  <section class="section" id="pricing" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Pricing</div>
+        <h2>Simple, usage-based pricing</h2>
+        <p>Start free with 10 credits. Upgrade when you're ready to scale.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card card-premium">
+          <div class="p-name">Free</div>
+          <div class="p-price">$0</div>
+          <div class="p-desc">For trying the platform</div>
+          <button class="btn btn-outline" style="width:100%" onclick="go('signup')">Start Free</button>
+          <ul><li>10 free article credits</li><li>2 connected sites</li><li>All 24 free SEO tools</li><li>Community support</li></ul>
+        </div>
+        <div class="price-card card-premium gradient-ring popular" style="background:var(--card)">
+          <span class="badge badge-violet" style="position:relative;top:-34px;margin-bottom:-24px">MOST POPULAR</span>
+          <div class="p-name">Pro</div>
+          <div class="p-price">$79<small>/mo</small></div>
+          <div class="p-desc">For serious bloggers</div>
+          <button class="btn btn-primary" style="width:100%" onclick="go('signup')">Start Pro</button>
+          <ul><li>120 article credits / mo</li><li>Unlimited connected sites</li><li>Auto-publish + scheduling</li><li>Competitor research</li><li>Priority support</li></ul>
+        </div>
+        <div class="price-card card-premium">
+          <div class="p-name">Agency</div>
+          <div class="p-price">$199<small>/mo</small></div>
+          <div class="p-desc">For teams & agencies</div>
+          <button class="btn btn-outline" style="width:100%" onclick="go('signup')">Start Agency</button>
+          <ul><li>Unlimited credits</li><li>Team members & roles</li><li>API access</li><li>White-label publishing</li><li>Dedicated manager</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding:20px 0 60px">
+    <div class="container">
+      <div class="card-premium gradient-ring" style="padding:60px 30px;text-align:center;background:var(--card)">
+        <h2 style="font-size:2rem;font-weight:800;margin-bottom:12px">Ready to grow your blog on autopilot?</h2>
+        <p style="color:var(--muted);max-width:520px;margin:0 auto 26px">Join thousands of content marketers producing high-quality, SEO-optimized articles every week.</p>
+        <button class="btn btn-primary btn-lg" onclick="go('signup')">Get Started Free →</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="section footer" style="padding:44px 0 30px">
+    <div class="container">
+      <div class="footer-grid">
+        <div><a href="#" class="logo" style="margin-bottom:14px;display:inline-flex" onclick="go('landing')"><span class="logo-mark">B</span> BlogPilot AI</a>
+          <p style="color:var(--muted);font-size:.85rem;line-height:1.6;margin-top:10px">Autonomous SEO & affiliate blogging. Build, optimize, and publish content that ranks — on autopilot.</p></div>
+        <div class="f-col"><h5>Product</h5><a onclick="goTools('all')">Free Tools</a><a href="#">Competitor Research</a><a href="#">Analytics</a><a href="#">Pricing</a></div>
+        <div class="f-col"><h5>Company</h5><a href="#">About</a><a href="#">Blog</a><a href="#">Contact</a><a href="#">API Docs</a></div>
+        <div class="f-col"><h5>Legal</h5><span>Privacy</span><span>Terms</span><span>Security</span></div>
+      </div>
+      <div class="foot-bottom"><span>© 2026 BlogPilot AI. All rights reserved.</span><span>Made for content marketers & SEO agencies.</span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ PAGE: LOGIN ============ -->
+<div id="view-login" class="view" style="display:none">
+  <div class="auth-wrap">
+    <div class="auth-brand">
+      <span class="badge badge-cyan" style="align-self:flex-start;margin-bottom:18px">Welcome back</span>
+      <h2>Your content engine is waiting</h2>
+      <p style="color:var(--muted);line-height:1.6;font-size:.95rem">Log in to generate SEO-optimized articles, analyze competitors, and publish in one click.</p>
+      <ul>
+        <li>9 languages, live fact-checking</li>
+        <li>Real competitor research</li>
+        <li>5 payment providers — Paddle, Stripe, PayPal, AirTM, Payeer</li>
+        <li>24 free SEO tools included</li>
+      </ul>
+    </div>
+    <div class="auth-form">
+      <div class="auth-box">
+        <h2>Log in</h2>
+        <p class="sub">Sign in to your BlogPilot account</p>
+        <button class="google-btn" onclick="doDemoLogin()">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1a11 11 0 0 0-9.82 6.06l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg>
+          Google sign-in
+        </button>
+        <div class="or-divider">or with email</div>
+        <div class="err-box" id="loginErr"></div>
+        <div class="field"><label>Email</label><input id="loginEmail" type="email" placeholder="you@example.com" value="demo@blogpilot.ai"></div>
+        <div class="field"><label>Password</label><input id="loginPass" type="password" placeholder="••••••••" value="demo1234"></div>
+        <button class="btn btn-primary" style="width:100%;margin-top:6px" onclick="doDemoLogin()">Log in →</button>
+        <p class="switch-text">Don't have an account? <a href="#" onclick="go('signup')">Sign up free</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAGE: SIGNUP ============ -->
+<div id="view-signup" class="view" style="display:none">
+  <div class="auth-wrap">
+    <div class="auth-brand">
+      <span class="badge badge-green" style="align-self:flex-start;margin-bottom:18px">10 free credits included</span>
+      <h2>Start growing your blog today</h2>
+      <p style="color:var(--muted);line-height:1.6;font-size:.95rem">No credit card required. Generate your first SEO-optimized article in minutes.</p>
+      <ul>
+        <li>10 free article credits on signup</li>
+        <li>All free SEO research tools</li>
+        <li>Connect your WordPress site</li>
+        <li>Cancel anytime</li>
+      </ul>
+    </div>
+    <div class="auth-form">
+      <div class="auth-box">
+        <h2>Create account</h2>
+        <p class="sub">Start your free 3-article trial</p>
+        <div class="err-box" id="signupErr"></div>
+        <div class="field"><label>Full name</label><input id="suName" placeholder="Jane Doe" value="Demo User"></div>
+        <div class="field"><label>Email</label><input id="suEmail" type="email" placeholder="you@example.com" value="demo@blogpilot.ai"></div>
+        <div class="field"><label>Password</label><input id="suPass" type="password" placeholder="Min 8 characters" value="demo1234"></div>
+        <div class="field"><label>Language</label>
+          <select id="suLang" style="width:100%;padding:11px 14px;border-radius:.6rem;border:1px solid var(--border2);background:var(--card);color:var(--fg);font-size:.9rem">
+            <option>English</option><option>العربية</option><option>Español</option><option>Français</option><option>Deutsch</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" style="width:100%;margin-top:6px" onclick="doSignup()">Create Account →</button>
+        <p class="switch-text">Already have an account? <a href="#" onclick="go('login')">Log in</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAGE: DASHBOARD ============ -->
+<div id="view-dashboard" class="view" style="display:none">
+  <div class="dash">
+    <aside class="sidebar" style="display:block">
+      <a href="#" class="logo" style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:1rem" onclick="go('landing')"><span class="logo-mark">B</span> BlogPilot <span class="text-gradient">AI</span></a>
+      <div id="sideNav"></div>
+      <div class="side-btn">
+        <small>Credits remaining</small>
+        <strong id="creditsPill">34 / 500</strong>
+        <div class="bar"><i id="creditsBar" style="width:34%"></i></div>
+        <button class="btn btn-primary btn-sm" style="width:100%;margin-top:10px" onclick="setTab('billing')">Upgrade plan</button>
+      </div>
+    </aside>
+    <div class="dash-main">
+      <div class="dash-top">
+        <button class="btn btn-ghost btn-sm" style="display:none" id="burgerDash" onclick="toggleDashBurger()">☰</button>
+        <div class="search" onclick="openPalette()">🔎 <span>Search pages…</span> <span class="kbd" style="margin-left:auto;font-size:.66rem;color:var(--muted);border:1px solid var(--border);border-radius:4px;padding:1px 5px">⌘K</span></div>
+        <div class="spacer"></div>
+        <span class="badge" id="planBadge" style="color:var(--cyan);border-color:rgba(34,211,238,0.35)">PRO plan</span>
+        <span class="badge" style="color:var(--green);border-color:rgba(74,222,128,0.35)">● Connected: 2 sites</span>
+        <div class="av" onclick="toggleAvMenu()">DU<span class="avmenu" id="avMenu" onclick="event.stopPropagation()">
+          <button onclick="setTab('billing')">💳 Billing</button>
+          <button onclick="setTab('sites')">🌐 Connected Sites</button>
+          <button onclick="goTools('all')">🛠 Free Tools</button>
+          <button onclick="toggleTheme()">🌓 Toggle theme</button>
+          <button onclick="go('landing')">🚪 Sign out</button>
+        </span></div>
+      </div>
+      <div id="dashViews"></div>
+    </div>
+  </div>
+  <div class="burger-side" id="dashBurger"></div>
+</div>
+
+<!-- ============ PAGE: FREE TOOLS ============ -->
+<div id="view-tools" class="view" style="display:none">
+  <section style="padding:56px 0 40px">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Free tools</div>
+        <h1 style="font-size:2.4rem">SEO Research Tools</h1>
+        <p>24 free, no-signup tools for keyword research, content optimization, technical SEO, and structured data.</p>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:34px" id="toolCats"></div>
+    </div>
+  </section>
+  <section style="padding:0 0 60px">
+    <div class="container">
+      <div class="tools-grid" id="toolsGrid"></div>
+    </div>
+  </section>
+  <div id="toolDetail"></div>
+</div>
+
+<!-- ============ PALETTE ============ -->
+<div class="palette" id="palette" onclick="if(event.target===this)closePalette()">
+  <div class="box">
+    <input id="palInput" placeholder="Search pages and tools…" oninput="filterPal()">
+    <div class="pal-list" id="palList"></div>
+  </div>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalBox"></div>
+</div>
+
+<script>
+/* ============================================================
+   BlogPilot AI — Interactive engine (no backend, no API keys)
+   ============================================================ */
+const $ = s => document.querySelector(s);
+
+/* ---------------- Theme ---------------- */
+function toggleTheme(){
+  const isDark = document.documentElement.classList.contains('dark');
+  document.documentElement.classList.toggle('dark', !isDark);
+  document.documentElement.classList.toggle('light', isDark);
+}
+function isLight(){ return !document.documentElement.classList.contains('dark'); }
+
+/* ---------------- Router ---------------- */
+function go(view){
+  document.querySelectorAll('.view').forEach(v=>v.style.display='none');
+  document.getElementById('view-'+view).style.display='block';
+  document.getElementById('publicNav').style.display = (view==='landing')?'block':'none';
+  closeMobileMenu(); closePalette();
+  if(view==='dashboard'){ renderSideNav(); renderTabs(); renderCurrent(); }
+  if(view==='login'){ $('#loginErr').classList.remove('show'); }
+  if(view==='signup'){ $('#signupErr').classList.remove('show'); }
+  window.scrollTo(0,0);
+}
+function scrollTo(id){ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth'}); }
+function toggleMobileMenu(){ $('#mobileMenu').classList.toggle('open'); }
+function closeMobileMenu(){ $('#mobileMenu').classList.remove('open'); }
+function goTools(cat){ go('tools'); setToolCat(cat); }
+
+/* ---------------- Auth (demo) ---------------- */
+function doDemoLogin(){ go('dashboard'); toast('Welcome back, Demo User!', 'info'); }
+function doSignup(){ go('dashboard'); toast('Account created — 10 free credits added!'); }
+
+/* ---------------- Toast ---------------- */
+function toast(msg, type){
+  const t=document.createElement('div'); t.className='toast '+(type||''); t.innerHTML=(type?'ℹ️':'✅')+' '+msg;
+  $('#toasts').appendChild(t); setTimeout(()=>{ t.style.opacity='0'; t.style.transition='opacity .4s'; setTimeout(()=>t.remove(),400); },3200);
+}
+
+/* ---------------- Avatar / palette ---------------- */
+function toggleAvMenu(){ $('#avMenu').classList.toggle('open'); e=>e.stopPropagation(); }
+document.addEventListener('click', e=>{ if(!e.target.closest('.av') && !e.target.closest('.avmenu')) $('#avMenu').classList.remove('open'); });
+function openPalette(){ const p=$('#palette'); p.classList.add('open'); $('#palInput').value=''; filterPal(); setTimeout(()=>$('#palInput').focus(),50); }
+function closePalette(){ $('#palette').classList.remove('open'); }
+document.addEventListener('keydown', e=>{
+  if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); openPalette(); }
+  if(e.key==='Escape'){ closePalette(); closeModal(); }
+  if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='b'){ e.preventDefault(); toast('Sidebar toggle (desktop only)','info'); }
+});
+function filterPal(){
+  const q=$('#palInput').value.toLowerCase(); const list=$('#palList'); list.innerHTML='';
+  const items=[...dashTabs().map(t=>({label:t.label,icon:t.icon,act:()=>setTab(t.id)})),
+    ...allTools().map(t=>({label:t.name,icon:'🛠',act:()=>openTool(t)})),
+    {label:'Landing page',icon:'🏠',act:()=>go('landing')},
+    {label:'Log in',icon:'🔑',act:()=>go('login')},
+    {label:'Sign up',icon:'✍️',act:()=>go('signup')}];
+  items.filter(i=>i.label.toLowerCase().includes(q)).forEach((i,idx)=>{
+    const d=document.createElement('div'); d.className='pal-item'+(idx===0?' active':''); d.innerHTML=i.icon+' '+i.label+'<span class="ink">↵</span>';
+    d.onclick=i.act; list.appendChild(d);
+  });
+}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+const NAV_GROUPS=[
+  {label:'Growth', items:[
+    {id:'opps',label:'SEO Opportunities',icon:'◎',kbd:'⌘O'},
+    {id:'strategy',label:'Content Strategy',icon:'◈',kbd:'⌘S'},
+    {id:'analytics',label:'Analytics',icon:'📊',kbd:'⌘A'},
+  ]},
+  {label:'Workspace', items:[
+    {id:'generate',label:'Generate Article',icon:'✍️',kbd:'⌘G'},
+    {id:'history',label:'History',icon:'📚',kbd:'⌘H'},
+  ]},
+  {label:'Publishing', items:[ {id:'sites',label:'Connected Sites',icon:'🌐',kbd:''} ]},
+  {label:'Monetization', items:[
+    {id:'affiliate',label:'Affiliate Campaigns',icon:'📣',kbd:''},
+    {id:'creds',label:'Payment Credentials',icon:'🔑',kbd:''},
+    {id:'billing',label:'Billing',icon:'💳',kbd:''},
+  ]},
+];
+function dashTabs(){ return NAV_GROUPS.flatMap(g=>g.items); }
+
+let currentTab='analytics';
+function renderSideNav(){
+  let html=''; NAV_GROUPS.forEach(g=>{
+    html+='<div class="side-label">'+g.label+'</div>';
+    g.items.forEach(i=>{ html+='<button class="side-item '+(currentTab===i.id?'active':'')+'" onclick="setTab(\''+i.id+'\')">'+i.icon+' <span>'+i.label+'</span>'+(i.kbd?'<span class="kbd">'+i.kbd+'</span>':'')+'</button>'; });
+  });
+  $('#sideNav').innerHTML=html;
+  $('#dashBurger').innerHTML=$('#sideNav').innerHTML;
+}
+function setTab(id){ currentTab=id; renderSideNav(); renderCurrent(); closePalette(); }
+
+function renderTabs(){ /* placeholder for tab-level titles */ }
+
+/* --- render current tab view --- */
+function renderCurrent(){
+  const v=$('#dashViews');
+  $('#planBadge').textContent='PRO plan';
+  switch(currentTab){
+    case 'opps': v.innerHTML=viewport(); break;
+    case 'strategy': v.innerHTML=viewStrategy(); break;
+    case 'analytics': v.innerHTML=viewAnalytics(); break;
+    case 'generate': v.innerHTML=viewGenerate(); break;
+    case 'history': v.innerHTML=viewHistory(); break;
+    case 'sites': v.innerHTML=viewSites(); break;
+    case 'affiliate': v.innerHTML=viewAffiliate(); break;
+    case 'creds': v.innerHTML=viewCreds(); break;
+    case 'billing': v.innerHTML=viewBilling(); break;
+    case 'editor': v.innerHTML=viewEditor(); bindEditor(); break;
+  }
+  window.scrollTo(0,0);
+}
+
+/* ---- OPPORTUNITIES ---- */
+function oppsData(){
+  return [
+    {title:'Best Digital Nomad Insurance 2026',score:92,type:'Quick win',conf:'High',diff:'Easy',why:'Competitors lack comparison tables. Top 3 pages have thin content on pricing.'},
+    {title:'Remote Work Software Comparison',score:86,type:'Commercial',conf:'High',diff:'Medium',why:'Strong purchase intent. Existing page ranks #9 — refresh is 2X faster.'},
+    {title:'How to Get a US Visa as a Nurse',score:81,type:'Informational',conf:'Med',diff:'Medium',why:'High search volume, low competition. Entities missing vs top results.'},
+    {title:'AI Writing Tools for Students',score:78,type:'CTR',conf:'Med',diff:'Easy',why:'Current title underperforms. New CTR-optimized title could lift clicks 34%.'},
+    {title:'Insurance for Digital Nomads',score:74,type:'Refresh',conf:'Med',diff:'Easy',why:'Page traffic declining 12%/mo. Needs entity coverage + FAQ schema.'},
+    {title:'Best Accounting Software UAE',score:69,type:'New content',conf:'Low',diff:'Medium',why:'SERP gap identified — informative intent underserved.'},
+  ];
+}
+function viewport(){
+  return '<div class="page">'+
+   '<div class="page-kicker">GROWTH</div><h1>SEO Opportunities</h1><p class="page-sub">Data from Google Search Console + SERP analysis. What you should work on next.</p>'+
+   '<div class="cards">'+[['Impact-driven ideas','18'],['Avg impact score','79'],['Quick wins ready','5'],['Needs review','2']].map(s=>'<div class="stat-card card-premium"><small>'+s[0]+'</small><div class="val">'+s[1]+'</div></div>').join('')+'</div>'+
+   '<div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" onclick="toast(\'Running agent scan…\')">⚡ Run agent now</button>'+
+   '<span class="badge badge-amber">⏳ 1 pending approval</span><button class="btn btn-outline btn-sm" onclick="toast(\'Connected to Google Search Console\',\'info\')">Reconnect GSC</button></div>'+
+   '<div class="grid2">'+oppsData().map(o=>'<div class="opp-card card-premium"><div class="opp-top">'+
+     '<div>'+typeBadge(o.type)+'</div><div class="gauge">'+gauge(o.score)+'</div></div>'+
+     '<h4>'+o.title+'</h4><div class="opp-meta"><span class="badge badge-slate">Confidence '+o.conf+'</span><span class="badge badge-slate">Difficulty '+o.diff+'</span></div>'+
+     '<p class="why">'+o.why+'</p><button class="btn btn-outline btn-sm go" onclick="setTab(\'generate\')">Turn into an article →</button></div>').join('')+'</div>'+
+   '<div class="panel card-premium" style="margin-top:22px"><h3>Recent AI activity</h3><p class="hint">Agent governance — what the AI has been doing</p>'+
+   '<div class="check-list">'+[['Identified 6 new opportunities','done'],['Analyzed 12 competitor pages','done'],['Suggested internal links — 3 articles','pending'],['Refresh recommendation for "Visa Nurse"','pending']].map(a=>'<div class="check-item"><span class="st st-pass">✓</span>'+a[0]+'<span class="badge '+(a[1]==='done'?'badge-green':'badge-amber')+'" style="margin-left:auto">'+(a[1]==='done'?'Done':'Review')+'</span></div>').join('')+'</div></div>'+
+  '</div>';
+}
+function typeBadge(t){ const map={'Quick win':'badge-green','Commercial':'badge-violet','Informational':'badge-cyan','CTR':'badge-fuchsia','Refresh':'badge-amber','New content':'badge-slate'}; return '<span class="badge '+map[t]+'">'+t+'</span>'; }
+function gauge(p){ const c=130*Math.PI, off=c-(p/100*c); return '<svg width="56" height="56"><circle cx="28" cy="28" r="20.7" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="6"/><circle cx="28" cy="28" r="20.7" fill="none" stroke="url(#g'+p+')" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+off+'" stroke="var(--cyan)"/></svg><div class="gv">'+p+'</div>'; }
+
+/* ---- CONTENT STRATEGY ---- */
+function viewStrategy(){
+  const subs=[
+    ['Topical Map','tool','map'],
+    ['Content Refresh','tool','refresh'],
+    ['SERP Gap & Info Gain','tool','gap'],
+    ['Internal Links','tool','links']];
+  return '<div class="page"><div class="page-kicker">GROWTH</div><h1>Content Strategy</h1><p class="page-sub">Topical authority, refresh, and link opportunities.</p>'+
+   '<div class="tabs">'+subs.map(s=>'<button class="tab-btn" onclick="toast(\''+s[0]+' module (demo)\',\'info\')">'+s[0]+'</button>').join('')+'</div>'+
+   '<div class="grid3">'+[['Topical Authority','84%'],['Content Clusters','16'],['Cannibalization Found','2'],['Monthly GSC Clicks','12.4k']].map(s=>'<div class="stat-card card-premium"><small>'+s[0]+'</small><div class="val">'+s[1]+'</div></div>').join('')+'</div>'+
+   '<div class="panel card-premium"><h3>Recommended roadmap</h3><p class="hint">Next content to create, prioritized by impact</p><div class="check-list">'+[
+     ['Create cluster — "Digital Nomad Insurance" (5 articles)','Quick win'],
+     ['Refresh "Remote Work Software" — add comparison table','High impact'],
+     ['Build FAQ schema for visa guide','Easy']].map(r=>'<div class="check-item"><span class="st st-pass">→</span><div style="flex:1">'+r[0]+'</div><span class="badge badge-violet">'+r[1]+'</span></div>').join('')+'</div></div>'+
+   '<div class="panel card-premium"><h3>◈ Topical map</h3><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">'+['Insurance','Visas','Remote Work','Software','Taxes','Banking'].map(c=>'<span class="badge badge-cyan" style="padding:8px 16px;font-size:.85rem">'+c+'</span>').join('')+
+   '<span class="badge badge-green" style="padding:8px 16px;font-size:.85rem">+ Add cluster</span></div></div></div>';
+}
+
+/* ---- ANALYTICS ---- */
+function viewAnalytics(){
+  return '<div class="page"><div class="page-kicker">GROWTH</div><h1>Analytics</h1><p class="page-sub">Performance across your content library.</p>'+
+   '<div class="cards">'+[['Total Articles','142'],['Published','118 ⬆ 83%'],['Avg SEO Score','87/100'],['Credits Left','34']].map(s=>'<div class="stat-card card-premium"><small>'+s[0]+'</small><div class="val">'+s[1]+'</div></div>').join('')+'</div>'+
+   '<div class="grid2">'+
+   '<div class="panel card-premium"><div class="section-title"><span class="dot"></span>Articles over time</div><div class="chart-bars">'+[42,60,50,80,65,92,75,100,84,70,95,88].map((h,i)=>{const m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][i];return '<div class="cb"><div class="bar" style="height:'+h+'%"></div><span>'+m+'</span></div>';}).join('')+'</div></div>'+
+   '<div class="panel card-premium"><div class="section-title"><span class="dot"></span>SEO Score distribution</div><div class="chart-bars" style="height:120px">'+[[10,35],[20,15],[40,8],[60,18],[80,12],[100,12]].map(b=>'<div class="cb"><div class="bar" style="height:'+b[1]*4+'%;background:linear-gradient(180deg,#8b5cf6,#d946ef)"></div><span>'+b[0]+'</span></div>').join('')+'</div><p class="hint" style="margin-top:14px">Most articles score 80–100. Lowest: 20 (needs refresh).</p></div>'+
+   '<div class="panel card-premium"><div class="section-title"><span class="dot"></span>Languages distribution</div><div class="donut" style="margin-top:14px">'+donut([[57,22,238],[40,10,175],[18,22,163],78,212,238],['EN 57%','AR 22%','DE 11%','ES 10%'])+'</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">'+['EN 57%','AR 22%','DE 11%','ES 10%'].map(t=>'<span class="badge badge-slate">'+t+'</span>').join('')+'</div></div>'+
+   '<div class="panel card-premium"><div class="section-title"><span class="dot"></span>Top performing articles</div><table class="table"><tr><th>Article</th><th>SEO</th><th>Words</th><th>Status</th></tr>'+
+   [['Best Digital Nomad Insurance 2026',92,2100,'Published'],['How to Get a US Visa as a Nurse',88,1800,'Published'],['Remote Work Software Comparison',86,2400,'Published'],['AI Writing Tools for Students',78,1500,'Draft']].map(r=>'<tr><td>'+r[0]+'</td><td><span class="badge '+(r[1]>=85?'badge-green':r[1]>=70?'badge-amber':'badge-slate')+'">'+r[1]+'</span></td><td>'+r[2]+'</td><td><span class="badge badge-cyan">'+r[3]+'</span></td></tr>').join('')+'</table></div>'+
+   '</div></div>';
+}
+function donut(segs,labels){ return '<svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="56" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="22"/><circle cx="75" cy="75" r="56" fill="none" stroke="var(--cyan)" stroke-width="22" stroke-dasharray="176 352" stroke-dashoffset="0"/><circle cx="75" cy="75" r="56" fill="none" stroke="var(--violet)" stroke-width="22" stroke-dasharray="69 352" stroke-dashoffset="-176"/><circle cx="75" cy="75" r="56" fill="none" stroke="var(--fuchsia)" stroke-width="22" stroke-dasharray="34 352" stroke-dashoffset="-245"/></svg><div class="center"><strong>142</strong><small>articles</small></div>'; }
+
+/* ---- GENERATE ---- */
+function viewGenerate(){
+  return '<div class="page"><div class="page-kicker">WORKSPACE</div><h1>Generate Article</h1><p class="page-sub">Turn a keyword into a fact-checked, SEO-optimized article.</p>'+
+   '<div class="grid2">'+
+   '<div class="panel card-premium"><h3>Article brief</h3><div class="field" style="margin-top:16px"><label>Title / keyword</label><input id="genTitle" value="Best Digital Nomad Insurance 2026"></div>'+
+   '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label>Language</label><select id="genLang" style="width:100%;padding:10px;border-radius:.6rem;border:1px solid var(--border2);background:var(--card);color:var(--fg)"><option>English</option><option>العربية</option><option>Español</option><option>Français</option><option>Deutsch</option></select></div>'+
+   '<div class="field"><label>Intent</label><select id="genIntent" style="width:100%;padding:10px;border-radius:.6rem;border:1px solid var(--border2);background:var(--card);color:var(--fg)"><option>Informational</option><option>Commercial</option><option>Transactional</option></select></div>'+
+   '<div class="field"><label>Tone</label><select id="genTone" style="width:100%;padding:10px;border-radius:.6rem;border:1px solid var(--border2);background:var(--card);color:var(--fg)"><option>Professional</option><option>Casual</option><option>Persuasive</option></select></div>'+
+   '<div class="field"><label>Length</label><select id="genLen" style="width:100%;padding:10px;border-radius:.6rem;border:1px solid var(--border2);background:var(--card);color:var(--fg)"><option>Medium (1200w)</option><option>Short (500w)</option><option>Long (2000w+)</option></select></div></div>'+
+   '<div class="field"><label>Writer brief (optional)</label><textarea id="genBrief" style="width:100%;min-height:90px;padding:11px 14px;border-radius:.6rem;border:1px solid var(--border2);background:var(--card);color:var(--fg);font-size:.9rem;resize:vertical" placeholder="Focus on pricing comparisons and coverage details…"></textarea></div>'+
+   '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" onclick="fakeGenerate()">⚡ Generate article</button><button class="btn btn-outline" onclick="toast(\'Brand voice dialog\',\'info\')">🏷 Brand voice</button><button class="btn btn-ghost" onclick="clearGen()">Clear</button></div>'+
+   '<div style="margin-top:14px;padding:11px;border-radius:.6rem;border:1px solid rgba(251,191,36,0.3);background:rgba(251,191,36,0.06);font-size:.82rem;color:var(--amber)"><small>⚠ Low credits: 1 generation = 1 credit. You have 34.</small></div></div>'+
+   '<div class="panel card-premium"><h3>Analysis snapshot</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><span class="badge badge-cyan">Serp: 6 competitors</span><span class="badge badge-violet">Intent: informational</span><span class="badge badge-amber">Difficulty: medium</span></div>'+
+   '<div class="check-list">'+[['Average top-10 word count: 2,050','done'],['Missing entity: "policy exclusions"','done'],['FAQ opportunities: 4','done'],['Competitor info-gap: price comparison','done']].map(a=>'<div class="check-item"><span class="st st-pass">•</span>'+a[0]+'</div>').join('')+'</div>'+
+   '<div style="margin-top:18px;padding:16px;border-radius:.7rem;background:linear-gradient(135deg,rgba(34,211,238,0.08),rgba(139,92,246,0.08));border:1px solid var(--border2)"><strong style="font-size:.9rem">What happens next</strong><p class="hint" style="margin-top:8px">We generate an outline for review, then the full article with live fact-checking. You can edit before publishing.</p></div></div>'+
+   '</div></div>';
+}
+let genRan=false;
+function fakeGenerate(){
+  if(genRan){ toast('Article already generated — open it in the editor','info'); return; }
+  document.getElementById('genTitle').value='Best Digital Nomad Insurance 2026 (Full Guide)';
+  toast('Outline generated — 6 sections. Generating article…');
+  setTimeout(()=>{ genRan=true; onOpenEditor(); }, 900);
+}
+function clearGen(){ document.getElementById('genTitle').value=''; document.getElementById('genBrief').value=''; toast('Cleared','info'); }
+
+/* ---- HISTORY ---- */
+function articles(){
+  return [
+    {t:'Best Digital Nomad Insurance 2026',s:92,w:2100,st:'Published',d:'Aug 28'},
+    {t:'How to Get a US Visa as a Nurse',s:88,w:1800,st:'Published',d:'Aug 25'},
+    {t:'Remote Work Software Comparison',s:86,w:2400,st:'Scheduled',d:'Sep 01'},
+    {t:'AI Writing Tools for Students',s:78,w:1500,st:'Draft',d:'Aug 30'},
+    {t:'Accounting Software for UAE Freelancers',s:0,w:0,st:'Draft',d:'Aug 29'},
+    {t:'Tax Guide for Remote Workers',s:81,w:1950,st:'Published',d:'Aug 20'},
+  ];
+}
+function viewHistory(){
+  return '<div class="page"><div class="page-kicker">WORKSPACE</div><h1>History</h1><p class="page-sub">All your articles, drafts, and published content.</p>'+
+   '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px"><div class="search" style="flex:1;max-width:340px;display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:.6rem;border:1px solid var(--border2);background:var(--card);color:var(--muted);font-size:.86rem">🔎 Search articles…</div>'+
+   '<div style="display:flex;gap:6px;flex-wrap:wrap">'+[['All','6'],['Published','3'],['Draft','3'],['Scheduled','1']].map((t,i)=>'<button class="btn '+(i===0?'btn-primary':'btn-outline')+' btn-sm" onclick="toast(\'Filter: '+t[0]+'\',\'info\')">'+t[0]+' ('+t[1]+')</button>').join('')+'</div></div>'+
+   '<div class="grid3">'+articles().map(a=>'<div class="stat-card card-premium" style="cursor:pointer" onclick="onOpenEditor()"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="badge badge-cyan">'+a.st+'</span><span class="badge '+(a.s>=85?'badge-green':'badge-slate')+'">'+(a.s? 'SEO '+a.s :'Not scored')+'</span></div><strong style="font-size:.95rem;display:block;line-height:1.4">'+a.t+'</strong><div style="color:var(--muted);font-size:.78rem;margin-top:10px">'+a.d+(a.w?' · '+a.w+' words':'')+'</div><div style="display:flex;gap:6px;margin-top:14px"><button class="btn btn-outline btn-sm" onclick="event.stopPropagation();onOpenEditor()">✏ Edit</button><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();toast(\'Copied\',\'info\')">Copy</button><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();toast(\'Deleted\',\'info\')">🗑</button></div></div>').join('')+'</div></div>';
+}
+
+/* ---- SITES ---- */
+function viewSites(){
+  return '<div class="page"><div class="page-kicker">PUBLISHING</div><h1>Connected Sites</h1><p class="page-sub">WordPress, Blogger, and custom CMS publishing destinations.</p>'+
+   '<div class="panel card-premium"><h3>Add a site</h3><p class="hint">Connect your CMS to publish articles with one click.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">'+
+   ['<input placeholder="Site name" style="width:100%;padding:11px 14px;border-radius:.6rem;border:1px solid var(--border2);background:var(--card);color:var(--fg)">',
+    '<select style="width:100%;padding:11px 14px;border-radius:.6rem;border:1px solid var(--border2);background:var(--card);color:var(--fg)"><option>WordPress</option><option>Blogger</option><option>Custom webhook</option></select>',
+    '<input placeholder="Site URL" style="width:100%;padding:11px 14px;border-radius:.6rem;border:1px solid var(--border2);background:var(--card);color:var(--fg)">'].join('')+'</div>'+
+   '<button class="btn btn-primary" style="margin-top:14px" onclick="toast(\'Site connection saved (demo)\')">+ Connect site</button></div>'+
+   '<div class="grid3">'+[
+    ['blogpilot-demo.com','WordPress','W','Connected'],['nomadjourney.blog','Blogger','B','Connected']].map(s=>'<div class="stat-card card-premium"><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><div class="logo-mark" style="width:40px;height:40px">'+s[2]+'</div><div><strong>'+s[0]+'</strong><div style="color:var(--muted);font-size:.78rem">'+s[1]+'</div></div><span class="badge badge-green" style="margin-left:auto">'+s[3]+'</span></div>'+
+   '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><label style="font-size:.78rem;color:var(--muted)">Automation</label><label class="switch on" onclick="event.stopPropagation()"></label></div>'+
+   '<div style="display:flex;gap:6px;margin-top:12px"><button class="btn btn-outline btn-sm" onclick="toast(\'Testing connection…\',\'info\')">Test</button><button class="btn btn-ghost btn-sm" onclick="toast(\'Site removed\',\'info\')">Remove</button></div></div>').join('')+'</div></div>';
+}
+
+/* ---- AFFILIATE ---- */
+function viewAffiliate(){
+  return '<div class="page"><div class="page-kicker">MONETIZATION</div><h1>Affiliate Campaigns</h1><p class="page-sub">Promote products with tracked links and content clusters.</p>'+
+   '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px"><button class="btn btn-primary" onclick="openModal(\'New campaign\', campaignModalHtml())">+ Create campaign</button><button class="btn btn-outline" onclick="toast(\'Scanning for broken links…\',\'info\')">🔍 Scan broken links</button></div>'+
+   '<div class="cards">'+[['Clicks (30d)','1,284'],['Total clicks','8,940'],['Tracked links','46'],['Broken','3']].map(s=>'<div class="stat-card card-premium"><small>'+s[0]+'</small><div class="val">'+s[1]+'</div></div>').join('')+'</div>'+
+   '<div class="grid2">'+[
+    ['Digital Nomad Insurance','ClickBank · 60% · US','Primary'],
+    ['Travel Credit Cards','ShareASale · 8% · US','Primary'],
+    ['Remote Work Software','CJ · 20% · Global','Secondary']].map(c=>'<div class="stat-card card-premium"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><strong>'+c[0]+'</strong><span class="badge '+(c[2]==='Primary'?'badge-violet':'badge-slate')+'">'+c[2]+'</span></div><div style="color:var(--muted);font-size:.8rem">'+c[1]+'</div><div style="display:flex;gap:6px;margin-top:10px"><button class="btn btn-outline btn-sm" onclick="toast(\'Opened content cluster\',\'info\')">Content cluster</button><button class="btn btn-ghost btn-sm" onclick="toast(\'Inserted tracked link\',\'info\')">+ Insert link</button></div></div>').join('')+'</div></div>';
+}
+function campaignModalHtml(){ return '<p class="m-hint">Create a new affiliate campaign to generate a content cluster.</p><div class="field"><label>Product name</label><input class="in" value="Travel Insurance"></div><div class="field"><label>Affiliate URL</label><input class="in" placeholder="https://…"></div><div class="field"><label>Network</label><select class="in" style="width:100%;padding:10px;border-radius:.6rem;border:1px solid var(--border2);background:var(--card);color:var(--fg)"><option>ClickBank</option><option>Amazon</option><option>CJ</option><option>ShareASale</option></select></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label>Commission</label><input class="in" placeholder="60%"></div><div class="field"><label>Country</label><input class="in" value="US"></div></div><button class="btn btn-primary" style="width:100%" onclick="closeModal();toast(\'Campaign created + content ideas generated\')">Create campaign</button>'; }
+
+/* ---- CREDENTIALS ---- */
+function viewCreds(){
+  const gateways=[
+    ['Stripe','stripe','Connected'],['PayPal','paypal','Connected'],
+    ['Paddle','paddle','Connected'],['AirTM','airtm','Connected'],['Payeer','payeer','Not connected']];
+  return '<div class="page"><div class="page-kicker">MONETIZATION</div><h1>Payment Credentials</h1><p class="page-sub">Payment gateway keys for affiliate payouts and billing. Encrypted at rest with AES-256-GCM.</p>'+
+   '<div class="panel card-premium" style="border-color:rgba(34,211,238,0.25)"><h3>🔒 Security note</h3><p class="hint" style="margin-bottom:0">All credentials are encrypted with AES-256-GCM and never exposed to clients. Disconnecting revokes immediately.</p></div>'+
+   '<div class="grid3">'+gateways.map(g=>'<div class="stat-card card-premium"><div style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><div class="logo-mark" style="width:40px;height:40px">'+g[1][0].toUpperCase()+'</div><strong>'+g[0]+'</strong><span class="badge '+(g[2]==='Connected'?'badge-green':'badge-slate')+'" style="margin-left:auto">'+g[2]+'</span></div>'+
+   '<div style="display:flex;gap:6px;margin-top:10px"><button class="btn btn-outline btn-sm" onclick="toast(\''+g[0]+' details (demo)\',\'info\')">Manage</button>'+(g[2]==='Connected'?'<button class="btn btn-danger btn-sm" onclick="toast(\''+g[0]+' disconnected\')">Disconnect</button>':'<button class="btn btn-outline btn-sm" onclick="toast(\'Connect '+g[0]+'\',\'info\')">Connect</button>')+'</div></div>').join('')+'</div></div>';
+}
+
+/* ---- BILLING ---- */
+function viewBilling(){
+  return '<div class="page"><div class="page-kicker">MONETIZATION</div><h1>Billing</h1><p class="page-sub">Manage your plan, credits, and payment methods.</p>'+
+   '<div class="cards">'+[['Current plan','Pro'],['Credits used','466 / 500'],['Credits left','34'],['Next renewal','Sep 01']].map(s=>'<div class="stat-card card-premium"><small>'+s[0]+'</small><div class="val">'+s[1]+'</div></div>').join('')+'</div>'+
+   '<div class="panel card-premium"><h3>Payment methods</h3><p class="hint">Pay with the gateway you prefer.</p><div class="grid3">'+[
+    ['💳','Credit / Debit card','Paddle'],
+    ['🏦','AirTM','actsmerchant@email.com'],
+    ['🅿️','PayPal','paypal@blogpilot.ai'],
+    ['💠','Payeer','Payeer USD']].map(p=>'<div class="stat-card card-premium"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span style="font-size:1.3rem">'+p[0]+'</span><div><strong>'+p[1]+'</strong><div style="color:var(--muted);font-size:.76rem">'+p[2]+'</div></div></div><button class="btn btn-outline btn-sm" style="width:100%" onclick="toast(\'Checkout (demo — PAYMENT NOT LIVE)\',\'info\')">Manage</button></div>').join('')+'</div></div>'+
+   '<div class="panel card-premium"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><h3>Credit activity</h3><p class="hint" style="margin-bottom:0">Your recent credit transactions</p></div><button class="btn btn-primary btn-sm" onclick="openModal(\'Upgrade plan\', upgradeModalHtml())">Upgrade plan</button></div>'+
+   '<table class="table" style="margin-top:16px"><tr><th>Date</th><th>Description</th><th style="text-align:right">Credits</th></tr>'+
+   [['Aug 30','Subscription renewal (Pro)','+120'],['Aug 28','Generated "Digital Nomad Insurance"','-1'],['Aug 25','Generated "US Visa Nurse"','-1'],['Aug 20','Top-up (PayPal)','+50']].map(function(r){ var sign=r[2].charAt(0); var col=(sign==='+')?'var(--green)':'var(--muted)'; return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td style="text-align:right;color:'+col+'">'+r[2]+'</td></tr>'; }).join('')+'</table></div></div>';
+}
+function upgradeModalHtml(){ return '<p class="m-hint">Choose a plan to upgrade your account</p><div class="grid3">'+[
+  ['Starter','$29','50 credits/mo'],['Pro','$79','120 credits/mo'],['Agency','$199','Unlimited']].map((p,i)=>'<div class="stat-card card-premium '+(i===1?'gradient-ring':'')+'" style="cursor:pointer" onclick="closeModal();toast(\'Upgraded to '+p[0]+' (demo)\')"><div style="font-weight:800">'+p[0]+'</div><div style="font-size:1.5rem;font-weight:800;margin:8px 0">'+p[1]+'</div><div style="color:var(--muted);font-size:.8rem">'+p[2]+'</div></div>').join('')+'</div>'; }
+
+/* ---- EDITOR ---- */
+function onOpenEditor(){ currentTab='editor'; renderSideNav(); renderCurrent(); }
+function viewEditor(){
+  return '<div class="page"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px"><div><div class="page-kicker">WORKSPACE</div><h1 style="margin:4px 0 0">Editor</h1></div>'+
+   '<div style="display:flex;gap:8px"><button class="btn btn-outline btn-sm" onclick="toast(\'Markdown exported\')">⬇ Markdown</button><button class="btn btn-outline btn-sm" onclick="toast(\'Autosave is off — save manually\',\'info\')">💾 Save</button><button class="btn btn-primary btn-sm" onclick="openPublish()">🚀 Publish</button></div></div>'+
+   '<div style="display:grid;grid-template-columns:1fr 300px;gap:20px" class="editor-layout">'+
+   '<div><div class="ed-toolbar">'+['H1','H2','H3','B','I','U','S','≡','•','1.','❝','⏶','⏷','🔗','🖼'].map((b,i)=>'<button onclick="edCmd()" title="toolbar">'+b+'</button>').join('')+'</div>'+
+   '<div class="ed-area" id="edArea" contenteditable="true"><h1>Best Digital Nomad Insurance 2026</h1><p>Finding the right travel insurance as a digital nomad is <strong>confusing</strong>. Policies vary wildly in coverage, price, and exclusions. In this guide, we compare the top providers for 2026.</p>'+
+   '<h2>Why digital nomads need specialized insurance</h2><p>Standard travel insurance often excludes long-term stays, and most don\'t cover adventure activities. A dedicated nomad policy fills these gaps.</p>'+
+   '<h2>Top insurance providers compared</h2><ul><li><strong>SafetyWing</strong> — best for frequent travelers, from $45/mo</li><li><strong>World Nomads</strong> — great adventure coverage</li><li><strong>Genki</strong> — strong for long stays & digital work</li></ul>'+
+   '<blockquote>Policy exclusions matter more than price. Always read the fine print on pre-existing conditions.</blockquote>'+
+   '<h2>How to choose the right plan</h2><p>Consider the length of stay, your destination, and activities. Compare at least three providers before committing.</p></div>'+
+   '<div style="display:flex;gap:8px;padding-top:10px;color:var(--muted);font-size:.8rem"><span>Words: 128</span><span>·</span><span>Reading time: 1 min</span><span>·</span><span id="autoNote" style="color:var(--amber)">Autosave off</span></div></div>'+
+   '<div><div class="panel card-premium"><div class="section-title"><span class="dot"></span>Content score</div><div class="score-total"><div class="score-ring">'+scoreRing(87)+'<div class="sv">87</div></div><div><strong>Excellent</strong><div style="color:var(--muted);font-size:.82rem">8 checks evaluated</div></div></div>'+
+   '<div class="check-list">'+[['164+ words — good length','pass'],['H2/H3 structure — 4 headings','pass'],['Keyword in title + first 100 words','pass'],['2+ internal/external links','pass'],['Image present in article','fail'],['Readability — grade 9','pass'],['Meta description ready','pass'],['Entities covered — 6 of 8','pass']].map(c=>'<div class="check-item '+(c[1]==='pass'?'pass':'')+'"><span class="st '+(c[1]==='pass'?'st-pass':'st-fail')+'">'+(c[1]==='pass'?'✓':'!')+'</span>'+c[0]+'</div>').join('')+'</div></div>'+
+   '<div class="panel card-premium"><div class="section-title"><span class="dot"></span>SERP brief</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><span class="badge badge-cyan">Intent: informational</span><span class="badge badge-violet">Avg top-10: 2,050w</span></div><p class="hint" style="font-size:.82rem">Live SERP data for your target keyword. Insert FAQ to match competitor coverage.</p>'+
+   '<div class="check-list">'+[['SafetyWing coverage limits','done'],['Policy exclusions — add section','done'],['Price comparison table','fail']].map(c=>'<div class="check-item '+(c[1]==='done'?'pass':'')+'"><span class="st '+(c[1]==='done'?'st-pass':'st-fail')+'">'+(c[1]==='done'?'✓':'+')+'</span><div style="flex:1">'+c[0]+'</div>'+(c[1]==='done'?'':'<button class="btn btn-outline btn-sm" onclick="toast(\'FAQ section inserted\',\'info\')">Insert</button>')+'</div>').join('')+'</div></div></div>'+
+   '</div></div>';
+}
+function scoreRing(p){ const c=132*Math.PI,off=c-(p/100*c); return '<svg width="74" height="74"><circle cx="37" cy="37" r="21" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6"/><circle cx="37" cy="37" r="21" fill="none" stroke="var(--green)" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+off+'"/></svg>'; }
+function edCmd(){ }
+function bindEditor(){ const el=$('#edArea'); if(el) el.addEventListener('input',()=>{ const w=el.innerText.trim().split(/\s+/).filter(Boolean).length; const note=$('#autoNote'); if(note){ note.textContent='Words: '+w+' · Autosave off'; } }); }
+function openPublish(){ openModal('Publish article', '<p class="m-hint">Choose a destination to publish this article.</p><div class="check-list">'+[['blogpilot-demo.com — WordPress','done'],['nomadjourney.blog — Blogger','done']].map(s=>'<div class="check-item"><span class="st st-pass">'+ (s[1]==='done'?'✓':'') +'</span>'+s[0]+'</div>').join('')+'</div><div style="margin-top:14px;padding:12px;border-radius:.6rem;background:rgba(74,222,128,0.08);border:1px solid rgba(74,222,128,0.3);font-size:.84rem;color:var(--green)">✓ Quality gate passed — E-E-A-T & SEO checks OK</div><button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="closeModal();toast(\'Article published to 2 sites! 🎉\')">Publish now</button>'); }
+
+/* ---- modal helpers ---- */
+function openModal(title, html){ $('#modalBox').innerHTML='<button class="close-x" onclick="closeModal()">✕</button><h3>'+title+'</h3>'+html; $('#overlay').classList.add('open'); }
+function closeModal(){ $('#overlay').classList.remove('open'); }
+
+/* ============================================================
+   FREE TOOLS
+   ============================================================ */
+const TOOLS=[
+  {cat:'Keyword',name:'Content Opportunity Analyzer',desc:'Find keyword opportunities',ico:'🎯'},
+  {cat:'Keyword',name:'Keyword Research',desc:'Volumes & difficulty',ico:'🔍'},
+  {cat:'Keyword',name:'Keyword Density',desc:'Check keyword usage',ico:'📊'},
+  {cat:'Content',name:'SEO Title Analyzer',desc:'Optimize your titles',ico:'✏️'},
+  {cat:'Content',name:'Meta Tag Generator',desc:'Title & description',ico:'🏷'},
+  {cat:'Content',name:'SERP Snippet Preview',desc:'Preview search result',ico:'🌐'},
+  {cat:'Content',name:'Readability Analyzer',desc:'Grade your content',ico:'📖'},
+  {cat:'Content',name:'Word Counter',desc:'Count words & chars',ico:'🔢'},
+  {cat:'Content',name:'Text Case Converter',desc:'Convert case styles',ico:'🔠'},
+  {cat:'Technical',name:'URL Slug Generator',desc:'SEO-friendly slugs',ico:'🔗'},
+  {cat:'Technical',name:'Redirect Checker',desc:'Check status codes',ico:'↪️'},
+  {cat:'Technical',name:'HTTP Header Checker',desc:'Inspect headers',ico:'📡'},
+  {cat:'Technical',name:'Heading Structure Analyzer',desc:'Check H1-H6',ico:'🔡'},
+  {cat:'Technical',name:'Robots.txt Generator',desc:'Build robots.txt',ico:'🤖'},
+  {cat:'Structured Data',name:'FAQ Schema Generator',desc:'FAQ JSON-LD',ico:'📋'},
+  {cat:'Structured Data',name:'Article Schema Generator',desc:'Article JSON-LD',ico:'🧩'},
+  {cat:'Structured Data',name:'Breadcrumb Schema',desc:'Breadcrumb JSON-LD',ico:'🥖'},
+  {cat:'Links',name:'Internal Link Finder',desc:'Find linking opportunities',ico:'🔁'},
+  {cat:'Open Graph',name:'Open Graph Preview',desc:'Preview social shares',ico:'🖼'},
+  {cat:'Developer',name:'JSON Formatter',desc:'Format & validate JSON',ico:'📐'},
+  {cat:'Developer',name:'URL Encoder',desc:'Encode/decode URLs',ico:'🔤'},
+  {cat:'Developer',name:'Base64 Tool',desc:'Encode & decode',ico:'💠'},
+  {cat:'Developer',name:'UTM Builder',desc:'Build campaign URLs',ico:'📈'},
+];
+function allTools(){ return TOOLS; }
+function toolCats(){ return ['all','Keyword','Content','Technical','Structured Data','Links','Open Graph','Developer']; }
+let activeToolCat='all';
+function setToolCat(cat){ activeToolCat=cat; renderToolCats(); renderTools(); }
+function renderToolCats(){
+  $('#toolCats').innerHTML=toolCats().map(c=>'<button class="btn '+(activeToolCat===c?'btn-primary':'btn-outline')+' btn-sm" onclick="setToolCat(\''+c+'\')">'+(c==='all'?'All':c)+'</button>').join('');
+}
+function renderTools(){
+  const list=allTools().filter(t=>activeToolCat==='all'||t.cat===activeToolCat);
+  $('#toolsGrid').innerHTML=list.map(t=>'<div class="stat-card card-premium" style="cursor:pointer;text-align:center" onclick="openTool(\''+t.name.replace(/'/g,"\\'")+'\')"><div style="font-size:1.6rem;margin-bottom:10px">'+t.ico+'</div><strong style="font-size:.92rem">'+t.name+'</strong><div style="color:var(--muted);font-size:.8rem;margin-top:6px">'+t.desc+'</div><span class="badge badge-slate" style="margin-top:10px">'+t.cat+'</span></div>').join('');
+}
+function openTool(nameOrIdx){
+  const t = typeof nameOrIdx==='string' ? allTools().find(x=>x.name===nameOrIdx) : nameOrIdx;
+  if(!t) return;
+  $('#toolDetail').innerHTML='<div class="container" style="padding:0 24px 60px"><div class="panel card-premium gradient-ring" style="max-width:760px;margin:0 auto"><div style="display:flex;align-items:center;gap:16px;margin-bottom:18px"><span style="font-size:2rem">'+t.ico+'</span><div><h3 style="margin-bottom:4px">'+t.name+'</h3><p class="hint" style="margin-bottom:0">'+t.desc+'</p></div></div>'+
+   toolDemoHtml(t.name)+
+   '<button class="btn btn-primary" style="margin-top:18px" onclick="toast(\''+t.name+' computed (demo)\')">Run '+(t.name==='Word Counter'?'count':'tool')+'</button></div></div>';
+  document.getElementById('toolDetail').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function toolDemoHtml(name){
+  const common='<div class="field"><label>Input</label><textarea class="in" style="width:100%;min-height:90px;border-radius:.6rem;border:1px solid var(--border2);background:var(--card);color:var(--fg);padding:11px 14px" placeholder="Enter text to analyze…">Best Digital Nomad Insurance 2026</textarea></div>';
+  return common;
+}
+
+/* ---- init ---- */
+document.addEventListener('DOMContentLoaded', ()=>{ go('landing'); setToolCat('all'); });
+window.addEventListener('click', e=>{ const lt=e.target.closest('[data-ll]'); });
+
+/* small inline style for modal inputs */
+document.head.insertAdjacentHTML('beforeend','<style>.modal .in{width:100%;padding:11px 14px;border-radius:.6rem;border:1px solid var(--border2);background:var(--card);color:var(--fg);font-size:.9rem;margin-bottom:4px}.editor-layout{grid-template-columns:1fr!important}@media(min-width:760px){.editor-layout{grid-template-columns:1fr 300px!important}}@media(max-width:900px){.auth-wrap{grid-template-columns:1fr}}</style>');
+</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# Local operator note files that historically held pasted credentials —
+# never commit: use the secret manager / .env.local (also ignored) instead.
+API LOCAL.txt
+*LOCAL*.txt
+*SECRET*.txt
+
+# vercel
+.vercel
+
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+local-*
+.claude
+.z-ai-config
+*.log
+dev.log
+dev.out.log
+test
+prompt
+
+server.log
+# Skills directory
+/skills/
+
+# SQLite database files (dev only — prod uses Postgres)
+/db/
+# Prisma local SQLite dev database — contains dev user hashes; never commit
+prisma/dev.db
+prisma/dev.db-journal
+
+# Tool output and downloaded deliverables (not part of the app)
+/tool-results/
+/download/
+
+# Browser E2E artifacts (traces, screenshots, videos, html report)
+/playwright-report/
+/test-results/
+
+# Mini-services (separate Node projects, deployed independently)
+/mini-services/
+
+# Tmp / scratch
+/tmp/
+.scratch/
+# Auto-generated entries
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs
+dist/
+build/
+*.log
+
+# Environment files
+.env
+.env.*
+# Keep the documented, non-secret template tracked.
+!.env.example
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Sensitive files (auto-detected)
+.env
+.env.bak
+.env.local
+build-latest.log
+dev-err.log
+dev-out.log
+dev-preview.log
+dev-run-err.log
+dev-run.log
+dev-run2.log
+dev-server-err.log
+dev-server.log
+dev-start-err.log
+dev-start.log
+dev.log
+eslint-err.log
+eslint-out.log
+fixed3200-err.log
+fixed3200-out.log
+node_modules
+preview-err.log
+preview-out.log
+preview-run.log
+preview-watchdog.log
+preview.log
+prod-server-err.log
+prod-server.log
+server-3000.log
+server-3100.log
+server-test.log
+tsconfig.tsbuildinfo
+upstash-mock.log
+wp-mock.log
+
+
+# Local agent state, archives, and generated handoff/deployment bundles
+/.browser-agent/
+/.bytecoder/
+/.freebuff/
+/.impeccable/
+/.kombai/
+/.qodo/
+/.opencode/node_modules/
+/_archive/
+/deployment/
+
+# Export archives, local process markers, and scratch artifacts
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.pid
+.build.*
+*.diff
+catch-sample.txt
+/.zscripts/*.png
+
+# Local diagnostics and experimental material
+*.err
+*.out
+/tool-audit-result.txt
+/typecheck-ui.err
+/unstoppable-code.json
+/worklog.md
+/تصميم تجريبي/
+
+# Developer-agent/vendor skill bundles are not application source
+/.opencode/
+/.github/agents/
+/.github/hooks/
+/.github/skills/
+
+# Generated visual QA snapshots and temporary investigation scripts
+/scripts/qa-shots/*.png
+/scripts/tmp-scan.mjs
+/scripts/tmp-ws*.js
+/scripts/tmp-wsp.js
+/scripts/scripts/qa-shots/*.png
+/.zscripts/.tmp-*
