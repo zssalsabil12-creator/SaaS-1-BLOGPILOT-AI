@@ -35,7 +35,9 @@ import type { NextConfig } from "next";
  *   keep large server-only libs (Prisma, Sharp) out of the server bundle.
  */
 const nextConfig: NextConfig = {
-  output: "standalone",
+  // Netlify uses its managed OpenNext adapter and requires the normal .next output.
+  // Keep standalone output for other Node.js hosts, but disable it on Netlify.
+  output: process.env.NETLIFY ? undefined : "standalone",
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,

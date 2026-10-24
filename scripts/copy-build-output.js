@@ -1,6 +1,13 @@
 const fs = require('fs');
 const path = require('path');
 
+// Netlify's OpenNext adapter packages the regular .next output itself.
+// Do not create a standalone bundle for this deployment target.
+if (process.env.NETLIFY) {
+  console.log('Skipping standalone output copy on Netlify; OpenNext handles deployment packaging.');
+  process.exit(0);
+}
+
 function copyDirSync(src, dest) {
   if (!fs.existsSync(src)) return;
   if (!fs.existsSync(dest)) fs.mkdirSync(dest, { recursive: true });

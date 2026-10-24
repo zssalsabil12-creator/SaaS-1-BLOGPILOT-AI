@@ -1,0 +1,8 @@
+# BlogPilot AI — Next.js SSR deployment on Netlify.
+# Netlify auto-detects Next.js and manages its OpenNext adapter.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
