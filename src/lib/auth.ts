@@ -36,7 +36,10 @@ export function getAuthConfigurationIssue(): AuthConfigurationIssue | null {
   if (process.env.NODE_ENV === 'production') {
     const databaseUrl = process.env.DATABASE_URL?.trim() || '';
     if (!databaseUrl) return 'DATABASE_URL_MISSING';
-    if (!(databaseUrl.startsWith('postgres://') || databaseUrl.startsWith('postgresql://'))) return 'DATABASE_URL_MUST_BE_POSTGRES';
+    const normalizedDatabaseUrl = databaseUrl.toLowerCase();
+    if (!(normalizedDatabaseUrl.startsWith('postgres://') || normalizedDatabaseUrl.startsWith('postgresql://'))) {
+      return 'DATABASE_URL_MUST_BE_POSTGRES';
+    }
   }
 
   return null;
