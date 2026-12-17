@@ -71,7 +71,16 @@ describe('health endpoint safety', () => {
     const dump = JSON.stringify(body);
     expect(dump).not.toMatch(/sk-|Bearer|BEGIN |password|apiKey/i);
     expect(dump).not.toContain('prisma');
-    expect(Object.keys(body.data.checks).sort()).toEqual(['ai', 'cron', 'database', 'env']);
+    expect(Object.keys(body.data.checks).sort()).toEqual([
+      'ai',
+      'auth',
+      'cron',
+      'database',
+      'databaseProvider',
+      'databaseSchema',
+      'encryption',
+      'pageSpeed',
+    ]);
   });
 });
 
