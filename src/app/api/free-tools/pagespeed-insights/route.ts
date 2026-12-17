@@ -4,7 +4,7 @@ import { validateFetchUrl } from '@/lib/url-validator';
 import { apiError } from '@/lib/utils';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 import { checkUrlLength, checkBodySize } from '@/lib/input-limits';
-import { measurePageSpeed, PageSpeedUnavailableError, isPageSpeedConfigured, type PageSpeedStrategy } from '@/lib/pagespeed';
+import { measurePageSpeed, PageSpeedUnavailableError, type PageSpeedStrategy } from '@/lib/pagespeed';
 
 const bodySchema = z.object({
   url: z.string().url().max(2048),
@@ -40,18 +40,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Invalid input', details: parse.error.flatten() }, { status: 400 });
   }
 
-  if (!isPageSpeedConfigured()) {
-    return NextResponse.json(
-      {
-        ok: true,
-        configured: false,
-        result: null,
-        error: 'PageSpeed Insights is not configured on this server yet. No scores are fabricated while the API key is missing.',
-      },
-      { status: 200 },
-    );
-  }
-
   const urlCheck = await validateFetchUrl(parse.data.url);
   if (!urlCheck.ok) return NextResponse.json({ error: urlCheck.error }, { status: 400 });
   const urlSize = checkUrlLength(parse.data.url);
@@ -59,7 +47,7 @@ export async function POST(req: Request) {
 
   try {
     const result = await measurePageSpeed(parse.data.url, parse.data.strategy as PageSpeedStrategy);
-    return NextResponse.json({ ok: true, configured: true, result });
+    return NextResponse.json({ ok: true, configured: result.configured, result });
   } catch (err) {
     if (err instanceof PageSpeedUnavailableError) {
       return NextResponse.json({ ok: false, error: err.message }, { status: err.status });
