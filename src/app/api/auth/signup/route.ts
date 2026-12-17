@@ -1,7 +1,7 @@
 ﻿import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import prisma from '@/lib/prisma';
-import { hashPassword, createSessionToken, COOKIE_NAME } from '@/lib/auth';
+import { hashPassword, createSessionToken, COOKIE_NAME, getAuthConfigurationIssue } from '@/lib/auth';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 
 const signupSchema = z.object({
@@ -36,6 +36,19 @@ export async function POST(req: Request) {
   const { email, password, name } = parsed.data;
   const normalizedEmail = email.toLowerCase().trim();
 
+  const configurationIssue = getAuthConfigurationIssue();
+  if (configurationIssue) {
+    console.error('[auth/signup] production configuration is incomplete:', configurationIssue);
+    return NextResponse.json(
+      {
+        ok: false,
+        code: 'AUTH_NOT_READY',
+        error: 'Account creation is temporarily unavailable because the server is not fully configured. Please try again later.',
+      },
+      { status: 503 },
+    );
+  }
+
   try {
     const existing = await prisma.user.findUnique({
       where: { email: normalizedEmail },
@@ -46,28 +59,35 @@ export async function POST(req: Request) {
     }
 
     const passwordHash = hashPassword(password);
-    const user = await prisma.user.create({
-      data: {
-        email: normalizedEmail,
-        name: name || normalizedEmail.split('@')[0],
-        passwordHash,
-        credits: 10,
-        subscription: {
-          create: {
-            plan: 'free',
-            status: 'active',
+
+    // Commit the user record only if session creation also succeeds. This
+    // prevents an orphaned account that exists in the database but cannot log in.
+    const { user, token } = await prisma.$transaction(async (tx) => {
+      const createdUser = await tx.user.create({
+        data: {
+          email: normalizedEmail,
+          name: name || normalizedEmail.split('@')[0],
+          passwordHash,
+          credits: 10,
+          subscription: {
+            create: {
+              plan: 'free',
+              status: 'active',
+            },
           },
         },
-      },
-      include: {
-        subscription: true,
-      },
-    });
+        include: {
+          subscription: true,
+        },
+      });
 
-    const token = createSessionToken({
-      userId: user.id,
-      email: user.email,
-      name: user.name,
+      const sessionToken = createSessionToken({
+        userId: createdUser.id,
+        email: createdUser.email,
+        name: createdUser.name,
+      });
+
+      return { user: createdUser, token: sessionToken };
     });
 
     const res = NextResponse.json({
@@ -94,7 +114,17 @@ export async function POST(req: Request) {
 
     return res;
   } catch (error) {
+    const code = (error as { code?: string } | null)?.code;
+    if (code === 'P2002') {
+      return NextResponse.json(
+        { ok: false, error: 'An account with this email already exists. Please log in.' },
+        { status: 409 },
+      );
+    }
     console.error('Signup error:', error);
-    return NextResponse.json({ ok: false, error: 'Failed to create account. Please try again.' }, { status: 500 });
+    return NextResponse.json(
+      { ok: false, error: 'Account creation is temporarily unavailable. Please try again later.' },
+      { status: 503 },
+    );
   }
 }
