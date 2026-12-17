@@ -145,7 +145,7 @@ export async function POST(req: Request) {
 
     const recommendations: string[] = [];
     if (pageMatched) {
-      recommendations.push(`Great news — this exact URL is in Google's index${pagesIndexed !== null ? `, part of a ${pagesIndexed.toLocaleString()}-page indexed footprint.` : '.'}`);
+      recommendations.push(`This exact URL appeared in the selected search provider's results${pagesIndexed !== null ? `, within an estimated ${pagesIndexed.toLocaleString()}-result domain footprint.` : '.'}`);
       recommendations.push('Check the page for thin content, crawlability, and internal links before pushing for higher rankings.');
     } else if (domainIndexed) {
       recommendations.push('Your site is indexed, but the exact URL did not confirm a page-level match. Common causes: noindex tag, canonical pointing elsewhere, or the page was discovered but not yet crawled.');
