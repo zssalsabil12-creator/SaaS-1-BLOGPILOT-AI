@@ -12,10 +12,10 @@
  * The API key (PAGESPEED_API_KEY) is read ONLY on the server and is
  * intentionally never embedded in any client payload or logged.
  *
- * The integration is OPTIONAL. When no key is configured we return
- * `{ configured: false }` — we never stub a fake score, never "invent" a
- * passing audit, and never substitute the local direct-fetch checker's result
- * for the Lighthouse result.
+ * The API key is OPTIONAL for occasional use: Google allows limited keyless
+ * requests. When no key is configured we still request a real Lighthouse
+ * result, but mark configured=false so the UI can explain the lower quota.
+ * We never stub a fake score or substitute the local heuristic checker.
  */
 
 import { env } from '@/lib/env';
@@ -80,9 +80,9 @@ export function isPageSpeedConfigured(): boolean {
 /**
  * Run a real PageSpeed Insights analysis for a URL + strategy.
  *
- * Throws `PageSpeedUnavailableError` when the API rejects the request so the
- * route can map it to an honest HTTP status. Returns a normal result when the
- * analysis succeeds, and a `{ configured: false }` result when no key is set.
+ * Throws `PageSpeedUnavailableError` when Google rejects the request so the
+ * route can map it to an honest HTTP status. Returns live Lighthouse data when
+ * the analysis succeeds; configured=false indicates that a keyless request was used.
  */
 export async function measurePageSpeed(
   url: string,
