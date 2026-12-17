@@ -6,3 +6,6 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # Prisma postinstall uses this to generate the PostgreSQL client for Netlify.
+  # DATABASE_URL remains a secret in Netlify's UI; do not put it in this file.
+  DATABASE_PROVIDER = "postgresql"
