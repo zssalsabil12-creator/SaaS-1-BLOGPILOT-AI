@@ -5,6 +5,7 @@ import {
   getGoogleSignInUrl,
   GOOGLE_SIGNIN_STATE_COOKIE,
 } from '@/lib/google-signin';
+import { getAuthConfigurationIssue } from '@/lib/auth';
 import { ALL_TOOLS } from '@/lib/free-tools/tool-registry';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 
@@ -27,6 +28,12 @@ export async function GET(req: Request) {
   const rl = await checkRateLimit(`google-login:${ip}`, RATE_LIMITS.login);
   if (!rl.allowed) {
     return NextResponse.redirect(new URL('/login?error=google_rate_limited', req.url));
+  }
+
+  const configurationIssue = getAuthConfigurationIssue();
+  if (configurationIssue) {
+    console.error('[auth/google] production configuration is incomplete:', configurationIssue);
+    return NextResponse.redirect(new URL('/login?error=google_signin_failed', req.url));
   }
 
   if (!isGoogleSignInConfigured()) {

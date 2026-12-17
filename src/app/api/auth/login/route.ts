@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import prisma from '@/lib/prisma';
-import { verifyPassword, createSessionToken, COOKIE_NAME } from '@/lib/auth';
+import { verifyPassword, createSessionToken, COOKIE_NAME, getAuthConfigurationIssue } from '@/lib/auth';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 
 const loginSchema = z.object({
@@ -33,6 +33,19 @@ export async function POST(req: Request) {
 
   const { email, password } = parsed.data;
   const normalizedEmail = email.toLowerCase().trim();
+
+  const configurationIssue = getAuthConfigurationIssue();
+  if (configurationIssue) {
+    console.error('[auth/login] production configuration is incomplete:', configurationIssue);
+    return NextResponse.json(
+      {
+        ok: false,
+        code: 'AUTH_NOT_READY',
+        error: 'Sign-in is temporarily unavailable because the account service is not fully configured. Please try again later.',
+      },
+      { status: 503 },
+    );
+  }
 
   try {
     const user = await prisma.user.findUnique({
@@ -87,6 +100,9 @@ export async function POST(req: Request) {
     return res;
   } catch (error) {
     console.error('Login error:', error);
-    return NextResponse.json({ ok: false, error: 'Authentication failed. Please try again.' }, { status: 500 });
+    return NextResponse.json(
+      { ok: false, error: 'The account service is temporarily unavailable. Please try again later.' },
+      { status: 503 },
+    );
   }
 }
