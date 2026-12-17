@@ -22,7 +22,7 @@
  * refund-on-failure flow.
  */
 
-import { AIUnavailableError, isTransient } from '@/lib/ai/errors';
+import { AIUnavailableError, isClientError, isTransient } from '@/lib/ai/errors';
 import { getProviderConfigs } from '@/lib/ai/config';
 import { isDown, recordOutcome } from '@/lib/ai/health';
 import type {
