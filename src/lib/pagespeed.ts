@@ -89,25 +89,10 @@ export async function measurePageSpeed(
   strategy: PageSpeedStrategy = 'mobile',
 ): Promise<PageSpeedResult> {
   const key = env('PAGESPEED_API_KEY') || env('GOOGLE_PAGESPEED_API_KEY');
-  if (!key) {
-    return {
-      configured: false,
-      url,
-      strategy,
-      fetchedAt: new Date().toISOString(),
-      scores: { performance: null, accessibility: null, bestPractices: null, seo: null },
-      lab: emptyLab(),
-      field: { overallCategory: null, metrics: {} },
-      originField: { overallCategory: null, metrics: {} },
-      failingAudits: [],
-    };
-  }
-
-  const params = new URLSearchParams({
-    url,
-    strategy,
-    key,
-  });
+  const params = new URLSearchParams({ url, strategy });
+  // Google accepts a limited number of PageSpeed requests without a key.
+  // Add the server-side key when configured to improve quota and reliability.
+  if (key) params.set('key', key);
   // Request all four categories in one call to conserve quota/server load.
   for (const c of ['performance', 'accessibility', 'best-practices', 'seo']) {
     params.append('category', c);
@@ -127,6 +112,12 @@ export async function measurePageSpeed(
       body?.error?.message ||
       'PageSpeed Insights rejected the request — check the URL is public and well-formed.';
     throw new PageSpeedUnavailableError(errMsg, 400);
+  }
+  if (res.status === 403 && !key) {
+    throw new PageSpeedUnavailableError(
+      'Google PageSpeed Insights rejected this unauthenticated request. Add PAGESPEED_API_KEY in the server environment to enable reliable automated checks.',
+      503,
+    );
   }
   if (res.status === 403) {
     throw new PageSpeedUnavailableError(
@@ -182,7 +173,7 @@ export async function measurePageSpeed(
     .map((a) => a.id);
 
   return {
-    configured: true,
+    configured: Boolean(key),
     url,
     strategy,
     fetchedAt: new Date().toISOString(),
