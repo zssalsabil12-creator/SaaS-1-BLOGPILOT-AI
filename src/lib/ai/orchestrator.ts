@@ -22,7 +22,7 @@
  * refund-on-failure flow.
  */
 
-import { AIUnavailableError, isClientError, isTransient } from '@/lib/ai/errors';
+import { AIUnavailableError, isTransient } from '@/lib/ai/errors';
 import { getProviderConfigs } from '@/lib/ai/config';
 import { isDown, recordOutcome } from '@/lib/ai/health';
 import type {
@@ -98,6 +98,7 @@ export async function generate(
       // Retry this model attempt a bounded number of times on transient failures
       // (primary provider only to keep latency reasonable) before moving on.
       const maxRetries = fallbackDepth === 0 && primarySkipped === 0 ? PRIMARY_RETRIES : 0;
+      let skipProvider = false;
 
       for (let attempt = 0; attempt <= maxRetries; attempt++) {
         try {
@@ -114,8 +115,17 @@ export async function generate(
           const aiError = normalizeError(error);
           lastError = aiError;
 
-          // User/bad-request errors: surface immediately, no fallback.
-          if (isClientError(aiError.kind)) {
+          // Invalid credentials or a stale forced-enabled provider must not
+          // block healthy fallback providers. Skip this provider for the
+          // current request and continue down the configured provider ladder.
+          if (aiError.kind === 'invalid' || aiError.kind === 'not_configured') {
+            recordOutcome(cfg.id, false);
+            skipProvider = true;
+            break;
+          }
+
+          // A malformed/user request should not be retried against other providers.
+          if (aiError.kind === 'bad_request') {
             recordOutcome(cfg.id, false);
             throw aiError;
           }
@@ -135,6 +145,7 @@ export async function generate(
           break;
         }
       }
+      if (skipProvider) break;
     }
 
     // Only mark the provider down when its ENTIRE model ladder failed — a lone
