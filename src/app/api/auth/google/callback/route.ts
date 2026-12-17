@@ -96,6 +96,7 @@ export async function GET(req: Request) {
     });
 
     const isNewUser = user === null;
+    let token: string;
     if (!user) {
       // Keep account creation and session signing atomic, just like password
       // signup, so a failed session cannot leave an unusable Google account.
@@ -127,7 +128,7 @@ export async function GET(req: Request) {
         return { user: createdUser, token: sessionToken };
       });
       user = created.user;
-      var token = created.token;
+      token = created.token;
     } else {
       if (!user.subscription) {
         await prisma.subscription.create({
@@ -144,15 +145,12 @@ export async function GET(req: Request) {
       if (Object.keys(updates).length > 0) {
         await prisma.user.update({ where: { id: user.id }, data: updates });
       }
+      token = createSessionToken({
+        userId: user.id,
+        email: user.email,
+        name: user.name,
+      });
     }
-
-    const token = typeof tokenFromNewUser !== 'undefined'
-      ? tokenFromNewUser
-      : createSessionToken({
-          userId: user.id,
-          email: user.email,
-          name: user.name,
-        });
 
     // Funnel attribution for OAuth signups (Phase 10): new users arriving
     // from a free tool join the anonymous journey via the signed ref.
