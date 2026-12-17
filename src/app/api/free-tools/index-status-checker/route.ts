@@ -37,17 +37,16 @@ async function searchWithFallback(query: string, num = 10): Promise<{ source: st
     { source: 'serpapi', run: () => searchSerpApi(query, num) },
     { source: 'duckduckgo', run: () => searchDuckDuckGoHtml(query, num) },
   ];
-  let firstEmpty: { source: string; data: SearchPayload } | null = null;
   for (const provider of providers) {
     try {
-      const data = await provider.run();
-      if (data.results.length > 0) return { source: provider.source, data };
-      if (!firstEmpty) firstEmpty = { source: provider.source, data };
+      // A successful empty result is still a valid observation. Do not fan out
+      // to additional providers for every query; use fallbacks only on errors.
+      return { source: provider.source, data: await provider.run() };
     } catch {
       // A missing key or network failure on one provider should not block the next.
     }
   }
-  return firstEmpty;
+  return null;
 }
 
 export async function POST(req: Request) {
