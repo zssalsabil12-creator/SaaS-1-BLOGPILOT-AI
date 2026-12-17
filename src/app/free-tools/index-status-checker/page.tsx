@@ -24,9 +24,10 @@ interface IndexStatusResult {
   pageMatched: boolean;
   matchedUrl: string | null;
   topResults: Array<{ position: number; title: string; link: string; snippet?: string }>;
-  indexed: boolean;
-  score: number;
-  grade: string;
+  indexed: boolean | null;
+  score: number | null;
+  grade: string | null;
+  verificationStatus: 'verified' | 'partial' | 'unknown';
   recommendations: string[];
 }
 
@@ -58,8 +59,8 @@ export default function IndexStatusCheckerPage() {
 
   function reset() { setUrl(''); setResult(null); setError(null); }
 
-  const score = result?.score ?? 0;
-  const gaugeColor = score >= 75 ? '#2E7D4F' : score >= 50 ? '#2F6B4C' : score >= 30 ? '#E0A94A' : '#B03A46';
+  const score = result?.score ?? null;
+  const gaugeColor = score === null ? '#858585' : score >= 75 ? '#2E7D4F' : score >= 50 ? '#2F6B4C' : score >= 30 ? '#E0A94A' : '#B03A46';
 
   return (
     <FreeToolLayout>
@@ -70,7 +71,7 @@ export default function IndexStatusCheckerPage() {
             Index Status <span className="text-gradient">Checker</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Find out instantly whether your page is in Google&apos;s index — and how many of your pages are — using live SERP data
+            Check whether a page or domain appears in available search results. Use Google Search Console for an authoritative page-level indexing decision.
           </p>
         </section>
 
@@ -125,26 +126,26 @@ export default function IndexStatusCheckerPage() {
                 <div className="relative flex h-40 w-40 shrink-0 items-center justify-center">
                   <svg viewBox="0 0 120 120" className="h-40 w-40 -rotate-90">
                     <circle cx="60" cy="60" r="52" fill="none" strokeWidth="10" className="stroke-muted/30" />
-                    <circle cx="60" cy="60" r="52" fill="none" strokeWidth="10" strokeLinecap="round" stroke={gaugeColor} strokeDasharray={`${(score / 100) * 326.7} 326.7`} />
+                    <circle cx="60" cy="60" r="52" fill="none" strokeWidth="10" strokeLinecap="round" stroke={gaugeColor} strokeDasharray={`${((score ?? 0) / 100) * 326.7} 326.7`} />
                   </svg>
                   <div className="absolute flex flex-col items-center">
-                    <span className="text-4xl font-extrabold tabular-nums">{score}</span>
-                    <span className="text-xs font-bold uppercase tracking-widest" style={{ color: gaugeColor }}>{result.grade}</span>
+                    <span className="text-4xl font-extrabold tabular-nums">{score === null ? '—' : score}</span>
+                    <span className="text-xs font-bold uppercase tracking-widest" style={{ color: gaugeColor }}>{result.grade ?? 'Unverified'}</span>
                   </div>
                 </div>
                 <div className="min-w-0 flex-1 text-center md:text-left">
                   <div className="flex flex-wrap items-center justify-center gap-2 md:justify-start">
                     {result.pageMatched ? (
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
-                        <CircleCheck className="h-3.5 w-3.5" /> Page is IN the index
+                        <CircleCheck className="h-3.5 w-3.5" /> Page found in search results
                       </span>
-                    ) : result.indexed ? (
+                    ) : result.indexed === true ? (
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300">
-                        <AlertCircle className="h-3.5 w-3.5" /> Site indexed, page not confirmed
+                        <AlertCircle className="h-3.5 w-3.5" /> Domain appears in search results; page not confirmed
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/10 px-3 py-1 text-xs font-semibold text-rose-300">
-                        <AlertCircle className="h-3.5 w-3.5" /> Not found in index
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">
+                        <AlertCircle className="h-3.5 w-3.5" /> Index status could not be verified
                       </span>
                     )}
                   </div>

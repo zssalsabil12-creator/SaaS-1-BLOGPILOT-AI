@@ -38,6 +38,25 @@ const SKIP_PREFIXES = ['mailto:', 'tel:', 'sms:', 'javascript:', 'data:', 'ftp:'
 
 const MAX_REDIRECTS = 5;
 
+function decodeHtmlEntities(value: string): string {
+  return value
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&#(\d+);/g, (_match, code: string) => {
+      const point = Number(code);
+      return Number.isFinite(point) && point >= 0 && point <= 0x10ffff
+        ? String.fromCodePoint(point) : _match;
+    })
+    .replace(/&#x([\da-f]+);/gi, (_match, code: string) => {
+      const point = Number.parseInt(code, 16);
+      return Number.isFinite(point) && point >= 0 && point <= 0x10ffff
+        ? String.fromCodePoint(point) : _match;
+    });
+}
+
 async function checkLink(href: string): Promise<number> {
   // The page's <a> targets and any redirect destinations are untrusted input.
   // Re-validate each hop through the SSRF guard before fetching it.
@@ -107,14 +126,17 @@ export async function POST(req: Request) {
     const html = (await res.text()).slice(0, 1000000);
     const base = new URL(res.url || parse.data.url);
 
-    const anchorRe = /<a\s[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+    const anchorRe = /<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi;
     const seen = new Set<string>();
     const links: Array<{ href: string; text: string }> = [];
     const skipped: string[] = [];
     let m;
     while ((m = anchorRe.exec(html)) && links.length < MAX_LINKS) {
-      let href = m[1].trim();
-      const text = m[2].replace(/<[^>]+>/g, '').trim().slice(0, 80) || '(link)';
+      const hrefMatch = m[1].match(/(?:^|\s)href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+))/i);
+      if (!hrefMatch) continue;
+      let href = decodeHtmlEntities(hrefMatch[1] ?? hrefMatch[2] ?? hrefMatch[3] ?? '').trim();
+      const text = decodeHtmlEntities(m[2].replace(/<[^>]+>/g, ' '))
+        .replace(/\s+/g, ' ').trim().slice(0, 80) || '(link)';
       const matchedPrefix = SKIP_PREFIXES.find((p) => href.toLowerCase().startsWith(p));
       if (matchedPrefix) { skipped.push(`${href} (${matchedPrefix.replace(':', '')} link)`); continue; }
       try {
@@ -137,7 +159,8 @@ export async function POST(req: Request) {
       while (cursor < links.length) {
         const i = cursor++;
         const l = links[i];
-        const internal = new URL(l.href).hostname === baseHost;
+        const linkHost = new URL(l.href).hostname.replace(/^www\./i, '');
+        const internal = linkHost === baseHost.replace(/^www\./i, '');
         const status = await checkLink(l.href);
         results[i] = { ...l, internal, status, ok: status >= 200 && status < 400 };
       }

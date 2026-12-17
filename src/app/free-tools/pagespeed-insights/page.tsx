@@ -93,7 +93,7 @@ export default function PageSpeedInsightsPage() {
       });
       const data = await res.json();
       if (!res.ok) { setError(data?.error || 'Analysis failed.'); return; }
-      if (data.configured === false) { setNotConfigured(true); return; }
+      if (data.configured === false && !data.result) { setNotConfigured(true); return; }
       setResult(data.result);
     } catch (err) {
       setError(getErrorMessage(err, 'Network error. Please try again.'));
@@ -188,8 +188,15 @@ export default function PageSpeedInsightsPage() {
             <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3 text-sm text-amber-700 dark:text-amber-300">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
-                Google PageSpeed Insights is not configured on this server yet (no <code className="rounded bg-black/30 px-1">PAGESPEED_API_KEY</code> is set). This tool shows real Google data only — no scores are fabricated while the key is missing
+                Google did not return PageSpeed results for this keyless request. Add <code className="rounded bg-black/30 px-1">PAGESPEED_API_KEY</code> to the server environment and retry. BlogPilot does not fabricate scores
               </span>
+            </div>
+          )}
+
+          {result && !result.configured && (
+            <div className="mt-4 flex items-start gap-2 rounded-xl border border-blue-500/20 bg-blue-500/5 px-4 py-3 text-sm text-blue-700 dark:text-blue-300">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>These are live Google Lighthouse results requested without an API key. Google permits limited keyless requests; configure PAGESPEED_API_KEY on the server for more reliable automated usage.</span>
             </div>
           )}
         </section>

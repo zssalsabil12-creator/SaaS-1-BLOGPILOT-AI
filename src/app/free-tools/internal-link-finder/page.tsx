@@ -122,6 +122,7 @@ function SuggestionCard({ suggestion, index }: { suggestion: LinkSuggestion; ind
 export default function InternalLinkFinderPage() {
   const [text, setText] = useState('');
   const [keywords, setKeywords] = useState('');
+  const [manualLinks, setManualLinks] = useState('');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<FinderResult | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -151,7 +152,11 @@ export default function InternalLinkFinderPage() {
       const res = await fetch('/api/free-tools/internal-link-finder', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: text.trim(), keywords: keywordArray.length > 0 ? keywordArray : undefined }) });
+        body: JSON.stringify({
+          text: text.trim(),
+          keywords: keywordArray.length > 0 ? keywordArray : undefined,
+          manualLinks: manualLinks.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).slice(0, 30),
+        }) });
       const data = await res.json();
       if (!res.ok) {
         setError(data?.error || 'Failed to find link opportunities.');
@@ -169,6 +174,7 @@ export default function InternalLinkFinderPage() {
   function reset() {
     setText('');
     setKeywords('');
+    setManualLinks('');
     setResult(null);
     setError(null);
   }
@@ -198,7 +204,7 @@ export default function InternalLinkFinderPage() {
                 This tool matches your article content against links in your{' '}
                 <a href="/dashboard/link-library" className="underline text-teal-700 hover:text-teal-600 dark:text-cyan-400 dark:hover:text-cyan-300">Link Library</a>.
                 Add links with target keywords and descriptions for better recommendations.
-                {` `}The more links you have, the more opportunities we can find.
+                You can also paste public URLs below to test matching without creating a Link Library account.
               </p>
             </div>
           </div>
@@ -234,6 +240,20 @@ export default function InternalLinkFinderPage() {
                 className="mt-2 w-full rounded-xl border border-border bg-muted/50 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none transition focus:border-primary/50 focus:ring-1 focus:ring-primary/30"
               />
               <p className="mt-1 text-xs text-muted-foreground">Comma-separated. Helps find more relevant link matches</p>
+            </div>
+            <div>
+              <label htmlFor="manual-links" className="text-sm font-medium text-foreground">
+                Website Links <span className="text-muted-foreground">(optional · no account needed)</span>
+              </label>
+              <textarea
+                id="manual-links"
+                value={manualLinks}
+                onChange={(e) => setManualLinks(e.target.value)}
+                rows={4}
+                placeholder={"https://yourwebsite.com/seo-guide\nhttps://yourwebsite.com/keyword-research"}
+                className="mt-2 w-full rounded-xl border border-border bg-muted/50 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none transition focus:border-primary/50 focus:ring-1 focus:ring-primary/30"
+              />
+              <p className="mt-1 text-xs text-muted-foreground">Paste up to 30 public URLs, one per line. BlogPilot matches relevant words in each URL to your article topics.</p>
             </div>
             <div className="flex items-center justify-between">
               <button
@@ -323,8 +343,7 @@ export default function InternalLinkFinderPage() {
                 <Link2 className="mx-auto h-10 w-10 text-muted-foreground/50" />
                 <h3 className="mt-4 text-lg font-semibold text-foreground">No link opportunities found</h3>
                 <p className="mt-2 text-sm text-muted-foreground max-w-md mx-auto">
-                  This could mean your Link Library doesn't have enough links matching this content,
-                  or the links don't have target keywords set. Try adding more links to your library
+                  No saved or manually supplied URLs matched the article topics. Try using more descriptive URL slugs or add relevant links to your Link Library
                 </p>
                 <a
                   href="/dashboard/link-library"

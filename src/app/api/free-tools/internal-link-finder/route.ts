@@ -8,6 +8,12 @@ import { checkTextLength } from '@/lib/input-limits';
 const bodySchema = z.object({
   text: z.string().min(10).max(50000),
   keywords: z.array(z.string().min(1).max(100)).min(1).max(10).optional(),
+  manualLinks: z.array(
+    z.string().url().max(2048).refine((value) => {
+      try { return ['http:', 'https:'].includes(new URL(value).protocol); }
+      catch { return false; }
+    })
+  ).max(30).optional(),
 });
 
 function detectIntent(query: string) {
@@ -46,6 +52,57 @@ const STOP_WORDS = new Set([
   'through', 'between', 'during', 'again', 'being', 'because', 'however',
 ]);
 
+function buildManualLinkSuggestions(
+  manualLinks: string[] | undefined,
+  topics: string[],
+  searchIntent: string,
+) {
+  const uniqueLinks = [...new Set(manualLinks ?? [])];
+  const suggestions = [];
+
+  for (let index = 0; index < uniqueLinks.length; index++) {
+    const rawUrl = uniqueLinks[index];
+    try {
+      const parsed = new URL(rawUrl);
+      const pathPart = parsed.pathname.split('/').filter(Boolean).pop() || parsed.hostname;
+      const title = decodeURIComponent(pathPart)
+        .replace(/\.[a-z0-9]{1,8}$/i, '')
+        .replace(/[-_]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .replace(/\b\w/g, (letter) => letter.toUpperCase()) || parsed.hostname;
+      const searchable = decodeURIComponent(parsed.hostname + ' ' + parsed.pathname)
+        .toLowerCase()
+        .replace(/[-_/.]+/g, ' ');
+      const matches = topics
+        .filter((topic) => topic.length >= 3 && searchable.includes(topic.toLowerCase()))
+        .slice(0, 5);
+      if (matches.length === 0) continue;
+
+      suggestions.push({
+        link: {
+          id: 'manual-' + index,
+          url: parsed.toString(),
+          title,
+          description: 'URL supplied manually for this search',
+          category: 'Manual',
+          linkType: 'RESOURCE',
+          affiliate: false,
+          targetKeyword: matches[0],
+        },
+        reason: 'The URL matches article topics: ' + matches.join(', '),
+        suggestedAnchor: matches[0],
+        suggestedPlacement: searchIntent === 'transactional' ? 'comparison-table' : 'relevant-section',
+        monetizationPotential: 'NONE' as const,
+      });
+    } catch {
+      // The request schema validates URLs; skip anything that fails parsing.
+    }
+  }
+
+  return suggestions;
+}
+
 export async function POST(req: Request) {
   // Public endpoint — throttle per IP before any outbound work.
   const ip = getClientIp(req);
@@ -76,18 +133,22 @@ export async function POST(req: Request) {
   }
 
   const userId = getCurrentUserId(req);
-  const { text, keywords } = parse.data;
+  const { text, keywords, manualLinks } = parse.data;
   const topics = extractTopics(text, keywords);
   const intent = detectIntent(text);
 
   try {
-    const suggestions = await suggestLinksForArticle({
-      query: text.slice(0, 200),
-      searchIntent: intent,
-      topics,
-      topResultsUrls: [],
-      userId: userId || null,
-    });
+    const librarySuggestions = userId
+      ? await suggestLinksForArticle({
+          query: text.slice(0, 200),
+          searchIntent: intent,
+          topics,
+          topResultsUrls: [],
+          userId,
+        })
+      : [];
+    const manualSuggestions = buildManualLinkSuggestions(manualLinks, topics, intent);
+    const suggestions = [...librarySuggestions, ...manualSuggestions].slice(0, 10);
 
     return NextResponse.json({
       ok: true,
@@ -95,7 +156,7 @@ export async function POST(req: Request) {
         suggestions,
         detectedTopics: topics.slice(0, 10),
         searchIntent: intent,
-        totalLinksInLibrary: suggestions.length,
+        totalLinksInLibrary: librarySuggestions.length,
       },
     });
   } catch (err) {

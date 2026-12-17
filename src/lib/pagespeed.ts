@@ -12,10 +12,10 @@
  * The API key (PAGESPEED_API_KEY) is read ONLY on the server and is
  * intentionally never embedded in any client payload or logged.
  *
- * The integration is OPTIONAL. When no key is configured we return
- * `{ configured: false }` — we never stub a fake score, never "invent" a
- * passing audit, and never substitute the local direct-fetch checker's result
- * for the Lighthouse result.
+ * The API key is OPTIONAL for occasional use: Google allows limited keyless
+ * requests. When no key is configured we still request a real Lighthouse
+ * result, but mark configured=false so the UI can explain the lower quota.
+ * We never stub a fake score or substitute the local heuristic checker.
  */
 
 import { env } from '@/lib/env';
@@ -80,34 +80,19 @@ export function isPageSpeedConfigured(): boolean {
 /**
  * Run a real PageSpeed Insights analysis for a URL + strategy.
  *
- * Throws `PageSpeedUnavailableError` when the API rejects the request so the
- * route can map it to an honest HTTP status. Returns a normal result when the
- * analysis succeeds, and a `{ configured: false }` result when no key is set.
+ * Throws `PageSpeedUnavailableError` when Google rejects the request so the
+ * route can map it to an honest HTTP status. Returns live Lighthouse data when
+ * the analysis succeeds; configured=false indicates that a keyless request was used.
  */
 export async function measurePageSpeed(
   url: string,
   strategy: PageSpeedStrategy = 'mobile',
 ): Promise<PageSpeedResult> {
   const key = env('PAGESPEED_API_KEY') || env('GOOGLE_PAGESPEED_API_KEY');
-  if (!key) {
-    return {
-      configured: false,
-      url,
-      strategy,
-      fetchedAt: new Date().toISOString(),
-      scores: { performance: null, accessibility: null, bestPractices: null, seo: null },
-      lab: emptyLab(),
-      field: { overallCategory: null, metrics: {} },
-      originField: { overallCategory: null, metrics: {} },
-      failingAudits: [],
-    };
-  }
-
-  const params = new URLSearchParams({
-    url,
-    strategy,
-    key,
-  });
+  const params = new URLSearchParams({ url, strategy });
+  // Google accepts a limited number of PageSpeed requests without a key.
+  // Add the server-side key when configured to improve quota and reliability.
+  if (key) params.set('key', key);
   // Request all four categories in one call to conserve quota/server load.
   for (const c of ['performance', 'accessibility', 'best-practices', 'seo']) {
     params.append('category', c);
@@ -127,6 +112,12 @@ export async function measurePageSpeed(
       body?.error?.message ||
       'PageSpeed Insights rejected the request — check the URL is public and well-formed.';
     throw new PageSpeedUnavailableError(errMsg, 400);
+  }
+  if (res.status === 403 && !key) {
+    throw new PageSpeedUnavailableError(
+      'Google PageSpeed Insights rejected this unauthenticated request. Add PAGESPEED_API_KEY in the server environment to enable reliable automated checks.',
+      503,
+    );
   }
   if (res.status === 403) {
     throw new PageSpeedUnavailableError(
@@ -182,7 +173,7 @@ export async function measurePageSpeed(
     .map((a) => a.id);
 
   return {
-    configured: true,
+    configured: Boolean(key),
     url,
     strategy,
     fetchedAt: new Date().toISOString(),

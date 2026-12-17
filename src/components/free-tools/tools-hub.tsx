@@ -307,7 +307,10 @@ export function ToolsHub() {
               <ArrowRight className="size-4" aria-hidden />
             </Link>
             <Link href="/dashboard/generate" className="site-action site-action--ghost">
-              Start Article Builder
+              <span className="flex flex-col items-start">
+                <span>Start Article Builder</span>
+                <span className="text-[10px] font-normal opacity-70">Account required</span>
+              </span>
             </Link>
           </div>
           <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-[#75736A]">
