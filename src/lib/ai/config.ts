@@ -99,11 +99,15 @@ function isConfigured(provider: ProviderId): boolean {
 }
 
 function enabled(provider: ProviderId, configured: boolean): boolean {
+  // An override may disable a configured provider, but must never enable a
+  // provider whose server-side credential or endpoint is missing.
+  if (!configured) return false;
+
   const override = process.env[`AI_${provider.toUpperCase()}_ENABLED`];
   if (override != null && override.trim() !== '') {
     return ['1', 'true', 'yes', 'on'].includes(override.trim().toLowerCase());
   }
-  return configured;
+  return true;
 }
 
 /** Returns the effective ordered provider configuration. */
