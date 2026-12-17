@@ -32,6 +32,19 @@ export async function GET() {
     checks['database'] = { ok: false, detail: 'unreachable — check DATABASE_URL and database access' };
   }
 
+  // Connectivity alone is not enough: signup/login also require the Prisma
+  // schema to be migrated. A harmless existence query verifies the User table
+  // without exposing or returning any user information.
+  try {
+    await prisma.user.findFirst({ select: { id: true } });
+    checks['databaseSchema'] = { ok: true, detail: 'application tables are ready' };
+  } catch {
+    checks['databaseSchema'] = {
+      ok: false,
+      detail: 'database is reachable but the application schema is missing or outdated — run npm run db:migrate:deploy',
+    };
+  }
+
   const authSecret = process.env.AUTH_SECRET?.trim() || '';
   checks['auth'] = {
     ok: authSecret.length >= 32,
@@ -80,7 +93,7 @@ export async function GET() {
       : 'CRON_SECRET not configured — scheduled jobs are disabled',
   };
 
-  const coreKeys = ['databaseProvider', 'database', 'auth', 'encryption', 'ai'];
+  const coreKeys = ['databaseProvider', 'database', 'databaseSchema', 'auth', 'encryption', 'ai'];
   const ready = coreKeys.every((key) => checks[key].ok);
   return NextResponse.json(
     {
