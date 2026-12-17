@@ -43,11 +43,12 @@ export async function GET() {
   };
 
   const encryptionKey = process.env.ENCRYPTION_KEY?.trim() || '';
+  const encryptionKeyValid = Buffer.from(encryptionKey, 'base64').length === 32;
   checks['encryption'] = {
-    ok: encryptionKey.length >= 32,
-    detail: encryptionKey.length >= 32
-      ? 'credential encryption key configured'
-      : 'ENCRYPTION_KEY is missing or too short (minimum 32 characters)',
+    ok: encryptionKeyValid,
+    detail: encryptionKeyValid
+      ? 'valid AES-256-GCM credential encryption key configured'
+      : 'ENCRYPTION_KEY must be base64 that decodes to exactly 32 bytes',
   };
 
   const configuredProviders = getProviderConfigs()
