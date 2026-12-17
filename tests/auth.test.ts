@@ -16,6 +16,7 @@ vi.mock('@/lib/prisma', () => ({
 
 import {
   createSessionToken,
+  getAuthConfigurationIssue,
   getAuthenticatedUserId,
   getCurrentUserId,
   hashPassword,
@@ -120,5 +121,35 @@ describe('request auth resolution', () => {
       headers: { authorization: `Bearer ${token}` },
     });
     expect(await getAuthenticatedUserId(req)).toBe('u1');
+  });
+});
+
+describe('production auth configuration', () => {
+  it('requires a strong session secret', () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('DATABASE_URL', 'postgresql://db.example.com/app');
+    vi.stubEnv('AUTH_SECRET', 'short-secret');
+    expect(getAuthConfigurationIssue()).toBe('AUTH_SECRET_TOO_SHORT');
+  });
+
+  it('requires a PostgreSQL database in production', () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('AUTH_SECRET', SECRET);
+    vi.stubEnv('DATABASE_URL', 'file:./dev.db');
+    expect(getAuthConfigurationIssue()).toBe('DATABASE_URL_MUST_BE_POSTGRES');
+  });
+
+  it('accepts a strong secret and PostgreSQL URL in production', () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('AUTH_SECRET', SECRET);
+    vi.stubEnv('DATABASE_URL', 'postgresql://db.example.com/app');
+    expect(getAuthConfigurationIssue()).toBeNull();
+  });
+
+  it('keeps SQLite available for local development', () => {
+    vi.stubEnv('NODE_ENV', 'development');
+    vi.stubEnv('AUTH_SECRET', SECRET);
+    vi.stubEnv('DATABASE_URL', 'file:./dev.db');
+    expect(getAuthConfigurationIssue()).toBeNull();
   });
 });
