@@ -137,7 +137,7 @@ export default function IndexStatusCheckerPage() {
                   <div className="flex flex-wrap items-center justify-center gap-2 md:justify-start">
                     {result.pageMatched ? (
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
-                        <CircleCheck className="h-3.5 w-3.5" /> Page is IN the index
+                        <CircleCheck className="h-3.5 w-3.5" /> Page found in search results
                       </span>
                     ) : result.indexed === true ? (
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300">
