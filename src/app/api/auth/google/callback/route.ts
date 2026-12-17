@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import crypto from 'node:crypto';
 import prisma from '@/lib/prisma';
-import { createSessionToken, COOKIE_NAME } from '@/lib/auth';
+import { createSessionToken, COOKIE_NAME, getAuthConfigurationIssue } from '@/lib/auth';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 import {
   exchangeSignInCode,
@@ -57,6 +57,12 @@ export async function GET(req: Request) {
     return loginRedirect(req, 'google_invalid_response');
   }
 
+  const configurationIssue = getAuthConfigurationIssue();
+  if (configurationIssue) {
+    console.error('[auth/google/callback] production configuration is incomplete:', configurationIssue);
+    return loginRedirect(req, 'google_signin_failed');
+  }
+
   try {
     const dotIdx = state.indexOf('.');
     if (dotIdx === -1) throw new Error('Missing signature');
@@ -91,24 +97,37 @@ export async function GET(req: Request) {
 
     const isNewUser = user === null;
     if (!user) {
-      user = await prisma.user.create({
-        data: {
-          email: profile.email,
-          name: profile.name || profile.email.split('@')[0],
-          image: profile.picture,
-          passwordHash: null,
-          credits: 10,
-          subscription: {
-            create: {
-              plan: 'free',
-              status: 'active',
+      // Keep account creation and session signing atomic, just like password
+      // signup, so a failed session cannot leave an unusable Google account.
+      const created = await prisma.$transaction(async (tx) => {
+        const createdUser = await tx.user.create({
+          data: {
+            email: profile.email,
+            name: profile.name || profile.email.split('@')[0],
+            image: profile.picture,
+            passwordHash: null,
+            credits: 10,
+            subscription: {
+              create: {
+                plan: 'free',
+                status: 'active',
+              },
             },
           },
-        },
-        include: {
-          subscription: true,
-        },
+          include: {
+            subscription: true,
+          },
+        });
+
+        const sessionToken = createSessionToken({
+          userId: createdUser.id,
+          email: createdUser.email,
+          name: createdUser.name,
+        });
+        return { user: createdUser, token: sessionToken };
       });
+      user = created.user;
+      var token = created.token;
     } else {
       if (!user.subscription) {
         await prisma.subscription.create({
@@ -127,11 +146,13 @@ export async function GET(req: Request) {
       }
     }
 
-    const token = createSessionToken({
-      userId: user.id,
-      email: user.email,
-      name: user.name,
-    });
+    const token = typeof tokenFromNewUser !== 'undefined'
+      ? tokenFromNewUser
+      : createSessionToken({
+          userId: user.id,
+          email: user.email,
+          name: user.name,
+        });
 
     // Funnel attribution for OAuth signups (Phase 10): new users arriving
     // from a free tool join the anonymous journey via the signed ref.
