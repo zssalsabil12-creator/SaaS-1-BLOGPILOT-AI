@@ -1,44 +1,94 @@
 ﻿import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
+import { getProviderConfigs } from '@/lib/ai/config';
 
 /**
- * Public production health check (Phase 13). Liveness + dependency
- * reachability only: database round-trip, required-env presence (names,
- * never values), cron configuration state. No secrets, no credentials,
- * no user data, no version strings useful to attackers.
+ * Public production readiness check.
  *
- * Replaces the previous uptime-only probe with dependency checks while
- * keeping the same public, unauthenticated, rate-limit-free contract.
+ * Reports only presence/reachability and provider names — never secret values,
+ * connection strings, account data, or tokens. PageSpeed and cron are optional;
+ * database, session signing, encryption and at least one AI provider are core.
  */
 export async function GET() {
   const checks: Record<string, { ok: boolean; detail: string }> = {};
+
+  const databaseUrl = process.env.DATABASE_URL?.trim() || '';
+  const postgresConfigured = /^postgres(?:ql)?:\/\//i.test(databaseUrl);
+  const production = process.env.NODE_ENV === 'production';
+
+  checks['databaseProvider'] = {
+    ok: !production || postgresConfigured,
+    detail: postgresConfigured
+      ? 'PostgreSQL configured'
+      : production
+        ? 'Production requires a PostgreSQL DATABASE_URL (Supabase or another managed PostgreSQL service)'
+        : 'SQLite development mode',
+  };
 
   try {
     await prisma.$queryRaw`SELECT 1`;
     checks['database'] = { ok: true, detail: 'reachable' };
   } catch {
-    checks['database'] = { ok: false, detail: 'unreachable' };
+    checks['database'] = { ok: false, detail: 'unreachable — check DATABASE_URL and database access' };
   }
 
-  const required = ['AUTH_SECRET', 'ENCRYPTION_KEY', 'DATABASE_URL'];
-  const missing = required.filter((k) => !process.env[k] || process.env[k]!.length < 8);
-  checks['env'] = missing.length === 0
-    ? { ok: true, detail: 'required secrets configured' }
-    : { ok: false, detail: `missing: ${missing.join(', ')}` };
+  const authSecret = process.env.AUTH_SECRET?.trim() || '';
+  checks['auth'] = {
+    ok: authSecret.length >= 32,
+    detail: authSecret.length >= 32
+      ? 'session signing secret configured'
+      : authSecret
+        ? 'AUTH_SECRET must contain at least 32 characters'
+        : 'AUTH_SECRET is missing',
+  };
 
-  const cron = (process.env['CRON_SECRET'] ?? '').length >= 16;
-  checks['cron'] = cron
-    ? { ok: true, detail: 'scheduled jobs authenticated' }
-    : { ok: false, detail: 'CRON_SECRET not configured — scheduled jobs disabled' };
+  const encryptionKey = process.env.ENCRYPTION_KEY?.trim() || '';
+  checks['encryption'] = {
+    ok: encryptionKey.length >= 32,
+    detail: encryptionKey.length >= 32
+      ? 'credential encryption key configured'
+      : 'ENCRYPTION_KEY is missing or too short (minimum 32 characters)',
+  };
 
-  const ai = ['GEMINI_API_KEY', 'OPENROUTER_API_KEY', 'GROQ_API_KEY'].some((k) => (process.env[k] ?? '').length > 0);
-  checks['ai'] = ai
-    ? { ok: true, detail: 'provider configured' }
-    : { ok: false, detail: 'no AI provider configured — deterministic fallbacks only' };
+  const configuredProviders = getProviderConfigs()
+    .filter((provider) => provider.enabled)
+    .map((provider) => provider.id);
+  checks['ai'] = {
+    ok: configuredProviders.length > 0,
+    detail: configuredProviders.length > 0
+      ? 'configured providers: ' + configuredProviders.join(', ')
+      : 'no AI provider configured — set the Cloudflare Worker URL/token or a fallback API key',
+  };
 
-  const allOk = Object.values(checks).every((c) => c.ok);
+  const pageSpeedKey = Boolean(
+    process.env.PAGESPEED_API_KEY?.trim() ||
+    process.env.GOOGLE_PAGESPEED_API_KEY?.trim()
+  );
+  checks['pageSpeed'] = {
+    ok: true,
+    detail: pageSpeedKey
+      ? 'API key configured'
+      : 'no key — real keyless requests are attempted with limited quota',
+  };
+
+  const cronConfigured = (process.env.CRON_SECRET ?? '').length >= 16;
+  checks['cron'] = {
+    ok: true,
+    detail: cronConfigured
+      ? 'scheduled jobs authenticated'
+      : 'CRON_SECRET not configured — scheduled jobs are disabled',
+  };
+
+  const coreKeys = ['databaseProvider', 'database', 'auth', 'encryption', 'ai'];
+  const ready = coreKeys.every((key) => checks[key].ok);
   return NextResponse.json(
-    { ok: allOk, data: { status: allOk ? 'healthy' : 'degraded', checks } },
-    { status: allOk ? 200 : 503 },
+    {
+      ok: ready,
+      data: {
+        status: ready ? 'ready' : 'degraded',
+        checks,
+      },
+    },
+    { status: ready ? 200 : 503 },
   );
 }
