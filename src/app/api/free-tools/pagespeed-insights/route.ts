@@ -17,9 +17,9 @@ const bodySchema = z.object({
  * Returns authentic lab scores (performance/accessibility/best-practices/seo),
  * lab Core Web Vitals (LCP/INP/CLS/TBT/FCP/SI/TTFB) and real-user field data.
  *
- * When PAGESPEED_API_KEY is not configured the route returns `configured:
- * false` with a clear "configuration required" message — it never fabricates a
- * score and never substitutes the local direct-fetch checker's heuristic.
+ * When PAGESPEED_API_KEY is absent the route still attempts a genuine keyless
+ * Google request (limited quota). It never fabricates a score or substitutes
+ * the local direct-fetch checker's heuristic.
  */
 export async function POST(req: Request) {
   const ip = getClientIp(req);
