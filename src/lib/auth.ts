@@ -15,10 +15,40 @@ export interface AuthUser {
   } | null;
 }
 
+export type AuthConfigurationIssue =
+  | 'AUTH_SECRET_MISSING'
+  | 'AUTH_SECRET_TOO_SHORT'
+  | 'DATABASE_URL_MISSING'
+  | 'DATABASE_URL_MUST_BE_POSTGRES';
+
+const MIN_AUTH_SECRET_LENGTH = 32;
+
+/**
+ * Check critical production prerequisites before touching user records.
+ * Netlify production must use PostgreSQL; SQLite is suitable only for local
+ * development because function filesystems are not durable across instances.
+ */
+export function getAuthConfigurationIssue(): AuthConfigurationIssue | null {
+  const secret = process.env.AUTH_SECRET?.trim();
+  if (!secret) return 'AUTH_SECRET_MISSING';
+  if (secret.length < MIN_AUTH_SECRET_LENGTH) return 'AUTH_SECRET_TOO_SHORT';
+
+  if (process.env.NODE_ENV === 'production') {
+    const databaseUrl = process.env.DATABASE_URL?.trim() || '';
+    if (!databaseUrl) return 'DATABASE_URL_MISSING';
+    if (!/^postgres(?:ql)?:\\/\\//i.test(databaseUrl)) return 'DATABASE_URL_MUST_BE_POSTGRES';
+  }
+
+  return null;
+}
+
 function getAuthSecret(): string {
   const secret = process.env.AUTH_SECRET;
   if (!secret) {
-    throw new Error('AUTH_SECRET environment variable is required. Set it in .env.local');
+    throw new Error('AUTH_SECRET environment variable is required.');
+  }
+  if (secret.length < MIN_AUTH_SECRET_LENGTH) {
+    throw new Error('AUTH_SECRET must contain at least 32 characters.');
   }
   return secret;
 }
