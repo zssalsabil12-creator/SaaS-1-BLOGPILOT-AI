@@ -72,24 +72,55 @@ function chunkText(text: string): string[] {
 }
 
 function parseTriples(raw: string | undefined | null): RawTriple[] {
-  if (!raw) return [];
-  const start = raw.indexOf('[');
-  const end = raw.lastIndexOf(']');
-  if (start === -1 || end === -1 || end <= start) return [];
-  try {
-    const parsed = JSON.parse(raw.slice(start, end + 1));
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (t): t is RawTriple =>
-        t &&
-        typeof t === 'object' &&
-        typeof (t as RawTriple).source === 'string' &&
-        typeof (t as RawTriple).relation === 'string' &&
-        typeof (t as RawTriple).target === 'string',
-    );
-  } catch {
-    return [];
+  if (!raw?.trim()) return [];
+
+  const cleaned = raw.trim()
+    .replace(/^\x60{3}(?:json)?\s*/i, '')
+    .replace(/\s*\x60{3}$/i, '')
+    .trim();
+  const candidates = [cleaned];
+  const start = cleaned.indexOf('[');
+  const end = cleaned.lastIndexOf(']');
+  if (start >= 0 && end > start) candidates.push(cleaned.slice(start, end + 1));
+
+  for (const candidate of [...new Set(candidates)]) {
+    try {
+      const parsed: unknown = JSON.parse(candidate);
+      const arrays: unknown[][] = [];
+      if (Array.isArray(parsed)) arrays.push(parsed);
+      else if (parsed && typeof parsed === 'object') {
+        const record = parsed as Record<string, unknown>;
+        for (const key of ['triples', 'relations', 'edges', 'results', 'data']) {
+          if (Array.isArray(record[key])) arrays.push(record[key] as unknown[]);
+        }
+      }
+
+      for (const items of arrays) {
+        const normalized: RawTriple[] = [];
+        for (const item of items) {
+          if (!item || typeof item !== 'object') continue;
+          const value = item as Record<string, unknown>;
+          const source = value.source ?? value.subject ?? value.from ?? value.head;
+          const target = value.target ?? value.object ?? value.to ?? value.tail;
+          const relation = value.relation ?? value.predicate ?? value.label;
+          if (typeof source !== 'string' || typeof target !== 'string' || typeof relation !== 'string') continue;
+          normalized.push({
+            source,
+            sourceType: typeof (value.sourceType ?? value.subjectType) === 'string'
+              ? String(value.sourceType ?? value.subjectType) : 'Other',
+            relation,
+            target,
+            targetType: typeof (value.targetType ?? value.objectType) === 'string'
+              ? String(value.targetType ?? value.objectType) : 'Other',
+          });
+        }
+        if (normalized.length) return normalized;
+      }
+    } catch {
+      // Try the next candidate; model responses may contain a short preamble.
+    }
   }
+  return [];
 }
 
 async function extractChunk(chunk: string): Promise<{ triples: RawTriple[]; model: string }> {
@@ -100,7 +131,18 @@ async function extractChunk(chunk: string): Promise<{ triples: RawTriple[]; mode
     `Make sure to include the article's main subject as a source or target entity. ` +
     `Skip generic fillers like "the article", "this text", or "the author".\n\nTEXT:\n${chunk}`;
   const out = await generateTextChecked(prompt, 900);
-  return { triples: parseTriples(out.text), model: out.model };
+  const triples = parseTriples(out.text);
+  if (triples.length) return { triples, model: out.model };
+
+  // Retry once when a provider ignored the strict JSON format. The conversion
+  // is constrained to facts already present in the model response.
+  const repairPrompt =
+    'Convert the AI response below into a valid JSON array of entity relations. ' +
+    'Return ONLY an array of objects with source, sourceType, relation, target, targetType. ' +
+    'Use only entities and relations explicitly supported by the response; do not invent any. ' +
+    'If no supported relation exists, return [].\n\nAI RESPONSE:\n' + out.text;
+  const repaired = await generateTextChecked(repairPrompt, 900);
+  return { triples: parseTriples(repaired.text), model: repaired.model || out.model };
 }
 
 const cleanName = (s: string) => s.trim().replace(/\s+/g, ' ').slice(0, 120);
@@ -181,7 +223,7 @@ export async function POST(req: Request) {
 
     if (parsedChunks.every((c) => c.length === 0)) {
       return NextResponse.json(
-        { ok: false, error: 'AI could not extract entities from this content. Try a longer or less technical text.' },
+        { ok: false, error: 'The AI response did not contain extractable entity relationships after one format-repair attempt. Try adding more context or a clearer description.' },
         { status: 422 },
       );
     }
