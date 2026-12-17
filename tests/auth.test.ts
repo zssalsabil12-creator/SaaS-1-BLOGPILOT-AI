@@ -153,3 +153,20 @@ describe('production auth configuration', () => {
     expect(getAuthConfigurationIssue()).toBeNull();
   });
 });
+
+
+describe('production auth configuration failures', () => {
+  it('reports a missing auth secret before any account write', () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('DATABASE_URL', 'postgresql://db.example.com/app');
+    vi.stubEnv('AUTH_SECRET', '');
+    expect(getAuthConfigurationIssue()).toBe('AUTH_SECRET_MISSING');
+  });
+
+  it('requires a database URL in production', () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('AUTH_SECRET', SECRET);
+    vi.stubEnv('DATABASE_URL', '');
+    expect(getAuthConfigurationIssue()).toBe('DATABASE_URL_MISSING');
+  });
+});
