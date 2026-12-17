@@ -188,7 +188,7 @@ export default function PageSpeedInsightsPage() {
             <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3 text-sm text-amber-700 dark:text-amber-300">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
-                Google PageSpeed Insights is not configured on this server yet (no <code className="rounded bg-black/30 px-1">PAGESPEED_API_KEY</code> is set). This tool shows real Google data only — no scores are fabricated while the key is missing
+                Google did not return PageSpeed results for this keyless request. Add <code className="rounded bg-black/30 px-1">PAGESPEED_API_KEY</code> to the server environment and retry. BlogPilot does not fabricate scores
               </span>
             </div>
           )}
