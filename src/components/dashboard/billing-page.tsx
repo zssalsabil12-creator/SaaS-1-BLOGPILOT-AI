@@ -30,35 +30,10 @@ interface CreditActivity {
 const paymentMethods = [
   {
     id: 'paddle',
-    name: 'Credit / Debit Card',
-    description: 'Pay with Visa or Mastercard via Paddle',
+    name: 'Paddle',
+    description: 'Secure checkout hosted and processed by Paddle',
     icon: CreditCard,
     color: 'from-indigo-500/15 to-blue-500/15 text-indigo-400 border-indigo-500/20',
-    provider: 'paddle',
-  },
-  {
-    id: 'airtm',
-    name: 'AirTM',
-    description: 'Pay with your AirTM digital wallet (US Dollar balance)',
-    icon: Wallet,
-    color: 'from-cyan-500/15 to-teal-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/20',
-    provider: 'airtm',
-  },
-  {
-    id: 'paypal',
-    name: 'PayPal',
-    description: 'Pay with your PayPal account or card',
-    icon: Globe,
-    color: 'from-sky-500/15 to-blue-500/15 text-sky-700 dark:text-sky-300 border-sky-500/20',
-    provider: 'paypal',
-  },
-  {
-    id: 'payeer',
-    name: 'Payeer',
-    description: 'Pay with Payeer wallet, cards, or crypto',
-    icon: Shield,
-    color: 'from-emerald-500/15 to-teal-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/20',
-    provider: 'payeer',
   },
 ]
 
@@ -87,10 +62,10 @@ export default function BillingPage() {
   const [plans, setPlans] = useState<Plan[]>([])
   const [loading, setLoading] = useState(true)
   const [checkoutPlan, setCheckoutPlan] = useState<string | null>(null)
-  const [selectedPayment, setSelectedPayment] = useState('paddle')
   const [cancelling, setCancelling] = useState(false)
   const [showCancelConfirm, setShowCancelConfirm] = useState(false)
   const [cancelled, setCancelled] = useState(false)
+  const [cancelScheduled, setCancelScheduled] = useState(false)
   const [message, setMessage] = useState<{ ok: boolean; message: string } | null>(null)
   const [invoices, setInvoices] = useState<CreditActivity[]>([])
 
@@ -163,8 +138,7 @@ export default function BillingPage() {
     setCheckoutPlan(planId)
     setMessage(null)
     try {
-      const provider = selectedPayment
-      const res = await fetch(`/api/${provider}/checkout`, {
+      const res = await fetch('/api/paddle/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ plan: planId, mode: 'subscription' }),
@@ -192,42 +166,14 @@ export default function BillingPage() {
     setCancelling(true)
     setMessage(null)
     try {
-      const sub = user?.subscription
-      if (sub?.stripeSubscriptionId) {
-        const res = await fetch('/api/stripe/portal', { method: 'POST' })
-        const json = await res.json()
-        if (!res.ok) throw new Error(json?.error || 'Failed to cancel')
-        if (json?.data?.url) {
-          if (json.data.url && json.data.url.startsWith('https://')) {
-            window.location.href = json.data.url
-          }
-          return
-        }
-        if (json?.data?.demo) {
-          setShowCancelConfirm(false)
-          setMessage({ ok: false, message: 'Stripe is not configured — connect a subscription provider to manage cancellations.' })
-        }
-      } else if (sub?.paypalSubscriptionId) {
-        const res = await fetch('/api/paypal/subscription/cancel', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ subscriptionId: sub.paypalSubscriptionId }),
-        })
-        const json = await res.json()
-        if (!res.ok) throw new Error(json?.error || 'Failed to cancel PayPal subscription')
-        setCancelled(true)
-        setShowCancelConfirm(false)
-        setMessage({ ok: true, message: 'PayPal subscription cancelled.' })
-        await refreshUser()
-      } else {
-        const res = await fetch('/api/subscription/cancel', { method: 'POST' })
-        const json = await res.json()
-        if (!res.ok) throw new Error(json?.error || 'Failed to cancel')
-        setCancelled(true)
-        setShowCancelConfirm(false)
-        setMessage({ ok: true, message: 'Subscription cancelled.' })
-        await refreshUser()
-      }
+      const res = await fetch('/api/subscription/cancel', { method: 'POST' })
+      const json = await res.json()
+      if (!res.ok) throw new Error(json?.error || 'Failed to cancel')
+      setCancelled(!json?.data?.atPeriodEnd)
+      setCancelScheduled(Boolean(json?.data?.atPeriodEnd))
+      setShowCancelConfirm(false)
+      setMessage({ ok: true, message: json?.message || 'Subscription cancellation scheduled.' })
+      await refreshUser()
     } catch (err) {
       console.error('Cancel error:', err)
       setMessage({ ok: false, message: getErrorMessage(err, 'Failed to cancel') })
@@ -303,6 +249,11 @@ export default function BillingPage() {
                       <CheckCircle className="w-4 h-4 mr-2" />
                       Subscription Cancelled
                     </Button>
+                  ) : cancelScheduled ? (
+                    <Button variant="ghost" disabled className="text-amber-500">
+                      <CheckCircle className="w-4 h-4 mr-2" />
+                      Cancellation Scheduled
+                    </Button>
                   ) : showCancelConfirm ? (
                     <div className="flex items-center gap-3">
                       <Button onClick={handleCancel} disabled={cancelling} className="bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/20 hover:bg-red-500/25">
@@ -337,15 +288,9 @@ export default function BillingPage() {
                   {paymentMethods.map(pm => {
                     const Icon = pm.icon
                     return (
-                      <button
+                      <div
                         key={pm.id}
-                        onClick={() => setSelectedPayment(pm.id)}
-                        className={cn(
-                          'w-full flex items-center gap-3 p-3 rounded-xl border transition-all duration-200 text-left',
-                          selectedPayment === pm.id
-                            ? 'border-primary/50 bg-primary/5 ring-1 ring-primary/20'
-                            : 'border-border bg-card/30 hover:border-border hover:bg-accent'
-                        )}
+                        className="w-full flex items-center gap-3 p-3 rounded-xl border border-primary/50 bg-primary/5 ring-1 ring-primary/20"
                       >
                         <div className={cn('w-9 h-9 rounded-lg bg-gradient-to-br flex items-center justify-center border shrink-0', pm.color)}>
                           <Icon className="w-4 h-4" />
@@ -354,20 +299,11 @@ export default function BillingPage() {
                           <p className="text-sm font-medium text-foreground">{pm.name}</p>
                           <p className="text-xs text-muted-foreground truncate">{pm.description}</p>
                         </div>
-                        {selectedPayment === pm.id && (
-                          <CheckCircle className="w-4 h-4 text-primary shrink-0" />
-                        )}
-                      </button>
+                        <CheckCircle className="w-4 h-4 text-primary shrink-0" />
+                      </div>
                     )
                   })}
                 </div>
-                {selectedPayment === 'airtm' && (
-                  <div className="mt-3 p-3 rounded-xl bg-cyan-500/5 border border-cyan-500/10">
-                    <p className="text-xs text-muted-foreground">
-                      Payments are processed securely via AirTM merchant. Your payment details are handled by AirTM directly.
-                    </p>
-                  </div>
-                )}
               </CardContent>
             </Card>
           </motion.div>

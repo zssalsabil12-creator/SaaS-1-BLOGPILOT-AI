@@ -105,7 +105,7 @@ export async function DELETE(req: Request) {
         webhookIdempotency: 'ProcessedEvent rows carry no user link and prevent duplicate processing',
       },
       manualSteps: [
-        'Cancel recurring billing at your payment provider (Stripe/Paddle/PayPal/Payeer/AirTM) — local access is already suspended.',
+        'Cancel your Paddle subscription with the payment provider to stop future recurring payments — local access is already suspended.',
         'Reconnecting Google services elsewhere is unaffected; BlogPilot tokens were deleted with the account.',
       ],
     },

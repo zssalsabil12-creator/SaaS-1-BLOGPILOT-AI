@@ -1,9 +1,6 @@
 ﻿import { NextResponse } from 'next/server';
 import { PLANS } from '@/lib/billing';
-import { isStripeConfigured } from '@/lib/stripe';
-import { isPayPalConfigured } from '@/lib/paypal';
-import { getPayeerConfig } from '@/lib/payeer';
-import { getAirtmConfig } from '@/lib/airtm';
+import { isPaddleConfigured } from '@/lib/paddle';
 
 export async function GET() {
   return NextResponse.json({
@@ -11,10 +8,7 @@ export async function GET() {
     data: {
       plans: PLANS,
       providers: {
-        stripe: { enabled: isStripeConfigured() },
-        paypal: { enabled: isPayPalConfigured() },
-        payeer: { enabled: getPayeerConfig().enabled },
-        airtm: { enabled: getAirtmConfig().enabled },
+        paddle: { enabled: isPaddleConfigured() },
       },
     },
   });

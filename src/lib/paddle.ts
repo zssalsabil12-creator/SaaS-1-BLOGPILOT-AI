@@ -121,6 +121,71 @@ export async function createPaddleCheckout(params: {
 }
 
 /**
+ * Schedules cancellation with Paddle at the end of the current billing period.
+ * Paused subscriptions must be canceled immediately per Paddle's API contract.
+ */
+export async function cancelPaddleSubscriptionForUser(userId: string): Promise<{
+  paddleSubscription: boolean;
+  cancelled: boolean;
+  atPeriodEnd: boolean;
+  effectiveAt?: string;
+}> {
+  const existing = await prisma.subscription.findUnique({
+    where: { userId },
+    select: {
+      paddleSubscriptionId: true,
+      status: true,
+      cancelAtPeriodEnd: true,
+      currentPeriodEnd: true,
+    },
+  });
+
+  if (!existing?.paddleSubscriptionId) {
+    return { paddleSubscription: false, cancelled: false, atPeriodEnd: false };
+  }
+
+  if (existing.cancelAtPeriodEnd) {
+    return {
+      paddleSubscription: true,
+      cancelled: true,
+      atPeriodEnd: existing.status !== 'cancelled',
+      effectiveAt: existing.currentPeriodEnd?.toISOString(),
+    };
+  }
+
+  const effectiveFrom = existing.status === 'paused' ? 'immediately' : 'next_billing_period';
+  const { ok, data, error } = await paddleApi<any>(
+    'POST',
+    `/subscriptions/${encodeURIComponent(existing.paddleSubscriptionId)}/cancel`,
+    { effective_from: effectiveFrom },
+  );
+
+  if (!ok || !data) {
+    throw new Error(error || 'Paddle subscription cancellation failed');
+  }
+
+  const canceledImmediately = data.status === 'canceled' || data.status === 'cancelled';
+  const effectiveAt: string | undefined =
+    data.scheduled_change?.effective_at || data.canceled_at || undefined;
+
+  await prisma.subscription.update({
+    where: { userId },
+    data: {
+      status: canceledImmediately ? 'cancelled' : existing.status,
+      cancelAtPeriodEnd: true,
+      ...(effectiveAt ? { currentPeriodEnd: new Date(effectiveAt) } : {}),
+    },
+  });
+
+  return {
+    paddleSubscription: true,
+    cancelled: true,
+    atPeriodEnd: !canceledImmediately,
+    effectiveAt,
+  };
+}
+
+/**
  * Verifies a Paddle webhook request against its `Paddle-Signature` header.
  * Format: "ts=<unix>;h1=<hex hmac-sha256>" over "<ts>:<rawBody>".
  */
@@ -254,6 +319,8 @@ async function processPaddleEvent(event: PaddleEvent): Promise<void> {
         status?: string;
         customer_id?: string;
         next_billed_at?: string;
+        current_billing_period?: { ends_at?: string } | null;
+        scheduled_change?: { action?: string | null; effective_at?: string | null } | null;
         custom_data?: { userId?: string; planId?: string };
         items?: Array<{ price?: { id?: string } }>;
       };
@@ -268,7 +335,8 @@ async function processPaddleEvent(event: PaddleEvent): Promise<void> {
 
       if (!userId) break;
 
-      const periodEnd = sub.next_billed_at ? new Date(sub.next_billed_at) : undefined;
+      const periodEndValue = sub.current_billing_period?.ends_at || sub.next_billed_at;
+      const periodEnd = periodEndValue ? new Date(periodEndValue) : undefined;
       const status = sub.status === 'active' || sub.status === 'trialing' ? 'active' : sub.status;
 
       await prisma.subscription.upsert({
@@ -287,7 +355,7 @@ async function processPaddleEvent(event: PaddleEvent): Promise<void> {
           paddleSubscriptionId: sub.id,
           ...(sub.customer_id ? { paddleCustomerId: sub.customer_id } : {}),
           ...(periodEnd ? { currentPeriodEnd: periodEnd } : {}),
-          cancelAtPeriodEnd: false,
+          cancelAtPeriodEnd: sub.scheduled_change?.action === 'cancel',
         },
       }).catch((err) => console.error('[paddle] subscription upsert failed:', err));
       break;

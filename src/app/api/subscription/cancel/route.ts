@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getCurrentUserId } from '@/lib/auth';
 import { cancelSubscription } from '@/lib/billing';
+import { cancelPaddleSubscriptionForUser } from '@/lib/paddle';
 import { apiError } from '@/lib/utils';
 
 export async function POST(req: Request) {
@@ -10,6 +11,17 @@ export async function POST(req: Request) {
   }
 
   try {
+    const paddle = await cancelPaddleSubscriptionForUser(userId);
+    if (paddle.paddleSubscription) {
+      return NextResponse.json({
+        ok: true,
+        message: paddle.atPeriodEnd
+          ? 'Your Paddle subscription is scheduled to cancel at the end of the current billing period.'
+          : 'Your Paddle subscription has been cancelled.',
+        data: { effectiveAt: paddle.effectiveAt || null, atPeriodEnd: paddle.atPeriodEnd },
+      });
+    }
+
     await cancelSubscription(userId);
     return NextResponse.json({ ok: true, message: 'Subscription cancelled.' });
   } catch (err) {

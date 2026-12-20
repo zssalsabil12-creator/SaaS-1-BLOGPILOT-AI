@@ -2,7 +2,7 @@
   "name": "blogpilot-ai",
   "version": "1.0.0",
   "private": true,
-  "description": "AI-powered blog article generator with SEO, competitor analysis, multi-language support, and Stripe billing.",
+  "description": "AI-powered blog article generator with SEO, competitor analysis, multi-language support, and Paddle billing.",
   "license": "UNLICENSED",
   "scripts": {
     "predev": "node scripts/clean-next-dev-cache.mjs",
