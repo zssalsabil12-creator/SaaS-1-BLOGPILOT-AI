@@ -20,6 +20,7 @@ export interface OpenAiLikeOptions {
 }
 
 interface ChatChunk {
+  model?: string;
   choices?: Array<{
     message?: { content?: string };
     text?: string;
@@ -45,7 +46,7 @@ function extractText(chunk: ChatChunk): string {
 export async function chatCompletions(
   req: GenerateRequest,
   opts: OpenAiLikeOptions,
-): Promise<{ text: string; truncated: boolean }> {
+): Promise<{ text: string; truncated: boolean; model?: string }> {
   if (!opts.apiKey) {
     throw new AIUnavailableError('not_configured', `${opts.providerLabel} API key is not configured`);
   }
@@ -84,10 +85,20 @@ export async function chatCompletions(
 
   const data = safeParse<ChatChunk>(bodyText);
   const text = extractText(data ?? {});
+  if (!text) {
+    // Some reasoning models can spend the whole output budget thinking and
+    // return HTTP 200 with no user-visible text. Treat that as a transient
+    // provider failure so the orchestrator can try the next model/provider.
+    throw new AIUnavailableError('transient', `${opts.providerLabel} returned an empty response`);
+  }
   const finishReason = data?.choices?.[0]?.finish_reason;
   const truncated =
     finishReason === 'length' || finishReason === 'max_tokens' || finishReason === 'MAX_TOKENS';
-  return { text, truncated };
+  return {
+    text,
+    truncated,
+    ...(typeof data?.model === 'string' && data.model ? { model: data.model } : {}),
+  };
 }
 
 function safeParse<T>(text: string): T | null {

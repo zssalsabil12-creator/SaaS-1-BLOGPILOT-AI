@@ -45,10 +45,15 @@ const MODEL_LADDERS: Record<ProviderId, string[]> = {
   ],
   // Groq free tier — OpenAI-compatible.
   groq: ['llama-3.3-70b-versatile'],
-  // OpenRouter `:free` models — OpenAI-compatible gateway. Default is a
-  // currently-verified free model (2026-09); older widely-used free suffixes
-  // have been retired by OpenRouter. openrouter/free is the auto-router.
-  openrouter: ['nvidia/nemotron-3-super-120b-a12b:free'],
+  // Prefer OpenRouter's live free-model router so a retired or throttled
+  // single upstream model cannot disable all text generation. Keep explicit
+  // zero-price free models as fallbacks when the router is unavailable.
+  openrouter: [
+    'openrouter/free',
+    'recursive/flint-v1.1:free',
+    'nvidia/nemotron-3.5-lightning:free',
+    'google/gemma-4-31b-it:free',
+  ],
   // Legacy Gemini ladder — free-tier Flash models only (no Pro: paid on free
   // tier). gemini-3.7-flash / gemini-3.6-flash are the current stable
   // free-tier models; gemini-flash-latest is the hot-swap alias kept last

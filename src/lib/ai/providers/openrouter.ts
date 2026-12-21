@@ -66,7 +66,7 @@ export class OpenRouterProvider implements AIProvider {
       text: out.text,
       truncated: out.truncated,
       provider: 'openrouter',
-      model,
+      model: out.model || model,
     };
   }
 }

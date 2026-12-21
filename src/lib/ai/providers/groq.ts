@@ -65,7 +65,7 @@ export class GroqProvider implements AIProvider {
       text: out.text,
       truncated: out.truncated,
       provider: 'groq',
-      model,
+      model: out.model || model,
     };
   }
 }
