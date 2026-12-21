@@ -8,6 +8,7 @@ import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 import { apiError } from '@/lib/utils';
 import { checkBodySize, checkTextLength } from '@/lib/input-limits';
 import { logError } from '@/lib/observability';
+import { dispatchArticleGenerationJob } from '@/lib/ai-generation-jobs';
 
 const bodySchema = z.object({
   title: z.string().min(5).max(250),
@@ -121,6 +122,61 @@ export async function POST(req: Request) {
       description: 'Article generated',
       freeUse: isFreePlan,
     });
+
+    // Netlify production uses a Background Function because article writing
+    // requires one outline call plus several sequential section calls. This
+    // keeps the browser-facing API request short and pollable.
+    if (process.env.NETLIFY === 'true') {
+      const generationRequest = {
+        query: parse.data.query,
+        title: parse.data.title,
+        instructions: parse.data.instructions,
+        analysis: parse.data.analysis ?? null,
+        language: parse.data.language,
+        intent: parse.data.intent,
+        tone: parse.data.tone,
+        length: parse.data.length,
+        brandVoice: parse.data.brandVoice ?? undefined,
+      };
+      const serializedRequest = JSON.stringify(generationRequest);
+      if (Buffer.byteLength(serializedRequest, 'utf8') > 200_000) {
+        await grantCreditsAtomic(userId, 1, 'generation_refund', 'Refund: article request exceeded background payload limit');
+        return NextResponse.json(
+          { ok: false, error: 'The article brief is too large. Please shorten it and try again.' },
+          { status: 413 },
+        );
+      }
+
+      let job;
+      try {
+        job = await prisma.aiGenerationJob.create({
+          data: {
+            userId,
+            request: JSON.parse(serializedRequest),
+          },
+        });
+      } catch (jobError) {
+        await grantCreditsAtomic(userId, 1, 'generation_refund', 'Refund: article job could not be created').catch((refundError) =>
+          logError('generate.queue-refund-failed', refundError, { route: '/api/generate', operation: 'article_generation', userId }),
+        );
+        throw jobError;
+      }
+
+      const dispatched = await dispatchArticleGenerationJob(job.id, req.url);
+      if (!dispatched) {
+        logError('generate.queue-dispatch-pending', new Error('Background invocation was not acknowledged; the status endpoint will retry.'), {
+          route: '/api/generate',
+          operation: 'article_generation',
+          userId,
+          executionId: job.id,
+        });
+      }
+
+      return NextResponse.json(
+        { ok: true, jobId: job.id, status: 'queued' },
+        { status: 202 },
+      );
+    }
 
     const startedAt = Date.now();
     let article;

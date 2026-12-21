@@ -35,6 +35,7 @@ model User {
   affiliateCampaigns AffiliateCampaign[]
   agentActivities    AgentActivity[]
   aiUsage       AiUsage[]
+  aiGenerationJobs AiGenerationJob[]
   growthOpportunities GrowthOpportunity[]
   opportunityActions  OpportunityAction[]
   gscSnapshots GscSnapshot[]
@@ -358,6 +359,28 @@ model AiUsage {
 
   @@index([userId, createdAt])
   @@index([operation, createdAt])
+}
+
+// Long-running article-generation work is queued so Netlify can process it
+// in a Background Function without holding the browser's request open.
+model AiGenerationJob {
+  id          String   @id @default(cuid())
+  userId      String
+  status      String   @default("queued") // queued | running | completed | failed
+  request     Json
+  result      String?
+  error       String?
+  model       String?
+  attempts    Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  startedAt   DateTime?
+  completedAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([status, updatedAt])
 }
 
 // ── Agent governance (Phase 7) ──

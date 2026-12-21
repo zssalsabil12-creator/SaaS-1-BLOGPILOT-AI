@@ -12,6 +12,7 @@ import { PageHeader, SectionCard, InlineError, IntelligenceLoopBreadCrumb } from
 import { useAppStore } from '@/lib/store';
 import { BrandVoiceDialog, type BrandVoice } from './brand-voice-dialog';
 import { getErrorMessage, getErrorStatus } from '@/lib/catch-unknown';
+import { generateArticleWithPolling } from '@/lib/generate-article-client';
 
 type OpportunityReport = {
   query: string;
@@ -128,21 +129,21 @@ export default function GenerateArticle({ opportunityParam }: { opportunityParam
     setLoading(true);
     setArticle('');
     try {
-      const res = await fetch('/api/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title: title.trim(), query: analysis?.query || title, analysis, instructions: customBrief, language, intent, tone, length, brandVoice: brandVoice && (brandVoice.name || brandVoice.description) ? brandVoice : undefined }),
+      const generated = await generateArticleWithPolling({
+        title: title.trim(),
+        query: analysis?.query || title,
+        analysis,
+        instructions: customBrief,
+        language,
+        intent,
+        tone,
+        length,
+        brandVoice: brandVoice && (brandVoice.name || brandVoice.description) ? brandVoice : undefined,
       });
-      const payload = await res.json();
-      if (!res.ok) {
-        setError(payload?.error || 'Article generation failed.');
-        toast.error(payload?.error || 'Failed');
-      } else {
-        setArticle(payload.article || payload.data?.article || '');
-        toast.success('Article generated!');
-        // refresh credits silently
-        fetch('/api/auth/me').then(r => r.ok ? r.json() : null).then(j => { if (j?.user) useAppStore.getState().login(j.user) }).catch(()=>{})
-      }
+      setArticle(generated);
+      toast.success('Article generated!');
+      // Refresh credits silently after the background job is finalized.
+      fetch('/api/auth/me').then(r => r.ok ? r.json() : null).then(j => { if (j?.user) useAppStore.getState().login(j.user) }).catch(() => {});
     } catch (err) {
       setError(getErrorMessage(err, 'Network error.'));
       toast.error(getErrorMessage(err, 'Network error'));

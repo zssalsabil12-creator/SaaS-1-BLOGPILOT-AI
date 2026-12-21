@@ -25,6 +25,7 @@ import {
 import { PageHeader, SectionCard, InlineError, EmptyState, IntelligenceLoopBreadCrumb } from './dashboard-primitives';
 import { useAppStore } from '@/lib/store';
 import { getErrorMessage } from '@/lib/catch-unknown';
+import { generateArticleWithPolling } from '@/lib/generate-article-client';
 import type { ContentBrief, BriefOutlineItem, AffiliateMatch } from '@/lib/content-brief';
 import type { BrandVoice } from './brand-voice-dialog';
 
@@ -210,32 +211,25 @@ export default function ContentBriefPage() {
     setGenError(null);
     setArticle('');
     try {
-      const res = await fetch('/api/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title: brief.title,
+      const md = await generateArticleWithPolling({
+        title: brief.title,
+        query: brief.keyword,
+        instructions: buildInstructions(brief, rows, includedGaps, extraInstructions),
+        language,
+        intent: brief.commercialIntent ? 'commercial' : 'informational',
+        tone: 'professional',
+        length: mapLength(brief.depthTargetWords),
+        brandVoice: brandVoice && (brandVoice.name || brandVoice.description) ? brandVoice : undefined,
+        analysis: {
           query: brief.keyword,
-          instructions: buildInstructions(brief, rows, includedGaps, extraInstructions),
-          language,
-          intent: brief.commercialIntent ? 'commercial' : 'informational',
-          tone: 'professional',
-          length: mapLength(brief.depthTargetWords),
-          brandVoice: brandVoice && (brandVoice.name || brandVoice.description) ? brandVoice : undefined,
-          analysis: {
-            query: brief.keyword,
-            opportunityScore: 0,
-            searchIntent: brief.intent,
-            competitionLevel: `${brief.format} on SERP`,
-            contentGaps: includedGaps,
-            missingSubtopics: includedHeadings,
-            faqOpportunities: brief.faqs,
-          },
-        }),
+          opportunityScore: 0,
+          searchIntent: brief.intent,
+          competitionLevel: `${brief.format} on SERP`,
+          contentGaps: includedGaps,
+          missingSubtopics: includedHeadings,
+          faqOpportunities: brief.faqs,
+        },
       });
-      const payload = await res.json();
-      if (!res.ok) throw new Error(payload?.error || 'Article generation failed');
-      const md = payload.article || payload.data?.article || '';
       setArticle(md);
       toast.success('Article generated — saving draft…');
 
