@@ -49,8 +49,8 @@ const MODEL_LADDERS: Record<ProviderId, string[]> = {
   // single upstream model cannot disable all text generation. Keep explicit
   // zero-price free models as fallbacks when the router is unavailable.
   openrouter: [
-    'openrouter/free',
     'recursive/flint-v1.1:free',
+    'openrouter/free',
     'nvidia/nemotron-3.5-lightning:free',
     'google/gemma-4-31b-it:free',
   ],

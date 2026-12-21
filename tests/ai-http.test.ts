@@ -93,8 +93,8 @@ describe('OpenRouter free model defaults', () => {
       const config = getProviderConfigs().find((provider) => provider.id === 'openrouter');
       expect(config?.enabled).toBe(true);
       expect(config?.models).toEqual([
-        'openrouter/free',
         'recursive/flint-v1.1:free',
+        'openrouter/free',
         'nvidia/nemotron-3.5-lightning:free',
         'google/gemma-4-31b-it:free',
       ]);

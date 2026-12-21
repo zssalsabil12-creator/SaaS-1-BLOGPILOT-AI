@@ -107,7 +107,10 @@ export async function generate(
           providerSucceeded = true;
           return {
             ...result,
-            model,
+            // Router-based providers can select a concrete model different
+            // from the requested alias (for example, openrouter/free).
+            // Preserve that actual model in usage records and diagnostics.
+            model: result.model || model,
             provider: cfg.id,
             fallbackDepth,
           };
