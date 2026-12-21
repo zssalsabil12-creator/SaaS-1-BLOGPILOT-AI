@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useCurrentYear } from '@/hooks/use-hydration-safe-time';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -10,19 +10,7 @@ import { Label } from '@/components/ui/label';
 import { ArrowLeft, Mail, Lock, Zap, Globe, ShieldCheck, TrendingUp } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import { getSafeRedirectParam } from '@/lib/utils';
-import { GoogleSignInButton, AuthDivider } from '@/components/auth/google-signin-button';
-import { getErrorMessage, getErrorStatus } from '@/lib/catch-unknown';
-
-const GOOGLE_ERRORS: Record<string, string> = {
-  google_denied: 'Google sign-in was cancelled.',
-  google_not_configured: 'Google sign-in is not configured yet.',
-  google_rate_limited: 'Too many attempts. Please try again later.',
-  google_state_mismatch: 'Sign-in session expired. Please try again.',
-  google_email_unverified: 'Your Google email is not verified.',
-  google_invalid_response: 'Invalid response from Google.',
-  google_error: 'Google sign-in failed.',
-  google_signin_failed: 'Could not sign in with Google. Please try again.',
-};
+import { getErrorMessage } from '@/lib/catch-unknown';
 
 export default function LoginPage() {
   // Hydration-safe: server + first paint render the same frozen year.
@@ -32,15 +20,6 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const login = useAppStore(s => s.login);
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const googleError = params.get('error');
-    if (googleError) {
-      setError(GOOGLE_ERRORS[googleError] || 'Sign-in failed. Please try again.');
-      window.history.replaceState({}, '', '/login');
-    }
-  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -163,8 +142,6 @@ export default function LoginPage() {
 
           <Card className="site-card overflow-hidden rounded-[10px]">
             <CardContent className="p-7 pt-7">
-              <GoogleSignInButton label="Continue with Google" />
-              <AuthDivider />
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="space-y-2">
                   <Label htmlFor="email">Email</Label>

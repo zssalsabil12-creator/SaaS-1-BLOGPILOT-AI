@@ -303,14 +303,19 @@ export default function AffiliateCampaignsPage() {
                       />
                     </div>
                   ))}
-                  <Button
-                    onClick={handleCreate}
-                    disabled={creating || !form.name.trim() || !form.productName.trim() || !form.affiliateUrl.trim()}
-                    className="w-full rounded-xl btn-brand"
-                  >
-                    {creating ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Plus className="w-4 h-4 mr-2" />}
-                    Create Campaign
-                  </Button>
+                  <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                    <Button type="button" variant="outline" onClick={() => setCreateOpen(false)} disabled={creating} className="rounded-xl">
+                      Cancel
+                    </Button>
+                    <Button
+                      onClick={handleCreate}
+                      disabled={creating || !form.name.trim() || !form.productName.trim() || !form.affiliateUrl.trim()}
+                      className="rounded-xl btn-brand"
+                    >
+                      {creating ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Plus className="w-4 h-4 mr-2" />}
+                      Create Campaign
+                    </Button>
+                  </div>
                   <p className="text-[11px] text-muted-foreground">
                     Links inserted into articles route through your tracking redirect so clicks are counted for real.
                   </p>

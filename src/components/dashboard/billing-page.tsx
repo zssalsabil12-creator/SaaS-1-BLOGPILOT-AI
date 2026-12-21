@@ -37,6 +37,13 @@ const paymentMethods = [
   },
 ]
 
+const FALLBACK_PLANS: Record<string, Plan> = {
+  free: { id: 'free', name: 'Free', priceMonthly: 0, creditsPerMonth: 10, description: '10 free AI credits, 1 site' },
+  starter: { id: 'starter', name: 'Starter', priceMonthly: 29, creditsPerMonth: 50, description: '50 AI credits per month' },
+  pro: { id: 'pro', name: 'Pro', priceMonthly: 79, creditsPerMonth: 200, description: '200 AI credits per month' },
+  agency: { id: 'agency', name: 'Agency', priceMonthly: 199, creditsPerMonth: 2000, description: '2,000 AI credits per month' },
+};
+
 const container = {
   hidden: { opacity: 0 },
   show: { opacity: 1, transition: { staggerChildren: 0.07 } },
@@ -69,16 +76,15 @@ export default function BillingPage() {
   const [message, setMessage] = useState<{ ok: boolean; message: string } | null>(null)
   const [invoices, setInvoices] = useState<CreditActivity[]>([])
 
-  const currentPlanId = user?.subscription?.plan || 'starter'
-  const currentPlan = plans.find(p => p.id === currentPlanId) || {
-    id: currentPlanId,
-    name: user?.subscription?.plan || 'Starter',
-    priceMonthly: plans.find(p => p.id === currentPlanId)?.priceMonthly || 29,
-    creditsPerMonth: plans.find(p => p.id === currentPlanId)?.creditsPerMonth || 50,
-    description: '',
-  }
-
-  const usagePercent = Math.min(100, Math.round(((user?.credits ?? 0) / Math.max(1, currentPlan.creditsPerMonth)) * 100))
+  const currentPlanId = user?.subscription?.plan || 'free'
+  const currentPlan = plans.find(p => p.id === currentPlanId) || FALLBACK_PLANS[currentPlanId] || FALLBACK_PLANS.free
+  const creditsRemaining = Math.max(0, user?.credits ?? 0)
+  const usedCredits = Math.min(currentPlan.creditsPerMonth, Math.max(0, currentPlan.creditsPerMonth - creditsRemaining))
+  const usagePercent = Math.round((usedCredits / Math.max(1, currentPlan.creditsPerMonth)) * 100)
+  const subscriptionStatus = user?.subscription?.status?.toLowerCase() ?? ''
+  const canCancelSubscription = currentPlan.priceMonthly > 0
+    && Boolean(user?.subscription)
+    && !['cancelled', 'canceled', 'expired'].includes(subscriptionStatus)
 
   const loadPlans = useCallback(async () => {
     try {
@@ -230,7 +236,7 @@ export default function BillingPage() {
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-sm text-muted-foreground">Credits Used</span>
                     <span className="text-sm font-medium text-foreground">
-                      {user?.credits ?? 0} / {currentPlan.creditsPerMonth}
+                      {usedCredits} / {currentPlan.creditsPerMonth}
                     </span>
                   </div>
                   <div className="relative h-3 rounded-full bg-muted overflow-hidden">
@@ -243,34 +249,36 @@ export default function BillingPage() {
                   </div>
                   <p className="text-xs text-muted-foreground mt-1.5">{usagePercent}% of monthly credits used</p>
                 </div>
-                <div className="flex items-center gap-3 mt-6 pt-5 border-t border-border">
-                  {cancelled || user?.subscription?.status === 'cancelled' ? (
-                    <Button variant="ghost" className="text-emerald-500 hover:text-emerald-600 hover:bg-emerald-500/10" disabled>
-                      <CheckCircle className="w-4 h-4 mr-2" />
-                      Subscription Cancelled
-                    </Button>
-                  ) : cancelScheduled ? (
-                    <Button variant="ghost" disabled className="text-amber-500">
-                      <CheckCircle className="w-4 h-4 mr-2" />
-                      Cancellation Scheduled
-                    </Button>
-                  ) : showCancelConfirm ? (
-                    <div className="flex items-center gap-3">
-                      <Button onClick={handleCancel} disabled={cancelling} className="bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/20 hover:bg-red-500/25">
-                        {cancelling ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
-                        Confirm Cancel
+                {canCancelSubscription && (
+                  <div className="flex items-center gap-3 mt-6 pt-5 border-t border-border">
+                    {cancelled || user?.subscription?.status === 'cancelled' ? (
+                      <Button variant="ghost" className="text-emerald-500 hover:text-emerald-600 hover:bg-emerald-500/10" disabled>
+                        <CheckCircle className="w-4 h-4 mr-2" />
+                        Subscription Cancelled
                       </Button>
-                      <Button variant="ghost" onClick={() => setShowCancelConfirm(false)} className="text-muted-foreground hover:text-foreground hover:bg-accent">
-                        Keep Plan
+                    ) : cancelScheduled ? (
+                      <Button variant="ghost" disabled className="text-amber-500">
+                        <CheckCircle className="w-4 h-4 mr-2" />
+                        Cancellation Scheduled
                       </Button>
-                    </div>
-                  ) : (
-                    <Button variant="ghost" onClick={() => setShowCancelConfirm(true)} className="text-muted-foreground hover:text-red-500 hover:bg-red-500/10">
-                      <AlertTriangle className="w-4 h-4 mr-2" />
-                      Cancel Subscription
-                    </Button>
-                  )}
-                </div>
+                    ) : showCancelConfirm ? (
+                      <div className="flex items-center gap-3">
+                        <Button onClick={handleCancel} disabled={cancelling} className="bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/20 hover:bg-red-500/25">
+                          {cancelling ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
+                          Confirm Cancel
+                        </Button>
+                        <Button variant="ghost" onClick={() => setShowCancelConfirm(false)} className="text-muted-foreground hover:text-foreground hover:bg-accent">
+                          Keep Plan
+                        </Button>
+                      </div>
+                    ) : (
+                      <Button variant="ghost" onClick={() => setShowCancelConfirm(true)} className="text-muted-foreground hover:text-red-500 hover:bg-red-500/10">
+                        <AlertTriangle className="w-4 h-4 mr-2" />
+                        Cancel Subscription
+                      </Button>
+                    )}
+                  </div>
+                )}
               </CardContent>
             </Card>
           </motion.div>

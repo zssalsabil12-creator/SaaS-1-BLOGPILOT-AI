@@ -10,10 +10,9 @@ import { Label } from '@/components/ui/label';
 import { ArrowLeft, Mail, Lock, User, Gift, CheckCircle2, WandSparkles } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import { getSafeRedirectParam } from '@/lib/utils';
-import { GoogleSignInButton, AuthDivider } from '@/components/auth/google-signin-button';
 import { ALL_TOOLS } from '@/lib/free-tools/tool-registry';
 import { trackToolEvent } from '@/lib/free-tools/tracking';
-import { getErrorMessage, getErrorStatus } from '@/lib/catch-unknown';
+import { getErrorMessage } from '@/lib/catch-unknown';
 
 const TOOL_SLUGS = new Set(ALL_TOOLS.map((t) => t.slug));
 
@@ -39,7 +38,6 @@ export default function SignupPage() {
   const [error, setError] = useState('');
   const [fromTool, setFromTool] = useState<string | null>(null);
   const [toolSummary, setToolSummary] = useState<string | null>(null);
-  const [oauthQuery, setOauthQuery] = useState<string | undefined>(undefined);
   const login = useAppStore(s => s.login);
 
   useEffect(() => {
@@ -48,10 +46,6 @@ export default function SignupPage() {
       setFromTool(slug);
       trackToolEvent(slug, 'signup_started');
       try {
-        const params = new URLSearchParams({ from: `tool-${slug}` });
-        const ref = localStorage.getItem('bp_ref');
-        if (ref) params.set('ref', ref.slice(0, 64));
-        setOauthQuery(params.toString());
         const raw = localStorage.getItem('bp_tool_seed');
         if (raw) {
           const seed = JSON.parse(raw) as { tool?: string; summary?: string };
@@ -205,8 +199,6 @@ export default function SignupPage() {
 
           <Card className="site-card overflow-hidden rounded-[10px]">
             <CardContent className="p-7 pt-7">
-              <GoogleSignInButton label="Sign up with Google" extraQuery={oauthQuery} />
-              <AuthDivider />
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="space-y-2">
                   <Label htmlFor="name">Name</Label>

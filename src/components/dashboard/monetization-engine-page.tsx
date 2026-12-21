@@ -251,12 +251,17 @@ export function MonetizationEnginePage() {
       {tab === 'analyze' && (
         <div className="space-y-4">
           <Card><CardContent className="flex flex-col gap-2 p-4 sm:flex-row">
-            <Select value={pickedArticle} onValueChange={(v) => setPickedArticle(v)}>
+            <Select value={pickedArticle} onValueChange={(v) => setPickedArticle(v)} disabled={articles.length === 0}>
               <SelectTrigger className="flex-1"><SelectValue placeholder="Pick an article to analyze…" /></SelectTrigger>
               <SelectContent>
                 {articles.map((a) => <SelectItem key={a.id} value={a.id}>{a.title.slice(0, 70)}</SelectItem>)}
               </SelectContent>
             </Select>
+            {articles.length === 0 && (
+              <p className="text-xs leading-relaxed text-muted-foreground sm:self-center">
+                No articles are available yet. Generate an article or save a draft first, then return here to analyze its monetization opportunities.
+              </p>
+            )}
             {analysis && (
               <Button size="sm" variant="outline" disabled={explaining} onClick={() => analyze(analysis.articleId, true)}>
                 {explaining ? <Loader2 className="mr-1 size-3.5 animate-spin" /> : <Sparkles className="mr-1 size-3.5" />}

@@ -77,7 +77,7 @@ function TabFallback() {
 // tab renders (15–20s stone-cold on self-hosted Windows, flaking the 20s
 // E2E navigation budget). Each tab now loads on demand without SSR;
 // the fallback matches the page skeleton language.
-const AnalyticsPage = dynamic(() => import('./analytics-page'), { loading: () => <TabFallback />, ssr: false })
+const RankingsPage = dynamic(() => import('./rankings-page'), { loading: () => <TabFallback />, ssr: false })
 const ContentStrategyPage = dynamic(() => import('./content-strategy-page'), { loading: () => <TabFallback />, ssr: false })
 const GenerateArticlePage = dynamic(() => import('./generate-article-page'), { loading: () => <TabFallback />, ssr: false })
 const ContentBriefPage = dynamic(() => import('./content-brief-page'), { loading: () => <TabFallback />, ssr: false })
@@ -169,7 +169,7 @@ const NAV_GROUPS: NavGroup[] = [
       { id: 'reports', label: 'Reports', icon: FileText },
       { id: 'integrations', label: 'Integrations', icon: Plug },
       { id: 'usage', label: 'Usage', icon: Gauge },
-      { id: 'affiliate-credentials', label: 'Payment Credentials', icon: Wallet },
+      { id: 'affiliate-credentials', label: 'External Credentials', icon: Wallet },
       { id: 'billing', label: 'Billing', icon: CreditCard },
       { id: 'settings', label: 'Settings', icon: Settings },
     ],
@@ -198,7 +198,7 @@ const TAB_TITLES: Record<DashboardTab, string> = {
   'link-library': 'Link Library',
   'connected-sites': 'Connected Sites',
   'affiliate-campaigns': 'Affiliate Campaigns',
-  'affiliate-credentials': 'Payment Credentials',
+  'affiliate-credentials': 'External Payment Credentials',
   billing: 'Billing',
   editor: 'Editor',
   agency: 'Agency Ledger',
@@ -230,7 +230,7 @@ const TAB_DESCRIPTIONS: Record<DashboardTab, string> = {
   'link-library': 'Manage affiliate, product, tool, and resource links for AI content generation',
   'connected-sites': 'Manage WordPress and publishing destinations',
   'affiliate-campaigns': 'Commercial content clusters with real click tracking',
-  'affiliate-credentials': 'Store and manage your payment provider keys',
+  'affiliate-credentials': 'Optional third-party payment credentials for your external business. BlogPilot subscription billing is managed separately through Paddle.',
   billing: 'Plans, credits and payment methods',
   editor: 'Edit your article',
   agency: 'Clients, sites, team roles and invitations',
@@ -588,7 +588,7 @@ function MainContent({ onOpenPalette, onOpenShortcuts, hideHeader = false }: { o
       case 'keywords': return <KeywordIntelligencePage />
       case 'competitors': return <CompetitorCounterattackPage />
       case 'content-strategy': return <ContentStrategyPage />
-      case 'analytics': return <AnalyticsPage />
+      case 'analytics': return <RankingsPage />
       case 'revenue': return <RevenueAnalyticsPage />
       case 'generate-article': return <GenerateArticlePage />
       case 'content-brief': return <ContentBriefPage />
@@ -722,6 +722,8 @@ export default function Dashboard() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
   const [authChecking, setAuthChecking] = useState(true)
+  const [authError, setAuthError] = useState<string | null>(null)
+  const [authAttempt, setAuthAttempt] = useState(0)
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [shortcutsOpen, setShortcutsOpen] = useState(false)
 
@@ -797,30 +799,68 @@ export default function Dashboard() {
 
   useEffect(() => {
     let cancelled = false
+    let timedOut = false
+    const controller = new AbortController()
+    const timeoutId = window.setTimeout(() => {
+      timedOut = true
+      controller.abort()
+    }, 12_000)
+
     const restoreSession = async () => {
+      setAuthError(null)
       try {
-        const res = await fetch('/api/auth/me')
-        if (!cancelled) {
-          if (res.ok) {
-            const json = await res.json()
-            // Preserve the requested tab: session restore must never
-            // override an explicit ?tab= deep link (see syncFromUrl).
-            if (json?.user && !useAppStore.getState().user) {
-              useAppStore.getState().restoreSession(json.user)
-            }
-          } else {
-            window.location.href = '/login'
-          }
+        const res = await fetch('/api/auth/me', {
+          signal: controller.signal,
+          cache: 'no-store',
+        })
+        if (cancelled) return
+
+        if (res.status === 401) {
+          window.location.replace('/login')
+          return
+        }
+        if (!res.ok) {
+          setAuthError(
+            res.status === 429
+              ? 'The workspace is receiving too many requests. Please wait briefly and retry.'
+              : `The account service could not verify your session (HTTP ${res.status}). Please retry.`,
+          )
+          return
+        }
+
+        const json = await res.json()
+        if (cancelled) return
+        if (!json?.user) {
+          window.location.replace('/login')
+          return
+        }
+
+        // Preserve the requested tab: session restore must never
+        // override an explicit ?tab= deep link (see syncFromUrl).
+        if (!useAppStore.getState().user) {
+          useAppStore.getState().restoreSession(json.user)
         }
       } catch {
-        if (!cancelled) window.location.href = '/login'
+        if (!cancelled) {
+          setAuthError(
+            timedOut
+              ? 'Session verification took too long. Your browser is still connected; retry the check to open the workspace.'
+              : 'The account service could not be reached. Check your connection and retry.',
+          )
+        }
       } finally {
+        window.clearTimeout(timeoutId)
         if (!cancelled) setAuthChecking(false)
       }
     }
-    restoreSession()
-    return () => { cancelled = true }
-  }, [])
+
+    void restoreSession()
+    return () => {
+      cancelled = true
+      window.clearTimeout(timeoutId)
+      controller.abort()
+    }
+  }, [authAttempt])
 
   if (authChecking) {
     return (
@@ -833,6 +873,29 @@ export default function Dashboard() {
             <motion.div className="h-full w-1/3 rounded-full bg-foreground" animate={{ x: ['-120%', '320%'] }} transition={{ repeat: Infinity, duration: 1.1, ease: 'easeInOut' }} />
           </div>
           <p className="text-xs font-medium text-muted-foreground">Loading your workspace…</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (authError) {
+    return (
+      <div className="flex h-full min-h-0 w-full items-center justify-center bg-background px-4">
+        <div role="alert" className="w-full max-w-md rounded-2xl border border-border bg-card p-6 text-center shadow-sm">
+          <h1 className="text-lg font-semibold text-foreground">Unable to verify your session</h1>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{authError}</p>
+          <div className="mt-5 flex flex-wrap justify-center gap-2">
+            <Button onClick={() => {
+              setAuthError(null)
+              setAuthChecking(true)
+              setAuthAttempt((attempt) => attempt + 1)
+            }}>
+              Retry
+            </Button>
+            <Button variant="outline" onClick={() => window.location.assign('/login')}>
+              Go to sign in
+            </Button>
+          </div>
         </div>
       </div>
     )

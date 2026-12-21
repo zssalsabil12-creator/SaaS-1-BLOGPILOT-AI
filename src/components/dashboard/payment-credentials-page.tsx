@@ -130,9 +130,9 @@ export default function PaymentCredentialsPage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
       >
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">Payment Gateway Credentials</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">External Payment Credentials</h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Connect the payment providers your business uses. Keys are stored server-side and never displayed again.
+          Optional credentials for third-party payment services used by your external business. BlogPilot subscriptions are billed separately through Paddle. Keys are stored server-side and never displayed again.
         </p>
       </motion.div>
 

@@ -136,7 +136,7 @@ export async function GET(req: Request) {
     connected: kwConnected,
     detail: kwConnected
       ? `${kwConfigured.map((p) => p.label).join(', ')} connected — live search volume, difficulty, CPC`
-      : 'Not configured — scoring uses intent heuristics only (set DATAFORSEO_LOGIN / DATAFORSEO_PASSWORD)',
+      : 'No keyword-data provider connected — keyword scoring currently uses search-intent signals only.',
     lastSyncAt: kwStatus.lastOkAt,
     lastError: kwStatus.lastErrorKind
       ? `${kwStatus.lastErrorKind} (this instance, ${kwStatus.lastErrorAt ?? 'unknown time'})`

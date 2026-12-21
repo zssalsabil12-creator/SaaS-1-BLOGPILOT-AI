@@ -582,7 +582,7 @@ export function GrowthCommandCenter() {
                     {data.freshness.hasGsc
                       ? `Search data synced ${ageLabel(data.freshness.gscLastSyncAt)}. `
                       : 'Search Console is not connected. '}
-                    {m ? `${m.aiReadiness.value ?? 0}/100 AI readiness across {m.aiReadiness.articles} articles. ` : ''}
+                    {m ? `${m.aiReadiness.value ?? 0}/100 AI readiness across ${m.aiReadiness.articles} article${m.aiReadiness.articles === 1 ? '' : 's'}. ` : ''}
                     {m ? `${m.verifiedRevenue30d.cents !== null ? 'Verified revenue is being tracked.' : 'Connect monetization to surface verified revenue.'}` : ''}
                   </p>
                   <div className="bp-cc-brief-actions">

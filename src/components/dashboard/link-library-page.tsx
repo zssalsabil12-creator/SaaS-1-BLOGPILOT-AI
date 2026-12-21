@@ -645,13 +645,13 @@ export function LinkLibraryPage() {
                   <option value="json">JSON</option>
                 </select>
               </div>
-              <div className="space-y-1.5">
+              <div className="min-w-0 space-y-1.5">
                 <Label>Upload file</Label>
                 <Input
                   type="file"
                   accept=".csv,application/json,text/csv"
                   onChange={(e) => { const file = e.target.files?.[0]; if (file) handleImportFile(file) }}
-                  className="rounded-xl file:rounded-md file:border-0 file:bg-muted file:px-3 file:py-1.5 file:text-sm"
+                  className="block w-full min-w-0 max-w-full rounded-xl file:mr-2 file:rounded-md file:border-0 file:bg-muted file:px-2 file:py-1.5 file:text-sm"
                 />
               </div>
             </div>

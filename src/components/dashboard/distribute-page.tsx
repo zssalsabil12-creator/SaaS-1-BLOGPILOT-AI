@@ -55,7 +55,7 @@ export function DistributePage() {
         <div className="flex flex-wrap gap-2">
           {CHANNELS.map((c) => (
             <button key={c} onClick={() => toggle(c)} className={`rounded-full border px-3 py-1.5 text-xs capitalize transition-colors ${selected.includes(c) ? 'border-foreground/30 bg-muted text-foreground' : 'border-border text-muted-foreground'}`}>
-              {c.replace('-', ' ')}
+              {c === 'linkedin' ? 'LinkedIn' : c.replace('-', ' ')}
             </button>
           ))}
         </div>
@@ -74,7 +74,7 @@ export function DistributePage() {
         <div className="space-y-3">
           {Object.entries(variants).map(([ch, text]) => (
             <Card key={ch}><CardContent className="p-4">
-              <p className="mb-1 text-xs font-semibold capitalize">{ch.replace('-', ' ')}</p>
+              <p className="mb-1 text-xs font-semibold">{ch === 'linkedin' ? 'LinkedIn' : ch.replace('-', ' ')}</p>
               <p className="whitespace-pre-wrap text-xs leading-relaxed text-muted-foreground">{text}</p>
               <Button size="sm" variant="outline" className="mt-2" onClick={() => { try { navigator.clipboard.writeText(text); } catch { /* noop */ } }}>Copy</Button>
             </CardContent></Card>
