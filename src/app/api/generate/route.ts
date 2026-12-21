@@ -9,6 +9,7 @@ import { apiError } from '@/lib/utils';
 import { checkBodySize, checkTextLength } from '@/lib/input-limits';
 import { logError } from '@/lib/observability';
 import { dispatchArticleGenerationJob } from '@/lib/ai-generation-jobs';
+import { isNetlifyFunctionRuntime } from '@/lib/netlify-runtime';
 
 const bodySchema = z.object({
   title: z.string().min(5).max(250),
@@ -98,6 +99,14 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: titleSizeCheck.error }, { status: 413 });
   }
 
+  let creditReserved = false;
+  let failureUsageRecorded = false;
+  const requestedChars =
+    parse.data.title.length +
+    parse.data.query.length +
+    (parse.data.instructions?.length || 0);
+  let generationStartedAt = Date.now();
+
   try {
     const user = await prisma.user.findUnique({
       where: { id: userId },
@@ -122,11 +131,13 @@ export async function POST(req: Request) {
       description: 'Article generated',
       freeUse: isFreePlan,
     });
+    creditReserved = true;
+    generationStartedAt = Date.now();
 
     // Netlify production uses a Background Function because article writing
     // requires one outline call plus several sequential section calls. This
     // keeps the browser-facing API request short and pollable.
-    if (process.env.NETLIFY === 'true') {
+    if (isNetlifyFunctionRuntime()) {
       const generationRequest = {
         query: parse.data.query,
         title: parse.data.title,
@@ -141,26 +152,31 @@ export async function POST(req: Request) {
       const serializedRequest = JSON.stringify(generationRequest);
       if (Buffer.byteLength(serializedRequest, 'utf8') > 200_000) {
         await grantCreditsAtomic(userId, 1, 'generation_refund', 'Refund: article request exceeded background payload limit');
+        creditReserved = false;
+        await recordAiUsage(userId, {
+          operation: 'article_generation',
+          requestedChars,
+          success: false,
+          creditsCharged: 0,
+          durationMs: Date.now() - generationStartedAt,
+          errorCode: 'AIRequestTooLarge',
+        });
+        failureUsageRecorded = true;
         return NextResponse.json(
           { ok: false, error: 'The article brief is too large. Please shorten it and try again.' },
           { status: 413 },
         );
       }
 
-      let job;
-      try {
-        job = await prisma.aiGenerationJob.create({
-          data: {
-            userId,
-            request: JSON.parse(serializedRequest),
-          },
-        });
-      } catch (jobError) {
-        await grantCreditsAtomic(userId, 1, 'generation_refund', 'Refund: article job could not be created').catch((refundError) =>
-          logError('generate.queue-refund-failed', refundError, { route: '/api/generate', operation: 'article_generation', userId }),
-        );
-        throw jobError;
-      }
+      const job = await prisma.aiGenerationJob.create({
+        data: {
+          userId,
+          request: JSON.parse(serializedRequest),
+        },
+      });
+      // The durable job now owns this reservation. Its worker or queue-timeout
+      // recovery path is solely responsible for keeping or refunding the credit.
+      creditReserved = false;
 
       const dispatched = await dispatchArticleGenerationJob(job.id, req.url);
       if (!dispatched) {
@@ -193,19 +209,7 @@ export async function POST(req: Request) {
         brandVoice: parse.data.brandVoice ?? undefined,
       });
     } catch (genErr) {
-      // Generation failed — give the reserved credit back so the user is not
-      // charged for an incomplete operation.
-      await grantCreditsAtomic(userId, 1, 'generation_refund', 'Refund: article generation failed').catch((e) =>
-        logError('generate.refund-failed', e, { route: '/api/generate', operation: 'article_generation', userId }),
-      );
-      await recordAiUsage(userId, {
-        operation: 'article_generation',
-        requestedChars: parse.data.title.length + parse.data.query.length + (parse.data.instructions?.length || 0),
-        success: false,
-        creditsCharged: 0,
-        durationMs: Date.now() - startedAt,
-        errorCode: genErr instanceof Error ? genErr.name : 'unknown',
-      });
+      // The outer catch performs the single idempotency-safe reservation refund.
       logError('generate.failed', genErr, {
         route: '/api/generate',
         operation: 'article_generation',
@@ -215,6 +219,8 @@ export async function POST(req: Request) {
       throw genErr;
     }
 
+    // The completed article is billable; the reservation is now final.
+    creditReserved = false;
     await recordAiUsage(userId, {
       operation: 'article_generation',
       model: article.model,
@@ -235,6 +241,31 @@ export async function POST(req: Request) {
       },
     });
   } catch (err) {
+    const shouldRecordFailure = creditReserved && !failureUsageRecorded;
+    if (creditReserved) {
+      try {
+        await grantCreditsAtomic(userId, 1, 'generation_refund', 'Refund: article generation request failed');
+        creditReserved = false;
+      } catch (refundError) {
+        logError('generate.reservation-refund-failed', refundError, {
+          route: '/api/generate',
+          operation: 'article_generation',
+          userId,
+        });
+      }
+    }
+
+    if (shouldRecordFailure) {
+      await recordAiUsage(userId, {
+        operation: 'article_generation',
+        requestedChars,
+        success: false,
+        creditsCharged: creditReserved ? 1 : 0,
+        durationMs: Date.now() - generationStartedAt,
+        errorCode: err instanceof Error ? err.name : 'unknown',
+      });
+    }
+
     if (err instanceof InsufficientCreditsError) {
       return NextResponse.json({
         error: 'You have no credits left. Upgrade your plan to keep generating articles.',
