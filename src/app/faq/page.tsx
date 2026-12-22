@@ -43,7 +43,8 @@ export default function FAQPage() {
         lede="Direct answers on plans, credits, WordPress publishing and SEO workflows — before you connect a site or choose a plan"
       />
 
-      <p className="mb-6 text-sm text-muted-foreground">Read the full <Link href="/refund-policy" className="font-semibold text-[#1D4B37] underline underline-offset-4">Refund Policy</Link> for details.</p>\n      <div className="qa mt-2">
+      <p className="mb-6 text-sm text-muted-foreground">Read the full <Link href="/refund-policy" className="font-semibold text-[#1D4B37] underline underline-offset-4">Refund Policy</Link> for details.</p>
+      <div className="qa mt-2">
         {faqs.map(([question, answer], index) => (
           <details
             key={question}
