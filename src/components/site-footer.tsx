@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { useCurrentYear } from '@/hooks/use-hydration-safe-time';
+import { CookieSettingsTrigger } from '@/components/cookie-settings-trigger';
 
 const columns: Array<{ title: string; links: Array<{ href: string; label: string }> }> = [
   {
@@ -44,6 +45,7 @@ const columns: Array<{ title: string; links: Array<{ href: string; label: string
       { href: '/terms', label: 'Terms of service' },
       { href: '/privacy', label: 'Privacy policy' },
       { href: '/cookies', label: 'Cookie policy' },
+      { href: '/refund-policy', label: 'Refund policy' },
     ],
   },
 ];
@@ -109,6 +111,8 @@ export function SiteFooter() {
             <Link href="/privacy" className="site-footer__link font-mono text-[10px] font-medium uppercase tracking-[0.16em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Privacy</Link>
             <Link href="/terms" className="site-footer__link font-mono text-[10px] font-medium uppercase tracking-[0.16em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Terms</Link>
             <Link href="/cookies" className="site-footer__link font-mono text-[10px] font-medium uppercase tracking-[0.16em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Cookies</Link>
+            <Link href="/refund-policy" className="site-footer__link font-mono text-[10px] font-medium uppercase tracking-[0.16em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Refunds</Link>
+            <CookieSettingsTrigger className="site-footer__link font-mono text-[10px] font-medium uppercase tracking-[0.16em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
           </nav>
         </div>
       </div>

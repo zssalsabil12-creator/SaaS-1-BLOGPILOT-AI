@@ -63,7 +63,7 @@ function SectionBody({ body, list }: { body?: string; list?: string[] }) {
 
 /**
  * LegalDoc — the frame for the long-form public documents: about, privacy,
- * terms and cookies.
+ * terms, cookies, and refunds.
  *
  * The documents read as a ledger: a dateline, a title, and then the sections
  * as hairline-separated entries on the table — not a stack of boxes. A legal

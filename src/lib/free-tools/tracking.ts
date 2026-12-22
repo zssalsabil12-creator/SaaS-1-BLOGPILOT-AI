@@ -14,7 +14,16 @@ export type ToolFunnelEvent =
   | 'signup_started'
   | 'signup_completed';
 
+function hasAnalyticsConsent(): boolean {
+  try {
+    return localStorage.getItem('bp_cookie_consent') === 'accepted';
+  } catch {
+    return false;
+  }
+}
+
 export function getToolRef(): string {
+  if (!hasAnalyticsConsent()) return 'unknown';
   try {
     let ref = localStorage.getItem('bp_ref');
     if (!ref) {
@@ -28,6 +37,7 @@ export function getToolRef(): string {
 }
 
 export function trackToolEvent(tool: string, event: ToolFunnelEvent): void {
+  if (!hasAnalyticsConsent()) return;
   try {
     const ref = getToolRef();
     void fetch('/api/free-tools/event', {

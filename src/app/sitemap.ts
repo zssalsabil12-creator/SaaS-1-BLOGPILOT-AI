@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/cookies`, lastModified, changeFrequency: 'yearly', priority: 0.2 },
     { url: `${base}/privacy`, lastModified, changeFrequency: 'yearly', priority: 0.2 },
     { url: `${base}/terms`, lastModified, changeFrequency: 'yearly', priority: 0.2 },
+    { url: `${base}/refund-policy`, lastModified, changeFrequency: 'yearly', priority: 0.2 },
   ];
 
   const toolRoutes: MetadataRoute.Sitemap = ALL_TOOLS.map((tool) => ({

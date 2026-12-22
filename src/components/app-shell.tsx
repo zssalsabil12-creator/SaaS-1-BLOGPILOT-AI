@@ -5,6 +5,7 @@ import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteMotion } from '@/components/site-motion';
 import { Toaster } from '@/components/ui/sonner';
+import { CookieConsent } from '@/components/cookie-consent';
 
 function SkipLink({ label, target }: { label: string; target: string }) {
   return (
@@ -58,6 +59,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <main id="main-content" className="pt-0">
           {children}
         </main>
+        <CookieConsent />
         <Toaster />
       </div>
     );
@@ -72,6 +74,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {children}
         </main>
         <SiteFooter />
+        <CookieConsent />
         <Toaster />
       </div>
     </SiteMotion>
