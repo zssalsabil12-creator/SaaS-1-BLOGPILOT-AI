@@ -1,11 +1,29 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { generate } from '@/lib/ai/orchestrator';
+vi.mock('@/lib/ai/spend-budget', () => ({
+  reserveAiSpend: vi.fn(async (params: any) => ({
+    ids: [],
+    provider: params.provider,
+    requestedModel: params.model,
+    reservedMicros: 0,
+    promptChars: params.promptChars,
+    maxOutputTokens: params.maxOutputTokens ?? 1024,
+  })),
+  settleAiSpend: vi.fn(async () => undefined),
+}));
+
+import { generate, generateStream } from '@/lib/ai/orchestrator';
+import { reserveAiSpend, settleAiSpend } from '@/lib/ai/spend-budget';
 import { setHealth } from '@/lib/ai/health';
 
 const envKeys = [
   'AI_PROVIDER_ORDER',
   'AI_OPENROUTER_MODELS',
   'AI_OPENROUTER_ENABLED',
+  'AI_GROQ_ENABLED',
+  'AI_GROQ_MODELS',
+  'AI_CLOUDFLARE_MODELS',
+  'AI_GEMINI_MODELS',
+  'AI_GEMINI_ENABLED',
   'OPENROUTER_API_KEY',
   'GROQ_API_KEY',
   'GEMINI_API_KEY',
@@ -27,6 +45,53 @@ afterEach(() => {
 });
 
 describe('AI orchestrator model attribution', () => {
+  it('never sends public free-tool requests to paid Groq or paid OpenRouter model overrides', async () => {
+    for (const key of envKeys) savedEnv.set(key, process.env[key]);
+    process.env.AI_PROVIDER_ORDER = 'groq,openrouter';
+    process.env.GROQ_API_KEY = 'test-groq-key';
+    process.env.OPENROUTER_API_KEY = 'test-openrouter-key';
+    process.env.AI_OPENROUTER_MODELS = 'openai/paid-model';
+    delete process.env.AI_OPENROUTER_ENABLED;
+    delete process.env.AI_GROQ_ENABLED;
+    delete process.env.AI_CLOUDFLARE_WORKER_URL;
+    delete process.env.AI_CLOUDFLARE_WORKER_TOKEN;
+    delete process.env.GEMINI_API_KEY;
+    delete process.env.GOOGLE_GENERATIVE_API_KEY;
+
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(generate({
+      prompt: 'Use only free model providers.',
+      usageContext: { operation: 'free_tool_test', source: 'free-tool' },
+    })).rejects.toMatchObject({ name: 'AIUnavailableError' });
+
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('keeps public free-tool Gemini routing on Flash-Lite, not standard Flash', async () => {
+    for (const key of envKeys) savedEnv.set(key, process.env[key]);
+    process.env.AI_PROVIDER_ORDER = 'gemini';
+    process.env.GEMINI_API_KEY = 'test-gemini-key';
+    process.env.AI_GEMINI_MODELS = 'gemini-3.8-flash';
+    process.env.AI_GEMINI_ENABLED = 'true';
+    delete process.env.GOOGLE_GENERATIVE_API_KEY;
+    delete process.env.OPENROUTER_API_KEY;
+    delete process.env.GROQ_API_KEY;
+    delete process.env.AI_CLOUDFLARE_WORKER_URL;
+    delete process.env.AI_CLOUDFLARE_WORKER_TOKEN;
+
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(generate({
+      prompt: 'This request must only use an approved free model.',
+      usageContext: { operation: 'free_tool_gemini_policy', source: 'free-tool' },
+    })).rejects.toMatchObject({ name: 'AIUnavailableError' });
+
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it('preserves the concrete model returned by a model router', async () => {
     for (const key of envKeys) savedEnv.set(key, process.env[key]);
     process.env.AI_PROVIDER_ORDER = 'openrouter';
@@ -56,4 +121,47 @@ describe('AI orchestrator model attribution', () => {
     expect(result.provider).toBe('openrouter');
     expect(result.model).toBe('recursive/flint-v1.1:free');
   });
+  it('reserves and settles monthly AI spend for streaming provider calls', async () => {
+    for (const key of envKeys) savedEnv.set(key, process.env[key]);
+    process.env.AI_PROVIDER_ORDER = 'cloudflare';
+    process.env.AI_CLOUDFLARE_WORKER_URL = 'https://worker.example.test';
+    process.env.AI_CLOUDFLARE_WORKER_TOKEN = 'test-worker-token';
+    process.env.AI_CLOUDFLARE_ENABLED = 'true';
+    delete process.env.AI_CLOUDFLARE_MODELS;
+    delete process.env.GROQ_API_KEY;
+    delete process.env.OPENROUTER_API_KEY;
+    delete process.env.GEMINI_API_KEY;
+    delete process.env.GOOGLE_GENERATIVE_API_KEY;
+    setHealth('cloudflare', 'configured');
+
+    const reserveMock = vi.mocked(reserveAiSpend);
+    const settleMock = vi.mocked(settleAiSpend);
+    reserveMock.mockClear();
+    settleMock.mockClear();
+
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(
+      new Response(
+        'data: {"text":"Streamed result","done":false}\n\ndata: [DONE]\n\n',
+        { status: 200, headers: { 'content-type': 'text/event-stream' } },
+      ),
+    ));
+
+    let output = '';
+    for await (const chunk of generateStream({
+      prompt: 'Stream a short response.',
+      maxOutputTokens: 64,
+      usageContext: { operation: 'stream_test', userId: 'stream-user', source: 'app' },
+    })) {
+      output += chunk.text;
+    }
+
+    expect(output).toBe('Streamed result');
+    expect(reserveMock).toHaveBeenCalledTimes(1);
+    expect(settleMock).toHaveBeenCalledTimes(1);
+    expect(settleMock).toHaveBeenCalledWith(
+      expect.objectContaining({ ids: [] }),
+      expect.objectContaining({ result: expect.objectContaining({ text: 'Streamed result' }) }),
+    );
+  });
+
 });

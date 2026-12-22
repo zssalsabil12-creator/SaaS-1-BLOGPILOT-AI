@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { apiError } from '@/lib/utils';
+import { apiError } from '@/lib/api-error';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 import { checkTextLength, checkBodySize } from '@/lib/input-limits';
 import { generateText, isGeminiConfigured, isOpenRouterConfigured } from '@/lib/gemini';
@@ -63,13 +63,6 @@ export async function POST(req: Request) {
       { status: 429, headers: { 'Retry-After': String(Math.ceil((rl.resetAt - Date.now()) / 1000)) } },
     );
   }
-  const aiDaily = await checkRateLimit(`free-ai:${ip}`, RATE_LIMITS.freeAiDaily);
-  if (!aiDaily.allowed) {
-    return NextResponse.json(
-      { ok: false, error: 'Daily free AI limit reached. Try again tomorrow or subscribe for higher limits.' },
-      { status: 429, headers: { 'Retry-After': String(Math.ceil((aiDaily.resetAt - Date.now()) / 1000)) } },
-    );
-  }
   const sizeCheck = await checkBodySize(req);
   if (!sizeCheck.ok) return NextResponse.json({ ok: false, error: sizeCheck.error }, { status: 413 });
 
@@ -100,7 +93,11 @@ export async function POST(req: Request) {
       `Preserve the original structure (paragraphs) and Do NOT invent facts or figures that were not in the original.\n\n` +
       `ORIGINAL TEXT:\n${parse.data.text.slice(0, 20000)}`;
 
-    const output = await generateText(prompt, 4000);
+    const output = await generateText(prompt, 4000, {
+      operation: 'free_tool_ai_rewriter',
+      source: 'free-tool',
+      freeAiRateLimitKey: `free-ai:${ip}`,
+    });
 
     const wordsIn = parse.data.text.split(/\s+/).filter(Boolean).length;
     const wordsOut = output.split(/\s+/).filter(Boolean).length;

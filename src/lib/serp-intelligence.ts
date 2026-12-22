@@ -28,6 +28,7 @@
 import { searchDuckDuckGoHtml, searchSerper } from './serp';
 import { fetchPageSnapshot } from './scraper';
 import { generateText, isGeminiConfigured } from './gemini';
+import type { AiUsageContext } from '@/lib/ai/types';
 import { cacheGet, cacheSet, hashKeyParts } from './cache';
 import { getErrorMessage, getErrorStatus } from '@/lib/catch-unknown';
 
@@ -150,7 +151,11 @@ interface AiExtraction {
   blindSpots: string[];
 }
 
-async function aiExtract(query: string, snapshots: Array<{ title?: string; metaDescription?: string; h2?: string[]; h3?: string[]; textSnippet?: string }>): Promise<AiExtraction> {
+async function aiExtract(
+  query: string,
+  snapshots: Array<{ title?: string; metaDescription?: string; h2?: string[]; h3?: string[]; textSnippet?: string }>,
+  usageContext?: AiUsageContext,
+): Promise<AiExtraction> {
   const digestInput = snapshots.slice(0, 5).flatMap(s => [
     s.title || '', s.metaDescription || '',
     [...(s.h2 || []), ...(s.h3 || [])].slice(0, 8).join('; '),
@@ -190,7 +195,7 @@ text: ${(s.textSnippet || '').slice(0, 500)}
 ).join('\n\n')}`;
 
   try {
-    const out = await generateText(prompt, 900);
+    const out = await generateText(prompt, 900, usageContext);
     const cleaned = out.replace(/^```(?:json)?/m, '').replace(/```\s*$/m, '').trim();
     const startIdx = cleaned.indexOf('{');
     const endIdx = cleaned.lastIndexOf('}');
@@ -224,7 +229,11 @@ function entityFrequency(snapshots: Array<{ title?: string; metaDescription?: st
   return freq;
 }
 
-export async function buildSerpIntelligence(query: string, opts?: { numResults?: number; locale?: { gl?: string; hl?: string } }): Promise<SerpIntelligence> {
+export async function buildSerpIntelligence(query: string, opts?: {
+  numResults?: number;
+  locale?: { gl?: string; hl?: string };
+  userId?: string | null;
+}): Promise<SerpIntelligence> {
   const num = Math.min(opts?.numResults || 10, 10);
   const nowYear = new Date().getFullYear();
 
@@ -250,7 +259,11 @@ export async function buildSerpIntelligence(query: string, opts?: { numResults?:
 
   // AI pass (may fail gracefully → deterministic fallbacks below)
   const ai = isGeminiConfigured()
-    ? await aiExtract(query, okSnaps)
+    ? await aiExtract(query, okSnaps, {
+        operation: 'serp_intelligence_extraction',
+        userId: opts?.userId,
+        source: 'app',
+      })
     : { entities: [], questions: [], uniqueAngles: [], blindSpots: [] };
 
   // Deterministic entity buckets from frequency analysis

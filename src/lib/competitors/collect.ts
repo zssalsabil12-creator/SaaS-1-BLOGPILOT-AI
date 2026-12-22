@@ -71,6 +71,7 @@ export async function fetchEvidencePage(url: string): Promise<{ evidence: PageEv
 export async function collectKeywordEvidence(
   keyword: string,
   competitorDomain: string,
+  userId?: string,
 ): Promise<{ collected: CollectedKeyword; stats: Pick<CollectionStats, 'serpHits' | 'pagesFetched' | 'pagesCached' | 'errors'> }> {
   const errors: string[] = [];
   let pagesFetched = 0;
@@ -78,7 +79,7 @@ export async function collectKeywordEvidence(
 
   let intel;
   try {
-    intel = await buildSerpIntelligence(keyword, { numResults: 10 });
+    intel = await buildSerpIntelligence(keyword, { numResults: 10, userId });
   } catch (err) {
     return {
       collected: { keyword, serpPosition: null, competitorUrl: null, competitorTitle: null, evidence: null, evidenceSource: 'SERP_PROVIDER', cached: false },

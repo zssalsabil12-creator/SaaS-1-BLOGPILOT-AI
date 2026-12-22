@@ -25,6 +25,10 @@
 import { AIUnavailableError, isClientError, isTransient } from '@/lib/ai/errors';
 import { getProviderConfigs } from '@/lib/ai/config';
 import { isDown, recordOutcome } from '@/lib/ai/health';
+import { checkRateLimit, RATE_LIMITS } from '@/lib/rate-limit';
+import { recordAiProviderCall } from '@/lib/ai/provider-call-ledger';
+import { reserveAiSpend, settleAiSpend } from '@/lib/ai/spend-budget';
+import { estimateAiCost } from '@/lib/ai/pricing';
 import type {
   GenerateRequest,
   GenerateResult,
@@ -40,6 +44,23 @@ import type { AIProvider } from '@/lib/ai/types';
 const TOTAL_DEADLINE_MS = Number(process.env.AI_TOTAL_DEADLINE_MS) || 150_000;
 const PRIMARY_RETRIES = 2;
 const PRIMARY_RETRY_DELAY_MS = 700;
+
+// The free public tools may use low-cost Cloudflare models, explicit
+// OpenRouter free models, and Gemini Flash-Lite only. They never spill into
+// paid Groq, standard Gemini Flash, or the materially pricier Cloudflare 70B.
+const FREE_TOOL_MODELS: Partial<Record<ProviderId, ReadonlySet<string>>> = {
+  cloudflare: new Set([
+    '@cf/zai-org/glm-4.7-flash',
+    '@cf/meta/llama-3.2-3b-instruct',
+  ]),
+  openrouter: new Set([
+    'openrouter/free',
+    'recursive/flint-v1.1:free',
+    'nvidia/nemotron-3.5-lightning:free',
+    'google/gemma-4-31b-it:free',
+  ]),
+  gemini: new Set(['gemini-3.5-flash-lite']),
+};
 
 function buildProviders(): Map<ProviderId, AIProvider> {
   const providers = new Map<ProviderId, AIProvider>();
@@ -62,6 +83,11 @@ export interface GenerateOutcome extends GenerateResult {
 export async function generate(
   request: GenerateRequest,
 ): Promise<GenerateOutcome> {
+  // Public free tools have a separate low-cost provider/model allowlist.
+  // Their daily quota is charged below for each actual provider attempt.
+  const freeLimitKey = request.usageContext?.freeAiRateLimitKey;
+  const isFreeTool = request.usageContext?.source === 'free-tool';
+
   const providers = buildProviders();
   const configs = getProviderConfigs();
   const deadline = Date.now() + TOTAL_DEADLINE_MS;
@@ -76,6 +102,12 @@ export async function generate(
     if (!provider) continue;
     if (Date.now() > deadline) break;
 
+    // Never route an advertised free tool to the billable Groq fallback.
+    if (isFreeTool && cfg.id === 'groq') {
+      fallbackDepth++;
+      continue;
+    }
+
     // Health gate: skip providers in an active cooldown window.
     if (isDown(cfg.id)) {
       console.warn(`[ai-orchestrator] skipping ${cfg.id} (in cooldown)`);
@@ -84,12 +116,35 @@ export async function generate(
     }
 
     // Choose the model ladder for this provider (config-driven, not hardcoded).
-    const models = cfg.models.length ? cfg.models : provider.models;
+    const configuredModels = cfg.models.length ? cfg.models : provider.models;
+    const freeAllowlist = FREE_TOOL_MODELS[cfg.id];
+    const models = isFreeTool
+      ? configuredModels.filter((model) => freeAllowlist?.has(model))
+      : configuredModels;
+    if (models.length === 0) {
+      fallbackDepth++;
+      continue;
+    }
 
     const perProviderDeadline = Date.now() + (Number(process.env.AI_PROVIDER_BUDGET_MS) || 45_000);
     let providerSucceeded = false;
 
     for (const model of models) {
+      // Block billable model overrides when no reliable unit price is configured.
+      // This check happens before provider network I/O.
+      const priceCheck = estimateAiCost({
+        provider: cfg.id,
+        model,
+        requestedModel: model,
+        inputChars: request.prompt.length,
+        outputChars: 0,
+      });
+      if (priceCheck.costMethod === 'unpriced_model') {
+        console.warn('[ai-orchestrator] skipping unpriced model: ' + cfg.id + '/' + model);
+        fallbackDepth++;
+        continue;
+      }
+
       if (Date.now() > perProviderDeadline || Date.now() > deadline) {
         console.warn(`[ai-orchestrator] ${cfg.id} provider budget exceeded; pivoting.`);
         break;
@@ -101,21 +156,60 @@ export async function generate(
       let skipProvider = false;
 
       for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        // Count each billable-capable provider attempt (including retries and
+        // failovers), not just one browser action. This closes fallback abuse.
+        if (freeLimitKey) {
+          const limit = await checkRateLimit(freeLimitKey, RATE_LIMITS.freeAiDaily);
+          if (!limit.allowed) {
+            throw new AIUnavailableError('quota', 'Daily free AI limit reached. Try again tomorrow.', 429);
+          }
+        }
+
+        // Reserve a conservative maximum before every provider attempt. Retries
+        // and fallbacks each receive their own reservation and are settled once.
+        const spendReservation = await reserveAiSpend({
+          context: request.usageContext,
+          provider: cfg.id,
+          model,
+          promptChars: request.prompt.length,
+          maxOutputTokens: request.maxOutputTokens,
+        });
+        const callStartedAt = Date.now();
         try {
           const result = await provider.generateText({ ...request, model });
-          recordOutcome(cfg.id, true);
-          providerSucceeded = true;
-          return {
+          const normalizedResult = {
             ...result,
             // Router-based providers can select a concrete model different
             // from the requested alias (for example, openrouter/free).
             // Preserve that actual model in usage records and diagnostics.
             model: result.model || model,
             provider: cfg.id,
-            fallbackDepth,
           };
+          await settleAiSpend(spendReservation, { result: normalizedResult });
+          await recordAiProviderCall({
+            context: request.usageContext,
+            result: normalizedResult,
+            provider: cfg.id,
+            model,
+            promptChars: request.prompt.length,
+            durationMs: Date.now() - callStartedAt,
+            success: true,
+          });
+          recordOutcome(cfg.id, true);
+          providerSucceeded = true;
+          return { ...normalizedResult, fallbackDepth };
         } catch (error: unknown) {
           const aiError = normalizeError(error);
+          await settleAiSpend(spendReservation, { errorKind: aiError.kind });
+          await recordAiProviderCall({
+            context: request.usageContext,
+            provider: cfg.id,
+            model,
+            promptChars: request.prompt.length,
+            durationMs: Date.now() - callStartedAt,
+            success: false,
+            errorCode: aiError.name || aiError.kind,
+          });
           lastError = aiError;
 
           // Invalid credentials or a stale forced-enabled provider must not
@@ -189,70 +283,72 @@ export async function* generateStream(
   const providers = buildProviders();
   const configs = getProviderConfigs();
   const deadline = Date.now() + TOTAL_DEADLINE_MS;
-
-  let fallbackDepth = 0;
-  let primarySkipped = 0;
+  const freeLimitKey = request.usageContext?.freeAiRateLimitKey;
+  const isFreeTool = request.usageContext?.source === 'free-tool';
 
   for (const cfg of configs) {
     if (!cfg.enabled) continue;
     const provider = providers.get(cfg.id);
-    if (!provider) continue;
-    if (Date.now() > deadline) break;
+    if (!provider || Date.now() > deadline) continue;
+    if (isFreeTool && cfg.id === 'groq') continue;
+    if (isDown(cfg.id) || !provider.generateStream) continue;
 
-    if (isDown(cfg.id)) {
-      console.warn(`[ai-orchestrator] skipping ${cfg.id} (in cooldown)`);
-      primarySkipped++;
-      continue;
-    }
-
-    if (!provider.generateStream) {
-      // Provider does not support streaming — skip to next.
-      fallbackDepth++;
-      continue;
-    }
-
-    const models = cfg.models.length ? cfg.models : provider.models;
+    const configuredModels = cfg.models.length ? cfg.models : provider.models;
+    const freeAllowlist = FREE_TOOL_MODELS[cfg.id];
+    const models = isFreeTool
+      ? configuredModels.filter((model) => freeAllowlist?.has(model))
+      : configuredModels;
     const perProviderDeadline = Date.now() + (Number(process.env.AI_PROVIDER_BUDGET_MS) || 45_000);
 
     for (const model of models) {
       if (Date.now() > perProviderDeadline || Date.now() > deadline) break;
+      if (freeLimitKey) {
+        const limit = await checkRateLimit(freeLimitKey, RATE_LIMITS.freeAiDaily);
+        if (!limit.allowed) {
+          throw new AIUnavailableError('quota', 'Daily free AI limit reached. Try again tomorrow.', 429);
+        }
+      }
 
+      const spendReservation = await reserveAiSpend({
+        context: request.usageContext,
+        provider: cfg.id,
+        model,
+        promptChars: request.prompt.length,
+        maxOutputTokens: request.maxOutputTokens,
+      });
+      const callStartedAt = Date.now();
+      let output = '';
       try {
         const stream = provider.generateStream({ ...request, model });
-        // Yield from the provider stream. If it throws, we catch below.
         for await (const chunk of stream) {
+          output += chunk.text;
           yield chunk;
         }
-        // Stream completed successfully.
+        const normalizedResult: GenerateResult = { text: output, truncated: false, provider: cfg.id, model };
+        await settleAiSpend(spendReservation, { result: normalizedResult });
+        await recordAiProviderCall({
+          context: request.usageContext, result: normalizedResult, provider: cfg.id, model,
+          promptChars: request.prompt.length, durationMs: Date.now() - callStartedAt, success: true,
+        });
         recordOutcome(cfg.id, true);
         return;
       } catch (error: unknown) {
         const aiError = normalizeError(error);
-        if (isClientError(aiError.kind)) {
-          recordOutcome(cfg.id, false);
-          throw aiError;
-        }
-        if (!isTransient(aiError.kind)) {
-          throw aiError;
-        }
-        // Transient — try next model/provider.
-        console.warn(
-          `[ai-orchestrator] ${cfg.id}/${model} streaming failed; trying next.`,
-        );
+        await settleAiSpend(spendReservation, { errorKind: aiError.kind });
+        await recordAiProviderCall({
+          context: request.usageContext, provider: cfg.id, model,
+          promptChars: request.prompt.length, durationMs: Date.now() - callStartedAt,
+          success: false, errorCode: aiError.name || aiError.kind,
+        });
+        if (isClientError(aiError.kind)) throw aiError;
+        if (!isTransient(aiError.kind)) throw aiError;
+        console.warn('[ai-orchestrator] streaming failed; trying the next configured model.');
       }
     }
-
     recordOutcome(cfg.id, false);
-    fallbackDepth++;
   }
-
-  // No streaming provider succeeded — throw so caller can fall back to non-streaming.
-  throw new AIUnavailableError(
-    'transient',
-    'Streaming not available from any configured provider.',
-  );
+  throw new AIUnavailableError('transient', 'Streaming not available from any configured provider.');
 }
-
 export function isAiConfigured(): boolean {
   return getProviderConfigs().some((c) => c.enabled);
 }

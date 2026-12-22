@@ -1,9 +1,9 @@
-﻿import { NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getCurrentUserId } from '@/lib/auth';
 import { checkRateLimit, RATE_LIMITS } from '@/lib/rate-limit';
 import { createPayPalOrder, isPayPalConfigured } from '@/lib/paypal';
-import { apiError } from '@/lib/utils';
+import { apiError } from '@/lib/api-error';
 
 const checkoutSchema = z.object({
   plan: z.enum(['starter', 'pro', 'agency']),

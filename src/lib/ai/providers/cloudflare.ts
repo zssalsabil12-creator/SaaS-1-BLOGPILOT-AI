@@ -14,6 +14,7 @@
 import { AIUnavailableError, classifyHttpError } from '@/lib/ai/errors';
 import type {
   AIProvider,
+  AiTokenUsage,
   GenerateRequest,
   GenerateResult,
   GenerateStreamChunk,
@@ -34,6 +35,8 @@ interface WorkerResponse {
   text?: string;
   model?: string;
   truncated?: boolean;
+  usage?: AiTokenUsage;
+  gatewayLogId?: string;
   error?: string;
   code?: string;
 }
@@ -125,6 +128,8 @@ export class CloudflareProvider implements AIProvider {
       truncated,
       provider: 'cloudflare',
       model: data.model || model,
+      ...(data.usage ? { usage: data.usage } : {}),
+      ...(data.gatewayLogId ? { gatewayLogId: data.gatewayLogId } : {}),
     };
   }
 

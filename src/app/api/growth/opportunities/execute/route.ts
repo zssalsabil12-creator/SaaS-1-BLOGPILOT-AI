@@ -70,6 +70,7 @@ export async function POST(req: Request) {
         const text = await generateText(
           `Suggest 3 improved SEO titles (each under 60 chars) for: "${article.title}". Return one per line, no numbering.`,
           300,
+          { operation: 'growth_optimize_title', userId, source: 'app' },
         );
         suggestions = text.split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 3);
       } else {
@@ -98,6 +99,7 @@ export async function POST(req: Request) {
         brief = await generateText(
           `Create a refresh brief for the article "${article.title}". List: 1) sections likely outdated 2) 3 missing subtopics 3) FAQ questions to add 4) CTA improvements. Keep under 250 words.`,
           600,
+          { operation: 'growth_refresh_brief', userId, source: 'app' },
         );
       } else {
         brief = `Refresh brief for "${article.title}": 1) Verify facts/dates/prices 2) Add FAQ (4-6 buyer questions) 3) Add comparison or steps section 4) Tighten intro to state the conclusion 5) Refresh CTA + affiliate offers 6) Add 2-3 internal links.`;

@@ -49,6 +49,8 @@ export interface BrandVoice {
 export interface GenerateArticleParams {
   query: string;
   title: string;
+  userId: string;
+  usageSource?: 'app' | 'background';
   instructions?: string;
   language?: string;
   intent?: ArticleIntent;
@@ -173,7 +175,11 @@ async function generateOutline(params: GenerateArticleParams): Promise<OutlineSe
   ].filter(Boolean).join('\n\n');
 
   try {
-    const { text } = await generateTextChecked(prompt, OUTLINE_TOKENS);
+    const { text } = await generateTextChecked(prompt, OUTLINE_TOKENS, {
+      operation: 'article_generation_outline',
+      userId: params.userId,
+      source: params.usageSource || 'app',
+    });
     const cleaned = text.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
     const parsed = JSON.parse(cleaned);
     const list = Array.isArray(parsed?.sections) ? parsed.sections : null;
@@ -234,7 +240,11 @@ export async function generateArticleChunked(params: GenerateArticleParams): Pro
 
   for (let i = 0; i < outline.length; i++) {
     const prompt = buildSectionPrompt(params, outline, i, previousTail);
-    const out = await generateTextChecked(prompt, SECTION_TOKENS);
+    const out = await generateTextChecked(prompt, SECTION_TOKENS, {
+      operation: 'article_generation_section',
+      userId: params.userId,
+      source: params.usageSource || 'app',
+    });
     lastModel = out.model;
     let body = out.text.trim();
 

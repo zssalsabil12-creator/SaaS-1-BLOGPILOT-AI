@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { apiError } from '@/lib/utils';
+import { apiError } from '@/lib/api-error';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 import { checkTextLength, checkBodySize } from '@/lib/input-limits';
 import { generateText } from '@/lib/gemini';
@@ -58,11 +58,6 @@ export async function POST(req: Request) {
   }
   const sizeCheck = await checkBodySize(req);
   if (!sizeCheck.ok) return NextResponse.json({ ok: false, error: sizeCheck.error }, { status: 413 });
-  // AI spend protection: when the shared daily AI budget is spent, serve
-  // the heuristic grade instead of failing (value first, always).
-  const rlAi = await checkRateLimit(`free-ai:${ip}`, RATE_LIMITS.freeAiDaily);
-  const aiBudgetLeft = rlAi.allowed;
-
   let body: any;
   try { body = await req.json(); } catch { return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 }); }
   const parse = bodySchema.safeParse(body);
@@ -138,14 +133,18 @@ export async function POST(req: Request) {
     let alternatives: string[] = [];
     let method = 'heuristic';
     const aiConfigured = isGeminiConfigured() || isOpenRouterConfigured();
-    if (aiConfigured && aiBudgetLeft) {
+    if (aiConfigured) {
       try {
         const prompt =
           `You are an email marketing expert. Grade this subject line and help improve it. Return a JSON object ONLY with keys: ` +
           `"score" (integer 0-100), "verdict" (1-2 sentences: why it works or fails), and "alternatives" ` +
           `(array of exactly 3 improved subject lines, max 60 chars each, ready to use). ` +
           `Do not add commentary outside the JSON.\n\nSUBJECT LINE:\n${subject}`;
-        const raw = await generateText(prompt, 600);
+        const raw = await generateText(prompt, 600, {
+          operation: 'free_tool_email_subject_grader',
+          source: 'free-tool',
+          freeAiRateLimitKey: `free-ai:${ip}`,
+        });
         const jsonMatch = raw.match(/\{[\s\S]*\}/);
         if (jsonMatch) {
           const parsed = JSON.parse(jsonMatch[0]);

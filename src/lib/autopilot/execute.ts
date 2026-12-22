@@ -291,6 +291,7 @@ export async function executeDecision(
           const text = await generateText(
             `Suggest 3 improved SEO titles (each under 60 chars) for: "${a.title}". Return one per line, no numbering.`,
             300,
+            { operation: 'autopilot_draft_title', userId, source: 'app' },
           );
           suggestions = text.split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 3);
           aiCalls = 1;

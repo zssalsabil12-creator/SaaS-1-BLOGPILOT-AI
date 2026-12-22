@@ -54,7 +54,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    const intel = await buildSerpIntelligence(keyword);
+    const intel = await buildSerpIntelligence(keyword, { userId });
 
     if (intel.competitors.length === 0) {
       return NextResponse.json(

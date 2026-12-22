@@ -3,23 +3,19 @@
  * deployments that already hold a GEMINI_API_KEY). This is NOT the default —
  * it is the final fallback behind Cloudflare (primary), Groq and OpenRouter.
  *
- * Uses the @google/generative-ai SDK. Contains the model ladder + budget
- * escalation + self-healing carried over from the historical implementation,
- * now expressed as an AIProvider adapter.
+ * Uses the @google/generative-ai SDK. The orchestrator owns model selection,
+ * retries and provider fallback so each network call is metered exactly once.
  */
 
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { AIUnavailableError, classifyNetworkError } from '@/lib/ai/errors';
 import { getProviderConfigs } from '@/lib/ai/config';
-import { isDown, recordOutcome, setHealth } from '@/lib/ai/health';
-import type { AIProvider, GenerateRequest, GenerateResult, ProviderStatus } from '@/lib/ai/types';
+import { isDown, recordOutcome } from '@/lib/ai/health';
+import type { AIProvider, AiTokenUsage, GenerateRequest, GenerateResult, ProviderStatus } from '@/lib/ai/types';
 import { getErrorMessage, getErrorStatus } from '@/lib/catch-unknown';
 
 const DEFAULT_MAX_TOKENS = 1024;
-const MAX_ESCALATION_TOKENS = 8192;
 const CALL_TIMEOUT_MS = 60_000;
-const MAX_RETRIES = 2;
-const RETRY_BASE_DELAY_MS = 800;
 
 function key(): string | undefined {
   const primary = process.env.GEMINI_API_KEY;
@@ -31,6 +27,7 @@ function key(): string | undefined {
 interface ModelCallResult {
   text: string | null;
   finishReason?: string;
+  usage?: AiTokenUsage;
 }
 
 function extractText(result: unknown): string | null {
@@ -62,8 +59,41 @@ function extractFinishReason(result: unknown): string | undefined {
   );
 }
 
-function isTransientMessage(msg: string): boolean {
-  return /429|rate.?limit|quota|timeout|aborted|ECONNRESET|ETIMEDOUT|ENOTFOUND|fetch failed|internal|unavailable|overloaded/i.test(msg);
+/**
+ * Gemini separates candidate output tokens from internal reasoning tokens.
+ * Both are billed as output, so combine them before cost estimation. Tool-use
+ * prompt tokens are counted as input. Without this normalization, reasoning
+ * models would appear materially cheaper than their invoice.
+ */
+export function extractGeminiUsage(result: unknown): AiTokenUsage | undefined {
+  const r = result as any;
+  const usage = r?.response?.usageMetadata ?? r?.usageMetadata;
+  if (!usage || typeof usage !== 'object') return undefined;
+
+  const promptTokens = usage.promptTokenCount ?? usage.prompt_token_count;
+  const toolPromptTokens = usage.toolUsePromptTokenCount ?? usage.tool_use_prompt_token_count;
+  const candidateTokens =
+    usage.candidatesTokenCount ?? usage.candidateTokenCount ?? usage.completionTokenCount;
+  const thoughtsTokens = usage.thoughtsTokenCount ?? usage.thoughts_token_count;
+  const totalTokens = usage.totalTokenCount ?? usage.total_token_count;
+
+  const inputParts = [promptTokens, toolPromptTokens].filter(
+    (value): value is number => typeof value === 'number' && Number.isFinite(value) && value >= 0,
+  );
+  const outputParts = [candidateTokens, thoughtsTokens].filter(
+    (value): value is number => typeof value === 'number' && Number.isFinite(value) && value >= 0,
+  );
+  const hasTotal = typeof totalTokens === 'number' && Number.isFinite(totalTokens) && totalTokens >= 0;
+
+  if (inputParts.length === 0 && outputParts.length === 0 && !hasTotal) return undefined;
+
+  const inputTokens = inputParts.reduce((sum, value) => sum + value, 0);
+  const outputTokens = outputParts.reduce((sum, value) => sum + value, 0);
+  return {
+    ...(inputParts.length ? { inputTokens } : {}),
+    ...(outputParts.length ? { outputTokens } : {}),
+    ...(hasTotal ? { totalTokens } : {}),
+  };
 }
 
 export class GeminiProvider implements AIProvider {
@@ -114,6 +144,7 @@ export class GeminiProvider implements AIProvider {
       model.generateContent(prompt).then((result) => ({
         text: extractText(result),
         finishReason: extractFinishReason(result),
+        usage: extractGeminiUsage(result),
       })),
       new Promise<never>((_, reject) =>
         setTimeout(() => reject(new Error(`Gemini request timed out after ${CALL_TIMEOUT_MS}ms`)), CALL_TIMEOUT_MS),
@@ -125,76 +156,43 @@ export class GeminiProvider implements AIProvider {
     if (isDown('gemini')) {
       throw new AIUnavailableError('transient', 'Gemini is in a cooldown window');
     }
-    const base = request.maxOutputTokens ?? DEFAULT_MAX_TOKENS;
-    const out = await this.withModels(request.prompt, Math.min(base, MAX_ESCALATION_TOKENS));
-    if (!out) {
-      throw new AIUnavailableError('transient', 'All configured Gemini models failed');
-    }
-    return { text: out.text, truncated: out.truncated, provider: 'gemini', model: out.model };
-  }
 
-  private async withModels(
-    prompt: string,
-    maxOutputTokens: number,
-  ): Promise<{ text: string; truncated: boolean; model: string } | null> {
-    // Reuse the historical per-model down memory keyed by model name.
-    const modelDown = new Map<string, number>();
-    const down = (m: string) => {
-      const e = modelDown.get(m);
-      return !!e && Date.now() < e;
-    };
-
-    const deadlineMs = Number(process.env.AI_TOTAL_DEADLINE_MS) || 150_000;
-    const deadline = Date.now() + deadlineMs;
-    let lastError: unknown = null;
-    let sawQuota = false;
-
-    for (const modelName of this.models) {
-      if (Date.now() > deadline) break;
-      if (down(modelName)) continue;
-      let budget = maxOutputTokens;
-      for (let attempt = 0; attempt < 3; attempt++) {
-        if (Date.now() > deadline) break;
-        try {
-          const out = await this.callModelOnce(modelName, prompt, budget);
-          if (!out.text || out.text.length === 0) break;
-          const truncated = out.finishReason === 'MAX_TOKENS';
-          if (truncated && budget < MAX_ESCALATION_TOKENS) {
-            budget = Math.min(budget * 2, MAX_ESCALATION_TOKENS);
-            continue;
-          }
-          recordOutcome('gemini', true);
-          return { text: out.text, truncated, model: modelName };
-        } catch (error) {
-          lastError = error;
-          const msg = String(getErrorMessage(error, ''));
-          if (error instanceof AIUnavailableError && error.kind !== 'transient') {
-            if (error.kind === 'quota') sawQuota = true;
-            throw error;
-          }
-          if (/429|quota|resource.?exhausted|insufficient/i.test(msg)) {
-            sawQuota = true;
-            break;
-          }
-          if (isTransientMessage(msg) && attempt < MAX_RETRIES) {
-            await new Promise((r) => setTimeout(r, RETRY_BASE_DELAY_MS * Math.pow(2, attempt)));
-            continue;
-          }
-          break;
-        }
-      }
-      modelDown.set(modelName, Date.now() + Number(process.env.AI_MODEL_HEALTH_TTL_SEC || 900) * 1000);
+    // The orchestrator supplies one explicit model per attempt and owns the
+    // retry/fallback ladder. Do not silently rotate through other models or
+    // internally repeat paid API calls here: this keeps the free-tool model
+    // allowlist enforceable and one ledger/quota unit equal to one API call.
+    const modelName = request.model ?? this.models[0];
+    if (!modelName) {
+      throw new AIUnavailableError('not_configured', 'No Gemini model configured');
     }
 
-    if (lastError) {
-      recordOutcome('gemini', false);
-      if (sawQuota) throw new AIUnavailableError('quota', 'Gemini usage quota exhausted');
-      const asErr = lastError as Error;
-      throw new AIUnavailableError(
-        classifyNetworkError(lastError),
-        asErr?.message || 'Gemini generation failed',
+    try {
+      const out = await this.callModelOnce(
+        modelName,
+        request.prompt,
+        Math.min(request.maxOutputTokens ?? DEFAULT_MAX_TOKENS, 8192),
       );
+      if (!out.text) {
+        throw new AIUnavailableError('transient', 'Gemini returned an empty response');
+      }
+
+      recordOutcome('gemini', true);
+      return {
+        text: out.text,
+        truncated: out.finishReason === 'MAX_TOKENS',
+        provider: 'gemini',
+        model: modelName,
+        ...(out.usage ? { usage: out.usage } : {}),
+      };
+    } catch (error) {
+      recordOutcome('gemini', false);
+      if (error instanceof AIUnavailableError) throw error;
+
+      const message = getErrorMessage(error, 'Gemini generation failed');
+      if (/429|quota|resource.?exhausted|insufficient/i.test(message)) {
+        throw new AIUnavailableError('quota', 'Gemini usage quota exhausted', getErrorStatus(error));
+      }
+      throw new AIUnavailableError(classifyNetworkError(error), message, getErrorStatus(error));
     }
-    return null;
   }
 }

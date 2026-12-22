@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { apiError } from '@/lib/utils';
+import { apiError } from '@/lib/api-error';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 import { checkTextLength, checkBodySize } from '@/lib/input-limits';
 import { generateText } from '@/lib/gemini';
@@ -61,13 +61,6 @@ export async function POST(req: Request) {
     return NextResponse.json(
       { ok: false, error: 'Too many requests. Please wait a moment and try again.' },
       { status: 429, headers: { 'Retry-After': String(Math.ceil((rl.resetAt - Date.now()) / 1000)) } },
-    );
-  }
-  const aiDaily = await checkRateLimit(`free-ai:${ip}`, RATE_LIMITS.freeAiDaily);
-  if (!aiDaily.allowed) {
-    return NextResponse.json(
-      { ok: false, error: 'Daily free AI limit reached. Try again tomorrow or subscribe for higher limits.' },
-      { status: 429, headers: { 'Retry-After': String(Math.ceil((aiDaily.resetAt - Date.now()) / 1000)) } },
     );
   }
   const sizeCheck = await checkBodySize(req);
@@ -173,7 +166,11 @@ export async function POST(req: Request) {
           `"sentiment" (one of positive, neutral, negative), "personality" (1-2 sentence description of the writer's voice), ` +
           `"audience" (best-fit audience for this style), "tips" (array of 2-4 concise style suggestions). ` +
           `Do not add commentary outside the JSON.\n\nTEXT:\n${text.slice(0, 8000)}`;
-        const raw = await generateText(prompt, 700);
+        const raw = await generateText(prompt, 700, {
+          operation: 'free_tool_ai_tone_analyzer',
+          source: 'free-tool',
+          freeAiRateLimitKey: `free-ai:${ip}`,
+        });
         const jsonMatch = raw.match(/\{[\s\S]*\}/);
         if (jsonMatch) {
           const parsed = JSON.parse(jsonMatch[0]);

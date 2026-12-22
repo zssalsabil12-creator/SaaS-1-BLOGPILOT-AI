@@ -110,7 +110,11 @@ export default async function handler(request: Request): Promise<Response> {
   if (!claimed) return new Response(null, { status: 200 });
 
   const startedAt = Date.now();
-  const params = claimed.request as unknown as GenerateArticleParams;
+  const params = {
+    ...(claimed.request as unknown as Omit<GenerateArticleParams, 'userId' | 'usageSource'>),
+    userId: claimed.userId,
+    usageSource: 'background' as const,
+  };
   const requestedChars =
     (params.title?.length || 0) +
     (params.query?.length || 0) +

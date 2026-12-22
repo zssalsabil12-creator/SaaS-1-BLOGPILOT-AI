@@ -1,6 +1,7 @@
 ﻿import { searchDuckDuckGoHtml, searchSerper } from './serp';
 import { fetchPageSnapshot, PageSnapshot } from './scraper';
 import { generateText, isGeminiConfigured } from './gemini';
+import type { AiUsageContext } from '@/lib/ai/types';
 import { suggestLinksForArticle } from './linkLibrary';
 import { cacheGet, cacheSet, hashKeyParts } from './cache';
 import { getErrorMessage, getErrorStatus } from '@/lib/catch-unknown';
@@ -152,7 +153,12 @@ function extractTopicsFromSnapshots(snapshots: PageSnapshot[]) {
   return Array.from(topics.entries()).sort((a, b) => b[1] - a[1]).slice(0, 30).map((entry) => entry[0]);
 }
 
-export async function analyzeQuery(query: string, opts?: { numResults?: number; userUrl?: string; userId?: string | null }) {
+export async function analyzeQuery(query: string, opts?: {
+  numResults?: number;
+  userUrl?: string;
+  userId?: string | null;
+  usageContext?: AiUsageContext;
+}) {
   const num = opts?.numResults || 10;
   const userUrl = opts?.userUrl;
   const userId = opts?.userId;
@@ -309,7 +315,7 @@ export async function analyzeQuery(query: string, opts?: { numResults?: number; 
           .map((s) => `- Title: ${s.title || 'unknown'}\n  Description: ${s.metaDescription || 'none'}\n  H2/H3: ${[...(s.h2 || []), ...(s.h3 || [])].slice(0, 5).join('; ')}`)
           .join('\n\n')}`;
 
-        const gptResponse = await generateText(prompt, 768);
+        const gptResponse = await generateText(prompt, 768, opts?.usageContext);
         try {
           aiRecs = JSON.parse(gptResponse);
         } catch (err) {

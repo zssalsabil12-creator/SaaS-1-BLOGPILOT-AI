@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { apiError } from '@/lib/utils';
+import { apiError } from '@/lib/api-error';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 import { checkTextLength, checkBodySize } from '@/lib/input-limits';
 import { generateText, isGeminiConfigured, isOpenRouterConfigured } from '@/lib/gemini';
@@ -35,13 +35,6 @@ export async function POST(req: Request) {
       { status: 429, headers: { 'Retry-After': String(Math.ceil((rl.resetAt - Date.now()) / 1000)) } },
     );
   }
-  const aiDaily = await checkRateLimit(`free-ai:${ip}`, RATE_LIMITS.freeAiDaily);
-  if (!aiDaily.allowed) {
-    return NextResponse.json(
-      { ok: false, error: 'Daily free AI limit reached. Try again tomorrow or subscribe for higher limits.' },
-      { status: 429, headers: { 'Retry-After': String(Math.ceil((aiDaily.resetAt - Date.now()) / 1000)) } },
-    );
-  }
   const sizeCheck = await checkBodySize(req);
   if (!sizeCheck.ok) return NextResponse.json({ ok: false, error: sizeCheck.error }, { status: 413 });
 
@@ -74,7 +67,11 @@ export async function POST(req: Request) {
       `Preserve the most important facts, numbers, and conclusions. Do not invent details not present. ` +
       `Do not add commentary. ${formatInstruction}\n\nTEXT:\n${parse.data.text.slice(0, 25000)}`;
 
-    const output = await generateText(prompt, 1200);
+    const output = await generateText(prompt, 1200, {
+      operation: 'free_tool_ai_summarizer',
+      source: 'free-tool',
+      freeAiRateLimitKey: `free-ai:${ip}`,
+    });
 
     // Extract key noun phrases via a simple heuristic (top frequent meaningful words).
     const words = parse.data.text.toLowerCase().replace(/[^a-z0-9'\s]/g, ' ').split(/\s+/).filter(Boolean);

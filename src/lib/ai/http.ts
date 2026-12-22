@@ -7,7 +7,7 @@
  */
 
 import { AIUnavailableError, classifyHttpError, classifyNetworkError } from '@/lib/ai/errors';
-import type { GenerateRequest } from '@/lib/ai/types';
+import type { AiTokenUsage, GenerateRequest } from '@/lib/ai/types';
 
 const DEFAULT_TIMEOUT_MS = 60_000;
 
@@ -21,6 +21,11 @@ export interface OpenAiLikeOptions {
 
 interface ChatChunk {
   model?: string;
+  usage?: {
+    prompt_tokens?: number;
+    completion_tokens?: number;
+    total_tokens?: number;
+  };
   choices?: Array<{
     message?: { content?: string };
     text?: string;
@@ -46,7 +51,7 @@ function extractText(chunk: ChatChunk): string {
 export async function chatCompletions(
   req: GenerateRequest,
   opts: OpenAiLikeOptions,
-): Promise<{ text: string; truncated: boolean; model?: string }> {
+): Promise<{ text: string; truncated: boolean; model?: string; usage?: AiTokenUsage }> {
   if (!opts.apiKey) {
     throw new AIUnavailableError('not_configured', `${opts.providerLabel} API key is not configured`);
   }
@@ -98,6 +103,13 @@ export async function chatCompletions(
     text,
     truncated,
     ...(typeof data?.model === 'string' && data.model ? { model: data.model } : {}),
+    ...(data?.usage ? {
+      usage: {
+        ...(typeof data.usage.prompt_tokens === 'number' ? { inputTokens: data.usage.prompt_tokens } : {}),
+        ...(typeof data.usage.completion_tokens === 'number' ? { outputTokens: data.usage.completion_tokens } : {}),
+        ...(typeof data.usage.total_tokens === 'number' ? { totalTokens: data.usage.total_tokens } : {}),
+      },
+    } : {}),
   };
 }
 

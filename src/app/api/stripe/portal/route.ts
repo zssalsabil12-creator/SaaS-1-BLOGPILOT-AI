@@ -1,9 +1,9 @@
-﻿import { NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { getCurrentUserId } from '@/lib/auth';
 import { createStripePortalSession, isStripeConfigured } from '@/lib/stripe';
 import { cancelSubscription } from '@/lib/billing';
-import { apiError } from '@/lib/utils';
+import { apiError } from '@/lib/api-error';
 
 export async function POST(req: Request) {
   const userId = getCurrentUserId(req);

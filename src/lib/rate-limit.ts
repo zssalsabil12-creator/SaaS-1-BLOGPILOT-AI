@@ -1,4 +1,7 @@
-import { getErrorMessage, getErrorStatus } from '@/lib/catch-unknown';
+import { getErrorMessage } from '@/lib/catch-unknown';
+import { createHmac } from 'node:crypto';
+import { Prisma } from '@prisma/client';
+import prisma from '@/lib/prisma';
 ﻿/**
  * Production-ready rate limiting.
  *
@@ -15,10 +18,10 @@ import { getErrorMessage, getErrorStatus } from '@/lib/catch-unknown';
  *   UPSTASH_REDIS_REST_URL   REST base URL        (or REDIS_REST_URL)
  *   UPSTASH_REDIS_REST_TOKEN REST bearer token    (or REDIS_REST_TOKEN)
  *
- * In production the redis driver is selected automatically when REST URL +
- * token are present. If Redis is unreachable the limiter fails OPEN (request
- * allowed) and logs loudly — authentication and credit checks remain
- * enforced independently of this layer.
+ * In production the Redis driver is selected automatically when REST URL +
+ * token are present. Critical AI quotas also use an atomic PostgreSQL fallback
+ * when Redis is not configured. These buckets fail CLOSED on storage errors;
+ * less critical categories retain their explicit per-route fail mode.
  */
 
 export interface RateLimitConfig {
@@ -32,6 +35,8 @@ export interface RateLimitConfig {
    *   unlimited-spend hole (AI generation spend).
    */
   failClosed?: boolean;
+  /** Use a shared PostgreSQL counter in production when Redis is unavailable. */
+  databaseBacked?: boolean;
 }
 
 export interface RateLimitResult {
@@ -79,11 +84,20 @@ function getRedisRestConfig(): { url: string; token: string } | null {
   return null;
 }
 
+function hashRateLimitIdentifier(identifier: string): string {
+  const hashSecret =
+    process.env.RATE_LIMIT_HASH_SECRET ||
+    process.env.AUTH_SECRET ||
+    process.env.ENCRYPTION_KEY;
+  if (!hashSecret) throw new Error('A server-side secret is required for shared rate-limit hashing');
+  return createHmac('sha256', hashSecret).update(identifier).digest('hex');
+}
 async function redisHit(key: string, windowMs: number): Promise<{ count: number; resetAt: number }> {
   const cfg = getRedisRestConfig()!;
   const now = Date.now();
   const bucket = Math.floor(now / windowMs);
-  const redisKey = `rl:${key}:${bucket}`;
+  // Never place raw IP addresses or user identifiers in Redis keys.
+  const redisKey = 'rl:' + hashRateLimitIdentifier(key) + ':' + bucket;
   const resetAt = (bucket + 1) * windowMs;
 
   // Single round-trip: INCR then conditional PEXPIRE (only when count === 1).
@@ -107,6 +121,63 @@ async function redisHit(key: string, windowMs: number): Promise<{ count: number;
 }
 
 // ---------------------------------------------------------------------------
+// Shared PostgreSQL counter for critical public-AI quotas
+// ---------------------------------------------------------------------------
+
+let lastDatabaseCleanupAt = Date.now();
+
+async function postgresHit(
+  identifier: string,
+  windowMs: number,
+): Promise<{ count: number; resetAt: number }> {
+  const nowMs = Date.now();
+  const now = new Date(nowMs);
+  const windowEnd = new Date((Math.floor(nowMs / windowMs) + 1) * windowMs);
+  // Use a keyed HMAC so the stored digest cannot be brute-forced against a
+  // predictable IP-address space. The raw client identifier is never stored.
+  const hashSecret =
+    process.env.RATE_LIMIT_HASH_SECRET ||
+    process.env.AUTH_SECRET ||
+    process.env.ENCRYPTION_KEY;
+  if (!hashSecret) throw new Error('A server-side secret is required for shared AI quota hashing');
+  const id = createHmac('sha256', hashSecret).update(identifier).digest('hex');
+
+  const rows = await prisma.$queryRaw<Array<{ count: number; resetAt: Date }>>(Prisma.sql`
+    INSERT INTO "AiRateLimitBucket" ("id", "count", "resetAt", "createdAt", "updatedAt")
+    VALUES (${id}, 1, ${windowEnd}, ${now}, ${now})
+    ON CONFLICT ("id") DO UPDATE SET
+      "count" = CASE
+        WHEN "AiRateLimitBucket"."resetAt" <= ${now} THEN 1
+        ELSE "AiRateLimitBucket"."count" + 1
+      END,
+      "resetAt" = CASE
+        WHEN "AiRateLimitBucket"."resetAt" <= ${now} THEN EXCLUDED."resetAt"
+        ELSE "AiRateLimitBucket"."resetAt"
+      END,
+      "updatedAt" = ${now}
+    RETURNING "count", "resetAt"
+  `);
+
+  if (!rows[0]) throw new Error('PostgreSQL rate-limit counter returned no row');
+
+  // Keep only active client hashes. Cleanup runs at most once per warm process
+  // per day and never blocks the current request.
+  if (nowMs - lastDatabaseCleanupAt >= 24 * 60 * 60 * 1000) {
+    lastDatabaseCleanupAt = nowMs;
+    void prisma.aiRateLimitBucket.deleteMany({
+      where: { id: { not: 'system-cleanup' }, updatedAt: { lt: new Date(nowMs - 30 * 24 * 60 * 60 * 1000) } },
+    }).catch((error) => {
+      console.warn('[rate-limit] stale AI quota cleanup failed:', getErrorMessage(error));
+    });
+  }
+
+  return {
+    count: Number(rows[0].count),
+    resetAt: new Date(rows[0].resetAt).getTime(),
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Public API
 // ---------------------------------------------------------------------------
 
@@ -123,18 +194,25 @@ export async function checkRateLimit(
   config: RateLimitConfig,
 ): Promise<RateLimitResult> {
   const driver = resolveDriver();
+  const useDatabase =
+    config.databaseBacked === true &&
+    process.env.NODE_ENV === 'production' &&
+    driver === 'memory';
+  const activeDriver = useDatabase ? 'postgres' : driver;
 
   try {
-    const { count, resetAt } = driver === 'redis'
-      ? await redisHit(identifier, config.windowMs)
-      : memoryHit(identifier, config.windowMs);
+    const { count, resetAt } = useDatabase
+      ? await postgresHit(identifier, config.windowMs)
+      : driver === 'redis'
+        ? await redisHit(identifier, config.windowMs)
+        : memoryHit(identifier, config.windowMs);
 
     if (count > config.maxRequests) {
       return { allowed: false, remaining: 0, resetAt };
     }
     return { allowed: true, remaining: Math.max(0, config.maxRequests - count), resetAt };
   } catch (err) {
-    console.error(`[rate-limit] ${driver} driver failed, failing ${config.failClosed ? 'CLOSED' : 'open'}:`, getErrorMessage(err) || err);
+    console.error(`[rate-limit] ${activeDriver} driver failed, failing ${config.failClosed ? 'CLOSED' : 'open'}:`, getErrorMessage(err) || err);
     if (config.failClosed) {
       return { allowed: false, remaining: 0, resetAt: Date.now() + config.windowMs };
     }
@@ -145,19 +223,32 @@ export async function checkRateLimit(
 export const RATE_LIMITS = {
   login: { windowMs: 15 * 60 * 1000, maxRequests: 10 },
   signup: { windowMs: 60 * 60 * 1000, maxRequests: 5 },
-  // AI spend: fail closed — a limiter outage must never become free generation.
-  generate: { windowMs: 60 * 1000, maxRequests: 3, failClosed: true },
+  // AI spend: fail closed and use a shared PostgreSQL counter when Redis
+  // is absent, so Netlify instances cannot each grant a separate 3/minute quota.
+  generate: {
+    windowMs: 60 * 1000,
+    maxRequests: 3,
+    failClosed: true,
+    databaseBacked: true,
+  },
   publicApi: { windowMs: 60 * 1000, maxRequests: 30 },
   publicAnalyzer: { windowMs: 60 * 1000, maxRequests: 6 },
   auth: { windowMs: 60 * 1000, maxRequests: 10 },
   // Agency console: one user action fans out to ~3 calls (mutate + reloads),
   // so the shared `auth` bucket (10/min) false-positives real setup flows.
   agency: { windowMs: 60 * 1000, maxRequests: 30 },
-  // Daily per-IP cap for the four public AI free tools (Gemini/OpenRouter burn
-  // protection). The minute-level publicAnalyzer limit still applies first;
-  // this is a slower upper bound so one IP cannot drain provider credits all
-  // day. Raise/shorten by editing the tool's route. Fail closed (spend).
-  freeAiDaily: { windowMs: 24 * 60 * 60 * 1000, maxRequests: 25, failClosed: true },
+  // Daily per-IP cap for public free-tool model calls. It is enforced by
+  // the AI orchestrator only when a model is actually called, so validation
+  // failures, deterministic heuristics and cache hits do not consume quota.
+  // Chunked tools consume one unit per model-provider attempt. Redis is
+  // preferred; production falls back to an atomic PostgreSQL counter if Redis
+  // is absent. The database bucket key is hashed and fails closed on DB errors.
+  freeAiDaily: {
+    windowMs: 24 * 60 * 60 * 1000,
+    maxRequests: 25,
+    failClosed: true,
+    databaseBacked: true,
+  },
 } as const;
 
 /**

@@ -1,5 +1,3 @@
-import prisma from '@/lib/prisma';
-
 /**
  * Central, dependency-free helpers for narrowing `unknown` errors in
  * catch blocks. Replaces the previous `catch (err: any)` pattern:

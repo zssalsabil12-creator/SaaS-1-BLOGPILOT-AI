@@ -104,6 +104,33 @@ function validateBody(body: unknown): { ok: true; body: GenerateBody } | { ok: f
   return { ok: true, body: b };
 }
 
+/**
+ * Normalize provider usage to billable token totals. Reasoning tokens are
+ * billed as output and tool-produced prompt tokens are billed as input.
+ */
+export function normalizeUsage(rawUsage: Record<string, unknown>) {
+  const firstNumber = (...values: unknown[]): number | undefined =>
+    values.find((value): value is number => typeof value === 'number' && Number.isFinite(value) && value >= 0);
+
+  const promptTokens = firstNumber(rawUsage.prompt_tokens, rawUsage.input_tokens, rawUsage.promptTokenCount, rawUsage.prompt_token_count);
+  const toolPromptTokens = firstNumber(rawUsage.toolUsePromptTokenCount, rawUsage.tool_use_prompt_token_count);
+  const candidateTokens = firstNumber(rawUsage.completion_tokens, rawUsage.output_tokens, rawUsage.candidatesTokenCount, rawUsage.candidateTokenCount);
+  const thoughtsTokens = firstNumber(rawUsage.thoughtsTokenCount, rawUsage.thoughts_token_count);
+  const totalTokens = firstNumber(rawUsage.total_tokens, rawUsage.totalTokenCount, rawUsage.total_token_count);
+
+  const inputParts = [promptTokens, toolPromptTokens].filter((value): value is number => value !== undefined);
+  const outputParts = [candidateTokens, thoughtsTokens].filter((value): value is number => value !== undefined);
+  const inputTokens = inputParts.reduce((sum, value) => sum + value, 0);
+  const outputTokens = outputParts.reduce((sum, value) => sum + value, 0);
+
+  if (inputParts.length === 0 && outputParts.length === 0 && totalTokens === undefined) return undefined;
+  return {
+    ...(inputParts.length ? { inputTokens } : {}),
+    ...(outputParts.length ? { outputTokens } : {}),
+    ...(totalTokens !== undefined ? { totalTokens } : {}),
+  };
+}
+
 async function handleGenerate(request: Request, env: Env): Promise<Response> {
   if (!env.AI) {
     return json({ ok: false, code: 'binding_missing', error: 'AI binding missing' }, 503);
@@ -131,21 +158,34 @@ async function handleGenerate(request: Request, env: Env): Promise<Response> {
   const timer = setTimeout(() => controller.abort(), 55_000);
 
   try {
-    const result = (await env.AI.run(body.model, {
+    // Keep customer prompts inside the provider call only. The application
+    // stores model/token/cost metadata, never prompt or response payload logs.
+    const rawResult = await env.AI.run(body.model, {
       messages: [{ role: 'user', content: body.prompt }],
       max_tokens: maxOutputTokens,
       temperature,
-    })) as { response?: string };
+    });
+    const result = rawResult as {
+      response?: string;
+      usage?: Record<string, unknown>;
+      usageMetadata?: Record<string, unknown>;
+    };
 
     const text = typeof result?.response === 'string' ? result.response.trim() : '';
     if (!text) {
       return json({ ok: false, code: 'empty_response', error: 'Empty model response' }, 502);
     }
 
+    const rawUsage = result.usage ?? result.usageMetadata;
+    const usage = rawUsage && typeof rawUsage === 'object'
+      ? normalizeUsage(rawUsage)
+      : undefined;
+
     return json({
       ok: true,
       model: body.model,
       text,
+      ...(usage ? { usage } : {}),
     });
   } catch (err: unknown) {
     if (controller.signal.aborted) {

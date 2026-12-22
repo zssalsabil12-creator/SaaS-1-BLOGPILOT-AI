@@ -187,7 +187,7 @@ export async function analyzeCompetitor(
   try {
     for (const keyword of requested.list) {
       stats.keywords += 1;
-      const { collected, stats: s } = await collectKeywordEvidence(keyword, competitor.domain);
+      const { collected, stats: s } = await collectKeywordEvidence(keyword, competitor.domain, userId);
       stats.serpHits += s.serpHits;
       stats.pagesFetched += s.pagesFetched;
       stats.pagesCached += s.pagesCached;

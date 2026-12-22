@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { validateFetchUrl } from '@/lib/url-validator';
-import { apiError } from '@/lib/utils';
+import { apiError } from '@/lib/api-error';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 import { checkUrlLength, checkBodySize } from '@/lib/input-limits';
 import { searchSerper, searchSerpApi, searchDuckDuckGoHtml } from '@/lib/serp';

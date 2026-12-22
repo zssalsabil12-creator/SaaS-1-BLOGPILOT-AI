@@ -45,7 +45,11 @@ export async function POST(req: Request) {
     for (const ch of channels) {
       if (ai) {
         try {
-          out[ch] = await generateText(`Repurpose the article "${title}" (${excerpt.slice(0, 500)}) for ${ch}. Keep it native to the channel, no hashtags spam, under 120 words.`, 400);
+          out[ch] = await generateText(`Repurpose the article "${title}" (${excerpt.slice(0, 500)}) for ${ch}. Keep it native to the channel, no hashtags spam, under 120 words.`, 400, {
+            operation: 'growth_distribute',
+            userId,
+            source: 'app',
+          });
           continue;
         } catch {
           out[ch] = TEMPLATES[ch](title, excerpt);
