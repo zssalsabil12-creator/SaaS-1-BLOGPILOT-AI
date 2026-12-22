@@ -3,7 +3,8 @@ import Link from 'next/link';
 const LINKS = [
   ['/privacy', 'Privacy'],
   ['/terms', 'Terms'],
-  ['/cookies', 'Cookies'],\n  ['/refund-policy', 'Refunds'],
+  ['/cookies', 'Cookies'],
+  ['/refund-policy', 'Refunds'],
 ] as const;
 
 /**
