@@ -31,7 +31,9 @@ export default function ContactPage() {
       <section className="site-card mx-auto mt-10 max-w-2xl p-8 text-center" data-reveal>
         <p className="site-kicker text-[#1D4B37]">Support email</p>
         <a href="mailto:support@blogpilot.ai" className="font-story mt-3 inline-block text-[clamp(1.5rem,3vw,2rem)] tracking-[-0.03em] text-[#111614] transition-colors hover:text-[#1D4B37]">support@blogpilot.ai</a>
-        <p className="site-meta mt-3 text-muted-foreground">For faster help, include the account email, the page or workflow involved, and a short description of what happened. Never send passwords, API keys, or payment-card details.</p>\n        <p className="site-meta mt-4 text-muted-foreground">For a Paddle order, receipt, or refund request, use the Paddle link in your transaction email or visit <a href="https://paddle.net" className="font-semibold text-[#1D4B37] underline underline-offset-4">paddle.net</a>. Paddle is the Merchant of Record for paid BlogPilot orders.</p>\n        <p className="site-meta mt-3 text-muted-foreground">Read our <Link href="/refund-policy" className="font-semibold text-[#1D4B37] underline underline-offset-4">Refund Policy</Link> for the process and applicable terms.</p>
+        <p className="site-meta mt-3 text-muted-foreground">For faster help, include the account email, the page or workflow involved, and a short description of what happened. Never send passwords, API keys, or payment-card details.</p>
+        <p className="site-meta mt-4 text-muted-foreground">For a Paddle order, receipt, or refund request, use the Paddle link in your transaction email or visit <a href="https://paddle.net" className="font-semibold text-[#1D4B37] underline underline-offset-4">paddle.net</a>. Paddle is the Merchant of Record for paid BlogPilot orders.</p>
+        <p className="site-meta mt-3 text-muted-foreground">Read our <Link href="/refund-policy" className="font-semibold text-[#1D4B37] underline underline-offset-4">Refund Policy</Link> for the process and applicable terms.</p>
       </section>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         {topics.map(([title, body], index) => (
@@ -41,7 +43,13 @@ export default function ContactPage() {
           </section>
         ))}
       </div>
-      <nav aria-label="Policies" className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[#1D4B37]">\n        <Link href="/terms" className="underline underline-offset-4">Terms of Service</Link>\n        <Link href="/privacy" className="underline underline-offset-4">Privacy Policy</Link>\n        <Link href="/cookies" className="underline underline-offset-4">Cookie Policy</Link>\n        <Link href="/refund-policy" className="underline underline-offset-4">Refund Policy</Link>\n      </nav>\n      <section className="relative mt-8 overflow-hidden rounded-[28px] border border-[#E2E3DE] bg-white p-7" data-reveal>
+      <nav aria-label="Policies" className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[#1D4B37]">
+        <Link href="/terms" className="underline underline-offset-4">Terms of Service</Link>
+        <Link href="/privacy" className="underline underline-offset-4">Privacy Policy</Link>
+        <Link href="/cookies" className="underline underline-offset-4">Cookie Policy</Link>
+        <Link href="/refund-policy" className="underline underline-offset-4">Refund Policy</Link>
+      </nav>
+      <section className="relative mt-8 overflow-hidden rounded-[28px] border border-[#E2E3DE] bg-white p-7" data-reveal>
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(26rem_14rem_at_90%_-20%,rgba(10,119,118,.07),transparent_70%)]" aria-hidden="true" />
         <div className="relative flex items-start gap-3">
           <ShieldCheck className="mt-0.5 size-5 text-[#1D4B37]" />
