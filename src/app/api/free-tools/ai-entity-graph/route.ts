@@ -6,6 +6,8 @@ import { apiError } from '@/lib/utils';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 import { checkTextLength, checkUrlLength, checkBodySize } from '@/lib/input-limits';
 import { generateTextChecked, isGeminiConfigured, isOpenRouterConfigured } from '@/lib/gemini';
+import { AIUnavailableError } from '@/lib/ai/errors';
+import type { AiUsageContext } from '@/lib/ai/types';
 
 const bodySchema = z
   .object({
@@ -123,14 +125,14 @@ function parseTriples(raw: string | undefined | null): RawTriple[] {
   return [];
 }
 
-async function extractChunk(chunk: string): Promise<{ triples: RawTriple[]; model: string }> {
+async function extractChunk(chunk: string, usageContext: AiUsageContext): Promise<{ triples: RawTriple[]; model: string }> {
   const prompt =
     `Extract the defining entities and the semantic relations between them from the text below. ` +
     `Return ONLY a JSON array (no commentary, no markdown) of up to 30 objects, each shaped exactly: ` +
     `{"source":"Entity A","sourceType":"Person|Organization|Topic|Place|Product|Other","relation":"short verb phrase, lowercase, e.g. \\"works at\\" or \\"founded\\" or \\"is about\\"","target":"Entity B","targetType":"Person|Organization|Topic|Place|Product|Other"}. ` +
     `Make sure to include the article's main subject as a source or target entity. ` +
     `Skip generic fillers like "the article", "this text", or "the author".\n\nTEXT:\n${chunk}`;
-  const out = await generateTextChecked(prompt, 900);
+  const out = await generateTextChecked(prompt, 900, usageContext);
   const triples = parseTriples(out.text);
   if (triples.length) return { triples, model: out.model };
 
@@ -141,7 +143,7 @@ async function extractChunk(chunk: string): Promise<{ triples: RawTriple[]; mode
     'Return ONLY an array of objects with source, sourceType, relation, target, targetType. ' +
     'Use only entities and relations explicitly supported by the response; do not invent any. ' +
     'If no supported relation exists, return [].\n\nAI RESPONSE:\n' + out.text;
-  const repaired = await generateTextChecked(repairPrompt, 900);
+  const repaired = await generateTextChecked(repairPrompt, 900, usageContext);
   return { triples: parseTriples(repaired.text), model: repaired.model || out.model };
 }
 
@@ -154,13 +156,6 @@ export async function POST(req: Request) {
     return NextResponse.json(
       { ok: false, error: 'Too many requests. Please wait a moment and try again.' },
       { status: 429, headers: { 'Retry-After': String(Math.ceil((rl.resetAt - Date.now()) / 1000)) } },
-    );
-  }
-  const aiDaily = await checkRateLimit(`free-ai:${ip}`, RATE_LIMITS.freeAiDaily);
-  if (!aiDaily.allowed) {
-    return NextResponse.json(
-      { ok: false, error: 'Daily free AI limit reached. Try again tomorrow or subscribe for higher limits.' },
-      { status: 429, headers: { 'Retry-After': String(Math.ceil((aiDaily.resetAt - Date.now()) / 1000)) } },
     );
   }
   const sizeCheck = await checkBodySize(req);
@@ -205,17 +200,30 @@ export async function POST(req: Request) {
     const limit = checkTextLength(text);
     if (!limit.ok) return NextResponse.json({ ok: false, error: limit.error }, { status: 413 });
 
+    const usageContext: AiUsageContext = {
+      operation: 'free_tool_ai_entity_graph',
+      source: 'free-tool',
+      freeAiRateLimitKey: `free-ai:${ip}`,
+    };
     const chunks = chunkText(text.slice(0, 20000));
     const parsedChunks: RawTriple[][] = [];
     const providers = new Set<string>();
     let failedSamples = 0;
     for (const chunk of chunks) {
       try {
-        const { triples, model } = await extractChunk(chunk);
-        if (model) providers.add(model.includes('openrouter/') ? 'OpenRouter' : 'Gemini');
+        const { triples, model } = await extractChunk(chunk, usageContext);
+        if (model) {
+          providers.add(
+            model.startsWith('@cf/') ? 'Cloudflare'
+              : model.startsWith('gemini-') ? 'Gemini'
+                : model.includes('/') ? 'OpenRouter' : 'AI',
+          );
+        }
         if (triples.length === 0) failedSamples += 1;
         parsedChunks.push(triples);
-      } catch {
+      } catch (error) {
+        // Do not disguise an exhausted shared AI budget as empty model output.
+        if (error instanceof AIUnavailableError && error.status === 429) throw error;
         failedSamples += 1;
         parsedChunks.push([]);
       }

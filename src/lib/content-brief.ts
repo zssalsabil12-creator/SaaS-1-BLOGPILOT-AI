@@ -173,7 +173,7 @@ interface AiBriefPart {
 }
 
 /** AI synthesis on top of deterministic SERP data. Never lets AI invent facts. */
-async function aiEnhance(keyword: string, intel: SerpIntelligence, base: ContentBrief, language?: string): Promise<ContentBrief> {
+async function aiEnhance(userId: string, keyword: string, intel: SerpIntelligence, base: ContentBrief, language?: string): Promise<ContentBrief> {
   const languageRule = language
     ? `Language: write ALL string fields (title, audience, angle, outline headings, subheadings, FAQs, originalOpportunities) in the "${language}" language — natively, not as a literal translation.`
     : `Language: match the keyword's language — write natively, not as a literal translation.`;
@@ -201,7 +201,11 @@ Return ONLY valid JSON:
 Rules: 6-9 outline sections; structure must fit the winning format (${intel.format}); FAQs must come from the real SERP questions when available; originalOpportunities must be practical content sections, not fluff. ${languageRule}`;
 
   try {
-    const raw = await generateText(prompt, 2200);
+    const raw = await generateText(prompt, 2200, {
+      operation: 'content_brief_enhancement',
+      userId,
+      source: 'app',
+    });
     const cleaned = raw.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
     const start = cleaned.indexOf('{');
     const end = cleaned.lastIndexOf('}');
@@ -262,9 +266,9 @@ const SERP_LOCALE_BY_LANGUAGE: Record<string, { gl: string; hl: string }> = {
 
 export async function buildContentBrief(userId: string, keyword: string, language?: string): Promise<ContentBrief> {
   const locale = language ? SERP_LOCALE_BY_LANGUAGE[language.split('-')[0].toLowerCase()] : undefined;
-  const intel = await buildSerpIntelligence(keyword, { locale });
+  const intel = await buildSerpIntelligence(keyword, { locale, userId });
   const base = deterministicBrief(keyword, intel);
-  const brief = isGeminiConfigured() ? await aiEnhance(keyword, intel, base, language) : base;
+  const brief = isGeminiConfigured() ? await aiEnhance(userId, keyword, intel, base, language) : base;
   brief.affiliateMatches = await matchCampaigns(userId, keyword, brief.commercialIntent);
   brief.competitorStrengths = intel.commonEntities.slice(0, 10);
   brief.contentGaps = [...intel.serpBlindSpots, ...intel.partialEntities].slice(0, 8);

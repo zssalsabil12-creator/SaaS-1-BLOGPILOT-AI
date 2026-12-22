@@ -4,19 +4,19 @@
  * or a provider name; it delegates to the orchestrator which reads this config.
  *
  * Switching provider/models is a pure config change (env vars), not a code
- * change. Defaults are zero-cost-first and reflect the free tiers verified
- * available in 2026:
+ * change. Defaults use a cost-first primary ladder; some resilience
+ * fallbacks may be billable and are excluded from public free-tool routing:
  *
  *   Primary   : Cloudflare Workers AI (via the dedicated Worker + env.AI
  *               binding — no conventional API key, no expiry/rotation).
- *   Fallback 1: Groq free tier (GROQ_API_KEY).
+ *   Fallback 1: Groq API (GROQ_API_KEY; usage may be billable).
  *   Fallback 2: OpenRouter free tier (OPENROUTER_API_KEY, `:free` models).
  *   Legacy    : Google Gemini (GEMINI_API_KEY) — retained for compatibility.
  *
- * NOTE (cost safety): the Gemini ladder contains ONLY free-tier Flash /
- * Flash-Lite models. Google moved Pro models behind billing on the free tier,
- * so a Pro model string must never appear in this default ladder — it could
- * silently create paid usage for a user with billing enabled.
+ * NOTE (cost safety): the Gemini ladder contains only Flash / Flash-Lite
+ * models with a listed free tier, subject to each Google project’s eligibility
+ * and model quotas. Paid-tier prices are still included in our cost ledger;
+ * never assume a provider request is free just because the model has a free tier.
  *
  * The order can be overridden with AI_PROVIDER_ORDER (comma-separated ids).
  * Each provider's model ladder can be overridden with
@@ -35,16 +35,16 @@ import type { ProviderConfig, ProviderId } from '@/lib/ai/types';
 const DEFAULT_ORDER: ProviderId[] = ['cloudflare', 'groq', 'openrouter', 'gemini'];
 
 const MODEL_LADDERS: Record<ProviderId, string[]> = {
-  // Cloudflare Workers AI — non-deprecated, free-eligible text models on the
-  // 2026 catalog. Primary ladder prioritizes quality (llama-3.3-70b-fp8-fast)
-  // then a fast cheap model (llama-3.2-3b) for small/high-volume work.
+  // Cloudflare Workers AI — cost-first ladder: the lightweight model runs
+  // before the materially more expensive 70B fallback.
   cloudflare: [
     '@cf/zai-org/glm-4.7-flash',
-    '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
     '@cf/meta/llama-3.2-3b-instruct',
+    '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
   ],
-  // Groq free tier — OpenAI-compatible.
-  groq: ['llama-3.3-70b-versatile'],
+  // Groq OpenAI-compatible API. The retired Llama 3.3 70B model is replaced
+  // by the currently supported GPT-OSS 120B model.
+  groq: ['openai/gpt-oss-120b'],
   // Prefer OpenRouter's live free-model router so a retired or throttled
   // single upstream model cannot disable all text generation. Keep explicit
   // zero-price free models as fallbacks when the router is unavailable.
@@ -54,11 +54,10 @@ const MODEL_LADDERS: Record<ProviderId, string[]> = {
     'nvidia/nemotron-3.5-lightning:free',
     'google/gemma-4-31b-it:free',
   ],
-  // Legacy Gemini ladder — free-tier Flash models only (no Pro: paid on free
-  // tier). gemini-3.7-flash / gemini-3.6-flash are the current stable
-  // free-tier models; gemini-flash-latest is the hot-swap alias kept last
-  // (it can be subject to high-demand 503s, so stable models lead the ladder).
-  gemini: ['gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-flash-latest'],
+  // Gemini Flash / Flash-Lite models with a published free tier. Pin model
+  // IDs (no rolling alias): Lite is the cheapest paid-tier fallback, followed
+  // by stable Flash models. Free-tier eligibility remains project-specific.
+  gemini: ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash'],
 };
 
 function csv(value: string | undefined, fallback: string[]): string[] {

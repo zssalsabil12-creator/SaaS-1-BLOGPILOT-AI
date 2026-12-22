@@ -41,7 +41,16 @@ export async function POST(req: Request) {
 
   try {
     const userId = getCurrentUserId(req);
-    const opts: any = { numResults, userId };
+    const opts: any = {
+      numResults,
+      userId,
+      usageContext: {
+        operation: 'free_tool_analyze_recommendations',
+        userId,
+        source: 'free-tool',
+        freeAiRateLimitKey: `free-ai:${ip}`,
+      },
+    };
     if (type && type !== 'keyword') {
       const urlCheck = await validateFetchUrl(input);
       if (!urlCheck.ok) {

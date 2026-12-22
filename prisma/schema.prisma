@@ -35,6 +35,7 @@ model User {
   affiliateCampaigns AffiliateCampaign[]
   agentActivities    AgentActivity[]
   aiUsage       AiUsage[]
+  aiProviderCalls AiProviderCall[]
   aiGenerationJobs AiGenerationJob[]
   growthOpportunities GrowthOpportunity[]
   opportunityActions  OpportunityAction[]
@@ -359,6 +360,50 @@ model AiUsage {
 
   @@index([userId, createdAt])
   @@index([operation, createdAt])
+}
+
+// One row per provider attempt. Separate from AiUsage, which remains the
+// logical product-operation ledger used by the customer dashboard. No prompt,
+// generated content, IP address or provider credential is stored.
+model AiProviderCall {
+  id                  String   @id @default(cuid())
+  userId              String?
+  operation           String
+  source              String   @default("app")
+  provider            String
+  model               String
+  success             Boolean
+  inputTokens         Int?
+  outputTokens        Int?
+  totalTokens         Int?
+  inputChars          Int?
+  outputChars         Int?
+  estimatedCostMicros Int?
+  costMethod          String   @default("unknown")
+  durationMs          Int      @default(0)
+  errorCode           String?
+  gatewayLogId        String?
+  createdAt           DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([operation, createdAt])
+  @@index([provider, model, createdAt])
+  @@index([source, createdAt])
+}
+
+// Production fallback for global public-AI quotas when Redis is not configured.
+// Only keyed HMAC identifiers are stored; no raw IP address is persisted.
+model AiRateLimitBucket {
+  id        String   @id
+  count     Int      @default(0)
+  resetAt   DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([resetAt])
+  @@index([updatedAt])
 }
 
 // Long-running article-generation work is queued so Netlify can process it

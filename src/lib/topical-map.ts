@@ -158,7 +158,11 @@ ARTICLES:
 ${articles.map((a, i) => `${i + 1}. keyword="${a.targetKeyword || '-'}" title="${a.title}" (${a.status}, ${a.wordCount ?? 0}w)`).join('\n')}`;
 
   try {
-    const out = await generateText(prompt, 1400);
+    const out = await generateText(prompt, 1400, {
+      operation: 'topical_map_clustering',
+      userId,
+      source: 'app',
+    });
     const cleaned = out.replace(/^```(?:json)?/m, '').replace(/```\s*$/m, '').trim();
     const start = cleaned.indexOf('{');
     const end = cleaned.lastIndexOf('}');

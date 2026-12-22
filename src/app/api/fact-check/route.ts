@@ -67,7 +67,11 @@ Return a JSON object with exactly this structure:
 Focus on the 5-10 most important factual claims. Return ONLY valid JSON, no markdown.`;
 
   try {
-    const result = await generateText(prompt, 3000);
+    const result = await generateText(prompt, 3000, {
+      operation: 'fact_check',
+      userId,
+      source: 'app',
+    });
     let parsed;
     try {
       const cleaned = result.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();

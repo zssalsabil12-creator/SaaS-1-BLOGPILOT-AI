@@ -175,11 +175,6 @@ export async function POST(req: Request) {
       { status: 429, headers: { 'Retry-After': String(Math.ceil((rl.resetAt - Date.now()) / 1000)) } },
     );
   }
-  // AI spend protection: when the shared daily AI budget is spent, serve
-  // the heuristic result instead of failing (value first, always).
-  const rlAi = await checkRateLimit(`free-ai:${ip}`, RATE_LIMITS.freeAiDaily);
-  const aiBudgetLeft = rlAi.allowed;
-
   const sizeCheck = await checkBodySize(req);
   if (!sizeCheck.ok) return NextResponse.json({ ok: false, error: sizeCheck.error }, { status: 413 });
 
@@ -198,13 +193,17 @@ export async function POST(req: Request) {
 
     let aiVerdict: string | undefined;
     let method = 'heuristic';
-    if (aiConfigured && aiBudgetLeft) {
+    if (aiConfigured) {
       try {
         const prompt =
           `You are an AI-content detector. Analyze the text below and return a JSON object ONLY with keys: ` +
           `"score" (integer 0-100 = probability it is AI-written), "label" (one of: Human, Likely Human, Uncertain, Likely AI, AI), ` +
           `"verdict" (2-3 sentence plain explanation). Do not add commentary outside the JSON.\n\nTEXT:\n${parse.data.text.slice(0, 8000)}`;
-        const raw = await generateText(prompt, 600);
+        const raw = await generateText(prompt, 600, {
+          operation: 'free_tool_ai_content_detector',
+          source: 'free-tool',
+          freeAiRateLimitKey: `free-ai:${ip}`,
+        });
         const jsonMatch = raw.match(/\{[\s\S]*\}/);
         if (jsonMatch) {
           const parsed = JSON.parse(jsonMatch[0]);

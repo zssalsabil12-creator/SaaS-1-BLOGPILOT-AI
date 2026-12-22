@@ -13,6 +13,7 @@
 import { z } from 'zod';
 import { generateText } from '@/lib/gemini';
 import type { AnyPrompt } from './prompts/registry';
+import type { AiUsageContext } from '@/lib/ai/types';
 
 export class StructuredOutputError extends Error {
   readonly promptName: string;
@@ -43,6 +44,8 @@ function extractJsonBlock(raw: string): string | null {
 export interface StructuredRequestOptions {
   /** Retries after a validation failure. Default 1 (2 attempts total). */
   maxRetries?: number;
+  /** Optional user/operation attribution for the provider-call ledger. */
+  usageContext?: AiUsageContext;
 }
 
 function fail(prompt: AnyPrompt, detail: string): never {
@@ -71,7 +74,7 @@ export async function requestStructuredOutput<TOutput>(
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     let raw: string;
     try {
-      raw = await generateText(fullPrompt, prompt.maxOutputTokens);
+      raw = await generateText(fullPrompt, prompt.maxOutputTokens, opts?.usageContext);
     } catch (err) {
       // Provider errors already carry safe, user-facing messages from the
       // orchestrator — propagate without wrapping so 503s stay 503s.

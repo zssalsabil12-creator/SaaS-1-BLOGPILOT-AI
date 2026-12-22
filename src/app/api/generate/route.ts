@@ -200,6 +200,8 @@ export async function POST(req: Request) {
       article = await generateArticleChunked({
         query: parse.data.query,
         title: parse.data.title,
+        userId,
+        usageSource: 'app',
         instructions: parse.data.instructions,
         analysis: parse.data.analysis ?? null,
         language: parse.data.language,

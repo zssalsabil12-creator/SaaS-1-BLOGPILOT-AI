@@ -25,6 +25,8 @@
 import { AIUnavailableError, isClientError, isTransient } from '@/lib/ai/errors';
 import { getProviderConfigs } from '@/lib/ai/config';
 import { isDown, recordOutcome } from '@/lib/ai/health';
+import { checkRateLimit, RATE_LIMITS } from '@/lib/rate-limit';
+import { recordAiProviderCall } from '@/lib/ai/provider-call-ledger';
 import type {
   GenerateRequest,
   GenerateResult,
@@ -40,6 +42,23 @@ import type { AIProvider } from '@/lib/ai/types';
 const TOTAL_DEADLINE_MS = Number(process.env.AI_TOTAL_DEADLINE_MS) || 150_000;
 const PRIMARY_RETRIES = 2;
 const PRIMARY_RETRY_DELAY_MS = 700;
+
+// The free public tools may use low-cost Cloudflare models, explicit
+// OpenRouter free models, and Gemini Flash-Lite only. They never spill into
+// paid Groq, standard Gemini Flash, or the materially pricier Cloudflare 70B.
+const FREE_TOOL_MODELS: Partial<Record<ProviderId, ReadonlySet<string>>> = {
+  cloudflare: new Set([
+    '@cf/zai-org/glm-4.7-flash',
+    '@cf/meta/llama-3.2-3b-instruct',
+  ]),
+  openrouter: new Set([
+    'openrouter/free',
+    'recursive/flint-v1.1:free',
+    'nvidia/nemotron-3.5-lightning:free',
+    'google/gemma-4-31b-it:free',
+  ]),
+  gemini: new Set(['gemini-3.5-flash-lite']),
+};
 
 function buildProviders(): Map<ProviderId, AIProvider> {
   const providers = new Map<ProviderId, AIProvider>();
@@ -62,6 +81,11 @@ export interface GenerateOutcome extends GenerateResult {
 export async function generate(
   request: GenerateRequest,
 ): Promise<GenerateOutcome> {
+  // Public free tools have a separate low-cost provider/model allowlist.
+  // Their daily quota is charged below for each actual provider attempt.
+  const freeLimitKey = request.usageContext?.freeAiRateLimitKey;
+  const isFreeTool = request.usageContext?.source === 'free-tool';
+
   const providers = buildProviders();
   const configs = getProviderConfigs();
   const deadline = Date.now() + TOTAL_DEADLINE_MS;
@@ -76,6 +100,12 @@ export async function generate(
     if (!provider) continue;
     if (Date.now() > deadline) break;
 
+    // Never route an advertised free tool to the billable Groq fallback.
+    if (isFreeTool && cfg.id === 'groq') {
+      fallbackDepth++;
+      continue;
+    }
+
     // Health gate: skip providers in an active cooldown window.
     if (isDown(cfg.id)) {
       console.warn(`[ai-orchestrator] skipping ${cfg.id} (in cooldown)`);
@@ -84,7 +114,15 @@ export async function generate(
     }
 
     // Choose the model ladder for this provider (config-driven, not hardcoded).
-    const models = cfg.models.length ? cfg.models : provider.models;
+    const configuredModels = cfg.models.length ? cfg.models : provider.models;
+    const freeAllowlist = FREE_TOOL_MODELS[cfg.id];
+    const models = isFreeTool
+      ? configuredModels.filter((model) => freeAllowlist?.has(model))
+      : configuredModels;
+    if (models.length === 0) {
+      fallbackDepth++;
+      continue;
+    }
 
     const perProviderDeadline = Date.now() + (Number(process.env.AI_PROVIDER_BUDGET_MS) || 45_000);
     let providerSucceeded = false;
@@ -101,21 +139,49 @@ export async function generate(
       let skipProvider = false;
 
       for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        // Count each billable-capable provider attempt (including retries and
+        // failovers), not just one browser action. This closes fallback abuse.
+        if (freeLimitKey) {
+          const limit = await checkRateLimit(freeLimitKey, RATE_LIMITS.freeAiDaily);
+          if (!limit.allowed) {
+            throw new AIUnavailableError('quota', 'Daily free AI limit reached. Try again tomorrow.', 429);
+          }
+        }
+
+        const callStartedAt = Date.now();
         try {
           const result = await provider.generateText({ ...request, model });
-          recordOutcome(cfg.id, true);
-          providerSucceeded = true;
-          return {
+          const normalizedResult = {
             ...result,
             // Router-based providers can select a concrete model different
             // from the requested alias (for example, openrouter/free).
             // Preserve that actual model in usage records and diagnostics.
             model: result.model || model,
             provider: cfg.id,
-            fallbackDepth,
           };
+          await recordAiProviderCall({
+            context: request.usageContext,
+            result: normalizedResult,
+            provider: cfg.id,
+            model,
+            promptChars: request.prompt.length,
+            durationMs: Date.now() - callStartedAt,
+            success: true,
+          });
+          recordOutcome(cfg.id, true);
+          providerSucceeded = true;
+          return { ...normalizedResult, fallbackDepth };
         } catch (error: unknown) {
           const aiError = normalizeError(error);
+          await recordAiProviderCall({
+            context: request.usageContext,
+            provider: cfg.id,
+            model,
+            promptChars: request.prompt.length,
+            durationMs: Date.now() - callStartedAt,
+            success: false,
+            errorCode: aiError.name || aiError.kind,
+          });
           lastError = aiError;
 
           // Invalid credentials or a stale forced-enabled provider must not

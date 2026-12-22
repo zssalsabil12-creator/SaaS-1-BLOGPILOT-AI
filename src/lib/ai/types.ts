@@ -27,6 +27,21 @@ export type ProviderStatus =
   | 'invalid'
   | 'temporarily_unavailable';
 
+/** Request metadata used for cost attribution and public-tool quotas. Never contains prompt text or IPs. */
+export interface AiUsageContext {
+  operation: string;
+  userId?: string | null;
+  source?: 'app' | 'free-tool' | 'background' | 'system';
+  /** Runtime-only rate-limit key. This value is never persisted. */
+  freeAiRateLimitKey?: string;
+}
+
+export interface AiTokenUsage {
+  inputTokens?: number;
+  outputTokens?: number;
+  totalTokens?: number;
+}
+
 /** A single normalized text-generation result produced by any provider. */
 export interface GenerateResult {
   text: string;
@@ -36,6 +51,10 @@ export interface GenerateResult {
   provider: ProviderId;
   /** Concrete model id actually used (never hardcoded downstream). */
   model: string;
+  /** Token usage reported by the provider when the API exposes it. */
+  usage?: AiTokenUsage;
+  /** Cloudflare AI Gateway log correlation id, when available. */
+  gatewayLogId?: string;
 }
 
 /** Provider-agnostic request to generate text. */
@@ -46,6 +65,8 @@ export interface GenerateRequest {
   temperature?: number;
   /** Optional concrete model override (the orchestrator drives the ladder). */
   model?: string;
+  /** Attribution metadata consumed by the orchestrator, not sent in prompts. */
+  usageContext?: AiUsageContext;
 }
 
 /** A single text chunk yielded during streaming generation. */

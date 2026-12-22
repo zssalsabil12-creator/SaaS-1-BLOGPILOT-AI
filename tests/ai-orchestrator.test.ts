@@ -6,6 +6,11 @@ const envKeys = [
   'AI_PROVIDER_ORDER',
   'AI_OPENROUTER_MODELS',
   'AI_OPENROUTER_ENABLED',
+  'AI_GROQ_ENABLED',
+  'AI_GROQ_MODELS',
+  'AI_CLOUDFLARE_MODELS',
+  'AI_GEMINI_MODELS',
+  'AI_GEMINI_ENABLED',
   'OPENROUTER_API_KEY',
   'GROQ_API_KEY',
   'GEMINI_API_KEY',
@@ -27,6 +32,53 @@ afterEach(() => {
 });
 
 describe('AI orchestrator model attribution', () => {
+  it('never sends public free-tool requests to paid Groq or paid OpenRouter model overrides', async () => {
+    for (const key of envKeys) savedEnv.set(key, process.env[key]);
+    process.env.AI_PROVIDER_ORDER = 'groq,openrouter';
+    process.env.GROQ_API_KEY = 'test-groq-key';
+    process.env.OPENROUTER_API_KEY = 'test-openrouter-key';
+    process.env.AI_OPENROUTER_MODELS = 'openai/paid-model';
+    delete process.env.AI_OPENROUTER_ENABLED;
+    delete process.env.AI_GROQ_ENABLED;
+    delete process.env.AI_CLOUDFLARE_WORKER_URL;
+    delete process.env.AI_CLOUDFLARE_WORKER_TOKEN;
+    delete process.env.GEMINI_API_KEY;
+    delete process.env.GOOGLE_GENERATIVE_API_KEY;
+
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(generate({
+      prompt: 'Use only free model providers.',
+      usageContext: { operation: 'free_tool_test', source: 'free-tool' },
+    })).rejects.toMatchObject({ name: 'AIUnavailableError' });
+
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('keeps public free-tool Gemini routing on Flash-Lite, not standard Flash', async () => {
+    for (const key of envKeys) savedEnv.set(key, process.env[key]);
+    process.env.AI_PROVIDER_ORDER = 'gemini';
+    process.env.GEMINI_API_KEY = 'test-gemini-key';
+    process.env.AI_GEMINI_MODELS = 'gemini-3.8-flash';
+    process.env.AI_GEMINI_ENABLED = 'true';
+    delete process.env.GOOGLE_GENERATIVE_API_KEY;
+    delete process.env.OPENROUTER_API_KEY;
+    delete process.env.GROQ_API_KEY;
+    delete process.env.AI_CLOUDFLARE_WORKER_URL;
+    delete process.env.AI_CLOUDFLARE_WORKER_TOKEN;
+
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(generate({
+      prompt: 'This request must only use an approved free model.',
+      usageContext: { operation: 'free_tool_gemini_policy', source: 'free-tool' },
+    })).rejects.toMatchObject({ name: 'AIUnavailableError' });
+
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it('preserves the concrete model returned by a model router', async () => {
     for (const key of envKeys) savedEnv.set(key, process.env[key]);
     process.env.AI_PROVIDER_ORDER = 'openrouter';

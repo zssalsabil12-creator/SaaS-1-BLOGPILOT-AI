@@ -55,6 +55,30 @@ describe('OpenAI-compatible AI provider client', () => {
       });
   });
 
+  it('normalizes provider-reported token usage for cost accounting', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({
+        model: 'recursive/flint-v1.1:free',
+        usage: { prompt_tokens: 123, completion_tokens: 45, total_tokens: 168 },
+        choices: [{
+          message: { content: 'Token usage was returned.' },
+          finish_reason: 'stop',
+        }],
+      }), { status: 200, headers: { 'content-type': 'application/json' } }),
+    ));
+
+    const result = await chatCompletions(
+      { prompt: 'Test usage metadata.', maxOutputTokens: 100 },
+      options,
+    );
+
+    expect(result.usage).toEqual({
+      inputTokens: 123,
+      outputTokens: 45,
+      totalTokens: 168,
+    });
+  });
+
   it('classifies provider throttling as transient for automatic failover', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(
       new Response(JSON.stringify({

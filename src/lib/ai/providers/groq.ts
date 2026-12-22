@@ -1,9 +1,9 @@
 /**
- * FALLBACK 1 provider: Groq free tier.
+ * FALLBACK provider: Groq API.
  *
- * OpenAI-compatible; reached over the shared chat-completions client. Free-tier
- * limits (~30 RPM, model-specific RPD/TPM) are respected — we never bypass
- * them, we simply fail over to the next configured provider on 429/quota.
+ * OpenAI-compatible; reached over the shared chat-completions client. The
+ * configured production model may be billable. Public free-tool requests are
+ * intentionally excluded from this provider by the orchestrator.
  */
 
 import { AIUnavailableError } from '@/lib/ai/errors';
@@ -66,6 +66,7 @@ export class GroqProvider implements AIProvider {
       truncated: out.truncated,
       provider: 'groq',
       model: out.model || model,
+      ...(out.usage ? { usage: out.usage } : {}),
     };
   }
 }

@@ -150,7 +150,7 @@ export async function computeRefreshRecommendations(
     const keyword = article?.targetKeyword || article?.title || '';
     if (article && keyword) {
       try {
-        const intel = await buildSerpIntelligence(keyword, { numResults: 10 });
+        const intel = await buildSerpIntelligence(keyword, { numResults: 10, userId });
 
         // Outdated info signals.
         const staleYears = findOutdatedYears(article.content || '');

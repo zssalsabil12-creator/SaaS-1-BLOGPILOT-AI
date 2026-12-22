@@ -29,6 +29,7 @@ export async function applyMetaDescription(
       const text = await generateText(
         `Write a 150-160 character SEO meta description for the article titled "${article.title}". State the conclusion. No quotes.`,
         200,
+        { operation: 'seo_meta_description', userId, source: 'app' },
       );
       excerpt = text.trim().slice(0, 160);
       aiGenerated = true;

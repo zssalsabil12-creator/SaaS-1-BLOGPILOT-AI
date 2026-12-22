@@ -35,6 +35,9 @@ export class AIUnavailableError extends Error {
    * provider-specific text like "Cloudflare returned 429".
    */
   getUserMessage(): string {
+    if (this.status === 429) {
+      return 'Daily free AI limit reached. Please try again tomorrow.';
+    }
     switch (this.kind) {
       case 'not_configured':
         return 'AI generation is not configured on this server. Please contact the administrator.';
@@ -51,6 +54,7 @@ export class AIUnavailableError extends Error {
 
   /** HTTP status code appropriate for API responses. */
   getHttpStatus(): number {
+    if (this.status === 429) return 429;
     switch (this.kind) {
       case 'not_configured':
       case 'invalid':

@@ -131,21 +131,41 @@ async function handleGenerate(request: Request, env: Env): Promise<Response> {
   const timer = setTimeout(() => controller.abort(), 55_000);
 
   try {
-    const result = (await env.AI.run(body.model, {
+    // Keep customer prompts inside the provider call only. The application
+    // stores model/token/cost metadata, never prompt or response payload logs.
+    const rawResult = await env.AI.run(body.model, {
       messages: [{ role: 'user', content: body.prompt }],
       max_tokens: maxOutputTokens,
       temperature,
-    })) as { response?: string };
+    });
+    const result = rawResult as {
+      response?: string;
+      usage?: Record<string, unknown>;
+      usageMetadata?: Record<string, unknown>;
+    };
 
     const text = typeof result?.response === 'string' ? result.response.trim() : '';
     if (!text) {
       return json({ ok: false, code: 'empty_response', error: 'Empty model response' }, 502);
     }
 
+    const rawUsage = result.usage ?? result.usageMetadata;
+    const usage = rawUsage && typeof rawUsage === 'object' ? {
+      ...(typeof rawUsage.prompt_tokens === 'number' ? { inputTokens: rawUsage.prompt_tokens } : {}),
+      ...(typeof rawUsage.input_tokens === 'number' ? { inputTokens: rawUsage.input_tokens } : {}),
+      ...(typeof rawUsage.completion_tokens === 'number' ? { outputTokens: rawUsage.completion_tokens } : {}),
+      ...(typeof rawUsage.output_tokens === 'number' ? { outputTokens: rawUsage.output_tokens } : {}),
+      ...(typeof rawUsage.promptTokenCount === 'number' ? { inputTokens: rawUsage.promptTokenCount } : {}),
+      ...(typeof rawUsage.candidatesTokenCount === 'number' ? { outputTokens: rawUsage.candidatesTokenCount } : {}),
+      ...(typeof rawUsage.total_tokens === 'number' ? { totalTokens: rawUsage.total_tokens } : {}),
+      ...(typeof rawUsage.totalTokenCount === 'number' ? { totalTokens: rawUsage.totalTokenCount } : {}),
+    } : undefined;
+
     return json({
       ok: true,
       model: body.model,
       text,
+      ...(usage ? { usage } : {}),
     });
   } catch (err: unknown) {
     if (controller.signal.aborted) {

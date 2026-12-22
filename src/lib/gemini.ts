@@ -20,7 +20,7 @@
 
 import { generate, generateStream, isAiConfigured as isAiConfiguredProvider } from '@/lib/ai/orchestrator';
 import { AIUnavailableError } from '@/lib/ai/errors';
-import type { GenerateStreamChunk } from '@/lib/ai/types';
+import type { AiUsageContext, GenerateStreamChunk } from '@/lib/ai/types';
 
 // Re-export so existing importers (e.g. src/lib/utils.ts) keep `instanceof`
 // working against errors thrown by the orchestrator.
@@ -57,24 +57,27 @@ export function isOpenRouterConfigured(): boolean {
 export async function generateText(
   prompt: string,
   maxOutputTokens: number = DEFAULT_MAX_TOKENS,
+  usageContext?: AiUsageContext,
 ): Promise<string> {
-  const out = await generate({ prompt, maxOutputTokens });
+  const out = await generate({ prompt, maxOutputTokens, usageContext });
   return out.text;
 }
 
 export async function generateTextChecked(
   prompt: string,
   maxOutputTokens: number = DEFAULT_MAX_TOKENS,
+  usageContext?: AiUsageContext,
 ): Promise<{ text: string; truncated: boolean; model: string }> {
-  const out = await generate({ prompt, maxOutputTokens });
+  const out = await generate({ prompt, maxOutputTokens, usageContext });
   return { text: out.text, truncated: out.truncated, model: out.model };
 }
 
 export async function generateTextWithFallback(
   prompt: string,
   maxOutputTokens: number = DEFAULT_MAX_TOKENS,
+  usageContext?: AiUsageContext,
 ): Promise<{ text: string; provider: string }> {
-  const out = await generate({ prompt, maxOutputTokens });
+  const out = await generate({ prompt, maxOutputTokens, usageContext });
   return { text: out.text, provider: out.provider };
 }
 
