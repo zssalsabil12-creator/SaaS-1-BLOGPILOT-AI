@@ -4,7 +4,7 @@ import { LegalDoc, type LegalSection } from '@/components/legal/legal-doc';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'How BlogPilot AI collects, uses, stores, discloses, and protects personal information',
+  description: 'How BlogPilot collects and uses account, workspace, and website information',
   alternates: { canonical: absoluteUrl('/privacy') },
 };
 
@@ -29,7 +29,7 @@ const sections: LegalSection[] = [
       },
       {
         title: '1.3 Reports and Usage History',
-        body: 'Depending on the features available, we may process or store tool results, audit findings, scores, recommendations, generated text, report settings, and related history.\n\nWhether results are saved, how long they remain available, and whether they are associated with an account depend on the relevant feature and the Service’s actual implementation',
+        body: 'Depending on the feature, BlogPilot stores reports, audit findings, scores, recommendations, generated drafts, connected-site settings, and related workspace history in your account. Pseudonymous public-tool usage events are stored separately from account records.\n\nWorkspace records remain available while your account is active unless a feature states otherwise. Account deletion and retention periods are explained below.',
       },
       {
         title: '1.4 Technical and Security Information',
@@ -37,11 +37,11 @@ const sections: LegalSection[] = [
       },
       {
         title: '1.5 Payment and Subscription Information',
-        body: 'If paid plans or purchases are available, we may process information relating to your selected plan, billing status, transaction references, invoices, and subscription changes.\n\nPayment card information may be collected and processed directly by the payment provider used for the transaction. The information available to BlogPilot will depend on that provider and the payment integration.\n\nWe will identify the relevant payment provider and explain its role once the applicable payment system is confirmed',
+        body: 'Paid subscriptions are purchased through Paddle-hosted checkout. Paddle.com acts as the Merchant of Record and processes payment details. BlogPilot receives the transaction and subscription information needed to provide account access and manage the plan, such as customer and subscription identifiers, plan, status, billing-period dates, and transaction references. BlogPilot does not receive or store full payment-card numbers.',
       },
       {
         title: '1.6 Cookies and Similar Technologies',
-        body: 'BlogPilot may use cookies, local storage, pixels, and similar technologies to support essential website functions, remember preferences, measure performance, or provide advertising where enabled.\n\nThe categories of technologies used, their purposes, and the choices available to you are described in our Cookie Policy. The policy and the site’s consent controls must reflect the technologies actually used by the deployed Service',
+        body: 'BlogPilot uses an essential authentication cookie and first-party browser storage for display preferences, tool handoff, and the saved analytics choice. Optional first-party usage analytics operate only after you choose to allow analytics in Cookie Settings. BlogPilot does not currently use third-party advertising pixels or targeted-advertising cookies. The Cookie Policy lists the storage items and explains how to change your analytics choice.',
       },
     ],
   },
@@ -51,7 +51,7 @@ const sections: LegalSection[] = [
   },
   {
     title: '3. AI-Assisted Features and External Service Providers',
-    body: 'Some BlogPilot features may rely on third-party services, including hosting, databases, authentication, website-data providers, analytics, email delivery, payment processing, or artificial intelligence services.\n\nWhen you use a feature that relies on an external provider, certain information may be transmitted to that provider to perform the requested operation. Depending on the feature, this may include a submitted URL, relevant page content, keywords, prompts, or other inputs.\n\nThe information processed, the providers involved, and their retention practices depend on the services and integrations actually enabled by BlogPilot.\n\nThird-party providers may process information under their own privacy notices and contractual arrangements. We will not claim that a provider never retains submitted information or never uses it to improve its models unless the applicable provider terms and configuration substantiate that claim.\n\nBefore publication, this section must be checked against BlogPilot’s production integrations and updated to identify relevant providers and explain their roles',
+    body: 'BlogPilot uses external service providers to operate the website and deliver selected features. When you request AI-assisted writing or analysis, the prompts, keywords, URLs, and relevant page content needed for that request are sent to the AI service configured for the feature. When you connect a supported Google service, such as Google Search Console, relevant authorisation and requested performance data are processed to provide the connection. When you connect a publishing service such as WordPress, the information and credentials needed to publish or manage content are processed for that action.\n\nHosting and database providers process information needed to run the Service and store account and workspace records. Paddle processes checkout, payment, subscription, and buyer-support information for paid orders.\n\nEach provider processes information under its own privacy notice and applicable service terms. You should review those notices before connecting an external service or using a feature that sends information to that provider.',
   },
   {
     title: '4. How We Share Information',
@@ -71,7 +71,7 @@ const sections: LegalSection[] = [
       },
       {
         title: '4.4 Analytics and Advertising Providers',
-        body: 'If analytics or advertising services are enabled, the relevant providers may receive technical identifiers, usage information, or other information as described in the applicable notices.\n\nNon-essential technologies and related information sharing will be handled in accordance with the consent and opt-out requirements that apply',
+        body: 'If you allow optional analytics in Cookie Settings, BlogPilot records first-party events about public free-tool usage. These events contain the tool identifier, event type, and a random browser reference; they do not contain the text or URLs you submit to a tool. BlogPilot does not currently share information for targeted advertising.',
       },
       {
         title: '4.5 Legal and Safety Reasons',
@@ -83,21 +83,21 @@ const sections: LegalSection[] = [
       },
       {
         title: '4.7 No Unqualified Claims About Advertising',
-        body: 'BlogPilot does not sell personal information for money as a standalone business model. However, some privacy laws define terms such as “sale,” “sharing,” or “targeted advertising” more broadly than an ordinary exchange for money.\n\nIf our advertising or analytics configuration falls within such definitions, we will provide the disclosures and choices required by applicable law',
+        body: 'BlogPilot does not sell personal information or share it for cross-context behavioural advertising in the current Service. Optional first-party product analytics are used internally to understand usage of the public free tools and operate only after you allow them through Cookie Settings.',
       },
     ],
   },
   {
     title: '5. Cookies, Analytics, and Advertising',
-    body: 'Essential cookies and similar technologies may be used to support functions such as session management, security, and the operation of requested features.\n\nWhere enabled, optional analytics technologies may help us understand traffic, diagnose errors, and assess how our tools are used.\n\nWhere advertising services are enabled, advertising providers may use cookies or similar technologies to deliver or measure advertisements and, where permitted, personalise advertising.\n\nThe actual technologies and vendors will depend on BlogPilot’s live configuration. We will not represent a planned advertising service as active unless it has been implemented.\n\nWhere consent is required, non-essential cookies and similar technologies will be used only after the required consent has been obtained. Where available, you can change your choices through the website’s cookie-preference controls.\n\nFor further information, please review our Cookie Policy',
+    body: 'BlogPilot uses an essential authentication cookie to keep signed-in sessions working. The site also uses first-party browser storage for display preferences, a short tool handoff, and your saved cookie choice. Optional first-party analytics are disabled unless you select “Allow analytics” in Cookie Settings. You can change or withdraw that choice at any time using the Cookie Settings control in the website footer.\n\nBlogPilot does not currently use third-party advertising pixels or targeted-advertising cookies. When you leave BlogPilot for Paddle-hosted checkout, Paddle may use its own technologies under Paddle’s policies.\n\nFor the storage inventory and details, please review our Cookie Policy.',
   },
   {
     title: '6. Legal Bases for Processing',
-    body: 'Where data-protection laws such as the General Data Protection Regulation (GDPR) apply, we rely on the legal basis appropriate to each processing activity.\n\nDepending on the circumstances, this may include:\n\nContract: Processing required to provide a service or feature you request.\nLegitimate interests: Processing reasonably necessary for purposes such as service security, fraud prevention, troubleshooting, and responsible product improvement, where those interests are not overridden by your rights.\nLegal obligation: Processing required to comply with applicable law.\nConsent: Processing for which consent is required, such as certain optional cookies or marketing activities.\n\nWhere we rely on consent, you may withdraw it at any time. Withdrawal does not affect the lawfulness of processing carried out before the withdrawal.\n\nThe legal basis for each activity will depend on the actual purpose, the information involved, and the law that applies',
+    body: 'Where data-protection laws such as the GDPR apply, the legal basis depends on the processing activity. We process account information and workspace content as necessary to provide the Service you request and perform our agreement with you. We process limited technical and security information for legitimate interests such as protecting accounts, preventing abuse, and maintaining the Service. We process information where necessary to meet legal and accounting obligations.\n\nOptional public-tool analytics are based on your choice in Cookie Settings. You can withdraw that choice at any time; doing so does not affect processing carried out before withdrawal.',
   },
   {
     title: '7. Data Retention',
-    body: 'We retain information only for as long as reasonably necessary for the purposes described in this Privacy Policy, subject to legal obligations and other lawful retention needs.\n\nRetention may depend on:\n\nThe type of information collected.\nWhether the information is required to provide an active account or requested feature.\nSecurity, fraud-prevention, and troubleshooting requirements.\nBilling, accounting, and legal obligations.\nThe need to resolve disputes or enforce agreements.\n\nWhere information is no longer required, we will delete it, anonymise it, or otherwise handle it in accordance with applicable law and our retention practices.\n\nSpecific retention periods should be documented for account information, tool inputs, stored reports, support communications, transaction records, analytics, and security logs. These periods must match the actual implementation before this policy is published',
+    body: 'We keep account and workspace information while your account is active and for as long as it is reasonably needed for the purposes described in this Policy. You can delete your account from the Settings area of your workspace. Account deletion removes account-linked records from BlogPilot, subject to records that must or may be retained for legal, security, billing, or dispute-resolution reasons.\n\nPublic-tool usage events collected after you allow analytics are retained for up to 90 days. Google Search Console performance snapshots are retained for up to 120 days per connected site. Certain payment-processing and webhook records may remain where needed for accounting, security, or duplicate-event prevention. Paddle may retain transaction records under its own legal and contractual obligations.',
   },
   {
     title: '8. International Data Transfers',
@@ -109,11 +109,11 @@ const sections: LegalSection[] = [
   },
   {
     title: '10. Your Privacy Rights and Choices',
-    body: 'Depending on your location and the laws that apply, you may have rights to:\n\nRequest access to personal information we hold about you.\nRequest correction of inaccurate or incomplete information.\nRequest deletion of personal information in certain circumstances.\nRequest restriction of, or object to, certain processing.\nReceive certain information in a portable format.\nWithdraw consent where processing relies on consent.\nOpt out of certain targeted advertising or information-sharing practices where applicable.\nLodge a complaint with a competent data-protection authority.\n\nThese rights are not absolute and may be subject to exceptions under applicable law.\n\nTo exercise a privacy right, contact support@blogpilot.ai. We may need to verify your identity and clarify your request before responding. We will handle valid requests within the timeframe required by applicable law.\n\nIf you use a browser to block or delete cookies, some site features may not function as expected. If BlogPilot provides an in-product cookie-preference control, you may use it to revise optional choices',
+    body: 'Depending on your location and the laws that apply, you may have rights to request access to, correction of, deletion of, restriction of, or objection to certain processing of your personal information, to receive a portable copy where applicable, to withdraw consent, and to complain to a data-protection authority. These rights are subject to legal conditions and exceptions.\n\nTo exercise a privacy right, email support@blogpilot.ai from the address associated with your account. We may ask you to verify account ownership before responding. You can withdraw optional analytics consent at any time through the Cookie Settings control in the website footer.',
   },
   {
     title: '11. Account Deletion',
-    body: 'Where account deletion is available, you may use the relevant account controls to request deletion of your account.\n\nIf no self-service deletion option is available, contact support@blogpilot.ai.\n\nDeleting an account does not necessarily remove every record immediately. We may retain information where necessary or legally permitted for billing, accounting, security, fraud prevention, dispute resolution, legal compliance, or the establishment and defence of legal claims.\n\nAny retained information will remain subject to applicable privacy requirements and our retention practices.\n\nThis section must be aligned with BlogPilot’s actual account-deletion workflow before publication',
+    body: 'You can delete your account from Settings in your BlogPilot workspace. The deletion process removes account-linked information and workspace records from BlogPilot, subject to records that must or may be retained for legal, accounting, security, or dispute-resolution purposes. Some pseudonymous public-tool event records and payment-webhook records are not linked to your account and may remain for the retention periods described above.\n\nDeleting your BlogPilot account does not cancel a recurring Paddle subscription. Cancel the subscription separately through the Billing & Subscription controls or through Paddle’s customer portal before deleting the account.',
   },
   {
     title: '12. Children’s Privacy',
@@ -137,7 +137,7 @@ export default function PrivacyPage() {
       kicker="Legal"
       title="Privacy Policy"
       lede="This Privacy Policy explains how we collect, use, store, disclose, and protect information when you visit our website or use our tools and services"
-      updated="Last Updated: October 11, 2026"
+      updated="Last Updated: December 22, 2026"
       jsonLdName="Privacy Policy"
       description="BlogPilot privacy policy"
       intro={
@@ -165,12 +165,12 @@ export default function PrivacyPage() {
                 support@blogpilot.ai
               </a>
             </p>
-            <p className="mt-2">Legal Operator: BlogPilot AI</p>
-            <p className="mt-2">Registered Address: [Registered Business Address]</p>
+            <p className="mt-2">Service brand: BlogPilot AI</p>
+            
           </>
         ),
       }}
-      footerNote="Please complete these details and verify all data practices against the deployed Service before publishing this Privacy Policy."
+
     />
   );
 }

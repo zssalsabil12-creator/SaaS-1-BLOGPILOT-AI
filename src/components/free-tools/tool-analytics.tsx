@@ -10,7 +10,10 @@ import { trackToolEvent } from '@/lib/free-tools/tracking';
  */
 export function ToolAnalytics({ slug }: { slug: string }) {
   useEffect(() => {
-    trackToolEvent(slug, 'tool_view');
+    const trackView = () => trackToolEvent(slug, 'tool_view');
+    trackView();
+    window.addEventListener('bp:cookie-consent-updated', trackView);
+    return () => window.removeEventListener('bp:cookie-consent-updated', trackView);
   }, [slug]);
   return null;
 }

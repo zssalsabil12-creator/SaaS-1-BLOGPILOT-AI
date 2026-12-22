@@ -34,6 +34,7 @@ const legalRoutes: Array<[string, string]> = [
   ['/privacy', 'Privacy policy'],
   ['/terms', 'Terms of service'],
   ['/cookies', 'Cookie policy'],
+  ['/refund-policy', 'Refund policy'],
 ];
 
 export default function SiteMapPage() {

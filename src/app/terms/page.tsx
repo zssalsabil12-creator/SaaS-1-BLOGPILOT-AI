@@ -3,7 +3,7 @@ import { absoluteUrl } from '@/lib/site';
 import { LegalDoc, type LegalSection } from '@/components/legal/legal-doc';
 
 export const metadata: Metadata = {
-  title: 'Terms of Use',
+  title: 'Terms of Service',
   description: 'Terms governing access to and use of the BlogPilot website, tools, reports, and related services',
   alternates: { canonical: absoluteUrl('/terms') },
 };
@@ -50,7 +50,7 @@ const sections: LegalSection[] = [
   },
   {
     title: '8. Free tools, subscriptions, and payments',
-    body: 'BlogPilot may offer free tools and features alongside paid plans or other paid services.\n\nThe availability, limits, features, prices, billing periods, and payment conditions of any paid offering will be presented through the relevant plan description or checkout process.\n\nWhere a subscription is offered, you are responsible for reviewing its price, renewal frequency, and cancellation conditions before purchasing. Any recurring payment authorisation will be handled according to the terms presented at checkout and those of the applicable payment provider.\n\nCancellation and refund requests are subject to the applicable purchase terms, our published Refunds and Cancellations Policy where available, and any mandatory consumer rights that apply.\n\nWe will not treat an unpublished or merely planned feature as part of a paid offering unless the applicable plan description or agreement states otherwise',
+    body: 'BlogPilot offers free tools and features alongside paid subscription plans. The features, limits, prices, currency, billing frequency, and renewal terms for each paid plan are shown on the Pricing page and in the checkout process. The information displayed at checkout controls the purchase, including any applicable taxes.\n\nPaid subscriptions renew automatically at the displayed billing interval until cancelled. You can request cancellation from the Billing & Subscription controls in your BlogPilot workspace. For an active Paddle subscription, cancellation is scheduled to take effect at the end of the current billing period and prevents the next renewal. Deleting your BlogPilot account does not, by itself, cancel a recurring payment; cancel the subscription separately before deleting your account.\n\nPaddle.com is the Merchant of Record for paid orders processed through Paddle. Our order process is conducted by our online reseller Paddle.com. Paddle handles payment processing, applicable tax collection, receipts, and buyer support relating to the order, as well as refund or withdrawal requests under its Buyer Terms and published Refund Policy. BlogPilot does not receive or store full payment-card numbers. BlogPilot provides the software, account, and product support.\n\nRefund and withdrawal requests are handled as described in our Refund Policy and Paddle’s applicable buyer terms, without limiting mandatory consumer rights. A refund request is not a guarantee of approval.\n\nWe will not treat an unpublished or merely planned feature as part of a paid offering unless the applicable plan description or agreement states otherwise.',
   },
   {
     title: '9. Third-party services and links',
@@ -70,15 +70,15 @@ const sections: LegalSection[] = [
   },
   {
     title: '13. Suspension and termination',
-    body: 'You may stop using BlogPilot at any time.\n\nWhere account deletion is available, you may use the relevant account controls. Otherwise, contact us using the support details provided on our website.\n\nWe may restrict, suspend, or terminate access where reasonably necessary because of a material breach of these Terms, suspected fraud or abuse, security risks, legal requirements, or other legitimate operational reasons.\n\nWhere appropriate and legally permitted, we will provide notice or an opportunity to address the issue.\n\nEnding your use of the Service does not automatically require the deletion of every record. Information may be retained where necessary for legal compliance, security, billing, dispute resolution, or other purposes described in our Privacy Policy and permitted by applicable law',
+    body: 'You may stop using BlogPilot at any time. You can delete your account from the Settings area of your workspace.\n\nDeleting your BlogPilot account does not cancel a recurring Paddle subscription. Cancel the subscription separately through Billing & Subscription or through Paddle’s subscription-management link before deleting your account.\n\nWe may restrict, suspend, or terminate access where reasonably necessary because of a material breach of these Terms, suspected fraud or abuse, security risks, legal requirements, or other legitimate operational reasons.\n\nWhere appropriate and legally permitted, we will provide notice or an opportunity to address the issue.\n\nAccount deletion removes account-linked records, subject to information that must or may be retained for legal compliance, security, billing, dispute resolution, or other purposes described in our Privacy Policy and permitted by applicable law.',
   },
   {
     title: '14. Changes to these Terms',
     body: 'We may update these Terms to reflect changes to BlogPilot, its features, business practices, or applicable legal requirements.\n\nWhen we make changes, we will update the “Last updated” date and provide additional notice where required by law.\n\nThe revised Terms will apply from the effective date stated in the notice or on this page. Where applicable law requires affirmative acceptance, we will obtain it before applying the updated Terms',
   },
   {
-    title: '15. Governing law',
-    body: 'These Terms are subject to the laws of [Governing Jurisdiction — to be confirmed before publication], subject to any mandatory legal protections that apply to you.\n\nAny disputes will be handled by the competent courts determined under the applicable law. Nothing in this section removes a consumer’s right to rely on protections or courts that cannot lawfully be excluded by agreement',
+    title: '15. Applicable law and consumer rights',
+    body: 'These Terms do not exclude or limit mandatory consumer protections or statutory rights that apply to you under applicable law. Any dispute will be handled by the courts that have jurisdiction under the law applicable to the dispute. Nothing in this section prevents you from relying on a consumer right or forum that cannot lawfully be waived or excluded.',
   },
 ];
 
@@ -88,14 +88,14 @@ export default function TermsPage() {
       currentPath="/terms"
       breadcrumb="Terms"
       kicker="Legal"
-      title="Terms of Use"
-      lede="These Terms of Use (“Terms”) govern your access to and use of the BlogPilot website, tools, features, reports, content workflows, and related services (collectively, the “Service”)"
-      updated="Last updated: October 11, 2026"
-      jsonLdName="Terms of Use"
-      description="BlogPilot terms of use"
+      title="Terms of Service"
+      lede="These Terms of Service (“Terms”) govern your access to and use of the BlogPilot website, tools, features, reports, content workflows, and related services (collectively, the “Service”)"
+      updated="Last updated: December 22, 2026"
+      jsonLdName="Terms of Service"
+      description="BlogPilot terms of service"
       intro={
         <>
-          <p>Welcome to BlogPilot. These Terms of Use (“Terms”) govern your access to and use of the BlogPilot website, tools, features, reports, content workflows, and related services (collectively, the “Service”)</p>
+          <p>Welcome to BlogPilot. These Terms of Service (“Terms”) govern your access to and use of the BlogPilot website, tools, features, reports, content workflows, and related services (collectively, the “Service”)</p>
           <p>By accessing or using the Service, you agree to these Terms. If you do not agree to them, you must not use the Service</p>
         </>
       }
@@ -111,12 +111,12 @@ export default function TermsPage() {
                 support@blogpilot.ai
               </a>
             </p>
-            <p className="mt-2">Legal Operator: BlogPilot AI</p>
-            <p className="mt-2">Address: [Registered Business Address]</p>
+            <p className="mt-2">Service brand: BlogPilot AI</p>
+            <p className="mt-2">Paddle is the Merchant of Record for paid orders. Contact Paddle through your transaction receipt for buyer support or refund requests.</p>
           </>
         ),
       }}
-      footerNote="Please complete all placeholders and confirm that this document accurately reflects the deployed Service before publication."
+
     />
   );
 }
