@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { absoluteUrl } from '@/lib/site';
-import { LegalDoc, type LegalSection } from '@/components/legal/legal-doc';
+import { LegalDoc, type LegalSection } from '@/components/legal/legal-doc';\nimport { CookieSettingsTrigger } from '@/components/cookie-settings-trigger';
 
 export const metadata: Metadata = {
   title: 'Cookie Policy',
@@ -11,44 +11,44 @@ export const metadata: Metadata = {
 const sections: LegalSection[] = [
   {
     title: '1. What Are Cookies?',
-    body: 'Cookies are small text files that a website may store in your browser or device. They can help a website remember information about a visit, maintain a session, or recognise certain settings.\n\nWe may also use similar technologies, including local storage, pixels, scripts, and other identifiers, for purposes comparable to those described in this policy',
+    body: 'Cookies are small files stored by a website in your browser. BlogPilot also uses first-party browser storage (local storage) for session-related preferences, a short tool handoff, the saved analytics choice, and optional usage measurement. The items used by the current application are described below.',
   },
   {
     title: '2. Types of Cookies and Similar Technologies',
     subs: [
       {
         title: '2.1 Strictly Necessary Technologies',
-        body: 'These technologies support essential functions, such as account authentication, session security, fraud prevention, and the operation of features you request.\n\nWhere permitted by applicable law, strictly necessary technologies may operate without separate consent because they are required to provide the requested service or maintain website security',
+        body: 'The auth_session cookie keeps your BlogPilot account signed in. It is an HttpOnly cookie, uses SameSite=Lax, is marked Secure in production, and is set for up to 30 days. It is required for authenticated account features. Blocking or deleting it will sign you out or prevent account features from working.',
       },
       {
         title: '2.2 Preference Technologies',
-        body: 'These technologies may remember choices such as language, display settings, or other preferences so that your experience remains consistent between visits.\n\nWhere required by law, non-essential preference technologies will only be used after the required consent has been obtained',
+        body: 'BlogPilot uses local storage for the current display setting (theme), a short tool handoff value (bp_tool_seed) that carries a selected free-tool name and brief summary into the workspace after signup, and your saved Cookie Settings choice (bp_cookie_consent). These values support preferences, the feature you requested, or remembering your analytics choice. You can clear them through your browser's site-data controls; doing so may reset the relevant preference or handoff.',
       },
       {
         title: '2.3 Analytics and Performance Technologies',
-        body: 'If analytics services are enabled, we may use technologies that help us understand website performance, identify errors, measure feature usage, and improve the reliability of BlogPilot.\n\nDepending on the service, the information involved may include page views, technical events, device information, and interaction data',
+        body: 'Optional first-party analytics are off until you choose “Allow analytics” in Cookie Settings. After you allow analytics, BlogPilot stores a random browser reference (bp_ref) in local storage and records public free-tool events. Each event contains the tool identifier, event type, and random reference; it does not include the text or URLs entered into a tool. These event records are retained for up to 90 days. If you reject analytics or later withdraw permission, new analytics events are not recorded.',
       },
       {
         title: '2.4 Advertising Technologies',
-        body: 'If advertising is enabled, BlogPilot or its advertising partners may use cookies or similar technologies to display advertisements, measure advertising performance, limit repeated advertisements, or personalise ads where permitted.\n\nThird-party advertising providers may process information such as IP addresses, browser identifiers, or information about interactions with advertisements, subject to their practices and applicable law.\n\nThe identity of the advertising providers and the technologies they use must be reflected accurately in our Privacy Policy and consent arrangements',
+        body: 'BlogPilot does not currently use third-party advertising pixels, targeted-advertising cookies, or retargeting technologies. When you leave BlogPilot for Paddle-hosted checkout, Paddle may use its own cookies or similar technologies under Paddle’s policies.',
       },
     ],
   },
   {
     title: '3. First-Party and Third-Party Technologies',
-    body: 'First-party technologies are associated with the website you visit. Third-party technologies may be provided by an external service, such as an analytics or advertising provider.\n\nThird-party providers operate under their own applicable policies and may change their technologies over time. We will identify relevant providers in our disclosures where required',
+    body: 'The storage items listed in this policy are first-party BlogPilot technologies. BlogPilot's optional public-tool analytics are recorded by BlogPilot and are not provided to an advertising network. Paddle-hosted checkout is operated on Paddle's platform; any cookies or storage used on Paddle's pages are controlled by Paddle and described in Paddle's own policies.',
   },
   {
     title: '4. Your Choices and Consent',
-    body: 'Where required by applicable law, we will request consent before using non-essential cookies or similar technologies.\n\nWhere a cookie-preference interface is provided, you may be able to accept, reject, or customise optional categories and change your choices later.\n\nA link labelled Cookie Settings should be available where appropriate to reopen the preference interface. This control must be connected to the actual consent-management system before publication if the website uses optional technologies requiring consent.\n\nYou can also manage or delete cookies through your browser settings. Blocking certain cookies may affect account access, saved preferences, or other features.\n\nWithdrawing consent does not affect the lawfulness of processing carried out before withdrawal',
+    body: 'The Cookie Settings banner lets you allow or reject optional analytics. Analytics remain off unless you choose “Allow analytics”. You can reopen Cookie Settings from the website footer at any time and change or withdraw your choice. The saved choice is stored in your browser as bp_cookie_consent.\n\nYou can also clear cookies and local storage through your browser's site-data controls. Blocking the auth_session cookie or clearing necessary feature storage may sign you out or affect the tool handoff. Withdrawing analytics permission stops new optional analytics events; it does not affect processing that took place before withdrawal.',
   },
   {
     title: '5. Advertising Preferences',
-    body: 'If BlogPilot uses Google advertising products, you may review Google’s explanation of how it uses data on partner sites and apps and manage available advertising preferences through Google Ads Settings.\n\nOther advertising partners may provide separate privacy notices and opt-out mechanisms.\n\nThese resources are relevant only to the services that BlogPilot actually uses. Their inclusion does not imply that any particular advertising provider is currently active',
+    body: 'BlogPilot does not currently use third-party advertising cookies or advertising pixels. No advertising preference category is active in Cookie Settings.',
   },
   {
     title: '6. How Long Do Cookies Remain?',
-    body: 'Some cookies are session-based and expire when the browsing session ends. Others are persistent and remain until they expire or are deleted.\n\nThe lifetime of a cookie or similar technology depends on its purpose, configuration, and provider.\n\nWe will maintain an accurate record of the relevant technologies used by the website, including their purposes and retention periods, where required',
+    body: 'The auth_session cookie is set for up to 30 days. Local-storage items remain in your browser until the application changes or removes them, or you clear your site data. Public-tool analytics events are retained for up to 90 days. Paddle controls the retention periods for information stored on its own checkout pages.',
   },
   {
     title: '7. Changes to This Policy',
@@ -64,13 +64,13 @@ export default function CookiesPage() {
       kicker="Legal"
       title="Cookie Policy"
       lede="This Cookie Policy explains how BlogPilot may use cookies and similar technologies when you visit our website or use our tools and services"
-      updated="Last Updated: October 12, 2026"
+      updated="Last Updated: December 22, 2026"
       jsonLdName="Cookie Policy"
       description="BlogPilot cookie policy"
       intro={
         <>
           <p>This Cookie Policy explains how BlogPilot may use cookies and similar technologies when you visit our website or use our tools and services</p>
-          <p>BlogPilot (“we,” “us,” or “our”) provides SEO, content optimisation, technical website analysis, and AI-search readiness tools. This policy should be read alongside our Privacy Policy and Terms of Use</p>
+          <p>BlogPilot (“we,” “us,” or “our”) provides SEO, content optimisation, technical website analysis, and AI-search readiness tools. This policy should be read alongside our Privacy Policy and Terms of Service</p>
           <p>The technologies described below depend on the features and services enabled on our website. This policy does not mean that every category of technology is currently in use</p>
         </>
       }
@@ -89,7 +89,7 @@ export default function CookiesPage() {
           </>
         ),
       }}
-      footerNote="Please verify the actual cookie and local-storage inventory, advertising integrations, consent requirements, and functioning Cookie Settings control before publishing this policy."
+
     />
   );
 }
