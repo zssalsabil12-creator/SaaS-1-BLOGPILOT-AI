@@ -20,7 +20,7 @@ export type AIErrorKind =
   | 'bad_request';
 
 export class AIUnavailableError extends Error {
-  readonly name = 'AIUnavailableError';
+  readonly name: string = 'AIUnavailableError';
   readonly kind: AIErrorKind;
   readonly status?: number;
 
@@ -69,6 +69,32 @@ export class AIUnavailableError extends Error {
   }
 }
 
+/** Raised before a provider call when a monthly internal AI budget is full. */
+export class AIBudgetExceededError extends AIUnavailableError {
+  override readonly name = 'AIBudgetExceededError';
+  readonly code = 'ai_monthly_budget_exceeded';
+  readonly scope: 'public-free' | 'account' | 'system';
+
+  constructor(scope: 'public-free' | 'account' | 'system') {
+    super('quota', 'Monthly AI spending allowance reached.', 429);
+    this.scope = scope;
+  }
+
+  override getUserMessage(): string {
+    if (this.scope === 'public-free') {
+      return 'The free AI tools have reached their monthly usage allowance. Please try again next month.';
+    }
+    if (this.scope === 'account') {
+      return 'Your plan has reached its monthly AI usage allowance. It resets at the start of next month.';
+    }
+    return 'AI usage is temporarily paused because the monthly service allowance has been reached.';
+  }
+
+  override getHttpStatus(): number {
+    return 429;
+  }
+}
+
 /** True when a provider failure merits automatic retry/fallback. */
 export function isTransient(kind: AIErrorKind): boolean {
   return kind === 'transient' || kind === 'quota';
@@ -93,7 +119,6 @@ export function classifyHttpError(
   status: number,
   bodyText = '',
 ): ClassifiedHttpError {
-  const lower = bodyText.toLowerCase();
   const quotaHint =
     /quota|insufficient credits|resource.?exhausted|rate.?limit|429/i.test(bodyText);
 
@@ -107,12 +132,12 @@ export function classifyHttpError(
     return { kind: 'transient', message: 'Rate limited by provider', status };
   }
   if (status >= 500) {
-    return { kind: 'transient', message: `Provider server error (${status})`, status };
+    return { kind: 'transient', message: 'Provider server error (' + status + ')', status };
   }
   if (status >= 400) {
-    return { kind: 'bad_request', message: `Provider rejected request (${status})`, status };
+    return { kind: 'bad_request', message: 'Provider rejected request (' + status + ')', status };
   }
-  return { kind: 'transient', message: `Unexpected provider status (${status})`, status };
+  return { kind: 'transient', message: 'Unexpected provider status (' + status + ')', status };
 }
 
 /** Classify low-level fetch/network/timeout failures as transient. */

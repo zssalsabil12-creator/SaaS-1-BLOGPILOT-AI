@@ -406,6 +406,27 @@ model AiRateLimitBucket {
   @@index([updatedAt])
 }
 
+model AiSpendBudget {
+  id             String   @id
+  budgetMicros   Int
+  reservedMicros Int      @default(0)
+  spentMicros    Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model AiSpendReservation {
+  id             String   @id @default(cuid())
+  budgetId       String
+  reservedMicros Int
+  actualMicros   Int?
+  status         String   @default("reserved")
+  createdAt      DateTime @default(now())
+  settledAt      DateTime?
+
+  @@index([budgetId, status, createdAt])
+}
+
 // Long-running article-generation work is queued so Netlify can process it
 // in a Background Function without holding the browser's request open.
 model AiGenerationJob {

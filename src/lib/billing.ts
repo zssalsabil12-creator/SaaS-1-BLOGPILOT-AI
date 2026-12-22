@@ -11,13 +11,15 @@ export interface PlanConfig {
   maxSites: number;
   autoPublish: boolean;
   description: string;
+  /** Hard monthly provider-cost ceiling per account (USD). */
+  aiMonthlyBudgetUsd: number;
 }
 
 export const PLANS: PlanConfig[] = [
-  { id: 'free', name: 'Free', priceMonthly: 0, creditsPerMonth: 10, maxSites: 1, autoPublish: false, description: '10 free AI credits, 1 site' },
-  { id: 'starter', name: 'Starter', priceMonthly: 29, creditsPerMonth: 50, maxSites: 3, autoPublish: false, description: '50 AI credits/mo, 3 connected sites, core SEO' },
-  { id: 'pro', name: 'Pro', priceMonthly: 79, creditsPerMonth: 200, maxSites: 15, autoPublish: true, description: '200 AI credits/mo, 15 sites, advanced SEO, auto-publish' },
-  { id: 'agency', name: 'Agency', priceMonthly: 199, creditsPerMonth: 2000, maxSites: 999, autoPublish: true, description: '2,000 AI credits/mo, unlimited sites, API access' },
+  { id: 'free', name: 'Free', priceMonthly: 0, creditsPerMonth: 10, maxSites: 1, autoPublish: false, aiMonthlyBudgetUsd: 0.25, description: '10 free AI credits, 1 site' },
+  { id: 'starter', name: 'Starter', priceMonthly: 29, creditsPerMonth: 50, maxSites: 3, autoPublish: false, aiMonthlyBudgetUsd: 4.00, description: '50 AI credits/mo, 3 connected sites, core SEO' },
+  { id: 'pro', name: 'Pro', priceMonthly: 79, creditsPerMonth: 200, maxSites: 15, autoPublish: true, aiMonthlyBudgetUsd: 8.00, description: '200 AI credits/mo, 15 sites, advanced SEO, auto-publish' },
+  { id: 'agency', name: 'Agency', priceMonthly: 199, creditsPerMonth: 2000, maxSites: 999, autoPublish: true, aiMonthlyBudgetUsd: 9.50, description: '2,000 AI credits/mo, unlimited sites, API access' },
 ];
 
 export function getPlanConfig(id: string | null | undefined): PlanConfig {

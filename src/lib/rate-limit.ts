@@ -84,11 +84,20 @@ function getRedisRestConfig(): { url: string; token: string } | null {
   return null;
 }
 
+function hashRateLimitIdentifier(identifier: string): string {
+  const hashSecret =
+    process.env.RATE_LIMIT_HASH_SECRET ||
+    process.env.AUTH_SECRET ||
+    process.env.ENCRYPTION_KEY;
+  if (!hashSecret) throw new Error('A server-side secret is required for shared rate-limit hashing');
+  return createHmac('sha256', hashSecret).update(identifier).digest('hex');
+}
 async function redisHit(key: string, windowMs: number): Promise<{ count: number; resetAt: number }> {
   const cfg = getRedisRestConfig()!;
   const now = Date.now();
   const bucket = Math.floor(now / windowMs);
-  const redisKey = `rl:${key}:${bucket}`;
+  // Never place raw IP addresses or user identifiers in Redis keys.
+  const redisKey = 'rl:' + hashRateLimitIdentifier(key) + ':' + bucket;
   const resetAt = (bucket + 1) * windowMs;
 
   // Single round-trip: INCR then conditional PEXPIRE (only when count === 1).

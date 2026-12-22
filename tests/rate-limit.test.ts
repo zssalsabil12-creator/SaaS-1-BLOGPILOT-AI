@@ -3,10 +3,11 @@ import { checkRateLimit, getClientIp, RATE_LIMITS } from '@/lib/rate-limit';
 
 afterEach(() => {
   vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
 });
 
 function freshKey(prefix: string): string {
-  return `${prefix}:${Math.random()}`;
+  return prefix + ':' + Math.random();
 }
 
 describe('checkRateLimit (memory driver)', () => {
@@ -41,6 +42,28 @@ describe('checkRateLimit (memory driver)', () => {
     const blocked = await checkRateLimit(key, RATE_LIMITS.publicAnalyzer);
     expect(blocked.allowed).toBe(false);
     expect(blocked.resetAt).toBeGreaterThan(Date.now());
+  });
+});
+
+describe('shared Redis rate-limit privacy', () => {
+  it('hashes identifiers before writing Redis keys', async () => {
+    vi.stubEnv('RATE_LIMIT_DRIVER', 'redis');
+    vi.stubEnv('UPSTASH_REDIS_REST_URL', 'https://redis.example.test');
+    vi.stubEnv('UPSTASH_REDIS_REST_TOKEN', 'test-redis-token');
+    vi.stubEnv('RATE_LIMIT_HASH_SECRET', 'test-hash-secret');
+
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify([{ result: 1 }, { result: 1 }]), { status: 200 }),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+
+    const result = await checkRateLimit('free-ai:198.51.100.42', RATE_LIMITS.freeAiDaily);
+    expect(result.allowed).toBe(true);
+
+    const commands = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
+    const redisKey = commands[0][1] as string;
+    expect(redisKey).not.toContain('198.51.100.42');
+    expect(redisKey).toMatch(/^rl:[a-f0-9]{64}:[0-9]+$/);
   });
 });
 

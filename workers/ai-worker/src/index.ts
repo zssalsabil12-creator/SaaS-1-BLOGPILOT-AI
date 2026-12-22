@@ -104,6 +104,33 @@ function validateBody(body: unknown): { ok: true; body: GenerateBody } | { ok: f
   return { ok: true, body: b };
 }
 
+/**
+ * Normalize provider usage to billable token totals. Reasoning tokens are
+ * billed as output and tool-produced prompt tokens are billed as input.
+ */
+export function normalizeUsage(rawUsage: Record<string, unknown>) {
+  const firstNumber = (...values: unknown[]): number | undefined =>
+    values.find((value): value is number => typeof value === 'number' && Number.isFinite(value) && value >= 0);
+
+  const promptTokens = firstNumber(rawUsage.prompt_tokens, rawUsage.input_tokens, rawUsage.promptTokenCount, rawUsage.prompt_token_count);
+  const toolPromptTokens = firstNumber(rawUsage.toolUsePromptTokenCount, rawUsage.tool_use_prompt_token_count);
+  const candidateTokens = firstNumber(rawUsage.completion_tokens, rawUsage.output_tokens, rawUsage.candidatesTokenCount, rawUsage.candidateTokenCount);
+  const thoughtsTokens = firstNumber(rawUsage.thoughtsTokenCount, rawUsage.thoughts_token_count);
+  const totalTokens = firstNumber(rawUsage.total_tokens, rawUsage.totalTokenCount, rawUsage.total_token_count);
+
+  const inputParts = [promptTokens, toolPromptTokens].filter((value): value is number => value !== undefined);
+  const outputParts = [candidateTokens, thoughtsTokens].filter((value): value is number => value !== undefined);
+  const inputTokens = inputParts.reduce((sum, value) => sum + value, 0);
+  const outputTokens = outputParts.reduce((sum, value) => sum + value, 0);
+
+  if (inputParts.length === 0 && outputParts.length === 0 && totalTokens === undefined) return undefined;
+  return {
+    ...(inputParts.length ? { inputTokens } : {}),
+    ...(outputParts.length ? { outputTokens } : {}),
+    ...(totalTokens !== undefined ? { totalTokens } : {}),
+  };
+}
+
 async function handleGenerate(request: Request, env: Env): Promise<Response> {
   if (!env.AI) {
     return json({ ok: false, code: 'binding_missing', error: 'AI binding missing' }, 503);
@@ -150,16 +177,9 @@ async function handleGenerate(request: Request, env: Env): Promise<Response> {
     }
 
     const rawUsage = result.usage ?? result.usageMetadata;
-    const usage = rawUsage && typeof rawUsage === 'object' ? {
-      ...(typeof rawUsage.prompt_tokens === 'number' ? { inputTokens: rawUsage.prompt_tokens } : {}),
-      ...(typeof rawUsage.input_tokens === 'number' ? { inputTokens: rawUsage.input_tokens } : {}),
-      ...(typeof rawUsage.completion_tokens === 'number' ? { outputTokens: rawUsage.completion_tokens } : {}),
-      ...(typeof rawUsage.output_tokens === 'number' ? { outputTokens: rawUsage.output_tokens } : {}),
-      ...(typeof rawUsage.promptTokenCount === 'number' ? { inputTokens: rawUsage.promptTokenCount } : {}),
-      ...(typeof rawUsage.candidatesTokenCount === 'number' ? { outputTokens: rawUsage.candidatesTokenCount } : {}),
-      ...(typeof rawUsage.total_tokens === 'number' ? { totalTokens: rawUsage.total_tokens } : {}),
-      ...(typeof rawUsage.totalTokenCount === 'number' ? { totalTokens: rawUsage.totalTokenCount } : {}),
-    } : undefined;
+    const usage = rawUsage && typeof rawUsage === 'object'
+      ? normalizeUsage(rawUsage)
+      : undefined;
 
     return json({
       ok: true,

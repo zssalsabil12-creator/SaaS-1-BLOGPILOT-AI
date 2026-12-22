@@ -59,20 +59,40 @@ function extractFinishReason(result: unknown): string | undefined {
   );
 }
 
-function extractUsage(result: unknown): AiTokenUsage | undefined {
+/**
+ * Gemini separates candidate output tokens from internal reasoning tokens.
+ * Both are billed as output, so combine them before cost estimation. Tool-use
+ * prompt tokens are counted as input. Without this normalization, reasoning
+ * models would appear materially cheaper than their invoice.
+ */
+export function extractGeminiUsage(result: unknown): AiTokenUsage | undefined {
   const r = result as any;
   const usage = r?.response?.usageMetadata ?? r?.usageMetadata;
   if (!usage || typeof usage !== 'object') return undefined;
-  const inputTokens = usage.promptTokenCount ?? usage.prompt_token_count;
-  const outputTokens = usage.candidatesTokenCount ?? usage.candidateTokenCount ?? usage.completionTokenCount;
+
+  const promptTokens = usage.promptTokenCount ?? usage.prompt_token_count;
+  const toolPromptTokens = usage.toolUsePromptTokenCount ?? usage.tool_use_prompt_token_count;
+  const candidateTokens =
+    usage.candidatesTokenCount ?? usage.candidateTokenCount ?? usage.completionTokenCount;
+  const thoughtsTokens = usage.thoughtsTokenCount ?? usage.thoughts_token_count;
   const totalTokens = usage.totalTokenCount ?? usage.total_token_count;
-  if (![inputTokens, outputTokens, totalTokens].some((value) => typeof value === 'number')) {
-    return undefined;
-  }
+
+  const inputParts = [promptTokens, toolPromptTokens].filter(
+    (value): value is number => typeof value === 'number' && Number.isFinite(value) && value >= 0,
+  );
+  const outputParts = [candidateTokens, thoughtsTokens].filter(
+    (value): value is number => typeof value === 'number' && Number.isFinite(value) && value >= 0,
+  );
+  const hasTotal = typeof totalTokens === 'number' && Number.isFinite(totalTokens) && totalTokens >= 0;
+
+  if (inputParts.length === 0 && outputParts.length === 0 && !hasTotal) return undefined;
+
+  const inputTokens = inputParts.reduce((sum, value) => sum + value, 0);
+  const outputTokens = outputParts.reduce((sum, value) => sum + value, 0);
   return {
-    ...(typeof inputTokens === 'number' ? { inputTokens } : {}),
-    ...(typeof outputTokens === 'number' ? { outputTokens } : {}),
-    ...(typeof totalTokens === 'number' ? { totalTokens } : {}),
+    ...(inputParts.length ? { inputTokens } : {}),
+    ...(outputParts.length ? { outputTokens } : {}),
+    ...(hasTotal ? { totalTokens } : {}),
   };
 }
 
@@ -124,7 +144,7 @@ export class GeminiProvider implements AIProvider {
       model.generateContent(prompt).then((result) => ({
         text: extractText(result),
         finishReason: extractFinishReason(result),
-        usage: extractUsage(result),
+        usage: extractGeminiUsage(result),
       })),
       new Promise<never>((_, reject) =>
         setTimeout(() => reject(new Error(`Gemini request timed out after ${CALL_TIMEOUT_MS}ms`)), CALL_TIMEOUT_MS),
