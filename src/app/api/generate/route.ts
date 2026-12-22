@@ -1,11 +1,11 @@
-﻿import { NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import prisma from '@/lib/prisma';
 import { generateArticleChunked } from '@/lib/article-generator';
 import { getCurrentUserId } from '@/lib/auth';
 import { consumeCredits, grantCreditsAtomic, InsufficientCreditsError } from '@/lib/credits';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
-import { apiError } from '@/lib/utils';
+import { apiError } from '@/lib/api-error';
 import { checkBodySize, checkTextLength } from '@/lib/input-limits';
 import { logError } from '@/lib/observability';
 import { dispatchArticleGenerationJob } from '@/lib/ai-generation-jobs';

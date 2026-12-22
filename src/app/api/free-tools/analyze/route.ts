@@ -1,9 +1,9 @@
-﻿import { NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { analyzeQuery } from '../../../../lib/analyzer';
 import { getCurrentUserId } from '../../../../lib/auth';
 import { validateFetchUrl } from '@/lib/url-validator';
-import { apiError } from '@/lib/utils';
+import { apiError } from '@/lib/api-error';
 import { checkTextLength, checkUrlLength } from '@/lib/input-limits';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 

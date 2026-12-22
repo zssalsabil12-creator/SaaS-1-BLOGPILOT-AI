@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { apiError } from '@/lib/utils';
+import { apiError } from '@/lib/api-error';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 import { checkTextLength, checkBodySize } from '@/lib/input-limits';
 import { generateText } from '@/lib/gemini';

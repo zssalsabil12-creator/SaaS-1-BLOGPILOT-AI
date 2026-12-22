@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { suggestLinksForArticle } from '../../../../lib/linkLibrary';
 import { getCurrentUserId } from '../../../../lib/auth';
-import { apiError } from '@/lib/utils';
+import { apiError } from '@/lib/api-error';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 import { checkTextLength } from '@/lib/input-limits';
 const bodySchema = z.object({

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { getCurrentUserId } from '@/lib/auth';
 import { cancelSubscription } from '@/lib/billing';
 import { cancelPaddleSubscriptionForUser } from '@/lib/paddle';
-import { apiError } from '@/lib/utils';
+import { apiError } from '@/lib/api-error';
 
 export async function POST(req: Request) {
   const userId = getCurrentUserId(req);

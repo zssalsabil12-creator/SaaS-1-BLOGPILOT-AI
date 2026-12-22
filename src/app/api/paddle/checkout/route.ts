@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { getCurrentUserId, getCurrentUser } from '@/lib/auth';
 import { checkRateLimit, RATE_LIMITS } from '@/lib/rate-limit';
 import { createPaddleCheckout, isPaddleConfigured } from '@/lib/paddle';
-import { apiError } from '@/lib/utils';
+import { apiError } from '@/lib/api-error';
 
 const checkoutSchema = z.object({
   plan: z.enum(['starter', 'pro', 'agency']),

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { addLink, listLinks, LINK_TYPES } from '../../../../lib/linkLibrary';
 import { getCurrentUserId } from '../../../../lib/auth';
-import { apiError } from '@/lib/utils';
+import { apiError } from '@/lib/api-error';
 
 const querySchema = z.object({
   q: z.string().optional(),

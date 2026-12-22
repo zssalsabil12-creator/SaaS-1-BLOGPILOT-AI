@@ -4,7 +4,7 @@ import { auditAiSearch } from '@/lib/ai-search/auditor';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 import { checkBodySize, checkUrlLength } from '@/lib/input-limits';
 import { validateFetchUrl } from '@/lib/url-validator';
-import { apiError } from '@/lib/utils';
+import { apiError } from '@/lib/api-error';
 
 const bodySchema = z.object({
   urls: z.array(z.string().url().max(2048)).length(2),

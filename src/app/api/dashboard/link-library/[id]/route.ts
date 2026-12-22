@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { deleteLink, getLinkById, updateLink, LINK_TYPES } from '../../../../../lib/linkLibrary';
 import { getCurrentUserId } from '../../../../../lib/auth';
-import { apiError } from '@/lib/utils';
+import { apiError } from '@/lib/api-error';
 
 const updateLinkSchema = z.object({
   url: z.string().url().optional(),

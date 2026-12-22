@@ -1,8 +1,8 @@
-﻿import { NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { exchangeCode } from '@/lib/google-oauth';
 import prisma from '@/lib/prisma';
 import crypto from 'node:crypto';
-import { apiError } from '@/lib/utils';
+import { apiError } from '@/lib/api-error';
 import { encrypt } from '@/lib/encryption';
 
 function getAuthSecret(): string {

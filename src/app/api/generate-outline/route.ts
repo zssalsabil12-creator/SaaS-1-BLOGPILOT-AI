@@ -1,9 +1,9 @@
-﻿import { NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getCurrentUserId } from '@/lib/auth';
 import { generateText } from '@/lib/gemini';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
-import { apiError } from '@/lib/utils';
+import { apiError } from '@/lib/api-error';
 import { checkTextLength } from '@/lib/input-limits';
 
 const bodySchema = z.object({

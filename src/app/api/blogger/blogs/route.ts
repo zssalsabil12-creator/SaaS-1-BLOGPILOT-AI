@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getCurrentUserId } from '@/lib/auth';
 import { getValidAccessToken, listBloggerBlogs } from '@/lib/google-oauth';
-import { apiError } from '@/lib/utils';
+import { apiError } from '@/lib/api-error';
 
 export async function GET(req: Request) {
   const userId = getCurrentUserId(req);

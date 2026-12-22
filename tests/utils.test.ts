@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  apiError,
   cn,
   escapeCsvCell,
   formatDateRelative,
@@ -9,7 +8,8 @@ import {
   truncate,
   wordCount,
 } from '@/lib/utils';
-import { GeminiUnavailableError } from '@/lib/gemini';
+import { apiError } from '@/lib/api-error';
+import { AIUnavailableError } from '@/lib/ai/errors';
 
 describe('cn', () => {
   it('merges clsx inputs and applies tailwind-merge overrides', () => {
@@ -82,8 +82,8 @@ describe('formatDateRelative', () => {
 });
 
 describe('apiError', () => {
-  it('maps a not-configured Gemini error to 503 with a safe payload', async () => {
-    const res = apiError('unit', new GeminiUnavailableError('not_configured', 'no key'));
+  it('maps a not-configured AI error to 503 with a safe payload', async () => {
+    const res = apiError('unit', new AIUnavailableError('not_configured', 'no key'));
     expect(res.status).toBe(503);
     const body = await res.json();
     expect(body.code).toBe('ai_not_configured');

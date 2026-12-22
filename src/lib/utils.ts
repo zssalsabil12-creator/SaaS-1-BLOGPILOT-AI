@@ -1,7 +1,5 @@
-﻿import { type ClassValue, clsx } from 'clsx';
+import { type ClassValue, clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
-import { NextResponse } from 'next/server';
-import { GeminiUnavailableError } from '@/lib/gemini';
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -26,27 +24,6 @@ export function getSafeRedirectParam(fallback = '/dashboard'): string {
     }
   } catch { /* non-browser */ }
   return fallback;
-}
-
-/**
- * Centralized API error mapping. Unknown errors stay generic (no internal
- * detail leaks); AI availability errors get a provider-agnostic, user-safe
- * message — end users never see provider names or status codes (e.g. they must
- * not see "Cloudflare returned 429").
- */
-export function apiError(context: string, err: unknown, status = 500): NextResponse {
-  if (err instanceof GeminiUnavailableError) {
-    console.error(`[${context}] AI unavailable (${err.kind})`, err.message);
-    return NextResponse.json(
-      { ok: false, error: err.getUserMessage(), code: `ai_${err.kind}` },
-      { status: err.getHttpStatus() },
-    );
-  }
-  console.error(`[${context}]`, err);
-  return NextResponse.json(
-    { ok: false, error: 'An internal error occurred. Please try again.' },
-    { status },
-  );
 }
 
 export function formatDate(date: string | Date): string {
