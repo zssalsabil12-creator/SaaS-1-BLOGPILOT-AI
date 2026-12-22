@@ -3,7 +3,7 @@ import Link from 'next/link';
 const LINKS = [
   ['/privacy', 'Privacy'],
   ['/terms', 'Terms'],
-  ['/cookies', 'Cookies'],
+  ['/cookies', 'Cookies'],\n  ['/refund-policy', 'Refunds'],
 ] as const;
 
 /**
@@ -13,7 +13,7 @@ const LINKS = [
 export function LegalNav({ currentPath }: { currentPath: string }) {
   return (
     <nav aria-label="Legal pages" className="mt-6 inline-block border border-[#D6D0C0] bg-[#FFFEFA]">
-      <div className="flex min-w-max">
+      <div className="flex flex-wrap">
         {LINKS.map(([href, label], index) => {
           const active = currentPath === href;
           return (
