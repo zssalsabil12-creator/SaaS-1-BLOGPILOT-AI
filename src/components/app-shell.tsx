@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteMotion } from '@/components/site-motion';
-import { Toaster } from '@/components/ui/sonner';
+import { Toaster } from '@/components/ui/sonner';\nimport { CookieConsent } from '@/components/cookie-consent';
 
 function SkipLink({ label, target }: { label: string; target: string }) {
   return (
