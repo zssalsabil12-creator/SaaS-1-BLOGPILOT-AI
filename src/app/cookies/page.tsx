@@ -72,7 +72,7 @@ export default function CookiesPage() {
         <>
           <p>This Cookie Policy explains how BlogPilot may use cookies and similar technologies when you visit our website or use our tools and services</p>
           <p>BlogPilot (“we,” “us,” or “our”) provides SEO, content optimisation, technical website analysis, and AI-search readiness tools. This policy should be read alongside our Privacy Policy and Terms of Service</p>
-          <p>The technologies described below depend on the features and services enabled on our website. This policy does not mean that every category of technology is currently in use</p>
+          <p>This policy describes the first-party browser storage used by the current BlogPilot website and identifies Paddle as a separate third-party checkout provider.</p>
         </>
       }
       sections={sections}
