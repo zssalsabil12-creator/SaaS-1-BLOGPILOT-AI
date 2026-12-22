@@ -111,7 +111,7 @@ export default function TermsPage() {
                 support@blogpilot.ai
               </a>
             </p>
-            <p className="mt-2">Legal Operator: BlogPilot AI</p>
+            <p className="mt-2">Service brand: BlogPilot AI</p>
             <p className="mt-2">Paddle is the Merchant of Record for paid orders. Contact Paddle through your transaction receipt for buyer support or refund requests.</p>
           </>
         ),
