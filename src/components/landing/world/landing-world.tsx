@@ -23,7 +23,8 @@
  */
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import Link from 'next/link';\nimport { CookieSettingsTrigger } from '@/components/cookie-settings-trigger';
+import Link from 'next/link';
+import { CookieSettingsTrigger } from '@/components/cookie-settings-trigger';
 import {
   motion,
   MotionConfig,
@@ -628,7 +629,8 @@ const FOOTER_GROUPS = [
     links: [
       { label: 'Terms of service', href: '/terms' },
       { label: 'Privacy policy', href: '/privacy' },
-      { label: 'Cookie policy', href: '/cookies' },\n      { label: 'Refund policy', href: '/refund-policy' },
+      { label: 'Cookie policy', href: '/cookies' },
+      { label: 'Refund policy', href: '/refund-policy' },
     ],
   },
 ];
