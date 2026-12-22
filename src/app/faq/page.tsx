@@ -20,9 +20,9 @@ const faqs = [
   ['Can I publish to my own site?', 'Yes. Connect a supported integration such as WordPress and publish from BlogPilot. Autopilot auto-publish is included on Pro and Agency, and the actions you get depend on the permissions you grant.'],
   ['Does BlogPilot replace Google Search Console?', 'No. Search Console remains a first-party source of performance data. BlogPilot uses connected evidence to turn that data into analysis, opportunities, and follow-up workflows.'],
   ['How are credentials protected?', 'Server-side encryption. Sensitive integration credentials are encrypted with AES-256-GCM, authentication sessions are signed, and sensitive authenticated operations are verified again on the server.'],
-  ['Can I cancel?', 'Yes. Cancel from the billing controls available to your account and the subscription stops renewing. Refund rights can depend on applicable law and provider terms.'],
+  ['Can I cancel?', 'Yes. You can request cancellation from Billing & Subscription in your BlogPilot workspace. An active Paddle subscription is scheduled to stop renewing at the end of the current billing period. Deleting your BlogPilot account alone does not cancel the recurring payment.'],
   ['Where can I compare BlogPilot with other SEO tools?', 'On the comparisons hub. Structured pages cover Surfer, Semrush, Frase, and Jasper, including each competitor’s strengths and BlogPilot’s stated limitations.'],
-  ['How do cancellations and refunds work?', 'Cancellation stops the next renewal according to the billing controls available to your account. Refund decisions can depend on the checkout terms, payment provider, transaction state, and applicable law.'],
+  ['How do I request a refund?', 'Paddle.com is the Merchant of Record for paid BlogPilot orders. Request a refund through the Paddle link in your transaction receipt or at paddle.net. Paddle reviews refund requests under its Buyer Terms and Refund Policy, subject to mandatory consumer rights. For product-access or account problems, contact support@blogpilot.ai.'],
   ['Can I request a copy or deletion of my data?', 'Yes. Email support@blogpilot.ai from the address associated with your account for an export, correction, or deletion request. We may need to verify ownership, and some records may need to be retained for security, legal, accounting, or dispute-resolution reasons.'],
 ];
 
@@ -43,7 +43,7 @@ export default function FAQPage() {
         lede="Direct answers on plans, credits, WordPress publishing and SEO workflows — before you connect a site or choose a plan"
       />
 
-      <div className="qa mt-2">
+      <p className="mb-6 text-sm text-muted-foreground">Read the full <Link href="/refund-policy" className="font-semibold text-[#1D4B37] underline underline-offset-4">Refund Policy</Link> for details.</p>\n      <div className="qa mt-2">
         {faqs.map(([question, answer], index) => (
           <details
             key={question}
