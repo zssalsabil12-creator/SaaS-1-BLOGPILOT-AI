@@ -23,7 +23,7 @@ const sections: LegalSection[] = [
       },
       {
         title: '2.2 Preference Technologies',
-        body: 'BlogPilot uses local storage for the current display setting (theme), a short tool handoff value (bp_tool_seed) that carries a selected free-tool name and brief summary into the workspace after signup, and your saved Cookie Settings choice (bp_cookie_consent). These values support preferences, the feature you requested, or remembering your analytics choice. You can clear them through your browser's site-data controls; doing so may reset the relevant preference or handoff.',
+        body: 'BlogPilot uses local storage for the current display setting (theme), a short tool handoff value (bp_tool_seed) that carries a selected free-tool name and brief summary into the workspace after signup, and your saved Cookie Settings choice (bp_cookie_consent). These values support preferences, the feature you requested, or remembering your analytics choice. You can clear them through your browser’s site-data controls; doing so may reset the relevant preference or handoff.',
       },
       {
         title: '2.3 Analytics and Performance Technologies',
@@ -37,7 +37,7 @@ const sections: LegalSection[] = [
   },
   {
     title: '3. First-Party and Third-Party Technologies',
-    body: 'The storage items listed in this policy are first-party BlogPilot technologies. BlogPilot's optional public-tool analytics are recorded by BlogPilot and are not provided to an advertising network. Paddle-hosted checkout is operated on Paddle's platform; any cookies or storage used on Paddle's pages are controlled by Paddle and described in Paddle's own policies.',
+    body: 'The storage items listed in this policy are first-party BlogPilot technologies. BlogPilot’s optional public-tool analytics are recorded by BlogPilot and are not provided to an advertising network. Paddle-hosted checkout is operated on Paddle’s platform; any cookies or storage used on Paddle's pages are controlled by Paddle and described in Paddle's own policies.',
   },
   {
     title: '4. Your Choices and Consent',
