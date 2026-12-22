@@ -86,6 +86,9 @@ export default function CookiesPage() {
                 support@blogpilot.ai
               </a>
             </p>
+            <div className="mt-4">
+              <CookieSettingsTrigger className="text-sm font-semibold text-[#1D4B37] underline underline-offset-4 hover:text-[#143826]" />
+            </div>
           </>
         ),
       }}
