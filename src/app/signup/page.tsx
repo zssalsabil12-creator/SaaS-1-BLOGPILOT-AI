@@ -13,6 +13,7 @@ import { getSafeRedirectParam } from '@/lib/utils';
 import { ALL_TOOLS } from '@/lib/free-tools/tool-registry';
 import { trackToolEvent } from '@/lib/free-tools/tracking';
 import { getErrorMessage } from '@/lib/catch-unknown';
+import { AuthDivider, GoogleSignInButton } from '@/components/auth/google-signin-button';
 
 const TOOL_SLUGS = new Set(ALL_TOOLS.map((t) => t.slug));
 
@@ -199,6 +200,8 @@ export default function SignupPage() {
 
           <Card className="site-card overflow-hidden rounded-[10px]">
             <CardContent className="p-7 pt-7">
+              <GoogleSignInButton label="Continue with Google" extraQuery={fromTool ? `from=tool-${encodeURIComponent(fromTool)}` : undefined} />
+              <AuthDivider />
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="space-y-2">
                   <Label htmlFor="name">Name</Label>

@@ -11,6 +11,7 @@ import { ArrowLeft, Mail, Lock, Zap, Globe, ShieldCheck, TrendingUp } from 'luci
 import { useAppStore } from '@/lib/store';
 import { getSafeRedirectParam } from '@/lib/utils';
 import { getErrorMessage } from '@/lib/catch-unknown';
+import { AuthDivider, GoogleSignInButton } from '@/components/auth/google-signin-button';
 
 export default function LoginPage() {
   // Hydration-safe: server + first paint render the same frozen year.
@@ -142,6 +143,8 @@ export default function LoginPage() {
 
           <Card className="site-card overflow-hidden rounded-[10px]">
             <CardContent className="p-7 pt-7">
+              <GoogleSignInButton label="Continue with Google" />
+              <AuthDivider />
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="space-y-2">
                   <Label htmlFor="email">Email</Label>
