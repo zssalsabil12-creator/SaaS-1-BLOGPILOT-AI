@@ -8,7 +8,7 @@ const LINKS = [
 ] as const;
 
 /**
- * LegalNav — the three public documents, as a row of index tabs. Square,
+ * LegalNav — the public legal documents, as a row of index tabs. Square,
  * hairline-ruled, and quiet: it is furniture, not a feature.
  */
 export function LegalNav({ currentPath }: { currentPath: string }) {
