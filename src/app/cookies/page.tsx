@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { absoluteUrl } from '@/lib/site';
-import { LegalDoc, type LegalSection } from '@/components/legal/legal-doc';\nimport { CookieSettingsTrigger } from '@/components/cookie-settings-trigger';
+import { LegalDoc, type LegalSection } from '@/components/legal/legal-doc';
+import { CookieSettingsTrigger } from '@/components/cookie-settings-trigger';
 
 export const metadata: Metadata = {
   title: 'Cookie Policy',
