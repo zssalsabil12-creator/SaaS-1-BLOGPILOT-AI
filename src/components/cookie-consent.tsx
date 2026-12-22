@@ -14,7 +14,9 @@ export function CookieConsent() {
   useEffect(() => {
     try {
       const stored = window.localStorage.getItem(CONSENT_KEY);
-      setChoice(stored === 'accepted' || stored === 'rejected' ? stored : null);
+      const validChoice = stored === 'accepted' || stored === 'rejected';
+      setChoice(validChoice ? stored : null);
+      if (stored !== 'accepted') window.localStorage.removeItem('bp_ref');
     } catch {
       setChoice(null);
     }
