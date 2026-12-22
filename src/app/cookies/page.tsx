@@ -37,11 +37,11 @@ const sections: LegalSection[] = [
   },
   {
     title: '3. First-Party and Third-Party Technologies',
-    body: 'The storage items listed in this policy are first-party BlogPilot technologies. BlogPilot’s optional public-tool analytics are recorded by BlogPilot and are not provided to an advertising network. Paddle-hosted checkout is operated on Paddle’s platform; any cookies or storage used on Paddle's pages are controlled by Paddle and described in Paddle's own policies.',
+    body: 'The storage items listed in this policy are first-party BlogPilot technologies. BlogPilot’s optional public-tool analytics are recorded by BlogPilot and are not provided to an advertising network. Paddle-hosted checkout is operated on Paddle’s platform; any cookies or storage used on Paddle’s pages are controlled by Paddle and described in Paddle’s own policies.',
   },
   {
     title: '4. Your Choices and Consent',
-    body: 'The Cookie Settings banner lets you allow or reject optional analytics. Analytics remain off unless you choose “Allow analytics”. You can reopen Cookie Settings from the website footer at any time and change or withdraw your choice. The saved choice is stored in your browser as bp_cookie_consent.\n\nYou can also clear cookies and local storage through your browser's site-data controls. Blocking the auth_session cookie or clearing necessary feature storage may sign you out or affect the tool handoff. Withdrawing analytics permission stops new optional analytics events; it does not affect processing that took place before withdrawal.',
+    body: 'The Cookie Settings banner lets you allow or reject optional analytics. Analytics remain off unless you choose “Allow analytics”. You can reopen Cookie Settings from the website footer at any time and change or withdraw your choice. The saved choice is stored in your browser as bp_cookie_consent.\n\nYou can also clear cookies and local storage through your browser’s site-data controls. Blocking the auth_session cookie or clearing necessary feature storage may sign you out or affect the tool handoff. Withdrawing analytics permission stops new optional analytics events; it does not affect processing that took place before withdrawal.',
   },
   {
     title: '5. Advertising Preferences',
