@@ -12,18 +12,23 @@ export function CookieConsent() {
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   useEffect(() => {
-    try {
-      const stored = window.localStorage.getItem(CONSENT_KEY);
-      setChoice(stored === 'accepted' || stored === 'rejected' ? stored : null);
-      if (stored !== 'accepted') window.localStorage.removeItem('bp_ref');
-    } catch {
-      setChoice(null);
-    }
-    setReady(true);
+    const frame = window.requestAnimationFrame(() => {
+      try {
+        const stored = window.localStorage.getItem(CONSENT_KEY);
+        setChoice(stored === 'accepted' || stored === 'rejected' ? stored : null);
+        if (stored !== 'accepted') window.localStorage.removeItem('bp_ref');
+      } catch {
+        setChoice(null);
+      }
+      setReady(true);
+    });
 
     const openSettings = () => setSettingsOpen(true);
     window.addEventListener('bp:open-cookie-settings', openSettings);
-    return () => window.removeEventListener('bp:open-cookie-settings', openSettings);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('bp:open-cookie-settings', openSettings);
+    };
   }, []);
 
   function saveChoice(next: AnalyticsChoice) {
