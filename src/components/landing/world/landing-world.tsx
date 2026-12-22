@@ -23,7 +23,7 @@
  */
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import Link from 'next/link';
+import Link from 'next/link';\nimport { CookieSettingsTrigger } from '@/components/cookie-settings-trigger';
 import {
   motion,
   MotionConfig,
@@ -628,7 +628,7 @@ const FOOTER_GROUPS = [
     links: [
       { label: 'Terms of service', href: '/terms' },
       { label: 'Privacy policy', href: '/privacy' },
-      { label: 'Cookie policy', href: '/cookies' },
+      { label: 'Cookie policy', href: '/cookies' },\n      { label: 'Refund policy', href: '/refund-policy' },
     ],
   },
 ];
@@ -1762,6 +1762,9 @@ function LandingFooter({ year }: { year: number }) {
           <p className={`${styles.label}`} style={{ color: INK_MUTED }}>
             Built for publishers who read their own numbers
           </p>
+        </div>
+        <div className="mt-5">
+          <CookieSettingsTrigger className="text-[11px] font-medium uppercase tracking-[0.14em] underline underline-offset-4" />
         </div>
       </div>
     </footer>
