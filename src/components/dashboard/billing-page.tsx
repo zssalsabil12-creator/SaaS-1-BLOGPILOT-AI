@@ -29,9 +29,9 @@ interface CreditActivity {
 
 const paymentMethods = [
   {
-    id: 'paddle',
-    name: 'Paddle',
-    description: 'Secure checkout hosted and processed by Paddle',
+    id: 'polar',
+    name: 'Polar',
+    description: 'Secure checkout and subscription management by Polar',
     icon: CreditCard,
     color: 'from-indigo-500/15 to-blue-500/15 text-indigo-400 border-indigo-500/20',
   },
@@ -71,8 +71,6 @@ export default function BillingPage() {
   const [checkoutPlan, setCheckoutPlan] = useState<string | null>(null)
   const [cancelling, setCancelling] = useState(false)
   const [showCancelConfirm, setShowCancelConfirm] = useState(false)
-  const [cancelled, setCancelled] = useState(false)
-  const [cancelScheduled, setCancelScheduled] = useState(false)
   const [message, setMessage] = useState<{ ok: boolean; message: string } | null>(null)
   const [invoices, setInvoices] = useState<CreditActivity[]>([])
 
@@ -82,9 +80,20 @@ export default function BillingPage() {
   const usedCredits = Math.min(currentPlan.creditsPerMonth, Math.max(0, currentPlan.creditsPerMonth - creditsRemaining))
   const usagePercent = Math.round((usedCredits / Math.max(1, currentPlan.creditsPerMonth)) * 100)
   const subscriptionStatus = user?.subscription?.status?.toLowerCase() ?? ''
-  const canCancelSubscription = currentPlan.priceMonthly > 0
+  const cancellationScheduled = Boolean(user?.subscription?.cancelAtPeriodEnd)
+  const isLegacyPaddleSubscription = Boolean(user?.subscription?.paddleSubscriptionId)
+    && !['cancelled', 'canceled', 'expired', 'unpaid', 'incomplete_expired'].includes(subscriptionStatus)
+  const displayedPaymentMethods = isLegacyPaddleSubscription
+    ? [{
+        ...paymentMethods[0],
+        id: 'paddle-legacy',
+        name: 'Paddle (legacy)',
+        description: 'Existing subscription managed through Paddle; new subscriptions use Polar.',
+      }]
+    : paymentMethods
+  const canManageSubscription = currentPlan.priceMonthly > 0
     && Boolean(user?.subscription)
-    && !['cancelled', 'canceled', 'expired'].includes(subscriptionStatus)
+    && !['cancelled', 'canceled', 'expired', 'unpaid', 'incomplete_expired'].includes(subscriptionStatus)
 
   const loadPlans = useCallback(async () => {
     try {
@@ -125,43 +134,71 @@ export default function BillingPage() {
         }))
       )
     }).catch(() => {})
-  }, [loadPlans])
 
-  const refreshUser = async () => {
-    try {
-      const res = await fetch('/api/auth/me')
-      if (res.ok) {
-        const json = await res.json()
-        if (json?.user) login(json.user)
+    // Reconcile after returning from Polar. Webhooks are authoritative, but
+    // delivery can complete just after the browser redirect.
+    let pollTimer: ReturnType<typeof setTimeout> | undefined
+    const query = new URLSearchParams(window.location.search)
+    const shouldPollForPayment = query.get('payment') === 'success'
+    let attempts = 0
+
+    const refreshUser = async () => {
+      attempts += 1
+      try {
+        const res = await fetch('/api/auth/me')
+        if (res.ok) {
+          const json = await res.json()
+          if (json?.user) {
+            login(json.user)
+            const planActivated = json.user.subscription?.plan
+              && json.user.subscription.plan !== 'free'
+              && ['active', 'trialing'].includes(String(json.user.subscription.status).toLowerCase())
+            if (planActivated) return
+          }
+        }
+      } catch {
+        // Keep polling briefly after a successful checkout redirect.
       }
-    } catch {
-      // ignore
+
+      if (shouldPollForPayment && attempts < 10) {
+        pollTimer = setTimeout(refreshUser, 1500)
+      }
     }
-  }
+
+    void refreshUser()
+    return () => {
+      if (pollTimer) clearTimeout(pollTimer)
+    }
+  }, [loadPlans, login])
 
   const handleUpgrade = async (planId: string) => {
     if (planId === currentPlanId) return
     setCheckoutPlan(planId)
     setMessage(null)
     try {
-      const res = await fetch('/api/paddle/checkout', {
+      if (isLegacyPaddleSubscription) {
+        throw new Error('This account has an older Paddle subscription. Cancel it through Manage Subscription first; once it ends, you can start a new plan with Polar.')
+      }
+      const hasManageableSubscription = currentPlanId !== 'free'
+        && !['cancelled', 'canceled', 'expired', 'unpaid', 'incomplete_expired'].includes(subscriptionStatus)
+      const endpoint = hasManageableSubscription ? '/api/polar/portal' : '/api/polar/checkout'
+      const res = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ plan: planId, mode: 'subscription' }),
+        ...(hasManageableSubscription ? {} : {
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ plan: planId }),
+        }),
       })
       const json = await res.json()
       if (!res.ok) throw new Error(json?.error || 'Checkout failed')
-      if (json?.data?.url) {
-        if (json.data.url && json.data.url.startsWith('https://')) {
-          window.location.href = json.data.url
-        }
+      const url = json?.data?.url
+      if (typeof url === 'string' && url.startsWith('https://')) {
+        window.location.assign(url)
         return
       }
-      if (json?.data?.demo) {
-        setMessage({ ok: false, message: 'Payment provider is not configured yet — no upgrade was applied. Contact the site administrator.' })
-      }
+      throw new Error('Polar did not return a valid checkout or portal URL.')
     } catch (err) {
-      console.error('Upgrade error:', err)
+      console.error('Polar upgrade error:', err)
       setMessage({ ok: false, message: getErrorMessage(err, 'Upgrade failed') })
     } finally {
       setCheckoutPlan(null)
@@ -174,15 +211,26 @@ export default function BillingPage() {
     try {
       const res = await fetch('/api/subscription/cancel', { method: 'POST' })
       const json = await res.json()
-      if (!res.ok) throw new Error(json?.error || 'Failed to cancel')
-      setCancelled(!json?.data?.atPeriodEnd)
-      setCancelScheduled(Boolean(json?.data?.atPeriodEnd))
+      if (!res.ok) throw new Error(json?.error || 'Could not open billing portal')
+      if (json?.data?.provider === 'paddle-legacy') {
+        setShowCancelConfirm(false)
+        setMessage({ ok: true, message: json.message || 'Your legacy Paddle cancellation has been scheduled.' })
+        const me = await fetch('/api/auth/me')
+        if (me.ok) {
+          const current = await me.json()
+          if (current?.user) login(current.user)
+        }
+        return
+      }
+      const url = json?.data?.url
+      if (typeof url !== 'string' || !url.startsWith('https://')) {
+        throw new Error('Polar did not return a valid billing portal URL.')
+      }
       setShowCancelConfirm(false)
-      setMessage({ ok: true, message: json?.message || 'Subscription cancellation scheduled.' })
-      await refreshUser()
+      window.location.assign(url)
     } catch (err) {
-      console.error('Cancel error:', err)
-      setMessage({ ok: false, message: getErrorMessage(err, 'Failed to cancel') })
+      console.error('Polar portal error:', err)
+      setMessage({ ok: false, message: getErrorMessage(err, 'Could not open billing portal') })
     } finally {
       setCancelling(false)
     }
@@ -249,32 +297,27 @@ export default function BillingPage() {
                   </div>
                   <p className="text-xs text-muted-foreground mt-1.5">{usagePercent}% of monthly credits used</p>
                 </div>
-                {canCancelSubscription && (
+                {canManageSubscription && (
                   <div className="flex items-center gap-3 mt-6 pt-5 border-t border-border">
-                    {cancelled || user?.subscription?.status === 'cancelled' ? (
-                      <Button variant="ghost" className="text-emerald-500 hover:text-emerald-600 hover:bg-emerald-500/10" disabled>
-                        <CheckCircle className="w-4 h-4 mr-2" />
-                        Subscription Cancelled
-                      </Button>
-                    ) : cancelScheduled ? (
+                    {cancellationScheduled ? (
                       <Button variant="ghost" disabled className="text-amber-500">
                         <CheckCircle className="w-4 h-4 mr-2" />
                         Cancellation Scheduled
                       </Button>
                     ) : showCancelConfirm ? (
                       <div className="flex items-center gap-3">
-                        <Button onClick={handleCancel} disabled={cancelling} className="bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/20 hover:bg-red-500/25">
+                        <Button onClick={handleCancel} disabled={cancelling} className="bg-primary/10 text-primary border border-primary/20 hover:bg-primary/15">
                           {cancelling ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
-                          Confirm Cancel
+                          {isLegacyPaddleSubscription ? 'Schedule Paddle Cancellation' : 'Open Billing Portal'}
                         </Button>
                         <Button variant="ghost" onClick={() => setShowCancelConfirm(false)} className="text-muted-foreground hover:text-foreground hover:bg-accent">
-                          Keep Plan
+                          Back
                         </Button>
                       </div>
                     ) : (
-                      <Button variant="ghost" onClick={() => setShowCancelConfirm(true)} className="text-muted-foreground hover:text-red-500 hover:bg-red-500/10">
-                        <AlertTriangle className="w-4 h-4 mr-2" />
-                        Cancel Subscription
+                      <Button variant="ghost" onClick={() => setShowCancelConfirm(true)} className="text-muted-foreground hover:text-primary hover:bg-accent">
+                        <ExternalLink className="w-4 h-4 mr-2" />
+                        {isLegacyPaddleSubscription ? 'Manage Legacy Subscription' : 'Manage Subscription'}
                       </Button>
                     )}
                   </div>
@@ -293,7 +336,7 @@ export default function BillingPage() {
                   <h3 className="text-foreground font-medium">Payment Method</h3>
                 </div>
                 <div className="space-y-2">
-                  {paymentMethods.map(pm => {
+                  {displayedPaymentMethods.map(pm => {
                     const Icon = pm.icon
                     return (
                       <div
@@ -439,7 +482,7 @@ export default function BillingPage() {
             <CardContent className="p-6">
               <h3 className="text-foreground font-semibold mb-4">Accepted Payment Methods</h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {paymentMethods.map(pm => {
+                {displayedPaymentMethods.map(pm => {
                   const Icon = pm.icon
                   return (
                     <div key={pm.id} className="flex items-center gap-3 p-3 rounded-xl bg-muted/50 border border-border">

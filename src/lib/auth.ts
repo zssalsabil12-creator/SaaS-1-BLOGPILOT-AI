@@ -12,6 +12,8 @@ export interface AuthUser {
     status: string;
     stripeSubscriptionId?: string | null;
     paypalSubscriptionId?: string | null;
+    paddleSubscriptionId?: string | null;
+    cancelAtPeriodEnd?: boolean;
   } | null;
 }
 
@@ -267,11 +269,15 @@ export async function getCurrentUser(req?: Request): Promise<AuthUser | null> {
           status: user.subscription.status,
           stripeSubscriptionId: user.subscription.stripeSubscriptionId,
           paypalSubscriptionId: user.subscription.paypalSubscriptionId,
+          paddleSubscriptionId: user.subscription.paddleSubscriptionId,
+          cancelAtPeriodEnd: user.subscription.cancelAtPeriodEnd,
         } : {
           plan: 'free',
           status: 'active',
           stripeSubscriptionId: null,
           paypalSubscriptionId: null,
+          paddleSubscriptionId: null,
+          cancelAtPeriodEnd: false,
         },
       };
     }

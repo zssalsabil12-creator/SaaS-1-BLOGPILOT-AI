@@ -85,12 +85,15 @@ Copy `.env.example` and fill in the values in your hosting provider's dashboard.
 | `DATABASE_URL` | **Yes** | Postgres connection string |
 | `AUTH_SECRET` | **Yes** | HMAC secret for session cookies. Generate: `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"` |
 | `ENCRYPTION_KEY` | Yes* | AES-256-GCM key for stored credentials (*required once users save WordPress/Shopify/affiliate credentials) |
-| `NEXT_PUBLIC_APP_URL` | Recommended | Public URL, used for redirects/OG |
+| `APP_URL` | **Yes for billing** | Canonical public HTTPS origin used by Polar Checkout/Customer Portal redirects (for example `https://blogpilotai.netlify.app`) |
+| `NEXT_PUBLIC_APP_URL` | Recommended | Public URL, used for Open Graph metadata |
 | `GEMINI_API_KEY` | For AI features | Primary provider. Falls back to OpenRouter when set, then to a clear error response |
 | `OPENROUTER_API_KEY` | AI failover | Used automatically when every Gemini model is quota-blocked (needs credits at openrouter.ai/credits) |
 | `SERPAPI_API_KEY` | Optional | Falls back to DuckDuckGo scraping |
-| `PADDLE_API_KEY` / `PADDLE_WEBHOOK_SECRET` / `PADDLE_PRICE_ID_*` | For card billing | Visa/Mastercard via Paddle-hosted checkout; webhook verifies HMAC `Paddle-Signature`. Checkout returns 503 when unconfigured (no bypass) |
-| `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` / price IDs | Alternative card billing | Fully implemented but the UI defaults to Paddle; checkout returns 503 when unconfigured (no bypass) |
+| `POLAR_ACCESS_TOKEN` / `POLAR_WEBHOOK_SECRET` / `POLAR_PRODUCT_ID_*` | Required for new card subscriptions | Polar-hosted Checkout Sessions and Customer Portal; raw Standard Webhooks signature verification. New checkout returns 503 when unconfigured (no bypass) |
+| `POLAR_ENV` / `POLAR_API_VERSION` | Required configuration | Use `production` with live credentials and pin API `2026-10` |
+| `PADDLE_API_KEY` / `PADDLE_WEBHOOK_SECRET` | Legacy accounts only | Keep only while existing Paddle subscriptions require cancellation or reconciliation; new Paddle checkout is disabled |
+| `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` / price IDs | Legacy/other integration | Not used by the current subscription UI |
 | `PAYPAL_*`, `AIRTM_*`, `PAYEER_*` | For those gateways | All webhooks are signature-verified and idempotent |
 | `UPSTASH_REDIS_REST_URL` / `_TOKEN` | Recommended | Shared rate-limit + cache store for multi-instance deploys |
 
@@ -123,7 +126,7 @@ Cache TTLs are tunable: `SERP_CACHE_TTL_SEC` (default 900),
 3. Deploy — `vercel.json` already configures the build command
    (`next build && node scripts/copy-build-output.js`) and security headers.
 4. Register webhook endpoints:
-   - Paddle: `https://your-app.vercel.app/api/paddle/webhook` (copy the `pdl_ntfset_*` secret into `PADDLE_WEBHOOK_SECRET`)
+   - Polar: `https://your-app.vercel.app/api/polar/webhook` (Raw payload; API version `2026-10`; copy the generated signing secret into `POLAR_WEBHOOK_SECRET` and redeploy)
    - Stripe: `https://your-app.vercel.app/api/stripe/webhook`
    - PayPal: `https://your-app.vercel.app/api/paypal/webhook`
    - Airtm/Payeer: their respective callback URLs
@@ -171,15 +174,11 @@ only and never triggers external syncs.
 3. Register an account at `/signup` and confirm the session cookie works.
 4. Log out, then revisit `/dashboard` — you must be redirected to `/login`
    (server-side session revocation).
-5. Trigger one card payment (Visa/Mastercard) in your gateway's TEST MODE:
-   Paddle sandbox (`PADDLE_ENV=sandbox` + sandbox keys) or Stripe test mode
-   (`4242 4242 4242 4242`): checkout → webhook → plan activated on the correct
-   tier → credits granted exactly once (redeliver the webhook to confirm
-   idempotency).
+5. Before enabling paid sales, test a complete Polar subscription in the Polar Sandbox using Sandbox credentials and Sandbox product IDs: checkout → signed webhook → correct plan activation → credits granted exactly once. Then redeliver the same `order.paid` event from Polar's Deliveries log and verify that no duplicate credits are granted.
 6. Run the E2E suites against the deployed URL:
    ```bash
    node scripts/e2e-test.mjs https://your-app.vercel.app
-   node scripts/paddle-webhook-test.mjs https://your-app.vercel.app
+   # Verify the Polar Sandbox endpoint from its Deliveries log and test a paid order before enabling Production sales
    node scripts/stripe-webhook-test.mjs https://your-app.vercel.app
    node scripts/free-tools-smoke.mjs https://your-app.vercel.app
    node scripts/concurrent-generate-test.mjs https://your-app.vercel.app

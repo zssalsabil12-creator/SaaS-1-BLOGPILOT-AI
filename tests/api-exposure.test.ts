@@ -21,6 +21,9 @@ const PUBLIC_BY_DESIGN = new Set([
   // Provider webhooks/callbacks (signature-verified, idempotent).
   'src/app/api/stripe/webhook',
   'src/app/api/paddle/webhook',
+  'src/app/api/polar/webhook',
+  // Retired Paddle checkout returns 410 and performs no privileged operation.
+  'src/app/api/paddle/checkout',
   'src/app/api/paypal/webhook',
   'src/app/api/payeer/callback',
   'src/app/api/airtm/webhook',
@@ -47,6 +50,7 @@ const AUTH_MARKERS = [
   'CRON_SECRET',
   'verifyStripeWebhook',
   'verifyPaddleWebhook',
+  'verifyPolarWebhook',
   'verifyPayPalWebhook',
   'verifyPayeerCallback',
   'verifyAirtmCallback',

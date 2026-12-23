@@ -11,7 +11,7 @@ import { getPlanConfig, type PlanId } from '@/lib/billing';
 
 export type PlanStatus = 'active' | 'trialing' | string;
 
-const LAPSED = new Set(['cancelled', 'past_due', 'unpaid', 'expired', 'incomplete_expired']);
+const LAPSED = new Set(['cancelled', 'canceled', 'past_due', 'unpaid', 'expired', 'incomplete', 'incomplete_expired', 'trial_ended', 'paused']);
 
 export interface EntitlementContext {
   userId: string;

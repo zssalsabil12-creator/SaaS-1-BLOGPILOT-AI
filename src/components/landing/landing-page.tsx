@@ -609,7 +609,7 @@ export function LandingPage() {
               { value: `${ALL_TOOLS.length}+`, label: 'Free research tools', note: 'No account needed' },
               { value: '9', label: 'Content languages', note: 'Filed natively, not translated' },
               { value: '10', label: 'Free credits to start', note: 'No card required' },
-              { value: '5', label: 'Payment providers', note: 'Cards, PayPal, AirTM, Payeer, Paddle' },
+              { value: '5', label: 'Payment providers', note: 'Cards, PayPal, AirTM, Payeer, Polar' },
             ].map((s) => (
               <div key={s.label} className="border-t-2 border-foreground pt-4">
                 <dt className="order-2 mt-1 text-sm font-medium text-muted-foreground">{s.label}</dt>

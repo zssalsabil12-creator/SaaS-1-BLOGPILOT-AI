@@ -1,6 +1,6 @@
 ﻿import { NextResponse } from 'next/server';
 import { PLANS } from '@/lib/billing';
-import { isPaddleConfigured } from '@/lib/paddle';
+import { isPolarConfigured } from '@/lib/polar';
 
 export async function GET() {
   return NextResponse.json({
@@ -8,7 +8,7 @@ export async function GET() {
     data: {
       plans: PLANS,
       providers: {
-        paddle: { enabled: isPaddleConfigured() },
+        polar: { enabled: isPolarConfigured() },
       },
     },
   });

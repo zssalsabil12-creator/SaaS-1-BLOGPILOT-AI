@@ -105,7 +105,9 @@ export async function DELETE(req: Request) {
         webhookIdempotency: 'ProcessedEvent rows carry no user link and prevent duplicate processing',
       },
       manualSteps: [
-        'Cancel your Paddle subscription with the payment provider to stop future recurring payments — local access is already suspended.',
+        user.subscription?.paddleSubscriptionId
+          ? 'Cancel your legacy subscription with the Paddle payment provider using the subscription-management link in your Paddle receipt or at paddle.net — local access is already suspended.'
+          : 'Cancel your subscription with the Polar payment provider through Billing & Subscription and the Polar Customer Portal to stop future recurring payments — local access is already suspended.',
         'Reconnecting Google services elsewhere is unaffected; BlogPilot tokens were deleted with the account.',
       ],
     },

@@ -57,6 +57,8 @@ export interface User {
     status: string
     stripeSubscriptionId?: string | null
     paypalSubscriptionId?: string | null
+    paddleSubscriptionId?: string | null
+    cancelAtPeriodEnd?: boolean
   } | null
 }
 
