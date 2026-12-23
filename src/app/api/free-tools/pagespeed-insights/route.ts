@@ -50,7 +50,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, configured: result.configured, result });
   } catch (err) {
     if (err instanceof PageSpeedUnavailableError) {
-      return NextResponse.json({ ok: false, error: err.message }, { status: err.status });
+      const headers = err.retryAfterSeconds != null
+        ? { 'Retry-After': String(err.retryAfterSeconds) }
+        : undefined;
+      return NextResponse.json({ ok: false, error: err.message }, { status: err.status, headers });
     }
     return apiError('free-tools/pagespeed-insights', err);
   }

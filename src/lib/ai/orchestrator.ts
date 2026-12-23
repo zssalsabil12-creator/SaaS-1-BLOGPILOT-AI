@@ -42,6 +42,11 @@ import { GeminiProvider } from '@/lib/ai/providers/gemini';
 import type { AIProvider } from '@/lib/ai/types';
 
 const TOTAL_DEADLINE_MS = Number(process.env.AI_TOTAL_DEADLINE_MS) || 150_000;
+// Netlify synchronous functions have a 60-second ceiling. Public free tools
+// must return before that platform limit rather than spend the full 150s
+// application budget across slow free-tier providers.
+const FREE_TOOL_DEADLINE_MS = Number(process.env.AI_FREE_TOOL_DEADLINE_MS) || 40_000;
+const FREE_TOOL_PROVIDER_BUDGET_MS = Number(process.env.AI_FREE_TOOL_PROVIDER_BUDGET_MS) || 17_000;
 const PRIMARY_RETRIES = 2;
 const PRIMARY_RETRY_DELAY_MS = 700;
 
@@ -49,16 +54,11 @@ const PRIMARY_RETRY_DELAY_MS = 700;
 // OpenRouter free models, and Gemini Flash-Lite only. They never spill into
 // paid Groq, standard Gemini Flash, or the materially pricier Cloudflare 70B.
 const FREE_TOOL_MODELS: Partial<Record<ProviderId, ReadonlySet<string>>> = {
-  cloudflare: new Set([
-    '@cf/zai-org/glm-4.7-flash',
-    '@cf/meta/llama-3.2-3b-instruct',
-  ]),
-  openrouter: new Set([
-    'openrouter/free',
-    'recursive/flint-v1.1:free',
-    'nvidia/nemotron-3.5-lightning:free',
-    'google/gemma-4-31b-it:free',
-  ]),
+  cloudflare: new Set(['@cf/zai-org/glm-4.7-flash']),
+  // Use the live free router once per request. Repeated free-model attempts
+  // consume the same shared 50-request/day allowance and can exhaust it quickly.
+  openrouter: new Set(['openrouter/free']),
+  // Gemini 3.5 Flash-Lite is the preferred free-tier fallback for text and JSON extraction.
   gemini: new Set(['gemini-3.5-flash-lite']),
 };
 
@@ -90,13 +90,24 @@ export async function generate(
 
   const providers = buildProviders();
   const configs = getProviderConfigs();
-  const deadline = Date.now() + TOTAL_DEADLINE_MS;
+  const orderedConfigs = isFreeTool
+    ? [...configs].sort((a, b) => {
+        const priority: Record<ProviderId, number> = {
+          cloudflare: 0,
+          gemini: 1,
+          groq: 2,
+          openrouter: 3,
+        };
+        return priority[a.id] - priority[b.id];
+      })
+    : configs;
+  const deadline = Date.now() + (isFreeTool ? FREE_TOOL_DEADLINE_MS : TOTAL_DEADLINE_MS);
 
   let lastError: AIUnavailableError | null = null;
   let fallbackDepth = 0;
   let primarySkipped = 0;
 
-  for (const cfg of configs) {
+  for (const cfg of orderedConfigs) {
     if (!cfg.enabled) continue;
     const provider = providers.get(cfg.id);
     if (!provider) continue;
@@ -119,14 +130,18 @@ export async function generate(
     const configuredModels = cfg.models.length ? cfg.models : provider.models;
     const freeAllowlist = FREE_TOOL_MODELS[cfg.id];
     const models = isFreeTool
-      ? configuredModels.filter((model) => freeAllowlist?.has(model))
+      ? configuredModels.filter((model) => freeAllowlist?.has(model)).slice(0, 1)
       : configuredModels;
     if (models.length === 0) {
       fallbackDepth++;
       continue;
     }
 
-    const perProviderDeadline = Date.now() + (Number(process.env.AI_PROVIDER_BUDGET_MS) || 45_000);
+    const perProviderDeadline = Date.now() + (
+      isFreeTool
+        ? FREE_TOOL_PROVIDER_BUDGET_MS
+        : (Number(process.env.AI_PROVIDER_BUDGET_MS) || 45_000)
+    );
     let providerSucceeded = false;
 
     for (const model of models) {
@@ -152,7 +167,9 @@ export async function generate(
 
       // Retry this model attempt a bounded number of times on transient failures
       // (primary provider only to keep latency reasonable) before moving on.
-      const maxRetries = fallbackDepth === 0 && primarySkipped === 0 ? PRIMARY_RETRIES : 0;
+      const maxRetries = !isFreeTool && fallbackDepth === 0 && primarySkipped === 0
+        ? PRIMARY_RETRIES
+        : 0;
       let skipProvider = false;
 
       for (let attempt = 0; attempt <= maxRetries; attempt++) {

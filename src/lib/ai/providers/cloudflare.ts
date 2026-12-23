@@ -100,7 +100,7 @@ export class CloudflareProvider implements AIProvider {
           maxOutputTokens: request.maxOutputTokens ?? 1024,
           temperature: request.temperature ?? 0.2,
         }),
-        signal: AbortSignal.timeout(DEFAULT_TIMEOUT_MS),
+        signal: AbortSignal.timeout(request.usageContext?.source === 'free-tool' ? (Number(process.env.AI_FREE_TOOL_REQUEST_TIMEOUT_MS) || 15_000) : DEFAULT_TIMEOUT_MS),
       });
     } catch (err) {
       throw new AIUnavailableError('transient', `Cloudflare Worker unreachable: ${(err as Error)?.message || 'network error'}`);
@@ -158,7 +158,7 @@ export class CloudflareProvider implements AIProvider {
           maxOutputTokens: request.maxOutputTokens ?? 1024,
           temperature: request.temperature ?? 0.2,
         }),
-        signal: AbortSignal.timeout(DEFAULT_TIMEOUT_MS),
+        signal: AbortSignal.timeout(request.usageContext?.source === 'free-tool' ? (Number(process.env.AI_FREE_TOOL_REQUEST_TIMEOUT_MS) || 15_000) : DEFAULT_TIMEOUT_MS),
       });
     } catch (err) {
       throw new AIUnavailableError('transient', `Cloudflare Worker unreachable: ${(err as Error)?.message || 'network error'}`);

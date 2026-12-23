@@ -19,6 +19,7 @@
  */
 
 import { env } from '@/lib/env';
+import { cacheGet, cacheSet, hashKeyParts } from '@/lib/cache';
 
 const PSI_ENDPOINT =
   process.env.PAGESPEED_API_BASE_URL ||
@@ -89,6 +90,10 @@ export async function measurePageSpeed(
   strategy: PageSpeedStrategy = 'mobile',
 ): Promise<PageSpeedResult> {
   const key = env('PAGESPEED_API_KEY') || env('GOOGLE_PAGESPEED_API_KEY');
+  const cacheKey = `pagespeed-insights:v1:${hashKeyParts(url, strategy)}`;
+  const cached = await cacheGet<PageSpeedResult>(cacheKey);
+  if (cached) return { ...cached, configured: Boolean(key) };
+
   const params = new URLSearchParams({ url, strategy });
   // Google accepts a limited number of PageSpeed requests without a key.
   // Add the server-side key when configured to improve quota and reliability.
@@ -126,9 +131,15 @@ export async function measurePageSpeed(
     );
   }
   if (res.status === 429) {
+    const retryAfterHeader = res.headers.get('retry-after');
+    const retryAfterValue = retryAfterHeader ? Number(retryAfterHeader) : NaN;
+    const retryAfterSeconds = Number.isFinite(retryAfterValue)
+      ? Math.max(1, Math.min(3600, Math.ceil(retryAfterValue)))
+      : 60;
     throw new PageSpeedUnavailableError(
-      'PageSpeed Insights rate limit reached. Try again shortly.',
+      'PageSpeed Insights rate limit reached. Please wait before retrying; successful results are cached to reduce repeated Google requests.',
       429,
+      retryAfterSeconds,
     );
   }
   if (!res.ok) {
@@ -172,7 +183,7 @@ export async function measurePageSpeed(
     .slice(0, 25)
     .map((a) => a.id);
 
-  return {
+  const result: PageSpeedResult = {
     configured: Boolean(key),
     url,
     strategy,
@@ -196,6 +207,11 @@ export async function measurePageSpeed(
     originField: fieldOf(data?.originLoadingExperience),
     failingAudits,
   };
+
+  // Cache only successful, real Google responses. This reduces repeat PSI
+  // requests without fabricating scores or caching quota/error responses.
+  await cacheSet(cacheKey, result, 30 * 60);
+  return result;
 }
 
 function emptyLab(): PageSpeedResult['lab'] {
@@ -205,9 +221,11 @@ function emptyLab(): PageSpeedResult['lab'] {
 
 export class PageSpeedUnavailableError extends Error {
   status: number;
-  constructor(message: string, status = 503) {
+  retryAfterSeconds?: number;
+  constructor(message: string, status = 503, retryAfterSeconds?: number) {
     super(message);
     this.name = 'PageSpeedUnavailableError';
     this.status = status;
+    if (retryAfterSeconds != null) this.retryAfterSeconds = retryAfterSeconds;
   }
 }

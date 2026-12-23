@@ -148,7 +148,7 @@ export async function POST(req: Request) {
     }
 
     if (links.length === 0) {
-      return NextResponse.json({ error: 'No HTML links found on this page to check.' }, { status: 422 });
+      return NextResponse.json({ error: 'No standard HTML links (<a href="...">) were found on this page. Try a public article or content page that contains clickable links.' }, { status: 422 });
     }
 
     // Check with bounded concurrency.

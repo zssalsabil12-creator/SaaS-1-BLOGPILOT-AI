@@ -8,6 +8,7 @@ import { checkTextLength, checkUrlLength, checkBodySize } from '@/lib/input-limi
 import { generateTextChecked, isGeminiConfigured, isOpenRouterConfigured } from '@/lib/gemini';
 import { AIUnavailableError } from '@/lib/ai/errors';
 import type { AiUsageContext } from '@/lib/ai/types';
+import { parseTriples, type RawTriple } from '@/lib/free-tools/entity-graph';
 
 const bodySchema = z
   .object({
@@ -41,14 +42,6 @@ export interface EntityGraphResult {
   recommendations: string[];
 }
 
-interface RawTriple {
-  source?: string;
-  sourceType?: string;
-  relation?: string;
-  target?: string;
-  targetType?: string;
-}
-
 const CHUNK_SIZE = 6000;
 const CHUNK_OVERLAP = 400;
 const EXPECTED_TYPES = new Set(['Person', 'Organization', 'Topic', 'Place', 'Product', 'Other']);
@@ -73,78 +66,16 @@ function chunkText(text: string): string[] {
   return chunks;
 }
 
-function parseTriples(raw: string | undefined | null): RawTriple[] {
-  if (!raw?.trim()) return [];
-
-  const cleaned = raw.trim()
-    .replace(/^\x60{3}(?:json)?\s*/i, '')
-    .replace(/\s*\x60{3}$/i, '')
-    .trim();
-  const candidates = [cleaned];
-  const start = cleaned.indexOf('[');
-  const end = cleaned.lastIndexOf(']');
-  if (start >= 0 && end > start) candidates.push(cleaned.slice(start, end + 1));
-
-  for (const candidate of [...new Set(candidates)]) {
-    try {
-      const parsed: unknown = JSON.parse(candidate);
-      const arrays: unknown[][] = [];
-      if (Array.isArray(parsed)) arrays.push(parsed);
-      else if (parsed && typeof parsed === 'object') {
-        const record = parsed as Record<string, unknown>;
-        for (const key of ['triples', 'relations', 'edges', 'results', 'data']) {
-          if (Array.isArray(record[key])) arrays.push(record[key] as unknown[]);
-        }
-      }
-
-      for (const items of arrays) {
-        const normalized: RawTriple[] = [];
-        for (const item of items) {
-          if (!item || typeof item !== 'object') continue;
-          const value = item as Record<string, unknown>;
-          const source = value.source ?? value.subject ?? value.from ?? value.head;
-          const target = value.target ?? value.object ?? value.to ?? value.tail;
-          const relation = value.relation ?? value.predicate ?? value.label;
-          if (typeof source !== 'string' || typeof target !== 'string' || typeof relation !== 'string') continue;
-          normalized.push({
-            source,
-            sourceType: typeof (value.sourceType ?? value.subjectType) === 'string'
-              ? String(value.sourceType ?? value.subjectType) : 'Other',
-            relation,
-            target,
-            targetType: typeof (value.targetType ?? value.objectType) === 'string'
-              ? String(value.targetType ?? value.objectType) : 'Other',
-          });
-        }
-        if (normalized.length) return normalized;
-      }
-    } catch {
-      // Try the next candidate; model responses may contain a short preamble.
-    }
-  }
-  return [];
-}
-
 async function extractChunk(chunk: string, usageContext: AiUsageContext): Promise<{ triples: RawTriple[]; model: string }> {
   const prompt =
-    `Extract the defining entities and the semantic relations between them from the text below. ` +
-    `Return ONLY a JSON array (no commentary, no markdown) of up to 30 objects, each shaped exactly: ` +
-    `{"source":"Entity A","sourceType":"Person|Organization|Topic|Place|Product|Other","relation":"short verb phrase, lowercase, e.g. \\"works at\\" or \\"founded\\" or \\"is about\\"","target":"Entity B","targetType":"Person|Organization|Topic|Place|Product|Other"}. ` +
-    `Make sure to include the article's main subject as a source or target entity. ` +
-    `Skip generic fillers like "the article", "this text", or "the author".\n\nTEXT:\n${chunk}`;
+    `Extract only direct, factual entity relationships explicitly stated in the text. ` +
+    `Return ONLY one valid JSON object in this exact shape: ` +
+    `{"triples":[{"source":"Entity A","sourceType":"Organization","relation":"develops","target":"Entity B","targetType":"Product"}]}. ` +
+    `Use up to 20 triples. Allowed entity types: Person, Organization, Topic, Place, Product, Other. ` +
+    `Use a short lowercase verb phrase for each relation. Do not invent facts or infer unsupported relationships. ` +
+    `If no direct relationship is stated, return {"triples":[]}. Do not use Markdown fences.\n\nTEXT:\n${chunk}`;
   const out = await generateTextChecked(prompt, 900, usageContext);
-  const triples = parseTriples(out.text);
-  if (triples.length) return { triples, model: out.model };
-
-  // Retry once when a provider ignored the strict JSON format. The conversion
-  // is constrained to facts already present in the model response.
-  const repairPrompt =
-    'Convert the AI response below into a valid JSON array of entity relations. ' +
-    'Return ONLY an array of objects with source, sourceType, relation, target, targetType. ' +
-    'Use only entities and relations explicitly supported by the response; do not invent any. ' +
-    'If no supported relation exists, return [].\n\nAI RESPONSE:\n' + out.text;
-  const repaired = await generateTextChecked(repairPrompt, 900, usageContext);
-  return { triples: parseTriples(repaired.text), model: repaired.model || out.model };
+  return { triples: parseTriples(out.text), model: out.model };
 }
 
 const cleanName = (s: string) => s.trim().replace(/\s+/g, ' ').slice(0, 120);
@@ -205,33 +136,35 @@ export async function POST(req: Request) {
       source: 'free-tool',
       freeAiRateLimitKey: `free-ai:${ip}`,
     };
-    const chunks = chunkText(text.slice(0, 20000));
-    const parsedChunks: RawTriple[][] = [];
+    // Limit public free requests to two sections and process them concurrently.
+    // This keeps the endpoint inside the serverless execution window.
+    const maxAnalyzedChars = CHUNK_SIZE * 2 - CHUNK_OVERLAP;
+    const truncatedInput = text.length > maxAnalyzedChars;
+    const chunks = chunkText(text.slice(0, maxAnalyzedChars)).slice(0, 2);
     const providers = new Set<string>();
-    let failedSamples = 0;
-    for (const chunk of chunks) {
+    const extractionResults = await Promise.all(chunks.map(async (chunk) => {
       try {
-        const { triples, model } = await extractChunk(chunk, usageContext);
-        if (model) {
-          providers.add(
-            model.startsWith('@cf/') ? 'Cloudflare'
-              : model.startsWith('gemini-') ? 'Gemini'
-                : model.includes('/') ? 'OpenRouter' : 'AI',
-          );
-        }
-        if (triples.length === 0) failedSamples += 1;
-        parsedChunks.push(triples);
+        return await extractChunk(chunk, usageContext);
       } catch (error) {
-        // Do not disguise an exhausted shared AI budget as empty model output.
+        // An exhausted shared AI budget must remain an explicit quota response.
         if (error instanceof AIUnavailableError && error.status === 429) throw error;
-        failedSamples += 1;
-        parsedChunks.push([]);
+        return { triples: [] as RawTriple[], model: '' };
       }
+    }));
+    const parsedChunks = extractionResults.map((result) => result.triples);
+    const failedSamples = extractionResults.filter((result) => result.triples.length === 0).length;
+    for (const result of extractionResults) {
+      if (!result.model) continue;
+      providers.add(
+        result.model.startsWith('@cf/') ? 'Cloudflare'
+          : result.model.startsWith('gemini-') ? 'Gemini'
+            : result.model.includes('/') ? 'OpenRouter' : 'AI',
+      );
     }
 
     if (parsedChunks.every((c) => c.length === 0)) {
       return NextResponse.json(
-        { ok: false, error: 'The AI response did not contain extractable entity relationships after one format-repair attempt. Try adding more context or a clearer description.' },
+        { ok: false, error: 'The AI response could not be interpreted as entity relationships. Try text that clearly names people, organizations, products, and how they relate.' },
         { status: 422 },
       );
     }
@@ -279,6 +212,9 @@ export async function POST(req: Request) {
     const recommendations: string[] = [];
     if (failedSamples > 0) {
       recommendations.push(`One or more content sections produced no entities — the graph is based on the ${samplesAnalyzed - failedSamples} section(s) that succeeded.`);
+    }
+    if (truncatedInput) {
+      recommendations.push('Only the first two content sections were analyzed to keep the free scan fast. Shorten the text to focus the graph on the most important material.');
     }
     if (entities.length >= 30) {
       recommendations.push('Rich entity set detected — paginate topic clusters around your top 5 entities to capture more ranking surface.');
