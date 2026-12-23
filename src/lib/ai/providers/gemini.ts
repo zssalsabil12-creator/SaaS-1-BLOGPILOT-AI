@@ -136,13 +136,18 @@ export class GeminiProvider implements AIProvider {
     prompt: string,
     maxOutputTokens: number,
     timeoutMs = CALL_TIMEOUT_MS,
+    responseMimeType?: 'application/json',
   ): Promise<ModelCallResult> {
     const client = this.getClient();
     if (!client) throw new AIUnavailableError('not_configured', 'Gemini API key is not configured');
 
     const model = client.getGenerativeModel({
       model: modelName,
-      generationConfig: { temperature: 0.2, maxOutputTokens },
+      generationConfig: {
+        temperature: 0.2,
+        maxOutputTokens,
+        ...(responseMimeType ? { responseMimeType } : {}),
+      },
     });
 
     return Promise.race([
@@ -180,6 +185,9 @@ export class GeminiProvider implements AIProvider {
         request.prompt,
         Math.min(request.maxOutputTokens ?? DEFAULT_MAX_TOKENS, 8192),
         timeoutMs,
+        request.usageContext?.operation === 'free_tool_ai_entity_graph'
+          ? 'application/json'
+          : undefined,
       );
       if (!out.text) {
         throw new AIUnavailableError('transient', 'Gemini returned an empty response');
