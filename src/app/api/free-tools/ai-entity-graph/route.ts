@@ -68,14 +68,30 @@ function chunkText(text: string): string[] {
 
 async function extractChunk(chunk: string, usageContext: AiUsageContext): Promise<{ triples: RawTriple[]; model: string }> {
   const prompt =
-    `Extract only direct, factual entity relationships explicitly stated in the text. ` +
-    `Return ONLY one valid JSON object in this exact shape: ` +
-    `{"triples":[{"source":"Entity A","sourceType":"Organization","relation":"develops","target":"Entity B","targetType":"Product"}]}. ` +
-    `Use up to 20 triples. Allowed entity types: Person, Organization, Topic, Place, Product, Other. ` +
-    `Use a short lowercase verb phrase for each relation. Do not invent facts or infer unsupported relationships. ` +
-    `If no direct relationship is stated, return {"triples":[]}. Do not use Markdown fences.\n\nTEXT:\n${chunk}`;
+    `Extract explicit subject–relationship–object facts from the supplied text. ` +
+    `Return ONLY valid JSON matching this exact schema: ` +
+    `{"triples":[{"source":"OpenAI","sourceType":"Organization","relation":"develops","target":"GPT","targetType":"Product"}]}. ` +
+    `For example, the sentence "OpenAI develops GPT" must become one triple with source OpenAI, relation develops, and target GPT. ` +
+    `Use the real names from the text, keep each relation as a short lowercase verb phrase, and return up to 20 triples. ` +
+    `Allowed entity types: Person, Organization, Topic, Place, Product, Other. ` +
+    `Do not describe the text, explain your answer, or add facts not stated. Do not wrap JSON in Markdown. ` +
+    `If the text contains no direct subject–relationship–object fact, return exactly {"triples":[]}.\n\nTEXT:\n${chunk}`;
   const out = await generateTextChecked(prompt, 900, usageContext);
-  return { triples: parseTriples(out.text), model: out.model };
+  const triples = parseTriples(out.text);
+  if (triples.length === 0) {
+    const response = out.text.trim();
+    // Log only shape metadata. Never log the user text or the model's content.
+    console.warn('[entity-graph] AI response was not structured as relationships', {
+      model: out.model,
+      length: response.length,
+      firstCharacterCode: response.length ? response.charCodeAt(0) : null,
+      startsWithObject: response.startsWith('{'),
+      startsWithArray: response.startsWith('['),
+      hasMarkdownFence: response.includes('```'),
+      containsTriplesKey: /\btriples\b/i.test(response),
+    });
+  }
+  return { triples, model: out.model };
 }
 
 const cleanName = (s: string) => s.trim().replace(/\s+/g, ' ').slice(0, 120);
@@ -146,9 +162,10 @@ export async function POST(req: Request) {
       try {
         return await extractChunk(chunk, usageContext);
       } catch (error) {
-        // An exhausted shared AI budget must remain an explicit quota response.
+        // Preserve explicit quota errors and retain other failures so an
+        // upstream outage is never misreported as "no extractable entities".
         if (error instanceof AIUnavailableError && error.status === 429) throw error;
-        return { triples: [] as RawTriple[], model: '' };
+        return { triples: [] as RawTriple[], model: '', failure: error };
       }
     }));
     const parsedChunks = extractionResults.map((result) => result.triples);
@@ -163,8 +180,10 @@ export async function POST(req: Request) {
     }
 
     if (parsedChunks.every((c) => c.length === 0)) {
+      const firstFailure = extractionResults.find((result) => 'failure' in result)?.failure;
+      if (firstFailure) throw firstFailure;
       return NextResponse.json(
-        { ok: false, error: 'The AI response could not be interpreted as entity relationships. Try text that clearly names people, organizations, products, and how they relate.' },
+        { ok: false, error: 'The AI response did not contain structured entity relationships. Try text that clearly states facts such as "Company A develops Product B".' },
         { status: 422 },
       );
     }
