@@ -18,6 +18,7 @@ const PUBLIC_API_PATHS = [
   '/api/auth/google',
   '/api/stripe/webhook',
   '/api/paddle/webhook',
+  '/api/polar/webhook',
   '/api/paypal/webhook',
   '/api/paypal/capture',
   '/api/health',
