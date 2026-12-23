@@ -131,7 +131,12 @@ export class GeminiProvider implements AIProvider {
     return apiKey ? new GoogleGenerativeAI(apiKey) : null;
   }
 
-  private async callModelOnce(modelName: string, prompt: string, maxOutputTokens: number): Promise<ModelCallResult> {
+  private async callModelOnce(
+    modelName: string,
+    prompt: string,
+    maxOutputTokens: number,
+    timeoutMs = CALL_TIMEOUT_MS,
+  ): Promise<ModelCallResult> {
     const client = this.getClient();
     if (!client) throw new AIUnavailableError('not_configured', 'Gemini API key is not configured');
 
@@ -147,7 +152,7 @@ export class GeminiProvider implements AIProvider {
         usage: extractGeminiUsage(result),
       })),
       new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error(`Gemini request timed out after ${CALL_TIMEOUT_MS}ms`)), CALL_TIMEOUT_MS),
+        setTimeout(() => reject(new Error(`Gemini request timed out after ${timeoutMs}ms`)), timeoutMs),
       ),
     ]);
   }
@@ -167,10 +172,14 @@ export class GeminiProvider implements AIProvider {
     }
 
     try {
+      const timeoutMs = request.usageContext?.source === 'free-tool'
+        ? (Number(process.env.AI_FREE_TOOL_REQUEST_TIMEOUT_MS) || 15_000)
+        : CALL_TIMEOUT_MS;
       const out = await this.callModelOnce(
         modelName,
         request.prompt,
         Math.min(request.maxOutputTokens ?? DEFAULT_MAX_TOKENS, 8192),
+        timeoutMs,
       );
       if (!out.text) {
         throw new AIUnavailableError('transient', 'Gemini returned an empty response');
