@@ -24,7 +24,7 @@ BlogPilot AI هو محرك نمو ذكي للـ SEO والإيرادات يتص�
 
 - بيئة سحابية متعددة المستخدمين مع دعم WordPress CMS
 - تكامل مع Google Search Console و Google Analytics
-- بوابات دفع متعددة (Stripe, Paddle, PayPal, AirTM, Payeer)
+- مزود اشتراك أساسي: Polar (Checkout + Customer Portal + verified webhooks)؛ مع مسارات دفع قديمة متوافقة أو تكاملات أخرى منفصلة عند الحاجة (Stripe, PayPal, AirTM, Payeer).
 - أدوات AI متعددة المزودين (Gemini, Cloudflare Workers AI, Groq, OpenRouter)
 - نشر تلقائي على مواقع WordPress مع تحسين الصور والوسوم
 - تحليل المنافسين والكلمات المفتاحية في الوقت الفعلي

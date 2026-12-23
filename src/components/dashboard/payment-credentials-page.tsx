@@ -132,7 +132,7 @@ export default function PaymentCredentialsPage() {
       >
         <h1 className="text-2xl font-bold tracking-tight text-foreground">External Payment Credentials</h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Optional credentials for third-party payment services used by your external business. BlogPilot subscriptions are billed separately through Paddle. Keys are stored server-side and never displayed again.
+          Optional credentials for third-party payment services used by your external business. BlogPilot subscriptions are billed separately through Polar. Keys are stored server-side and never displayed again.
         </p>
       </motion.div>
 

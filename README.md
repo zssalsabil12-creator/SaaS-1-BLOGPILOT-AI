@@ -72,10 +72,10 @@ The product is aimed at content marketers, SEO agencies, and solo bloggers who n
 ### Billing & Subscriptions
 - **4 tiers** (Free / Starter $29 / Pro $79 / Agency $199) with credit allocations
 - **Credit-based metering** — 1 credit = 1 article generation, atomic reservation + refund
-- **Paddle Billing** (default card gateway) — Visa/Mastercard via Paddle-hosted checkout,
-  HMAC-verified webhooks (`Paddle-Signature`), transaction-scoped idempotent credit grants
-- **Stripe** fully implemented as an alternative gateway (Checkout + Customer Portal +
-  `invoice.paid`-scoped subscription credits)
+- **Polar** (primary subscription gateway) — hosted Checkout Sessions, Customer Portal,
+  Standard Webhooks signature verification, order-scoped idempotent credit grants
+- **Legacy Paddle** webhook reconciliation/cancellation is retained for existing customers only;
+  new Paddle checkouts are disabled
 - **PayPal / AirTM / Payeer** — wallet & regional gateways, all signature-verified
 - **No demo mode in production paths** — unconfigured gateways return a clear 503; nothing is simulated
 
@@ -103,7 +103,7 @@ The product is aimed at content marketers, SEO agencies, and solo bloggers who n
 | **Database** | Prisma ORM + SQLite (dev) / PostgreSQL (prod) | Type-safe queries, easy migrations |
 | **AI** | Google Gemini (primary) + OpenRouter (automatic failover) | Real generation only — no mock mode; timeouts, retries, quota fail-fast |
 | **Auth** | Custom session-based (with NextAuth available) | Simple, flexible |
-| **Payments** | Paddle Billing + Stripe + PayPal/AirTM/Payeer | Card checkout via hosted pages; signature-verified, idempotent webhooks |
+| **Payments** | Polar subscriptions + legacy Paddle reconciliation + other integrations | Hosted card checkout; signed, idempotent Polar webhooks |
 | **State** | Zustand (client) + TanStack Query (server) | Lightweight, predictable |
 | **Editor** | TipTap (ProseMirror) | Battle-tested, extensible |
 | **Charts** | Recharts | React-friendly, composable |
@@ -207,7 +207,7 @@ blogpilot-ai/
 
 **Server-only AI SDK.** The Gemini and OpenRouter clients are imported only in API routes, never in client components. This keeps the bundle small and the API keys server-side.
 
-**Graceful degradation, never simulation.** Every paid integration (Gemini/OpenRouter, Paddle/Stripe, PayPal/AirTM/Payeer, SerpAPI) returns a clear "configuration required" error when its keys are absent. Nothing is mocked or simulated — a request either uses the real provider or fails honestly with a 503.
+**Graceful degradation, never simulation.** Every paid integration (Gemini/OpenRouter, Polar subscriptions, legacy Paddle reconciliation, Stripe/PayPal/AirTM/Payeer, SerpAPI) returns a clear "configuration required" error when its keys are absent. Nothing is mocked or simulated — a request either uses the real provider or fails honestly with a 503.
 
 **Provider ladders for AI.** Generation walks the Gemini model ladder first; if every model is quota-blocked it fails over to OpenRouter automatically. Quota errors skip retries to fail fast; transient errors back off exponentially; truncation escalates the token budget before giving up.
 
@@ -237,7 +237,7 @@ bun install        # or: npm install
 # 3. Set up environment variables
 cp .env.example .env
 # Edit .env — only DATABASE_URL is strictly required for the app to start.
-# All other keys (Gemini/OpenRouter, Paddle/Stripe, etc.) degrade to clear
+# All other keys (Gemini/OpenRouter, Polar, legacy Paddle/Stripe, etc.) degrade to clear
 # "configuration required" errors if absent — nothing is simulated.
 
 # 4. Generate the AES-256-GCM encryption key
@@ -283,16 +283,19 @@ All variables are documented in [`.env.example`](./.env.example). Here's the sum
 | `SERPAPI_API_KEY` | SerpAPI key for Google Search results |
 | `JINA_API_KEY` | Jina Reader API key (URL → markdown) |
 
-### Paddle (default card gateway — Visa/Mastercard)
+### Polar (primary subscription gateway)
 
 | Variable | Description |
 |----------|-------------|
-| `PADDLE_API_KEY` | Paddle Billing API key (`pdl_live_...` or `pdl_sdbx_...`) |
-| `PADDLE_WEBHOOK_SECRET` | Notification destination secret (`pdl_ntfset_...`) — verifies `Paddle-Signature` HMACs |
-| `PADDLE_ENV` | Optional override: `live` or `sandbox` (inferred from key prefix by default) |
-| `PADDLE_PRICE_ID_STARTER` / `_PRO` / `_AGENCY` | Recurring Price IDs from the Paddle Catalog; webhooks map the paid price back to the plan server-side |
+| `POLAR_ENV` | `production` (default) or `sandbox`; must match the token and product catalog |
+| `POLAR_API_VERSION` | Pinned API version; currently `2026-10` |
+| `POLAR_ACCESS_TOKEN` | Server-only Polar API access token |
+| `POLAR_WEBHOOK_SECRET` | Endpoint signing secret; used to verify raw Standard Webhooks deliveries |
+| `POLAR_PRODUCT_ID_STARTER` / `_PRO` / `_AGENCY` | Recurring Polar Product IDs mapped to BlogPilot plans server-side |
 
-### Stripe (alternative gateway)
+Legacy Paddle credentials are no longer used for new checkouts. Keep the old Paddle API/webhook credentials only while existing Paddle subscriptions still need cancellation or reconciliation.
+
+### Stripe (legacy/other integration; not used by the current subscription UI)
 
 | Variable | Description |
 |----------|-------------|
@@ -366,7 +369,7 @@ session revocation table (`RevokedSession`).
 | Script | Description |
 |--------|-------------|
 | `node scripts/e2e-test.mjs <url>` | 35 end-to-end checks: auth, session revocation, credits, refunds, webhooks, CSV, SSRF |
-| `node scripts/paddle-webhook-test.mjs <url>` | Full Paddle flow with HMAC-signed webhooks — per-transaction credit idempotency, renewals, cancellation |
+| `node scripts/paddle-webhook-test.mjs <url>` | Legacy Paddle webhook regression test for existing accounts only |
 | `node scripts/stripe-webhook-test.mjs <url>` | Full Stripe subscription flow with signed webhooks — plan activation, per-invoice credit idempotency, refund handling |
 | `node scripts/free-tools-smoke.mjs <url>` | Free Tools API smoke test incl. SSRF blocks and rate limiting |
 | `node scripts/smoke-test.js <url>` | Live readiness smoke: pages, health, auth gating, webhooks fail-closed (no signup, repeatable) |
@@ -416,8 +419,10 @@ All 24 API routes are documented inline in their source files under `src/app/api
 ### Billing
 - `GET /api/credits` — get current credit balance + recent transactions
 - `POST /api/credits/topup` — manual credit top-up (demo only)
-- `POST /api/paddle/checkout` — create a Paddle-hosted checkout transaction
-- `POST /api/paddle/webhook` — receive Paddle webhook events (HMAC-verified)
+- `POST /api/polar/checkout` — create an authenticated Polar Checkout Session
+- `POST /api/polar/portal` — create a Customer Portal session
+- `POST /api/polar/webhook` — receive signed Polar webhook events
+- `POST /api/paddle/webhook` — legacy Paddle webhook reconciliation only; new checkout endpoint returns 410
 - `GET /api/stripe/config` — get Stripe publishable key + plan prices
 - `POST /api/stripe/checkout` — create a Stripe Checkout session
 - `POST /api/stripe/portal` — create a Stripe Customer Portal session
@@ -440,7 +445,7 @@ See [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md) for the complete guide. The sum
 1. **Database**: Create a Postgres database → apply `prisma/migrations/20240101000000_init/migration.sql` → copy the connection string
 2. **Code**: Push to GitHub → import into Vercel
 3. **Env vars**: Set `DATABASE_URL` + `AUTH_SECRET` (required) and the rest from `.env.example` in Vercel's project settings
-4. **Paddle**: Create the 3 recurring prices in Paddle Catalog, add a webhook destination for `/api/paddle/webhook` and set `PADDLE_WEBHOOK_SECRET` + `PADDLE_PRICE_ID_*` (Stripe remains available as an alternative gateway)
+4. **Polar**: Create the recurring Starter, Pro and Agency products in Polar; set `POLAR_ACCESS_TOKEN` and `POLAR_PRODUCT_ID_*`; after deploying, register `/api/polar/webhook` with Raw format and API version `2026-10`, then save its secret as `POLAR_WEBHOOK_SECRET`.
 5. **Deploy**: Vercel auto-builds with the configured build command and serves at `https://your-app.vercel.app`
 
 The repo includes `vercel.json` pre-configured with build settings, security headers, and caching rules.
@@ -458,7 +463,7 @@ This app implements defense-in-depth:
 5. **Environment validation** — `/api/health` returns the status of every env var; missing required vars return HTTP 503.
 6. **Security headers** — HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy are set on every response (configured in `next.config.ts`).
 7. **Atomic credit accounting** — credits are consumed via conditional atomic updates (`UPDATE ... WHERE credits >= n`), so concurrent requests can never overspend or produce negative balances; failed generations refund automatically.
-8. **Idempotent webhooks** — payment webhooks (Paddle/Stripe/PayPal/Airtm/Payeer) claim events atomically before granting credits; redeliveries and replays grant nothing. Paddle additionally verifies the HMAC `Paddle-Signature` header with a replay window.
+8. **Idempotent webhooks** — Polar order webhooks claim delivery IDs and paid order IDs atomically before granting credits; retries and redeliveries cannot grant credits twice. Polar signatures are verified against the untouched request body with a five-minute replay window. Legacy Paddle webhook handling remains isolated from new subscriptions.
 9. **Server-side session revocation** — logout inserts the token into `RevokedSession`; stolen cookies stop working immediately.
 10. **SSRF protection** — server-side URL fetches validate scheme and resolve DNS to block loopback/metadata/private targets.
 

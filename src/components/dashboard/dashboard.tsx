@@ -230,7 +230,7 @@ const TAB_DESCRIPTIONS: Record<DashboardTab, string> = {
   'link-library': 'Manage affiliate, product, tool, and resource links for AI content generation',
   'connected-sites': 'Manage WordPress and publishing destinations',
   'affiliate-campaigns': 'Commercial content clusters with real click tracking',
-  'affiliate-credentials': 'Optional third-party payment credentials for your external business. BlogPilot subscription billing is managed separately through Paddle.',
+  'affiliate-credentials': 'Optional third-party payment credentials for your external business. BlogPilot subscription billing is managed separately through Polar.',
   billing: 'Plans, credits and payment methods',
   editor: 'Edit your article',
   agency: 'Clients, sites, team roles and invitations',
