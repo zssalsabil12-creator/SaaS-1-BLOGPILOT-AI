@@ -5,6 +5,7 @@ import { absoluteUrl } from '@/lib/site';
 export interface ToolCategoryPageConfig {
   slug: string;
   title: string;
+  seoTitle?: string;
   description: string;
   intro: string;
   keywords: string[];
@@ -20,6 +21,7 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
   {
     slug: 'seo-tools',
     title: 'Free SEO Tools for Website Audits, Keywords & Optimization',
+    seoTitle: 'Free SEO Tools for Audits & Keywords',
     description: 'Use free SEO tools to audit website pages, find keyword gaps, check technical issues, improve on-page elements, and optimize content for search.',
     intro: 'Find the right free SEO tool for the task in front of you. Audit a page, inspect titles and headings, compare competitor keyword gaps, check technical signals, and improve content before you publish or refresh it.',
     keywords: ['free SEO tools', 'best free SEO tools', 'website SEO audit', 'on-page SEO tools', 'keyword gap analyzer'],
@@ -58,6 +60,7 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
   {
     slug: 'geo-tools',
     title: 'Free GEO Tools for AI Search Visibility & Citation Readiness',
+    seoTitle: 'Free GEO Tools for AI Search',
     description: 'Explore free GEO tools for AI search visibility checks, generative engine optimization, crawler access, source evidence, entities, and answer structure.',
     intro: 'Use free GEO tools to inspect whether a public page is crawlable, clearly structured, consistent about its entities, and supported by traceable evidence. These checks measure observable readiness signals — not guaranteed rankings or AI citations.',
     keywords: ['free GEO tools', 'best GEO tools', 'AI search visibility tools', 'generative engine optimization tools', 'AI citation readiness'],
@@ -103,6 +106,7 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
   {
     slug: 'technical-seo-tools',
     title: 'Free Technical SEO Tools for Crawlability, Indexing & Site Health',
+    seoTitle: 'Technical SEO Tools for Site Health',
     description: 'Use free technical SEO tools to check page speed, indexability, redirects, HTTP headers, images, XML sitemaps, robots.txt, and crawl health.',
     intro: 'Find technical issues that can interfere with crawling, indexing, rendering, or page experience before they become persistent organic-search problems',
     keywords: ['free technical SEO tools', 'technical SEO checker', 'website SEO audit', 'crawlability tools'],
@@ -114,6 +118,7 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
   {
     slug: 'keyword-research-tools',
     title: 'Free Keyword Research Tools & Competitor Gap Analysis',
+    seoTitle: 'Keyword Research & Gap Analysis Tools',
     description: 'Find keyword gaps, inspect search opportunities, review keyword usage, and plan content around search intent with free keyword research tools.',
     intro: 'Turn search demand into focused content decisions by identifying keyword gaps, analyzing density, and connecting queries to realistic content opportunities',
     keywords: ['free keyword research tools', 'keyword gap analyzer', 'keyword SEO tools', 'keyword opportunity tools'],
@@ -125,6 +130,7 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
   {
     slug: 'ai-seo-tools',
     title: 'Free AI SEO Tools for Content Analysis & Optimization',
+    seoTitle: 'Free AI SEO Tools for Content',
     description: 'Explore free AI SEO tools for content analysis, rewriting, summarization, entity understanding, answer structure, and search-focused editing.',
     intro: 'Use AI-assisted tools to review content, clarify structure, summarize research, and improve the editing workflow. Treat generated suggestions as drafts that still need factual review and human judgment.',
     keywords: ['free AI SEO tools', 'AI SEO tools', 'AI content optimization', 'AI writing tools for SEO'],
@@ -136,6 +142,7 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
   {
     slug: 'content-seo-tools',
     title: 'Free Content SEO Tools for Readability, Headings & Links',
+    seoTitle: 'Content SEO Tools for Readability',
     description: 'Improve article structure, readability, headings, internal links, search snippets, and on-page content quality with free content SEO tools.',
     intro: 'Improve the usefulness and structure of content with focused tools for readability, headings, links, snippets, and publishing-ready SEO details',
     keywords: ['free content SEO tools', 'content optimization tools', 'SEO writing tools', 'article optimization'],
