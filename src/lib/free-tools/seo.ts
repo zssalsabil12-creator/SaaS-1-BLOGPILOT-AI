@@ -15,10 +15,12 @@ export function freeToolMetadata(opts: {
   path: string;
   openGraphTitle?: string;
   openGraphDescription?: string;
+  /** Override the default individual-tool suffix. Use an empty string for hubs. */
+  titleSuffix?: string;
 }): Metadata {
   const url = absoluteUrl(opts.path);
   const description = trimDescription(opts.description);
-  const title = `${opts.title} — Free Tool`;
+  const title = `${opts.title}${opts.titleSuffix ?? ' — Free Tool'}`;
   return {
     // Root layout applies the "%s | BlogPilot AI" template — do not
     // include the brand name here or it will be duplicated.
