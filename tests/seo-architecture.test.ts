@@ -46,12 +46,11 @@ describe('SEO architecture', () => {
 
 
   it('gives the main free-tool hubs distinct search titles and substantive content', () => {
-    for (const slug of ['seo-tools', 'geo-tools', 'ai-seo-tools']) {
-      const page = getToolCategoryPage(slug);
-      expect(page).toBeDefined();
-      expect(page?.seoTitle).toBeTruthy();
-      expect((page?.seoTitle ?? '').length).toBeLessThanOrEqual(55);
-      expect(page?.sections?.length).toBeGreaterThanOrEqual(3);
+    for (const page of TOOL_CATEGORY_PAGES) {
+      expect(page.seoTitle).toBeTruthy();
+      expect((page.seoTitle ?? '').length).toBeLessThanOrEqual(55);
+      expect(page.sections?.length).toBeGreaterThanOrEqual(3);
+      expect(page.faqs?.length).toBeGreaterThanOrEqual(3);
     }
 
     const geo = getToolCategoryPage('geo-tools');
@@ -74,6 +73,15 @@ describe('SEO architecture', () => {
       'entity-consistency',
       'seo-page-audit',
       'keyword-gap-analyzer',
+      'pagespeed-insights',
+      'page-speed-checker',
+      'image-seo-analyzer',
+      'sitemap-analyzer',
+      'robots-txt-generator',
+      'schema-markup-generator',
+      'schema-validator',
+      'seo-title-analyzer',
+      'broken-link-checker',
     ];
     const titles = slugs.map((slug) => String(toolPageMetadata(slug).title));
     expect(new Set(titles).size).toBe(slugs.length);
