@@ -86,6 +86,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'page-speed-checker',
+    seoTitle: 'Page Speed & Website Performance Checker',
+    seoDescription: 'Check a page response time, compression, caching, redirect chain, and resource sizes, then review practical performance fixes.',
+    searchTerms: ['page speed checker', 'website speed test', 'website performance checker', 'response time checker', 'site speed analysis'],
     title: 'Page Speed & Performance',
     description: 'Measure real response time, compression, caching, redirect chain, and resource size for any URL. Get a performance grade with concrete fixes',
     category: 'technical-seo',
@@ -151,6 +154,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'schema-validator',
+    seoTitle: 'Schema Markup Validator for JSON-LD',
+    seoDescription: 'Validate JSON-LD and microdata for syntax errors, missing properties, incorrect types, and supported rich-result requirements.',
+    searchTerms: ['schema markup validator', 'json ld validator', 'structured data testing', 'schema.org validator', 'rich results test'],
     title: 'Schema Markup Validator',
     description: 'Validate JSON-LD and microdata for correctness and required fields: parse errors, missing properties, wrong types, and Google-rich-result hints',
     category: 'technical-seo',
@@ -334,6 +340,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'schema-markup-generator',
+    seoTitle: 'Schema Markup Generator for JSON-LD',
+    seoDescription: 'Generate Schema.org JSON-LD for Organization, Person, WebSite, WebPage, and Article entities with clear identity signals.',
+    searchTerms: ['schema markup generator', 'schema.org json ld generator', 'structured data generator', 'organization schema', 'article schema markup'],
     title: 'Schema & Entity Markup Generator',
     description: 'Generate clean Schema.org JSON-LD for Organization, Person, WebSite, WebPage, and Article identity signals',
     category: 'geo',
