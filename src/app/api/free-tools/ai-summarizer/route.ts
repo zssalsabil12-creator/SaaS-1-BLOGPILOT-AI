@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { apiError } from '@/lib/api-error';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 import { checkTextLength, checkBodySize } from '@/lib/input-limits';
-import { countSummaryWords, getSummaryWordRange } from '@/lib/free-tools/summary-length';
+import { countSummaryWords, getSummaryWordRange, prepareSummaryInput } from '@/lib/free-tools/summary-length';
 import { generateText, isGeminiConfigured, isOpenRouterConfigured } from '@/lib/gemini';
 
 const bodySchema = z.object({
@@ -59,7 +59,8 @@ export async function POST(req: Request) {
           ? 'Return ONLY a single flowing paragraph summary.'
           : 'Return ONLY a very short tl;dr summary of 1 to 2 sentences.';
 
-    const wordsIn = countSummaryWords(parse.data.text);
+    const preparedInput = prepareSummaryInput(parse.data.text);
+    const { wordsIn, charactersAnalyzed, truncatedInput } = preparedInput;
     const lengthTarget = getSummaryWordRange(wordsIn, parse.data.length);
     const lengthInstruction =
       `The source contains ${wordsIn} words. The summary MUST contain ${lengthTarget.minWords} to ${lengthTarget.maxWords} words in total. ` +
@@ -73,7 +74,7 @@ export async function POST(req: Request) {
     const prompt =
       `You are a precise summarization assistant. Summarize the following text. ${lengthInstruction}` +
       `Preserve important facts, numbers, and conclusions. Do not invent details. ` +
-      `Do not add commentary. ${formatInstruction}\n\nTEXT:\n${parse.data.text.slice(0, 25000)}`;
+      `Do not add commentary. ${formatInstruction}\n\nTEXT:\n${preparedInput.text}`;
 
     let output = await generateText(prompt, 1200, {
       operation: 'free_tool_ai_summarizer',
@@ -128,6 +129,8 @@ export async function POST(req: Request) {
       paragraphs,
       wordsIn,
       wordsOut,
+      charactersAnalyzed,
+      truncatedInput,
       lengthTarget,
       meetsLengthTarget,
       keyPhrases,
