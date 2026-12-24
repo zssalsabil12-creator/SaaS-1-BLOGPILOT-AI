@@ -90,6 +90,14 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
         ]
       },
       {
+        heading: 'Where llms.txt fits in AI-agent discovery',
+        paragraphs: [
+          'An llms.txt file is an optional proposed Markdown overview that gives compatible tools a concise description of a website and links to useful pages. It can include a site-name H1, a short summary, a Base URL, and H2 sections that group descriptive links. It does not replace robots.txt, XML sitemaps, canonical URLs, or access controls.',
+          'Google states that llms.txt does not affect Google Search rankings or AI features. Consider maintaining one only as a convenience for agents or services that choose to read it. BlogPilot’s llms.txt Generator & Validator can prepare the Markdown and flag common formatting issues, but it cannot guarantee crawling, indexing, or citations.'
+        ],
+        bullets: ['Use robots.txt to express crawler access preferences', 'Use XML sitemaps to expose canonical URLs for search discovery', 'Use llms.txt as an optional, human-readable overview for compatible tools']
+      },
+      {
         heading: 'How to evaluate the best GEO tools',
         paragraphs: [
           'Compare GEO tools by the work they actually perform: technical crawl checks, entity analysis, citation-source review, AI answer monitoring, or competitor visibility tracking. Prefer clear test inputs, reproducible outputs, dated evidence, and stated limitations over an unexplained score or a promise of guaranteed AI visibility.'
@@ -100,7 +108,8 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
       { question: 'Do GEO tools guarantee citations in ChatGPT or Gemini?', answer: 'No. GEO tools can inspect readiness signals such as crawlability, content structure, entities, and source evidence. No tool can guarantee that an AI system will retrieve or cite a particular page.' },
       { question: 'What is the difference between SEO and GEO?', answer: 'SEO improves how pages are discovered, understood, and presented in traditional search. GEO focuses on making content and its evidence easier for AI-powered answer experiences to retrieve and interpret. Strong technical SEO and useful content support both.' },
       { question: 'Should I allow AI crawlers in robots.txt?', answer: 'Review each crawler’s purpose and your own publishing policy before changing robots.txt. Search and user-facing retrieval crawlers are not necessarily the same as model-training crawlers; make access decisions intentionally rather than allowing every bot by default.' },
-      { question: 'What should I check first for AI search readiness?', answer: 'Start with public crawl access, indexability, clear page purpose, answer-first sections, consistent entity information, visible citations, and links to primary sources.' }
+      { question: 'What should I check first for AI search readiness?', answer: 'Start with public crawl access, indexability, clear page purpose, answer-first sections, consistent entity information, visible citations, and links to primary sources.' },
+      { question: 'Does llms.txt improve Google rankings?', answer: 'No. Google says llms.txt does not affect Google Search rankings or AI features. It is an optional proposed file that other tools may choose to read; it is not a substitute for robots.txt or an XML sitemap.' }
     ],
   },
   {
