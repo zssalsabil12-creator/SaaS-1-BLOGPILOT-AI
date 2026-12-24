@@ -134,6 +134,12 @@ describe('SEO architecture', () => {
     expect(searchTools('json-ld schema generator online').some((tool) => tool.slug === 'schema-markup-generator')).toBe(true);
   });
 
+  it('matches practical PageSpeed and metadata-checker search aliases', () => {
+    expect(searchTools('core web vitals test').some((tool) => tool.slug === 'pagespeed-insights')).toBe(true);
+    expect(searchTools('website response time checker').some((tool) => tool.slug === 'page-speed-checker')).toBe(true);
+    expect(searchTools('seo title checker').some((tool) => tool.slug === 'seo-title-analyzer')).toBe(true);
+  });
+
   it('keeps SEO and GEO hubs aligned to the highest-priority keyword clusters', () => {
     const seo = getToolCategoryPage('seo-tools');
     const geo = getToolCategoryPage('geo-tools');
