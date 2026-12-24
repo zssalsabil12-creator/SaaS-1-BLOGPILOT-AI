@@ -27,7 +27,7 @@ type LinkDraft = {
   description: string;
 };
 
-type SectionDraft = LlmsTxtSection & { id: number; links: LinkDraft[] };
+type SectionDraft = Omit<LlmsTxtSection, 'links'> & { id: number; links: LinkDraft[] };
 
 const fieldClass =
   'w-full rounded-xl border border-border bg-muted/40 px-3 py-2.5 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary/50 focus:ring-1 focus:ring-primary/20';
