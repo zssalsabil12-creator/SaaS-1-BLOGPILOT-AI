@@ -4,7 +4,7 @@ import { absoluteUrl } from '@/lib/site';
 import { ToolsHub } from '@/components/free-tools/tools-hub';
 
 export const metadata: Metadata = freeToolMetadata({
-  title: 'Free SEO Tools for Website Audits, Keywords & AI Search',
+  title: 'Free SEO & GEO Tools for Websites',
   titleSuffix: '',
   description: 'Explore 49 free SEO and GEO tools for website audits, keyword gaps, technical SEO, AI search readiness, and content optimization. No signup for basic use.',
   path: '/free-tools',
