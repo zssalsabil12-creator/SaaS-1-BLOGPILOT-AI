@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ALL_TOOLS } from '@/lib/free-tools/tool-registry';
+import { ALL_TOOLS, searchTools } from '@/lib/free-tools/tool-registry';
 import { getToolCategoryPage, TOOL_CATEGORY_PAGES } from '@/components/free-tools/free-tool-category-page';
 import { toolJsonLd } from '@/lib/free-tools/seo';
 import { toolPageMetadata } from '@/lib/free-tools/tool-page';
@@ -93,6 +93,48 @@ describe('SEO architecture', () => {
     expect(new Set(titles).size).toBe(slugs.length);
     expect(titles.every((title) => title.length <= 45)).toBe(true);
     expect(descriptions.every((description) => description.length <= 158)).toBe(true);
+  });
+
+  it('targets evidence-backed primary keyword clusters on key free tools', () => {
+    const targets = [
+      ['seo-page-audit', 'free seo audit tool'],
+      ['geo-audit', 'free geo audit tool'],
+      ['ai-citation-readiness', 'ai search citation checker'],
+      ['ai-crawler-checker', 'ai crawler access checker'],
+      ['keyword-gap-analyzer', 'keyword gap analysis tool'],
+      ['internal-link-finder', 'internal link building tool'],
+      ['schema-markup-generator', 'json ld schema generator'],
+      ['sitemap-analyzer', 'xml sitemap checker'],
+      ['robots-txt-generator', 'robots txt generator'],
+      ['schema-validator', 'json ld validator'],
+    ] as const;
+
+    for (const [slug, primaryTerm] of targets) {
+      const tool = ALL_TOOLS.find((candidate) => candidate.slug === slug);
+      expect(tool, slug).toBeDefined();
+      expect(tool?.seoTitle?.trim(), slug).toBeTruthy();
+      expect(tool?.seoTitle?.length ?? 999, slug).toBeLessThanOrEqual(45);
+      expect(tool?.seoDescription?.length ?? 999, slug).toBeLessThanOrEqual(158);
+      expect(tool?.searchTerms, slug).toContain(primaryTerm);
+
+      const metadata = toolPageMetadata(slug);
+      expect(String(metadata.title), slug).toBe(tool?.seoTitle);
+      expect(String(metadata.description).length, slug).toBeLessThanOrEqual(158);
+    }
+  });
+
+  it('matches natural-language aliases in the free-tools search helper', () => {
+    expect(searchTools('xml sitemap checker').some((tool) => tool.slug === 'sitemap-analyzer')).toBe(true);
+    expect(searchTools('internal link building tool').some((tool) => tool.slug === 'internal-link-finder')).toBe(true);
+  });
+
+  it('keeps SEO and GEO hubs aligned to the highest-priority keyword clusters', () => {
+    const seo = getToolCategoryPage('seo-tools');
+    const geo = getToolCategoryPage('geo-tools');
+    expect(seo?.keywords).toContain('free SEO tools');
+    expect(seo?.keywords).toContain('website SEO audit tool');
+    expect(geo?.keywords).toContain('AI search visibility tools');
+    expect(geo?.keywords).toContain('generative engine optimization tools');
   });
 
   it('publishes a GEO comparison guide that links only to existing free tools', () => {
