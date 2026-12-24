@@ -88,7 +88,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
     slug: 'page-speed-checker',
     seoTitle: 'Page Speed & Website Performance Checker',
     seoDescription: 'Check a page response time, compression, caching, redirect chain, and resource sizes, then review practical performance fixes.',
-    searchTerms: ['page speed checker', 'website speed test', 'website performance checker', 'response time checker', 'site speed analysis'],
+    searchTerms: ['page speed checker', 'website speed test', 'website speed checker', 'website performance checker', 'website response time checker', 'response time checker', 'server response time test', 'site speed analysis'],
     title: 'Page Speed & Performance',
     description: 'Measure real response time, compression, caching, redirect chain, and resource size for any URL. Get a performance grade with concrete fixes',
     category: 'technical-seo',
@@ -103,7 +103,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
     slug: 'pagespeed-insights',
     seoTitle: 'Google PageSpeed Insights & Core Web Vitals',
     seoDescription: 'Run a Google PageSpeed Insights test for Lighthouse performance, accessibility, SEO, and Core Web Vitals field data when available.',
-    searchTerms: ['pagespeed insights', 'core web vitals checker', 'lighthouse test', 'google page speed test'],
+    searchTerms: ['pagespeed insights', 'google pagespeed insights', 'page speed insights', 'core web vitals checker', 'core web vitals test', 'lighthouse test', 'lighthouse performance test', 'google page speed test'],
 
     title: 'PageSpeed Insights (Google)',
     description: 'Real Google Lighthouse + CrUX report for any public URL: Core Web Vitals (LCP, INP, CLS), performance, accessibility, best practices and SEO scores',
@@ -418,7 +418,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
     slug: 'seo-title-analyzer',
     seoTitle: 'SEO Title & Meta Description Analyzer',
     seoDescription: 'Analyze title tags and meta descriptions for length, keyword presence, Open Graph data, and search-snippet clarity.',
-    searchTerms: ['seo title analyzer', 'meta description checker', 'title tag checker', 'serp title preview'],
+    searchTerms: ['seo title analyzer', 'seo title checker', 'meta title checker', 'meta description checker', 'meta description length checker', 'title tag analyzer', 'title tag checker', 'serp title preview'],
 
     title: 'SEO Title & Meta Analyzer',
     description: "Analyze any page's title tag, meta description, and Open Graph data. Get character counts, keyword presence, and actionable optimization tips",
