@@ -126,7 +126,7 @@ export const GUIDES: Guide[] = [
     sources: [
       { label: 'Google: AI features and your website', href: 'https://developers.google.com/search/docs/appearance/ai-features' },
       { label: 'Bing: AI Performance in Webmaster Tools', href: 'https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/' },
-      { label: 'OpenAI: Publishers and Developers FAQ', href: 'https://help.openai.com/en/articles/12627856-publishers-and-developers-faq' },
+      { label: 'OpenAI: Overview of OpenAI Crawlers', href: 'https://developers.openai.com/api/docs/bots' },
     ],
   },
   {
@@ -183,7 +183,7 @@ export const GUIDES: Guide[] = [
       { label: 'Entity Consistency', href: '/free-tools/entity-consistency' },
     ],
     sources: [
-      { label: 'OpenAI: Publishers and Developers FAQ', href: 'https://help.openai.com/en/articles/12627856-publishers-and-developers-faq' },
+      { label: 'OpenAI: Overview of OpenAI Crawlers', href: 'https://developers.openai.com/api/docs/bots' },
       { label: 'Google: AI features and your website', href: 'https://developers.google.com/search/docs/appearance/ai-features' },
       { label: 'Bing: AI Performance in Webmaster Tools', href: 'https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/' },
     ],
@@ -287,7 +287,7 @@ export const GUIDES: Guide[] = [
     sources: [
       { label: 'Google: AI features and your website', href: 'https://developers.google.com/search/docs/appearance/ai-features' },
       { label: 'Google: Article structured data and sitemap guidance', href: 'https://developers.google.com/search/docs/appearance/structured-data/article' },
-      { label: 'OpenAI: Publishers and Developers FAQ', href: 'https://help.openai.com/en/articles/12627856-publishers-and-developers-faq' },
+      { label: 'OpenAI: Overview of OpenAI Crawlers', href: 'https://developers.openai.com/api/docs/bots' },
     ],
   },
   {
