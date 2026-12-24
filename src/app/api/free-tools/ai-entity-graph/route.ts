@@ -72,11 +72,11 @@ async function extractChunk(chunk: string, usageContext: AiUsageContext): Promis
     `Return ONLY valid JSON matching this exact schema: ` +
     `{"triples":[{"source":"OpenAI","sourceType":"Organization","relation":"develops","target":"GPT","targetType":"Product"}]}. ` +
     `For example, the sentence "OpenAI develops GPT" must become one triple with source OpenAI, relation develops, and target GPT. ` +
-    `Use the real names from the text, keep each relation as a short lowercase verb phrase, and return up to 20 triples. ` +
+    `Use the real names from the text, keep each relation as a short lowercase verb phrase, and return up to 40 triples. ` +
     `Allowed entity types: Person, Organization, Topic, Place, Product, Other. ` +
     `Do not describe the text, explain your answer, or add facts not stated. Do not wrap JSON in Markdown. ` +
     `If the text contains no direct subject–relationship–object fact, return exactly {"triples":[]}.\n\nTEXT:\n${chunk}`;
-  const out = await generateTextChecked(prompt, 900, usageContext);
+  const out = await generateTextChecked(prompt, 1600, usageContext);
   const triples = parseTriples(out.text);
   if (triples.length === 0) {
     const response = out.text.trim();
@@ -152,36 +152,25 @@ export async function POST(req: Request) {
       source: 'free-tool',
       freeAiRateLimitKey: `free-ai:${ip}`,
     };
-    // Limit public free requests to two sections and process them concurrently.
-    // This keeps the endpoint inside the serverless execution window.
+    // Analyze up to two text windows in one provider call. Sending them
+    // concurrently doubled bursts against the same free-tier provider quota
+    // and could make otherwise valid graph requests fail under load.
     const maxAnalyzedChars = CHUNK_SIZE * 2 - CHUNK_OVERLAP;
     const truncatedInput = text.length > maxAnalyzedChars;
     const chunks = chunkText(text.slice(0, maxAnalyzedChars)).slice(0, 2);
+    const combinedText = chunks.join('\n\n[CONTENT SECTION]\n\n');
+    const extraction = await extractChunk(combinedText, usageContext);
+    const parsedChunks = [extraction.triples];
     const providers = new Set<string>();
-    const extractionResults = await Promise.all(chunks.map(async (chunk) => {
-      try {
-        return await extractChunk(chunk, usageContext);
-      } catch (error) {
-        // Preserve explicit quota errors and retain other failures so an
-        // upstream outage is never misreported as "no extractable entities".
-        if (error instanceof AIUnavailableError && error.status === 429) throw error;
-        return { triples: [] as RawTriple[], model: '', failure: error };
-      }
-    }));
-    const parsedChunks = extractionResults.map((result) => result.triples);
-    const failedSamples = extractionResults.filter((result) => result.triples.length === 0).length;
-    for (const result of extractionResults) {
-      if (!result.model) continue;
+    if (extraction.model) {
       providers.add(
-        result.model.startsWith('@cf/') ? 'Cloudflare'
-          : result.model.startsWith('gemini-') ? 'Gemini'
-            : result.model.includes('/') ? 'OpenRouter' : 'AI',
+        extraction.model.startsWith('@cf/') ? 'Cloudflare'
+          : extraction.model.startsWith('gemini-') ? 'Gemini'
+            : extraction.model.includes('/') ? 'OpenRouter' : 'AI',
       );
     }
 
-    if (parsedChunks.every((c) => c.length === 0)) {
-      const firstFailure = extractionResults.find((result) => 'failure' in result)?.failure;
-      if (firstFailure) throw firstFailure;
+    if (extraction.triples.length === 0) {
       return NextResponse.json(
         { ok: false, error: 'The AI response did not contain structured entity relationships. Try text that clearly states facts such as "Company A develops Product B".' },
         { status: 422 },
@@ -229,9 +218,6 @@ export async function POST(req: Request) {
 
     const samplesAnalyzed = chunks.length;
     const recommendations: string[] = [];
-    if (failedSamples > 0) {
-      recommendations.push(`One or more content sections produced no entities — the graph is based on the ${samplesAnalyzed - failedSamples} section(s) that succeeded.`);
-    }
     if (truncatedInput) {
       recommendations.push('Only the first two content sections were analyzed to keep the free scan fast. Shorten the text to focus the graph on the most important material.');
     }
