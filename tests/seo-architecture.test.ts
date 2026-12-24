@@ -58,6 +58,8 @@ describe('SEO architecture', () => {
     expect(geo?.keywords).toContain('best GEO tools');
     expect(geo?.faqs?.length).toBeGreaterThanOrEqual(3);
     expect(geo?.sections?.some((section) => section.heading.includes('not the same as an AI citation'))).toBe(true);
+    expect(geo?.sections?.some((section) => section.heading.includes('llms.txt'))).toBe(true);
+    expect(geo?.faqs?.some((faq) => faq.question.includes('llms.txt'))).toBe(true);
   });
 
   it('uses unique, concise search titles for priority tools', () => {
