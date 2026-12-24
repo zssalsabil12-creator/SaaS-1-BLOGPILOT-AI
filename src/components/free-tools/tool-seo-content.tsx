@@ -14,6 +14,82 @@ const CATEGORY_HUBS: Partial<Record<ToolCategory, { slug: string; label: string;
   ai: { slug: 'ai-seo-tools', label: 'AI SEO Tools', focus: 'AI-assisted content analysis and AI-search workflows' },
 };
 
+type ToolGuide = {
+  intro: string;
+  checks: string[];
+  steps: string[];
+  limitation: string;
+};
+
+const TOOL_GUIDES: Record<string, ToolGuide> = {
+  'geo-audit': {
+    intro: 'A GEO audit reviews observable page signals that affect whether an AI-powered search or answer system can fetch, interpret, and verify a public page.',
+    checks: ['Public fetch and indexability signals', 'Answer structure and visible page text', 'Entity clarity and structured data', 'Source links and citation-readiness signals'],
+    steps: ['Enter one canonical public URL and run the audit.', 'Review each finding and open the focused crawler, entity, or citation checker when you need more detail.', 'Fix the source page, publish the change, and rerun the audit to compare the observable signals.'],
+    limitation: 'The audit is a page-readiness diagnostic. It does not report actual ChatGPT, Gemini, or Google AI citations and cannot predict or guarantee that a page will be selected as a source.'
+  },
+  'ai-citation-readiness': {
+    intro: 'Citation readiness is about making important statements understandable and traceable: clear answers, named entities, visible sources, dates, and evidence around factual claims.',
+    checks: ['Whether the page answers a defined question', 'Visible source and evidence links', 'Dates, figures, attribution, and entity clarity', 'Readable structure around key claims'],
+    steps: ['Choose a public page with claims you want readers to verify.', 'Review which claims have visible, relevant sources and enough context.', 'Add primary references and explain the scope or date of important figures before retesting.'],
+    limitation: 'A readiness check does not query live answer engines or confirm that any model cited the page. Citation behavior varies by engine and query.'
+  },
+  'ai-crawler-checker': {
+    intro: 'The AI Crawler Checker inspects public crawler and page-access signals, including robots rules, noindex hints, sitemap discovery, and basic fetchability.',
+    checks: ['Crawler-specific robots.txt rules', 'Noindex and page-access signals', 'Sitemap discovery', 'Basic public URL fetchability'],
+    steps: ['Enter the public URL or site location supported by the checker.', 'Review the rules that apply to each crawler separately.', 'Change robots or page-access settings only after deciding which crawlers you intend to allow.'],
+    limitation: 'Allowing a crawler is not a ranking or citation signal by itself. Search/retrieval crawlers and model-training crawlers can have different purposes, so do not allow every bot by default.'
+  },
+  'ai-content-structure': {
+    intro: 'Clear content structure helps readers and automated systems identify the topic, find direct answers, and understand the relationship between sections.',
+    checks: ['Heading hierarchy and section coverage', 'Answer-oriented passages in visible HTML', 'Links and structured-data context', 'Potential extractability barriers'],
+    steps: ['Analyze a public page or supported content input.', 'Identify sections that bury the answer or use vague headings.', 'Rewrite the section with a direct response, then add supporting details and sources.'],
+    limitation: 'A structured page is easier to interpret but structure alone does not make content authoritative or guarantee inclusion in AI answers.'
+  },
+  'ai-answer-optimizer': {
+    intro: 'Answer-first writing gives a reader a direct response near the question, then provides the evidence, context, and caveats needed to use that answer correctly.',
+    checks: ['Directness of the opening answer', 'Question-led headings and section order', 'Scannable lists and supporting context', 'Evidence and caveats around factual claims'],
+    steps: ['Start with one real question from your audience.', 'Put a concise, complete answer immediately below the relevant heading.', 'Add examples, evidence, and limitations; remove filler that does not help the reader.'],
+    limitation: 'No answer format or word count guarantees a featured snippet or AI citation. Accuracy and usefulness matter more than formatting tricks.'
+  },
+  'geo-compare': {
+    intro: 'Use GEO Page Comparison to compare two public pages against the same observable technical, structure, entity, and evidence signals.',
+    checks: ['Differences in crawl and technical health', 'Answer structure and visible content', 'Citation and source-readiness signals', 'Page-level gaps that can be verified'],
+    steps: ['Enter two comparable public URLs.', 'Compare the findings rather than assuming the higher score is automatically better.', 'Prioritize differences that affect clarity, access, evidence, or usefulness.'],
+    limitation: 'This compares page signals, not live AI-engine outputs, backlink authority, or actual citations. A score difference is not proof that one page will rank or be cited higher.'
+  },
+  'geo-score': {
+    intro: 'The GEO Score Calculator summarizes a defined set of technical, AI-search readiness, and citation-readiness checks for a public page.',
+    checks: ['Technical access and indexability inputs', 'AI-search content and structure signals', 'Citation and evidence-readiness inputs', 'The component signals behind the summary score'],
+    steps: ['Enter the page information requested by the calculator.', 'Read the component-level findings as well as the overall score.', 'Fix a concrete issue and rerun the check to see which input changed.'],
+    limitation: 'The BlogPilot GEO score is a product diagnostic, not an official Google, OpenAI, or other AI-provider metric. It is not a probability of citation or a ranking prediction.'
+  },
+  'citation-source-checker': {
+    intro: 'A source check helps reviewers see whether important claims have visible references, clear attribution, and enough context to be verified.',
+    checks: ['Visible outbound source links', 'Author and date signals', 'Figures and factual claims with traceable evidence', 'Source visibility in the page content'],
+    steps: ['Run the checker on a public article or resource.', 'Review important claims that appear unsupported or weakly attributed.', 'Link to the strongest primary source and add date, unit, or scope where necessary.'],
+    limitation: 'Visible links are not an endorsement of source quality. Review the cited source itself and make sure it supports the exact claim.'
+  },
+  'entity-consistency': {
+    intro: 'Entity consistency checks whether a page communicates a stable organization, product, or person identity across visible page details and machine-readable metadata.',
+    checks: ['Organization and product names', 'Open Graph identity signals', 'JSON-LD entity properties', 'Missing or conflicting identity values'],
+    steps: ['Run the check on a representative public page.', 'Compare the visible brand identity with its metadata.', 'Correct conflicting names, URLs, and entity references at their source.'],
+    limitation: 'Consistent markup clarifies what a page says about an entity; it does not independently establish reputation, authority, or knowledge-graph inclusion.'
+  },
+  'seo-page-audit': {
+    intro: 'An on-page SEO audit checks the page elements that help search engines and visitors understand a page: its title, description, headings, images, links, and structured data.',
+    checks: ['Title tag and meta description', 'Heading structure and page content', 'Image alternatives and links', 'Structured data and observable on-page signals'],
+    steps: ['Enter the canonical page URL.', 'Review the prioritized findings and open the relevant focused checker.', 'Update the page and rerun the audit after the changes are published.'],
+    limitation: 'An on-page audit is not a complete SEO strategy, backlink analysis, or a guarantee of ranking. The score summarizes only the checks the tool performs.'
+  },
+  'keyword-gap-analyzer': {
+    intro: 'A keyword gap analysis compares the search terms associated with competing sites to help identify relevant topics your site may not cover yet.',
+    checks: ['Competitor domains and target terms', 'Queries that appear to be missing from your coverage', 'Potential topics to validate against audience intent', 'Opportunity signals returned by the analysis'],
+    steps: ['Enter your domain and relevant competitor domains.', 'Review the candidate gaps and remove terms unrelated to your product or audience.', 'Group close variants by intent before assigning them to an existing or new page.'],
+    limitation: 'A keyword gap is a research lead, not proof of demand or a promise of traffic. Validate each opportunity before creating a page.'
+  }
+};
+
 const CATEGORY_GUIDANCE: Record<string, { why: string; checks: string[] }> = {
   seo: {
     why: 'It helps identify practical on-page and search-visibility issues before you publish or refresh a page.',
@@ -67,22 +143,29 @@ export function ToolSeoContent({ slug }: { slug: string }) {
   const related = ALL_TOOLS
     .filter((item) => item.category === tool.category && item.slug !== tool.slug)
     .slice(0, 3);
+  const specificGuide = TOOL_GUIDES[slug];
+  const checks = specificGuide?.checks ?? guidance.checks;
+  const steps = specificGuide?.steps ?? [
+    'Run the check using the public page, text, keyword, or input requested by the tool.',
+    'Review the evidence and separate measured findings from assumptions.',
+    'Update the source page or content, then rerun the check to validate the change.'
+  ];
 
   return (
     <section className="mx-auto mt-12 max-w-4xl space-y-6" aria-label="Tool guide">
       <header data-reveal>
         <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.17em] text-brand">SEO guide</p>
         <h2 className="font-story mt-2 text-3xl font-medium tracking-[-0.035em] text-[#111614] sm:text-4xl">
-          How to use {tool.title}
+          {specificGuide ? `How to use ${tool.title}` : `How to use ${tool.title}`}
         </h2>
-        <p className="mt-3 max-w-2xl text-[15px] leading-7 text-muted-foreground">{tool.description} {guidance.why}</p>
+        <p className="mt-3 max-w-2xl text-[15px] leading-7 text-muted-foreground">{specificGuide?.intro ?? `${tool.description} ${guidance.why}`}</p>
       </header>
 
       <div className="grid gap-5 md:grid-cols-2">
         <article data-reveal style={{ '--reveal-delay': '60ms' } as React.CSSProperties} className="site-card p-6">
           <h3 className="text-base font-bold text-[#111614]">What this tool helps you check</h3>
           <ul className="mt-4 space-y-3 text-sm leading-6 text-muted-foreground">
-            {guidance.checks.map((item) => (
+            {checks.map((item) => (
               <li key={item} className="flex gap-3">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden />
                 <span>{item}</span>
@@ -94,10 +177,13 @@ export function ToolSeoContent({ slug }: { slug: string }) {
         <article data-reveal style={{ '--reveal-delay': '120ms' } as React.CSSProperties} className="site-card p-6">
           <h3 className="text-base font-bold text-[#111614]">A practical workflow</h3>
           <ol className="mt-4 space-y-3 text-sm leading-6 text-muted-foreground">
-            <li><strong className="text-foreground">1. Run the check</strong> Start with the page, text, keyword, or data the tool expects</li>
-            <li><strong className="text-foreground">2. Read the evidence</strong> Separate observed signals from assumptions and prioritize the issues that are actually measurable</li>
-            <li><strong className="text-foreground">3. Apply the fix</strong> Update the source content or technical implementation, then validate the result again</li>
+            {steps.map((step, index) => <li key={step}><strong className="text-foreground">{index + 1}. </strong>{step}</li>)}
           </ol>
+          {specificGuide?.limitation && (
+            <p className="mt-5 rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3 text-xs leading-6 text-muted-foreground">
+              <strong className="text-foreground">What this result does not prove: </strong>{specificGuide.limitation}
+            </p>
+          )}
         </article>
       </div>
 
