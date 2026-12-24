@@ -85,7 +85,7 @@ describe('SEO architecture', () => {
     ];
     const titles = slugs.map((slug) => String(toolPageMetadata(slug).title));
     expect(new Set(titles).size).toBe(slugs.length);
-    expect(titles.every((title) => title.length <= 60)).toBe(true);
+    expect(titles.every((title) => title.length <= 45)).toBe(true);
   });
 
   it('publishes a GEO comparison guide that links only to existing free tools', () => {
