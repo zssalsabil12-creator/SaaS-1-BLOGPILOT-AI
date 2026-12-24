@@ -117,7 +117,7 @@ export default function PageSpeedInsightsPage() {
         <section className="text-center">
           <p className="text-xs font-medium uppercase tracking-widest text-blue-400">Technical SEO</p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            PageSpeed <span className="text-gradient">Insights</span>
+            Google PageSpeed <span className="text-gradient">Insights &amp; Core Web Vitals</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
             Real Lighthouse + CrUX data from Google&apos;s PageSpeed Insights API: Core Web Vitals and a complete scorecard for any public URL
