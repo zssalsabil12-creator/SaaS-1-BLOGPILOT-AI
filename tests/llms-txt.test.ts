@@ -79,7 +79,7 @@ describe('llms.txt validation', () => {
       '# Example',
       'Base URL: https://example.com/',
       '## Links',
-      '- [Unsafe](javascript:alert(1)): Unsafe destination.',
+      '- [Unsafe](javascript:alert%281%29): Unsafe destination.',
       '- [Home](https://example.com/): Homepage.',
       '- [Homepage](https://example.com/): Duplicate.',
     ].join('\n'));
