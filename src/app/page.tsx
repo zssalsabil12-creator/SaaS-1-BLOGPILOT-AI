@@ -43,7 +43,7 @@ const HOME_TITLE =
   'AI SEO Platform for Organic Traffic, Affiliate Sites & Free SEO Tools | BlogPilot';
 
 const HOME_DESCRIPTION =
-  'Start free — no credit card. Use 49 free SEO tools, research keywords, write AI articles, embed affiliate links, publish to WordPress, and grow organic traffic with GEO and AI-search visibility.';
+  'Start free — no credit card. Use 50 free SEO tools, research keywords, write AI articles, embed affiliate links, publish to WordPress, and grow organic traffic with GEO and AI-search visibility.';
 
 const homeJsonLd = {
   '@context': 'https://schema.org',
@@ -59,7 +59,7 @@ const homeJsonLd = {
       name: 'Free',
       price: '0',
       priceCurrency: 'USD',
-      description: 'Free plan forever — 10 AI credits, 1 site, 49 free SEO tools',
+      description: 'Free plan forever — 10 AI credits, 1 site, 50 free SEO tools',
     },
     {
       '@type': 'Offer',
