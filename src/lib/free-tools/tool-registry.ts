@@ -169,7 +169,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
   {
     slug: 'keyword-gap-analyzer',
     seoTitle: 'Free Keyword Gap Analysis Tool for SEO',
-    seoDescription: 'Compare your site with up to three competitors on target keywords. Check Google top-10 results to spot relevant queries where competitors appear and your site does not.',
+    seoDescription: 'Compare your site with up to three competitors in live Google top-10 results to find relevant keywords where they rank and your site does not.',
     searchTerms: ['keyword gap analysis tool', 'keyword gap analyzer', 'competitor keyword gap', 'keyword gap checker', 'seo competitor keyword research', 'competitor ranking comparison', 'keyword opportunities'],
 
     title: 'Keyword Gap Analysis Tool',
