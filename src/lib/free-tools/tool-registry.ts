@@ -162,7 +162,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'keyword-gap-analyzer',
-    seoTitle: 'Free Keyword Gap Analyzer for SEO Competitors',
+    seoTitle: 'Keyword Gap Analyzer for SEO',
     seoDescription: 'Find potential competitor keyword gaps and turn relevant missing topics into focused SEO content opportunities.',
     searchTerms: ['keyword gap analyzer', 'competitor keyword gap', 'seo competitor keywords', 'keyword opportunity'],
 
@@ -257,7 +257,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'ai-citation-readiness',
-    seoTitle: 'AI Citation Readiness Checker — Free GEO Tool',
+    seoTitle: 'AI Citation Readiness Checker for GEO',
     seoDescription: 'Check whether a public page presents clear answers, traceable sources, consistent entities, and evidence that readers can verify.',
     searchTerms: ['ai citation checker', 'citation readiness', 'ai search citations', 'source evidence'],
 
