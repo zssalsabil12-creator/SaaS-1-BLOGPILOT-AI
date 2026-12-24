@@ -217,6 +217,7 @@ describe('SEO architecture', () => {
     expect(seo?.keywords).toContain('website SEO audit tool');
     expect(geo?.keywords).toContain('AI search visibility tools');
     expect(geo?.keywords).toContain('generative engine optimization tools');
+    expect(geo?.keywords).toContain('llms.txt generator');
   });
 
   it('publishes a GEO comparison guide that links only to existing free tools', () => {
