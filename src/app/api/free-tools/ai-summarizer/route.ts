@@ -111,7 +111,7 @@ export async function POST(req: Request) {
     }
 
     // Extract key noun phrases via a simple heuristic (top frequent meaningful words).
-    const words = parse.data.text.toLowerCase().replace(/[^a-z0-9'\s]/g, ' ').split(/\s+/).filter(Boolean);
+    const words = preparedInput.text.toLowerCase().replace(/[^a-z0-9'\s]/g, ' ').split(/\s+/).filter(Boolean);
     const stop = new Set(['the','a','an','and','or','but','of','to','in','on','for','with','is','are','was','were','it','this','that','as','at','by','from','be','been','being','not','no','so','if','then','than','too','very','can','will','just','also','more','most','about','into','over','after','before','their','there','they','which','what','when','where','who','how','your','you','our','we','has','have','had','do','does','did']);
     const freq = new Map<string, number>();
     for (const w of words) if (!stop.has(w) && w.length > 3) freq.set(w, (freq.get(w) || 0) + 1);
