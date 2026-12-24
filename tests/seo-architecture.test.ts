@@ -163,6 +163,24 @@ describe('SEO architecture', () => {
     }
   });
 
+  it('matches aliases for indexing, entity, sharing, redirect, and campaign tools', () => {
+    const targets = [
+      ['submit url to indexnow', 'indexnow-pinger'],
+      ['google index status checker', 'index-status-checker'],
+      ['knowledge graph generator', 'ai-entity-graph'],
+      ['seo slug generator', 'url-slug-generator'],
+      ['open graph checker', 'open-graph-preview'],
+      ['301 redirect checker', 'redirect-checker'],
+      ['security headers checker', 'http-header-checker'],
+      ['campaign url builder', 'utm-builder'],
+      ['email subject line tester', 'email-subject-grader'],
+    ] as const;
+
+    for (const [query, slug] of targets) {
+      expect(searchTools(query).some((tool) => tool.slug === slug), query).toBe(true);
+    }
+  });
+
   it('keeps custom SEO titles unique across the tool library', () => {
     const titles = ALL_TOOLS.map((tool) => tool.seoTitle?.trim().toLowerCase()).filter(Boolean);
     expect(new Set(titles).size).toBe(titles.length);
