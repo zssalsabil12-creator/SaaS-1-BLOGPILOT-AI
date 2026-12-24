@@ -97,12 +97,16 @@ export async function measurePageSpeed(
   const cacheHash = hashKeyParts(url, strategy);
   const cacheKey = `pagespeed-insights:v2:${cacheHash}`;
   const staleCacheKey = `pagespeed-insights:stale:v1:${cacheHash}`;
+  const legacyCacheKey = `pagespeed-insights:v1:${cacheHash}`;
   const cached = await cacheGet<PageSpeedResult>(cacheKey);
   if (cached) return { ...cached, configured: Boolean(key), cacheStatus: 'cached' };
 
-  // Keep the last successful real Google result separately. It may be served
-  // with an explicit stale label during Google's quota or service incidents.
-  const stale = await cacheGet<PageSpeedResult>(staleCacheKey);
+  // Keep the last successful real Google result separately. Also read the
+  // previous 30-minute cache during rollout so existing warm cache entries
+  // can be reused instead of being discarded after the cache-key version bump.
+  const stale =
+    (await cacheGet<PageSpeedResult>(staleCacheKey)) ??
+    (await cacheGet<PageSpeedResult>(legacyCacheKey));
   const staleFallback = (notice: string): PageSpeedResult | null =>
     stale
       ? { ...stale, configured: Boolean(key), cacheStatus: 'stale', cacheNotice: notice }
