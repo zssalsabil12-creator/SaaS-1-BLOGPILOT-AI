@@ -25,6 +25,21 @@ describe('llms.txt generation', () => {
     expect(output).toContain('- [Getting started](https://example.com/start): First steps.');
   });
 
+  it('allows absolute links when a Base URL is omitted', () => {
+    const output = generateLlmsTxt({
+      siteName: 'Example',
+      description: 'A short overview.',
+      baseUrl: '',
+      sections: [{
+        title: 'Resources',
+        links: [{ title: 'Docs', url: 'https://docs.example.com/' }],
+      }],
+    });
+
+    expect(output).toContain('- [Docs](https://docs.example.com/)');
+    expect(output).not.toContain('Base URL:');
+  });
+
   it('rejects a missing site name and a non-HTTP base URL', () => {
     const valid = {
       siteName: '',
