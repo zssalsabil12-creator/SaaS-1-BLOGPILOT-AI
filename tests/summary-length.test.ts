@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { countSummaryWords, getSummaryWordRange } from '@/lib/free-tools/summary-length';
+import { countSummaryWords, getSummaryWordRange, prepareSummaryInput } from '@/lib/free-tools/summary-length';
 
 describe('AI summarizer length targets', () => {
   it('targets a real reduction for medium summaries', () => {
@@ -13,5 +13,24 @@ describe('AI summarizer length targets', () => {
 
   it('counts generated words consistently', () => {
     expect(countSummaryWords('  One\n two   three ')).toBe(3);
+  });
+
+
+  it('calculates summary targets from the exact portion sent to the model', () => {
+    const source = 'word '.repeat(6000);
+    const prepared = prepareSummaryInput(source);
+
+    expect(prepared.charactersAnalyzed).toBe(25_000);
+    expect(prepared.truncatedInput).toBe(true);
+    expect(prepared.wordsIn).toBe(5_000);
+    expect(getSummaryWordRange(prepared.wordsIn, 'medium')).toEqual({ minWords: 1_750, maxWords: 2_500 });
+  });
+
+  it('marks short inputs as complete without changing their contents', () => {
+    const prepared = prepareSummaryInput('One two three.');
+    expect(prepared.text).toBe('One two three.');
+    expect(prepared.charactersAnalyzed).toBe(14);
+    expect(prepared.truncatedInput).toBe(false);
+    expect(prepared.wordsIn).toBe(3);
   });
 });
