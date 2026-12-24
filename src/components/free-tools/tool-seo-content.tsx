@@ -87,6 +87,60 @@ const TOOL_GUIDES: Record<string, ToolGuide> = {
     checks: ['Competitor domains and target terms', 'Queries that appear to be missing from your coverage', 'Potential topics to validate against audience intent', 'Opportunity signals returned by the analysis'],
     steps: ['Enter your domain and relevant competitor domains.', 'Review the candidate gaps and remove terms unrelated to your product or audience.', 'Group close variants by intent before assigning them to an existing or new page.'],
     limitation: 'A keyword gap is a research lead, not proof of demand or a promise of traffic. Validate each opportunity before creating a page.'
+  },
+  'pagespeed-insights': {
+    intro: 'PageSpeed Insights combines Lighthouse lab testing with Chrome UX Report field data when a URL has eligible real-user data. It helps you investigate performance and Core Web Vitals.',
+    checks: ['Lighthouse lab metrics and diagnostics', 'LCP, INP, and CLS field data when available', 'Performance, accessibility, best practices, and SEO categories', 'Opportunities and diagnostics reported by Lighthouse'],
+    steps: ['Enter one public page URL and choose the device context you want to review.', 'Read field data separately from lab data; they describe different measurement conditions.', 'Prioritize the largest verified bottlenecks, make a change, and test the same URL and device again.'],
+    limitation: 'A Lighthouse score is a lab result, not a guarantee of real-user performance. CrUX field data may be unavailable for low-traffic URLs and can differ by device and reporting period.'
+  },
+  'page-speed-checker': {
+    intro: 'The Page Speed & Performance Checker reviews response and delivery signals such as server response time, caching, compression, redirects, and resource size.',
+    checks: ['Initial response time and HTTP status', 'Compression and cache headers', 'Redirect chain behavior', 'Transferred resource size and related checks'],
+    steps: ['Enter the public URL you want to inspect.', 'Review the individual delivery signals rather than relying only on the overall grade.', 'Fix confirmed server, caching, or resource issues and rerun the same URL.'],
+    limitation: 'This tool does not replace Lighthouse or real-user Core Web Vitals data. Response time and resource checks are not the same as LCP, INP, or CLS.'
+  },
+  'image-seo-analyzer': {
+    intro: 'Image SEO checks help you review whether images have useful alternative text, descriptive filenames, appropriate dimensions, and efficient loading behavior.',
+    checks: ['Missing or weak alt attributes', 'Descriptive filenames and image context', 'Image dimensions and file size', 'Lazy-loading and duplicate-image signals'],
+    steps: ['Enter a public page that contains the images you want to review.', 'Check whether each image is informative or decorative before adding alternative text.', 'Use concise, accurate alt text for meaningful images and optimize the source file when necessary.'],
+    limitation: 'Alt text should describe an image’s purpose in context, not repeat keywords. Decorative images may appropriately use empty alt text; automated checks cannot fully infer editorial intent.'
+  },
+  'sitemap-analyzer': {
+    intro: 'An XML sitemap analyzer helps you inspect the URLs a site is explicitly listing for search-engine discovery and review basic sitemap structure.',
+    checks: ['Sitemap format and accessible URL location', 'URL count and sitemap index structure', 'Last-modified values when provided', 'Duplicate or inconsistent URL entries'],
+    steps: ['Enter the sitemap URL or supported sitemap index.', 'Review the discovered URLs and compare them with the canonical pages you intend to expose.', 'Fix invalid, redirected, duplicate, or non-canonical entries in the source sitemap.'],
+    limitation: 'A sitemap is a discovery hint, not a guarantee of crawling or indexing. Include canonical, indexable URLs that return the intended page.'
+  },
+  'robots-txt-generator': {
+    intro: 'A robots.txt generator helps you draft crawler directives for public site paths and sitemap locations. Robots rules control crawling and should be reviewed carefully.',
+    checks: ['User-agent groups and rule syntax', 'Allow and Disallow path patterns', 'Sitemap declarations', 'Potential conflicts with important public routes'],
+    steps: ['Decide which crawler groups and site sections need explicit rules.', 'Generate the draft and inspect every Disallow rule against the URLs you want indexed.', 'Publish the file at the site root and test important pages after deployment.'],
+    limitation: 'Robots.txt is not a privacy or access-control mechanism, and blocking crawling is not the same as removing a URL from an index. Never block an important public page by accident.'
+  },
+  'schema-markup-generator': {
+    intro: 'A Schema.org JSON-LD generator creates structured data that describes entities and page content already visible to visitors.',
+    checks: ['Organization, Person, WebSite, WebPage, or Article fields', 'Required and recommended properties for the chosen type', 'Stable names, URLs, and entity references', 'Whether generated claims match the visible page'],
+    steps: ['Choose the schema type that accurately describes the page.', 'Enter only details that you can verify and that appear on the page where required.', 'Validate the JSON-LD and test the published URL after adding it.'],
+    limitation: 'Structured data does not guarantee rich results, rankings, or AI citations. Do not add properties that are not supported by visible page content.'
+  },
+  'schema-validator': {
+    intro: 'A schema markup validator helps identify syntax errors and structural problems in JSON-LD or supported microdata before you publish or troubleshoot structured data.',
+    checks: ['JSON-LD parsing and syntax', 'Schema types and property names', 'Missing or incorrectly typed values', 'Potential eligibility hints for supported rich-result types'],
+    steps: ['Paste the markup or provide the page input supported by the validator.', 'Fix parse errors and properties that do not match the selected type.', 'Validate the published URL and use Google’s rich-results tools where eligibility is relevant.'],
+    limitation: 'Valid Schema.org markup is not the same as eligibility for a Google rich result. Google supports only selected features and may choose not to show an enhancement.'
+  },
+  'seo-title-analyzer': {
+    intro: 'A title and meta description analyzer reviews the text that may represent a page in search snippets and social previews.',
+    checks: ['Title and description length indicators', 'Presence of the target topic in natural wording', 'Open Graph title and description values', 'Clarity, duplication, and snippet expectations'],
+    steps: ['Enter the page URL or metadata you want to review.', 'Check whether the title clearly names the page topic and whether the description accurately summarizes the benefit.', 'Rewrite vague or repetitive copy and preview the result before publishing.'],
+    limitation: 'Character limits are editorial guidance, not hard Google ranking rules. Search engines may rewrite titles or snippets for a specific query.'
+  },
+  'broken-link-checker': {
+    intro: 'A broken link checker reviews links on a page and helps identify destinations that return errors or unexpected HTTP status codes.',
+    checks: ['Internal and external link destinations', 'HTTP status codes returned during the check', 'Anchor text and source locations', 'Potential broken or redirected destinations'],
+    steps: ['Enter a public page URL that you are authorized to inspect.', 'Review each reported link and open the destination to confirm whether the problem is persistent.', 'Update, replace, or remove links that are genuinely broken and rerun the check.'],
+    limitation: 'Temporary blocks, rate limits, authentication, and bot protection can affect automated link checks. Confirm a reported failure before editing a live page.'
   }
 };
 
