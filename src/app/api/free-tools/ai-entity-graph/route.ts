@@ -21,7 +21,7 @@ const bodySchema = z
 export interface EntityNode {
   name: string;
   type: string;
-  mentions: number;
+  relationCount: number;
 }
 
 export interface EntityEdge {
@@ -36,7 +36,7 @@ export interface EntityGraphResult {
   edges: EntityEdge[];
   totalRelations: number;
   providersUsed: string[];
-  samplesAnalyzed: number;
+  chunksAnalyzed: number;
   source: 'text' | 'url';
   recommendations: string[];
 }
@@ -184,11 +184,11 @@ export async function POST(req: Request) {
       const key = rawName.toLowerCase();
       const existing = entityMap.get(key);
       if (existing) {
-        existing.mentions += 1;
+        existing.relationCount += 1;
         return existing.name;
       }
       const name = cleanName(rawName);
-      const node: EntityNode = { name, type: EXPECTED_TYPES.has(type) ? type : 'Other', mentions: 1 };
+      const node: EntityNode = { name, type: EXPECTED_TYPES.has(type) ? type : 'Other', relationCount: 1 };
       entityMap.set(key, node);
       return name;
     };
@@ -209,23 +209,23 @@ export async function POST(req: Request) {
 
     // If sample text came from a URL, the main subject (title) is unknown to
     // the model output; the top-mention entity is still surfaced separately.
-    const entities = [...entityMap.values()].sort((a, b) => b.mentions - a.mentions).slice(0, 40);
+    const entities = [...entityMap.values()].sort((a, b) => b.relationCount - a.relationCount).slice(0, 40);
     const edges = [...edgeMap.values()]
       .sort((a, b) => b.count - a.count)
       .slice(0, 50);
     const totalRelations = edges.reduce((s, e) => s + e.count, 0);
 
-    const samplesAnalyzed = chunks.length;
+    const chunksAnalyzed = chunks.length;
     const recommendations: string[] = [];
     if (truncatedInput) {
-      recommendations.push('Only the first two content sections were analyzed to keep the free scan fast. Shorten the text to focus the graph on the most important material.');
+      recommendations.push(`Only the first ${maxAnalyzedChars.toLocaleString()} characters were analyzed in overlapping chunks. Split longer content into separate scans to inspect later sections.`);
     }
     if (entities.length >= 30) {
       recommendations.push('A broad set of entities was detected — group the most relevant ones into focused topic clusters, and keep each section useful to readers.');
     }
-    const scattered = entities.filter((e) => e.mentions <= 2).length;
+    const scattered = entities.filter((e) => e.relationCount <= 2).length;
     if (scattered > entities.length / 2) {
-      recommendations.push('Most entities appear only once — your content may lack a focused central subject. Tie each section back to one core entity.');
+      recommendations.push('Many entities are connected to only one or two extracted relations. Check whether key entities need more context and whether important connections were missed.');
     }
     if (recommendations.length === 0) {
       recommendations.push('The scan found a connected set of entities and relationships. Verify that each relationship is accurate and that the main topic has enough supporting context.');
@@ -238,7 +238,7 @@ export async function POST(req: Request) {
         edges,
         totalRelations,
         providersUsed: [...providers],
-        samplesAnalyzed,
+        chunksAnalyzed,
         source,
         recommendations,
       },
