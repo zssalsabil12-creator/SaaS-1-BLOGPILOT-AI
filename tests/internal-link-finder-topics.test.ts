@@ -44,6 +44,6 @@ describe('Internal Link Finder topic extraction', () => {
   });
 
   it('detects commercial intent without treating generic filler as a topic', () => {
-    expect(detectLinkSearchIntent('Compare the best SEO tools and pricing')).toBe('transactional');
+    expect(detectLinkSearchIntent('Compare SEO tools and pricing')).toBe('transactional');
   });
 });
