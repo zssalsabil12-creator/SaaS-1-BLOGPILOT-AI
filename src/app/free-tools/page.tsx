@@ -4,9 +4,9 @@ import { absoluteUrl } from '@/lib/site';
 import { ToolsHub } from '@/components/free-tools/tools-hub';
 
 export const metadata: Metadata = freeToolMetadata({
-  title: 'Free SEO & GEO Tools for Websites',
+  title: 'Free SEO Tools for Websites & GEO',
   titleSuffix: '',
-  description: 'Explore 49 free SEO and GEO tools for website audits, keyword gaps, technical SEO, AI search readiness, and content optimization. No signup for basic use.',
+  description: 'Explore 49 free SEO and GEO tools for website audits, keyword research, competitor gaps, technical checks, and AI-search readiness. No signup for basic use.',
   path: '/free-tools',
   openGraphTitle: '49 Free SEO & GEO Tools for Websites — BlogPilot AI',
   openGraphDescription: 'Audit pages, find keyword gaps, inspect technical SEO, and review AI-search readiness with BlogPilot’s free tool collection.',
