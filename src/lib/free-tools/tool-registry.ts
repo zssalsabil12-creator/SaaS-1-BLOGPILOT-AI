@@ -53,6 +53,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'seo-page-audit',
+    seoTitle: 'Free SEO Audit Tool for Website Pages',
+    seoDescription: 'Audit a page title, meta description, headings, images, links, and structured data with prioritized on-page SEO checks.',
+    searchTerms: ['free seo audit tool', 'website seo audit', 'on page seo checker', 'seo page analyzer'],
+
     title: 'SEO Page Audit',
     description: 'Run a comprehensive on-page SEO audit on any URL. Check title, meta, headings, images, links, schema, and get a 0–100 score with fixes',
     category: 'seo',
@@ -146,6 +150,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'keyword-gap-analyzer',
+    seoTitle: 'Free Keyword Gap Analyzer for SEO Competitors',
+    seoDescription: 'Find potential competitor keyword gaps and turn relevant missing topics into focused SEO content opportunities.',
+    searchTerms: ['keyword gap analyzer', 'competitor keyword gap', 'seo competitor keywords', 'keyword opportunity'],
+
     title: 'Keyword Gap Analyzer',
     description: 'Find keywords your competitors rank for that you do not: paste your domain, competitor domains, and keywords — get live SERP gaps with opportunity scores',
     category: 'seo',
@@ -217,6 +225,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   // ── GEO / AI Search Tools ──
   {
     slug: 'geo-audit',
+    seoTitle: 'Free GEO Audit Tool for AI Search',
+    seoDescription: 'Run a free GEO audit for crawl access, indexability, entity clarity, answer structure, and source evidence on a public page.',
+    searchTerms: ['geo audit', 'free geo audit tool', 'generative engine optimization', 'ai search readiness'],
+
     title: 'GEO & AI Search Audit',
     description: 'Audit a public page for AI-search crawlability, entity clarity, answer structure, citation readiness, indexability, and extraction signals',
     category: 'geo',
@@ -229,6 +241,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'ai-citation-readiness',
+    seoTitle: 'AI Citation Readiness Checker — Free GEO Tool',
+    seoDescription: 'Check whether a public page presents clear answers, traceable sources, consistent entities, and evidence that readers can verify.',
+    searchTerms: ['ai citation checker', 'citation readiness', 'ai search citations', 'source evidence'],
+
     title: 'AI Citation Readiness Checker',
     description: 'Check answerability, evidence, source traceability, freshness, structure, and entity signals that make content easier to evaluate and cite',
     category: 'geo',
@@ -241,6 +257,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'ai-crawler-checker',
+    seoTitle: 'AI Crawler Checker for Robots.txt & Search',
+    seoDescription: 'Inspect AI crawler access, robots.txt rules, noindex signals, sitemap discovery, and basic fetchability for a public page.',
+    searchTerms: ['ai crawler checker', 'robots txt ai bots', 'oai searchbot', 'ai bot access'],
+
     title: 'AI Crawler & Robots Checker',
     description: 'Check major AI crawler rules, noindex signals, sitemap discovery, and basic fetchability for a public page',
     category: 'geo',
@@ -252,6 +272,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'entity-consistency',
+    seoTitle: 'Entity Consistency Checker for AI Search',
+    seoDescription: 'Find missing or conflicting organization and product identity signals in Open Graph metadata and JSON-LD.',
+    searchTerms: ['entity consistency checker', 'entity seo', 'organization schema checker', 'json ld entity'],
+
     title: 'Entity Consistency Checker',
     description: 'Compare explicit Open Graph and JSON-LD identity signals to detect missing or conflicting entity names',
     category: 'geo',
@@ -263,6 +287,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'ai-content-structure',
+    seoTitle: 'AI Content Structure Analyzer for GEO',
+    seoDescription: 'Review headings, answer sections, visible text, links, schema, and content structure for AI-search readability.',
+    searchTerms: ['ai content structure', 'geo content structure', 'answer structure analyzer', 'ai search content'],
+
     title: 'AI Content Structure Analyzer',
     description: 'Inspect headings, answer-oriented sections, visible text, schema, links, and extractability signals for AI search',
     category: 'geo',
@@ -274,6 +302,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'geo-score',
+    seoTitle: 'GEO Score Calculator for AI Search Readiness',
+    seoDescription: 'Calculate a transparent page-level GEO diagnostic from technical access, content structure, and citation-readiness signals.',
+    searchTerms: ['geo score calculator', 'geo score', 'ai search readiness score'],
+
     title: 'GEO Score Calculator',
     description: 'Calculate a transparent BlogPilot GEO score from technical health, AI-search readiness, and citation readiness',
     category: 'geo',
@@ -298,6 +330,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'citation-source-checker',
+    seoTitle: 'Citation & Source Checker for GEO Content',
+    seoDescription: 'Review visible source links, author and date details, factual claims, and evidence traceability on a public page.',
+    searchTerms: ['citation source checker', 'source checker', 'content citations', 'evidence checker'],
+
     title: 'Citation & Source Checker',
     description: 'Audit a public page for visible source links, citation signals, authorship, dates, numbers, and evidence readiness',
     category: 'geo',
@@ -309,6 +345,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'geo-compare',
+    seoTitle: 'GEO Page Comparison Tool for AI Search',
+    seoDescription: 'Compare two public pages for technical health, AI-search readiness, citation signals, entity clarity, and visible evidence.',
+    searchTerms: ['geo comparison tool', 'compare ai search readiness', 'geo page comparison'],
+
     title: 'GEO Page Comparison',
     description: 'Compare two public pages across technical health, AI-search readiness, citation readiness, and observable evidence signals',
     category: 'geo',
@@ -321,6 +361,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'ai-answer-optimizer',
+    seoTitle: 'AI Answer Optimizer for GEO & AI Search',
+    seoDescription: 'Improve answer-first sections, question-led headings, scannable lists, and supporting context for readers and AI-search systems.',
+    searchTerms: ['ai answer optimizer', 'answer engine optimization', 'answer-first content', 'geo writing'],
+
     title: 'AI Answer Optimizer',
     description: 'Optimize answer structure for direct responses, clear sections, scannable lists, and evidence signals used by AI-search diagnostics',
     category: 'geo',
