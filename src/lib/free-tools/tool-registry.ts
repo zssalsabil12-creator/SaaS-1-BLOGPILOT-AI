@@ -232,7 +232,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
     seoDescription: 'Check whether a page appears in live Google search results and review site-level URL visibility signals. This is a SERP check, not a Search Console report.',
     searchTerms: ['google index checker', 'google index status checker', 'check if page is indexed', 'website index checker', 'url index checker', 'google indexed pages checker'],
     title: 'Index Status Checker',
-    description: 'Check if a page is really in Google\u2019s index and how large your site\u2019s indexed footprint is — live SERP data, not guesswork',
+    description: 'Run a live SERP check to see whether a page or domain appears in Google results. For an authoritative page-level indexing decision, use Google Search Console.',
     category: 'technical-seo',
     icon: 'Radar',
     cta: 'Check Index',
