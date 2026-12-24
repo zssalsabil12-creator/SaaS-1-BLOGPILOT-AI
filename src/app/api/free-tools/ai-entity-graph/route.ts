@@ -221,14 +221,14 @@ export async function POST(req: Request) {
       recommendations.push('Only the first two content sections were analyzed to keep the free scan fast. Shorten the text to focus the graph on the most important material.');
     }
     if (entities.length >= 30) {
-      recommendations.push('Rich entity set detected — paginate topic clusters around your top 5 entities to capture more ranking surface.');
+      recommendations.push('A broad set of entities was detected — group the most relevant ones into focused topic clusters, and keep each section useful to readers.');
     }
     const scattered = entities.filter((e) => e.mentions <= 2).length;
     if (scattered > entities.length / 2) {
       recommendations.push('Most entities appear only once — your content may lack a focused central subject. Tie each section back to one core entity.');
     }
     if (recommendations.length === 0) {
-      recommendations.push('Healthy entity density — search engines can reliably map this content to its topics. Cover unanswered subtopics to deepen the graph.');
+      recommendations.push('The scan found a connected set of entities and relationships. Verify that each relationship is accurate and that the main topic has enough supporting context.');
     }
 
     return NextResponse.json({
