@@ -82,6 +82,7 @@ describe('SEO architecture', () => {
       'schema-validator',
       'seo-title-analyzer',
       'broken-link-checker',
+      'llms-txt-generator',
     ];
     const priorityTools = slugs.map((slug) => ALL_TOOLS.find((tool) => tool.slug === slug));
     expect(priorityTools.every((tool) => Boolean(tool?.seoTitle?.trim()))).toBe(true);
@@ -196,6 +197,15 @@ describe('SEO architecture', () => {
     expect(indexNow?.description.toLowerCase()).toContain('does not guarantee indexing');
     expect(indexStatus?.description.toLowerCase()).toContain('serp check');
     expect(utm?.description.toLowerCase()).not.toContain('tracker');
+  });
+
+  it('exposes the llms.txt generator with accurate metadata and search aliases', () => {
+    const tool = ALL_TOOLS.find((candidate) => candidate.slug === 'llms-txt-generator');
+    expect(tool).toBeDefined();
+    expect(tool?.seoTitle).toBe('Free llms.txt Generator & Validator');
+    expect(tool?.seoDescription?.toLowerCase()).toContain('no ranking');
+    expect(searchTools('llms txt validator').some((candidate) => candidate.slug === 'llms-txt-generator')).toBe(true);
+    expect(toolPageMetadata('llms-txt-generator').alternates?.canonical).toBe('https://blogpilot.ai/free-tools/llms-txt-generator');
   });
 
   it('keeps SEO and GEO hubs aligned to the highest-priority keyword clusters', () => {
