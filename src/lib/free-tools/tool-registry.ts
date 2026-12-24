@@ -18,6 +18,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   // ── AI Tools ──
   {
     slug: 'ai-content-detector',
+    seoTitle: 'AI Content Detector for Text',
+    seoDescription: 'Check text for patterns associated with AI-generated writing using an estimated score and sentence-level signals. Results are not proof of authorship.',
+    searchTerms: ['ai content detector', 'ai text detector', 'ai writing detector', 'detect ai generated text', 'ai detector for text', 'check if text is ai written'],
     title: 'AI Content Detector',
     description: 'Paste any text to detect whether it was likely written by AI or a human. Get a confidence score and per-sentence AI flags with explanations',
     category: 'ai',
@@ -30,6 +33,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'ai-rewriter',
+    seoTitle: 'Free AI Text Rewriter & Paraphrasing Tool',
+    seoDescription: 'Rewrite, paraphrase, simplify, or expand text with AI. Choose a tone and mode, then review and edit the generated draft before using it.',
+    searchTerms: ['ai text rewriter', 'free ai rewriter', 'paraphrasing tool', 'rewrite text online', 'sentence rewriter', 'rewording tool', 'rewrite paragraph'],
     title: 'AI Content Rewriter',
     description: 'Rewrite, paraphrase, simplify, or expand any text while keeping the original meaning. Choose tone, length, and style with one click',
     category: 'ai',
@@ -42,6 +48,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'ai-summarizer',
+    seoTitle: 'Free AI Text Summarizer & Summary Tool',
+    seoDescription: 'Summarize articles, documents, and transcripts into key points or a short paragraph. Review source details before relying on the summary.',
+    searchTerms: ['ai text summarizer', 'text summarizer', 'article summarizer', 'summarize text online', 'ai summary generator', 'paragraph summarizer'],
     title: 'AI Text Summarizer',
     description: 'Summarize long articles, transcripts, or documents into clear bullet points or a short paragraph. Extract TLDR and key takeaways instantly',
     category: 'ai',
@@ -132,6 +141,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'ai-tone-analyzer',
+    seoTitle: 'AI Tone Analyzer for Writing & Text',
+    seoDescription: 'Analyze tone, formality, and emotional register in text to understand how a message may sound to readers or fit a brand voice.',
+    searchTerms: ['ai tone analyzer', 'tone detector', 'text tone analyzer', 'writing tone checker', 'brand voice analyzer'],
     title: 'AI Tone & Style Analyzer',
     description: 'Understand the tone, formality, and emotional register of any text. See personality signals and who it sounds like — human or brand voice',
     category: 'ai',
@@ -222,6 +234,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'anchor-text-analyzer',
+    seoTitle: 'Anchor Text Analyzer for SEO',
+    seoDescription: 'Review link text on a webpage, distinguish descriptive, generic, and image anchors, and find opportunities to make links clearer.',
+    searchTerms: ['anchor text analyzer', 'anchor text checker', 'seo anchor text analyzer', 'internal link anchor text', 'anchor text optimization'],
     title: 'Anchor Text Analyzer',
     description: 'See exactly what every link on a page says — descriptive vs generic vs image anchors — and fix your link text for better topical rankings',
     category: 'internal-linking',
@@ -404,6 +419,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   // ── SEO Tools ──
   {
     slug: 'content-opportunity-analyzer',
+    seoTitle: 'Content Gap & SEO Opportunity Analyzer',
+    seoDescription: 'Compare a keyword or URL with live search results to identify missing topics, unanswered questions, and practical content improvements for SEO.',
+    searchTerms: ['content gap analysis tool', 'content opportunity analyzer', 'seo content gap', 'content gap finder', 'keyword content gap', 'content opportunity tool'],
     title: 'Content Opportunity Analyzer',
     description: 'Enter a keyword or URL to discover what top search results miss and where you can publish a more competitive article',
     category: 'seo',
@@ -431,6 +449,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'meta-tag-generator',
+    seoTitle: 'Free SEO Meta Tag Generator',
+    seoDescription: 'Generate copy-ready HTML title, meta description, Open Graph, and Twitter Card tags for a page, then review them before adding to your site.',
+    searchTerms: ['meta tag generator', 'seo meta tag generator', 'meta title generator', 'meta description generator', 'open graph tag generator', 'twitter card generator'],
     title: 'Meta Tag Generator',
     description: 'Generate ready-to-paste HTML meta tags for your pages including title, description, Open Graph, and Twitter Cards',
     category: 'seo',
@@ -443,6 +464,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'serp-snippet-preview',
+    seoTitle: 'Google SERP Snippet Preview Tool',
+    seoDescription: 'Preview a search snippet with its title, display URL, and description. Check pixel-width truncation and refine metadata before publishing.',
+    searchTerms: ['serp snippet preview', 'google snippet preview tool', 'serp preview', 'google search result preview', 'meta title preview', 'search snippet preview'],
     title: 'SERP Snippet Preview',
     description: 'See exactly how your page will look in Google search results. Preview title, URL, and description with pixel-width truncation warnings',
     category: 'seo',
@@ -516,6 +540,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   // ── Content Tools ──
   {
     slug: 'heading-structure-analyzer',
+    seoTitle: 'SEO Heading Structure Checker',
+    seoDescription: 'Analyze a page H1–H6 hierarchy, find missing H1s and skipped heading levels, and review page structure for clarity.',
+    searchTerms: ['heading structure checker', 'seo heading analyzer', 'h1 h2 checker', 'heading tag checker', 'html heading structure'],
     title: 'Heading Structure Analyzer',
     description: "Visualize any page's heading hierarchy (H1–H6). Detect structural issues like missing H1s, skipped levels, and thin sections",
     category: 'content',
@@ -538,6 +565,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'keyword-density',
+    seoTitle: 'Keyword Density Checker for SEO',
+    seoDescription: 'Analyze keyword frequency and density in text, identify repeated terms, and review usage without treating a target density as a ranking formula.',
+    searchTerms: ['keyword density checker', 'keyword density tool', 'check keyword density', 'keyword frequency checker', 'keyword usage analyzer'],
     title: 'Keyword Density Checker',
     description: 'Analyze text for keyword usage and density. Find overused or underused terms and get a full keyword frequency report',
     category: 'keywords',
@@ -550,6 +580,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'readability-analyzer',
+    seoTitle: 'Readability Checker for SEO Content',
+    seoDescription: 'Measure readability with Flesch-Kincaid scores, sentence-length checks, and grade-level estimates to help make content easier to read.',
+    searchTerms: ['readability checker', 'readability score checker', 'flesch kincaid calculator', 'text readability test', 'website content readability'],
     title: 'Readability Analyzer',
     description: 'Check text readability with Flesch-Kincaid, sentence length analysis, and grade level scoring. Ensure your content is easy to read',
     category: 'content',
@@ -590,6 +623,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   // ── Structured Data ──
   {
     slug: 'faq-schema-generator',
+    seoTitle: 'Free FAQ Schema Generator (JSON-LD)',
+    seoDescription: 'Create copy-ready FAQPage JSON-LD from questions and answers. Review the markup before adding it; search-result display is not guaranteed.',
+    searchTerms: ['faq schema generator', 'faqpage json ld generator', 'faq structured data generator', 'faq markup generator'],
     title: 'FAQ Schema Generator',
     description: 'Generate FAQPage structured data (JSON-LD) for your content. Validate against Google guidelines and copy ready-to-use code',
     category: 'structured-data',
@@ -602,6 +638,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'article-schema-generator',
+    seoTitle: 'Article Schema Generator (JSON-LD)',
+    seoDescription: 'Generate Article or BlogPosting JSON-LD with common structured-data properties for an article page. Review details before adding the markup.',
+    searchTerms: ['article schema generator', 'blogposting schema generator', 'article json ld generator', 'article structured data generator'],
     title: 'Article Schema Generator',
     description: 'Generate Article or BlogPosting structured data (JSON-LD) with all recommended properties for rich search results',
     category: 'structured-data',
@@ -613,6 +652,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'breadcrumb-schema-generator',
+    seoTitle: 'Breadcrumb Schema Generator (JSON-LD)',
+    seoDescription: 'Generate BreadcrumbList JSON-LD for a site navigation hierarchy, with ordered breadcrumb labels and URLs to review before publishing.',
+    searchTerms: ['breadcrumb schema generator', 'breadcrumblist json ld', 'breadcrumb structured data generator', 'breadcrumb markup generator'],
     title: 'Breadcrumb Schema Generator',
     description: 'Generate BreadcrumbList structured data (JSON-LD) for your site navigation. Improves breadcrumb display in search results',
     category: 'structured-data',
