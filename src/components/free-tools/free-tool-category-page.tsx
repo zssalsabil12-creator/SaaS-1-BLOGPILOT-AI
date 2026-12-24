@@ -113,7 +113,34 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
     categories: ['technical-seo', 'structured-data'],
     eyebrow: 'Technical SEO',
     howTo: ['Check technical access and indexability first.', 'Inspect speed, redirects, headers, images, and sitemaps for bottlenecks.', 'Fix the highest-impact issues, then validate the affected URLs again.'],
-    highlights: ['Indexability checks', 'Performance signals', 'Structured data', 'Crawl diagnostics'],
+    highlights: ['Crawlability and indexing', 'Speed and Core Web Vitals', 'HTTP and redirect checks', 'Sitemaps and robots rules'],
+    sections: [
+      {
+        heading: 'What technical SEO tools help you diagnose',
+        paragraphs: [
+          'Technical SEO tools inspect the conditions that help search engines and visitors reach a page: HTTP responses, redirects, robots directives, canonical URLs, sitemap discovery, page performance, images, and structured data. They help locate observable problems; they do not replace a full site architecture or log-file review.',
+          'Start with access and indexability, then review performance and page resources. Fix issues at their source and test representative URLs again after publishing.'
+        ],
+        bullets: ['Check response codes and redirect chains', 'Review robots.txt, noindex, and sitemap signals', 'Measure performance and Core Web Vitals with the appropriate data source', 'Validate structured data and image attributes']
+      },
+      {
+        heading: 'Choose the checker that matches the issue',
+        paragraphs: [
+          'Use PageSpeed Insights when you need Lighthouse lab data and, where available, Chrome UX Report field data. Use the Page Speed Checker for its own response and resource checks. Use the Sitemap Analyzer for sitemap structure, the Robots.txt Generator to draft rules, and the HTTP Header Checker to inspect response headers. These tools answer different questions and their scores should not be treated as interchangeable.'
+        ]
+      },
+      {
+        heading: 'Prioritize fixes by impact and evidence',
+        paragraphs: [
+          'A warning is not automatically a ranking problem. Confirm the affected URL, understand whether the issue blocks access or changes the user experience, and prioritize fixes that affect important pages. Avoid changing robots rules or canonical tags across a site without checking the intended URL behavior.'
+        ]
+      }
+    ],
+    faqs: [
+      { question: 'What is a technical SEO audit?', answer: 'A technical SEO audit reviews crawl access, indexability, redirects, canonical URLs, sitemaps, page performance, and other technical conditions that affect how pages can be fetched and processed.' },
+      { question: 'Is PageSpeed Insights the same as a page speed checker?', answer: 'No. PageSpeed Insights combines Lighthouse lab analysis with field data from the Chrome UX Report when available. A separate page speed checker may measure response time, caching, resources, or other signals. Compare the underlying metrics, not just the scores.' },
+      { question: 'Can a robots.txt file remove a page from Google?', answer: 'Robots.txt controls crawling, not guaranteed removal from the index. A blocked URL may still be known to a search engine. Use the appropriate noindex or access-control method for the outcome you need.' }
+    ],
   },
   {
     slug: 'keyword-research-tools',
@@ -125,7 +152,32 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
     categories: ['keywords', 'seo'],
     eyebrow: 'Keyword Research',
     howTo: ['Start with the query or keyword you want to understand.', 'Compare opportunities against existing content and competing pages.', 'Build content around search intent instead of forcing keywords into existing copy.'],
-    highlights: ['Keyword gaps', 'Search intent', 'Opportunity analysis', 'Content targeting'],
+    highlights: ['Competitor keyword gaps', 'Search intent', 'Topic grouping', 'Content planning'],
+    sections: [
+      {
+        heading: 'Start keyword research with the searcher’s task',
+        paragraphs: [
+          'Keyword research helps you understand the language people use when they need an answer, compare options, or complete a task. A useful list includes intent and business fit, not only estimated search volume. A broad term may attract many searches but be too competitive or unrelated to the page you can build.'
+        ]
+      },
+      {
+        heading: 'Use competitor gaps as research leads',
+        paragraphs: [
+          'A competitor keyword gap can reveal questions or topics that competing pages cover and your site does not. Review the actual search results before creating content. Remove branded terms that do not fit, group close variants with the same intent, and create a separate page only when the searcher needs a materially different answer.'
+        ]
+      },
+      {
+        heading: 'Build a keyword map before publishing',
+        paragraphs: [
+          'Assign one main search intent to each important page, then map supporting phrases to sections within that page. Link the research to an existing page when it already satisfies the intent; create a new page only when it adds something useful. Avoid repeating the same keyword list across multiple pages.'
+        ]
+      }
+    ],
+    faqs: [
+      { question: 'What is a keyword gap?', answer: 'A keyword gap is a relevant search topic or query that competing sites appear to cover while your own site has little or no matching content. It is a lead to investigate, not proof that you should publish a new page.' },
+      { question: 'Should I target the keyword with the highest search volume?', answer: 'Not automatically. Consider intent, competition, relevance to your audience, the quality of current results, and whether your page can provide a better answer.' },
+      { question: 'How many keywords should one page target?', answer: 'Usually one primary intent with closely related supporting phrases. The right grouping depends on whether the same page can satisfy those searches well.' }
+    ],
   },
   {
     slug: 'ai-seo-tools',
@@ -137,7 +189,33 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
     categories: ['ai', 'geo'],
     eyebrow: 'AI + SEO',
     howTo: ['Use AI analysis to understand content, tone, entities, or answer structure.', 'Combine AI-assisted insights with SEO and evidence signals rather than relying on generated text alone.', 'Review the output for accuracy, originality, and usefulness before publishing.'],
-    highlights: ['AI content analysis', 'Entity understanding', 'Answer structure', 'AI-search readiness'],
+    highlights: ['AI-assisted content review', 'Topic and entity analysis', 'Answer structure', 'Human editorial control'],
+    sections: [
+      {
+        heading: 'What AI SEO tools can help you do',
+        paragraphs: [
+          'AI SEO tools can support tasks such as summarizing research, reviewing content structure, exploring entities, generating editing suggestions, and organizing draft material. The value is in reducing repetitive work while keeping factual decisions and editorial responsibility with the publisher.'
+        ],
+        bullets: ['Summarize source material before writing', 'Review headings and answer structure', 'Identify entities and related concepts', 'Create draft rewrites for human review']
+      },
+      {
+        heading: 'How to evaluate the best AI SEO tools',
+        paragraphs: [
+          'Compare tools by the task they perform, the evidence they use, the controls they expose, and how easily a person can verify the output. Ask whether the tool uses live search data, a supplied page, a language model, or a simple deterministic rule. Those methods produce different kinds of results.'
+        ]
+      },
+      {
+        heading: 'Use AI without publishing generic content',
+        paragraphs: [
+          'Generated text should be checked for unsupported claims, missing sources, repetitive wording, and shallow coverage. Add original analysis, examples, first-hand testing, or useful data where you have it. Do not produce large numbers of near-identical pages just to target keyword variations.'
+        ]
+      }
+    ],
+    faqs: [
+      { question: 'Can AI SEO tools guarantee higher Google rankings?', answer: 'No. AI tools can help with research and editing, but ranking depends on many factors including usefulness, relevance, technical eligibility, competition, and search systems.' },
+      { question: 'Can AI-generated content rank in search?', answer: 'Content is evaluated by its usefulness and quality, not simply by whether AI helped create it. Review accuracy, originality, sourcing, and whether the page satisfies the visitor’s task.' },
+      { question: 'What should I check before publishing AI-assisted content?', answer: 'Verify factual claims, add primary sources, remove repetition, check search intent, review headings and internal links, and ensure the result adds real value for readers.' }
+    ],
   },
   {
     slug: 'content-seo-tools',
@@ -149,7 +227,32 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
     categories: ['content', 'text', 'internal-linking'],
     eyebrow: 'Content SEO',
     howTo: ['Analyze the structure and readability of the draft.', 'Strengthen internal links, headings, metadata, and search snippets.', 'Review the finished article as a reader first, then validate the SEO signals.'],
-    highlights: ['Content structure', 'Readability', 'Internal linking', 'Snippet optimization'],
+    highlights: ['Readable article structure', 'Clear headings', 'Contextual internal links', 'Useful search snippets'],
+    sections: [
+      {
+        heading: 'Make content easy to read and act on',
+        paragraphs: [
+          'Content SEO is not a word-count exercise. A strong page answers the question clearly, uses headings that describe the sections, defines unfamiliar terms, and gives readers enough evidence and examples to make a decision. Readability tools can highlight difficult passages, but they cannot determine whether a page is genuinely useful.'
+        ]
+      },
+      {
+        heading: 'Improve headings and internal links',
+        paragraphs: [
+          'Use a descriptive H1 for the main topic and H2s for the major questions or stages in the task. Link to related resources where they help the reader continue, and use anchor text that explains the destination instead of repeating generic labels such as “click here”.'
+        ]
+      },
+      {
+        heading: 'Optimize the snippet without clickbait',
+        paragraphs: [
+          'A title and meta description should accurately summarize the page and set the right expectation. Include the main topic naturally, make the benefit clear, and avoid promises or claims the page does not support. Search engines may generate a different snippet depending on the query.'
+        ]
+      }
+    ],
+    faqs: [
+      { question: 'Does longer content rank better?', answer: 'Not by itself. The right depth depends on the task. Add detail where it helps the reader understand or act, not to reach an arbitrary word count.' },
+      { question: 'How many H1 headings should a page have?', answer: 'Use a clear main heading that identifies the page topic. More than one H1 is not automatically a penalty, but a clear hierarchy helps readers understand the structure.' },
+      { question: 'Do meta descriptions directly improve rankings?', answer: 'Meta descriptions are not a direct ranking factor, but a relevant description can help users understand the page in search results. Search engines may choose another snippet for a query.' }
+    ],
   },
 ];
 
