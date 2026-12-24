@@ -9,11 +9,14 @@ export function getToolBySlug(slug: string) {
 export function toolPageMetadata(slug: string) {
   const tool = getToolBySlug(slug);
   if (!tool) throw new Error(`Unknown tool slug: ${slug}`);
+  const title = tool.seoTitle ?? tool.title;
   return freeToolMetadata({
-    title: tool.title,
-    description: tool.description,
+    title,
+    titleSuffix: tool.seoTitle ? '' : undefined,
+    description: tool.seoDescription ?? tool.description,
     path: tool.href,
-    openGraphTitle: `${tool.title} — Free ${tool.category.replace('-', ' ')} tool`,
+    openGraphTitle: `${title} — BlogPilot AI`,
+    openGraphDescription: tool.seoDescription ?? tool.description,
   });
 }
 
