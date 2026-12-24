@@ -111,9 +111,9 @@ const TOOL_CONFIG: Record<GeoToolSlug, {
 }> = {
   'geo-audit': {
     eyebrow: 'GEO / AI Search',
-    title: 'GEO & AI Search Audit',
+    title: 'Free GEO & AEO Audit Tool',
     accent: 'text-cyan-600 dark:text-cyan-300',
-    description: 'Audit any public page for AI-search crawlability, entity clarity, answer structure, citation readiness, indexability, and technical extraction signals',
+    description: 'Audit a public page for GEO and AEO readiness, including AI-search crawlability, indexability, entity clarity, answer structure, and source evidence',
     cta: 'Run GEO Audit',
     icon: Radar,
     faq: [
@@ -124,9 +124,9 @@ const TOOL_CONFIG: Record<GeoToolSlug, {
   },
   'ai-citation-readiness': {
     eyebrow: 'GEO / Citations',
-    title: 'AI Citation Readiness Checker',
+    title: 'AI Search Citation Readiness Checker',
     accent: 'text-violet-600 dark:text-violet-300',
-    description: 'See whether a page exposes the answerability, evidence, source traceability, freshness, structure, and entity signals that make content easier to evaluate and cite',
+    description: 'Review answer clarity, source links, freshness, structure, and entity signals that support AI-search citation readiness; this is not a live citation tracker',
     cta: 'Check Citation Readiness',
     icon: FileText,
     faq: [
@@ -150,9 +150,9 @@ const TOOL_CONFIG: Record<GeoToolSlug, {
   },
   'ai-crawler-checker': {
     eyebrow: 'GEO / Crawling',
-    title: 'AI Crawler & Robots Checker',
+    title: 'AI Crawler Access & robots.txt Checker',
     accent: 'text-emerald-600 dark:text-emerald-300',
-    description: 'Check robots.txt handling for major AI crawlers, noindex signals, sitemap discovery, and whether the page can be fetched and extracted cleanly',
+    description: 'Check robots.txt rules for OpenAI Search, GPTBot, ClaudeBot, and Google-Extended, plus noindex signals, sitemap discovery, and page fetchability',
     cta: 'Check AI Crawlers',
     icon: Bot,
     faq: [
