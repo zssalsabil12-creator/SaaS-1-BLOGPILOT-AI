@@ -186,6 +186,18 @@ describe('SEO architecture', () => {
     expect(new Set(titles).size).toBe(titles.length);
   });
 
+  it('uses cautious copy for AI detection, IndexNow, and indexing visibility', () => {
+    const detector = ALL_TOOLS.find((tool) => tool.slug === 'ai-content-detector');
+    const indexNow = ALL_TOOLS.find((tool) => tool.slug === 'indexnow-pinger');
+    const indexStatus = ALL_TOOLS.find((tool) => tool.slug === 'index-status-checker');
+    const utm = ALL_TOOLS.find((tool) => tool.slug === 'utm-builder');
+
+    expect(detector?.seoDescription?.toLowerCase()).toContain('not proof of authorship');
+    expect(indexNow?.description.toLowerCase()).toContain('does not guarantee indexing');
+    expect(indexStatus?.description.toLowerCase()).toContain('serp check');
+    expect(utm?.description.toLowerCase()).not.toContain('tracker');
+  });
+
   it('keeps SEO and GEO hubs aligned to the highest-priority keyword clusters', () => {
     const seo = getToolCategoryPage('seo-tools');
     const geo = getToolCategoryPage('geo-tools');
