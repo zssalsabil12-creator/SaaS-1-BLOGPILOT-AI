@@ -281,7 +281,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
     slug: 'ai-crawler-checker',
     seoTitle: 'AI Crawler Access & robots.txt Checker',
     seoDescription: 'Check robots.txt rules for OpenAI Search, GPTBot, ClaudeBot, and Google-Extended, plus noindex, sitemap discovery, and page fetchability.',
-    searchTerms: ['ai crawler checker', 'ai crawler access checker', 'robots txt ai crawler', 'openai crawler robots txt', 'gptbot robots txt', 'claudebot robots txt', 'google extended robots txt', 'ai bot access checker'],
+    searchTerms: ['ai crawler checker', 'ai crawler access checker', 'robots txt ai crawler', 'openai crawler robots txt', 'oai-searchbot robots txt', 'robots.txt checker for ai bots', 'gptbot robots txt', 'claudebot robots txt', 'google extended robots txt', 'ai bot access checker'],
 
     title: 'AI Crawler Access Checker',
     description: 'Check robots.txt rules for OpenAI Search, GPTBot, ClaudeBot, and Google-Extended, plus noindex signals, sitemap discovery, and page fetchability',
@@ -342,7 +342,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
     slug: 'schema-markup-generator',
     seoTitle: 'Free JSON-LD Schema Generator Online',
     seoDescription: 'Generate copy-ready Schema.org JSON-LD for Organization, Person, WebSite, WebPage, and Article structured data on your website.',
-    searchTerms: ['json ld schema generator', 'schema markup generator', 'structured data generator', 'schema.org generator', 'website schema generator', 'organization schema generator', 'article schema generator'],
+    searchTerms: ['json ld schema generator', 'json-ld schema generator online', 'schema markup generator', 'free schema markup generator', 'structured data generator', 'schema.org generator', 'website schema generator', 'organization schema generator', 'article schema generator'],
     title: 'JSON-LD Schema Generator',
     description: 'Generate copy-ready Schema.org JSON-LD for Organization, Person, WebSite, WebPage, and Article structured data on your website',
     category: 'geo',
@@ -574,9 +574,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   // ── Internal Links ──
   {
     slug: 'internal-link-finder',
-    seoTitle: 'Free Internal Link Finder & Building Tool',
+    seoTitle: 'Free Internal Link Finder for SEO',
     seoDescription: 'Find contextual internal-link opportunities from your Link Library, with relevant destination URLs, suggested anchor text, placement, and relevance signals.',
-    searchTerms: ['internal link', 'internal linking tool', 'internal link building tool', 'internal link opportunities', 'internal link suggestions', 'contextual internal links', 'anchor text suggestions'],
+    searchTerms: ['internal link', 'internal linking tool', 'internal link finder for seo', 'internal link building tool', 'internal link opportunities', 'internal link suggestions', 'contextual internal links', 'anchor text suggestions'],
     title: 'Internal Link Finder',
     description: 'Find contextual internal-link opportunities from your Link Library, with relevant destination URLs, suggested anchor text, placement, and relevance signals',
     category: 'internal-linking',
