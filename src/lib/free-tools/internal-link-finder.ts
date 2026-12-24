@@ -16,7 +16,7 @@ const STOP_WORDS = new Set([
 function normalizeTopicWord(value: string): string {
   const word = value.toLowerCase().trim();
   if (word.length > 5 && word.endsWith('ies')) return word.slice(0, -3) + 'y';
-  if (word.length > 5 && word.endsWith('s') && !/(ss|us|is)$/.test(word)) return word.slice(0, -1);
+  if (word.length > 4 && word.endsWith('s') && !/(ss|us|is)$/.test(word)) return word.slice(0, -1);
   return word;
 }
 
