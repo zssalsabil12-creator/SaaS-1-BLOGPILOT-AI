@@ -234,7 +234,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
   {
     slug: 'ai-entity-graph',
     title: 'AI Entity Graph',
-    description: 'Extract the entities inside your content — people, products, topics — and the relations between them. Build topic clusters search engines understand',
+    description: 'Extract people, products, organizations, and topics from text or a public page, then explore the relationships found in the source.',
     category: 'ai',
     icon: 'Network',
     cta: 'Build Entity Graph',
