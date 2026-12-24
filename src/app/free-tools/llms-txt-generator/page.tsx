@@ -231,7 +231,7 @@ export default function LlmsTxtGeneratorPage() {
                 <input id="llms-site-name" value={siteName} onChange={(event) => setSiteName(event.target.value)} placeholder="Example: Acme Developer Docs" className={fieldClass} />
               </div>
               <div>
-                <label htmlFor="llms-base-url" className={labelClass}>Base URL *</label>
+                <label htmlFor="llms-base-url" className={labelClass}>Base URL (recommended)</label>
                 <input id="llms-base-url" type="url" value={baseUrl} onChange={(event) => setBaseUrl(event.target.value)} placeholder="https://example.com" className={fieldClass} />
               </div>
             </div>
