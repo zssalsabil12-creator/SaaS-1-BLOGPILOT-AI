@@ -4,11 +4,12 @@ import { absoluteUrl } from '@/lib/site';
 import { ToolsHub } from '@/components/free-tools/tools-hub';
 
 export const metadata: Metadata = freeToolMetadata({
-  title: 'Free SEO, GEO & AI Search Tools',
-  description: 'Research keywords, optimize SEO, analyze AI-search readiness, check citations, entities, crawlers, content structure, and more — all free, no signup required',
+  title: 'Free SEO Tools for Website Audits, Keywords & AI Search',
+  titleSuffix: '',
+  description: 'Explore 49 free SEO and GEO tools for website audits, keyword gaps, technical SEO, AI search readiness, and content optimization. No signup for basic use.',
   path: '/free-tools',
-  openGraphTitle: 'Free SEO, GEO & AI Search Tools — BlogPilot AI',
-  openGraphDescription: 'Free SEO and GEO tools for AI-search readiness, citations, entities, crawlers, content structure, keywords, and technical SEO.',
+  openGraphTitle: '49 Free SEO & GEO Tools for Websites — BlogPilot AI',
+  openGraphDescription: 'Audit pages, find keyword gaps, inspect technical SEO, and review AI-search readiness with BlogPilot’s free tool collection.',
 });
 
 const breadcrumbs = breadcrumbJsonLd([
