@@ -128,6 +128,12 @@ describe('SEO architecture', () => {
     expect(searchTools('internal link building tool').some((tool) => tool.slug === 'internal-link-finder')).toBe(true);
   });
 
+  it('matches precise aliases for AI crawler and internal-link tools', () => {
+    expect(searchTools('oai-searchbot robots txt').some((tool) => tool.slug === 'ai-crawler-checker')).toBe(true);
+    expect(searchTools('internal link finder for seo').some((tool) => tool.slug === 'internal-link-finder')).toBe(true);
+    expect(searchTools('json-ld schema generator online').some((tool) => tool.slug === 'schema-markup-generator')).toBe(true);
+  });
+
   it('keeps SEO and GEO hubs aligned to the highest-priority keyword clusters', () => {
     const seo = getToolCategoryPage('seo-tools');
     const geo = getToolCategoryPage('geo-tools');
