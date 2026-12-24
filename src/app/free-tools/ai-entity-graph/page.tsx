@@ -20,7 +20,7 @@ import {
 interface EntityNode {
   name: string;
   type: string;
-  mentions: number;
+  relationCount: number;
 }
 
 interface EntityEdge {
@@ -35,7 +35,7 @@ interface EntityGraphResult {
   edges: EntityEdge[];
   totalRelations: number;
   providersUsed: string[];
-  samplesAnalyzed: number;
+  chunksAnalyzed: number;
   source: 'text' | 'url';
   recommendations: string[];
 }
@@ -91,8 +91,8 @@ export default function AiEntityGraphPage() {
     (e) => e.source.toLowerCase() === name.toLowerCase() || e.target.toLowerCase() === name.toLowerCase(),
   );
 
-  const fontScale = (mentions: number, max: number) => Math.max(0.85, Math.min(1.35, 0.8 + (mentions / max) * 0.55));
-  const maxMentions = result ? Math.max(1, ...result.entities.map((e) => e.mentions)) : 1;
+  const fontScale = (relationCount: number, max: number) => Math.max(0.85, Math.min(1.35, 0.8 + (relationCount / max) * 0.55));
+  const maxMentions = result ? Math.max(1, ...result.entities.map((e) => e.relationCount)) : 1;
 
   return (
     <FreeToolLayout>
@@ -103,7 +103,7 @@ export default function AiEntityGraphPage() {
             AI Entity <span className="text-gradient">Graph</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Turn any text or page into a knowledge graph — the entities, people, products, and topics in your content, and how they connect. Build topic clusters that search engines understand
+            Turn any text or page into a knowledge graph — the entities, people, products, and topics in your content, and how they connect. Review connected subjects and the relationships extracted from your content
           </p>
         </section>
 
@@ -133,7 +133,7 @@ export default function AiEntityGraphPage() {
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                   rows={7}
-                  placeholder="Paste an article, transcript, or brief… (up to 20,000 characters)"
+                  placeholder="Paste an article, transcript, or brief… (first 11,600 characters analyzed per scan)"
                   className="mt-2 w-full rounded-xl border border-border bg-muted/50 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none transition focus:border-fuchsia-400/50 focus:ring-1 focus:ring-fuchsia-400/30"
                 />
               </div>
@@ -194,7 +194,7 @@ export default function AiEntityGraphPage() {
                   ['Entities', String(result.entities.length)],
                   ['Relations', String(result.totalRelations)],
                   ['Providers', result.providersUsed.length ? result.providersUsed.join(', ') : 'AI'],
-                  ['Sections', String(result.samplesAnalyzed)],
+                  ['Chunks', String(result.chunksAnalyzed)],
                 ].map(([k, v]) => (
                   <div key={k} className="rounded-xl border border-border bg-muted/20 p-2.5 text-center">
                     <p className="text-lg font-bold tabular-nums text-foreground">{v}</p>
@@ -215,10 +215,10 @@ export default function AiEntityGraphPage() {
                       className={`rounded-full px-4 py-2 text-sm font-semibold transition ${typeColor[e.type] || typeColor.Other} ${
                         active ? 'ring-2 ring-offset-1' : 'ring-1'
                       }`}
-                      style={{ fontSize: `${14 * fontScale(e.mentions, maxMentions)}px` }}
+                      style={{ fontSize: `${14 * fontScale(e.relationCount, maxMentions)}px` }}
                     >
                       {e.name}
-                      <span className="ml-1.5 opacity-60">×{e.mentions}</span>
+                      <span className="ml-1.5 opacity-60">{e.relationCount} rel.</span>
                     </button>
                   );
                 })}
@@ -259,7 +259,7 @@ export default function AiEntityGraphPage() {
                         {e.type}
                       </span>
                     </div>
-                    <span className="shrink-0 text-sm font-bold tabular-nums text-muted-foreground">×{e.mentions}</span>
+                    <span className="shrink-0 text-sm font-bold tabular-nums text-muted-foreground">{e.relationCount} rel.</span>
                   </div>
                 ))}
               </div>
