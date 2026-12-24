@@ -6,7 +6,6 @@ import { apiError } from '@/lib/api-error';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 import { checkTextLength, checkUrlLength, checkBodySize } from '@/lib/input-limits';
 import { generateTextChecked, isGeminiConfigured, isOpenRouterConfigured } from '@/lib/gemini';
-import { AIUnavailableError } from '@/lib/ai/errors';
 import type { AiUsageContext } from '@/lib/ai/types';
 import { parseTriples, type RawTriple } from '@/lib/free-tools/entity-graph';
 
