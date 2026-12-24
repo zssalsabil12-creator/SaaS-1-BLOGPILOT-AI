@@ -4,6 +4,7 @@ import { getToolCategoryPage, TOOL_CATEGORY_PAGES } from '@/components/free-tool
 import { toolJsonLd } from '@/lib/free-tools/seo';
 import { toolPageMetadata } from '@/lib/free-tools/tool-page';
 import { compareMetadata } from '@/lib/compare/seo';
+import { getGuide } from '@/lib/guides';
 
 describe('SEO architecture', () => {
   it('keeps topic-hub slugs unique and mapped to real tools', () => {
@@ -41,6 +42,53 @@ describe('SEO architecture', () => {
       '@type': 'WebPage',
       '@id': 'https://blogpilot.ai/free-tools/seo-page-audit',
     });
+  });
+
+
+  it('gives the main free-tool hubs distinct search titles and substantive content', () => {
+    for (const slug of ['seo-tools', 'geo-tools', 'ai-seo-tools']) {
+      const page = getToolCategoryPage(slug);
+      expect(page).toBeDefined();
+      expect(page?.seoTitle).toBeTruthy();
+      expect((page?.seoTitle ?? '').length).toBeLessThanOrEqual(55);
+      expect(page?.sections?.length).toBeGreaterThanOrEqual(3);
+    }
+
+    const geo = getToolCategoryPage('geo-tools');
+    expect(geo?.seoTitle).toContain('GEO');
+    expect(geo?.keywords).toContain('best GEO tools');
+    expect(geo?.faqs?.length).toBeGreaterThanOrEqual(3);
+    expect(geo?.sections?.some((section) => section.heading.includes('not the same as an AI citation'))).toBe(true);
+  });
+
+  it('uses unique, concise search titles for priority tools', () => {
+    const slugs = [
+      'geo-audit',
+      'ai-citation-readiness',
+      'ai-crawler-checker',
+      'ai-content-structure',
+      'ai-answer-optimizer',
+      'geo-compare',
+      'geo-score',
+      'citation-source-checker',
+      'entity-consistency',
+      'seo-page-audit',
+      'keyword-gap-analyzer',
+    ];
+    const titles = slugs.map((slug) => String(toolPageMetadata(slug).title));
+    expect(new Set(titles).size).toBe(slugs.length);
+    expect(titles.every((title) => title.length <= 60)).toBe(true);
+  });
+
+  it('publishes a GEO comparison guide that links only to existing free tools', () => {
+    const guide = getGuide('best-geo-tools');
+    expect(guide).toBeDefined();
+    expect(guide?.title).toContain('Best GEO Tools');
+    expect(guide?.description).toContain('AI search visibility');
+    expect(guide?.sections.length).toBeGreaterThanOrEqual(7);
+    for (const tool of guide?.tools ?? []) {
+      expect(ALL_TOOLS.some((candidate) => candidate.href === tool.href)).toBe(true);
+    }
   });
 
   it('does not duplicate the BlogPilot brand inside comparison title data', () => {
