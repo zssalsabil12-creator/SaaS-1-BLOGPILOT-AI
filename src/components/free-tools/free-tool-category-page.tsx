@@ -63,7 +63,7 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
     seoTitle: 'Free GEO Tools for AI Search Visibility',
     description: 'Explore free GEO and AEO tools for AI search visibility readiness, crawler access, entity clarity, answer structure, citation signals, and source evidence.',
     intro: 'Use free GEO and AEO tools to inspect whether a public page is accessible, clearly structured, consistent about its entities, and supported by traceable evidence. These checks measure readiness signals — not live AI citations or guaranteed rankings.',
-    keywords: ['free GEO tools', 'best GEO tools', 'AI search visibility tools', 'generative engine optimization tools', 'answer engine optimization tools', 'GEO audit tool'],
+    keywords: ['free GEO tools', 'best GEO tools', 'AI search visibility tools', 'generative engine optimization tools', 'answer engine optimization tools', 'GEO audit tool', 'llms.txt generator', 'llms.txt checker'],
     categories: ['geo'],
     eyebrow: 'GEO / AI Search',
     howTo: ['Run a GEO audit to establish a baseline for crawlability and extractability.', 'Check citations, entities, answer structure, and schema for missing signals.', 'Compare pages and prioritize the observable improvements that strengthen clarity and evidence.'],
