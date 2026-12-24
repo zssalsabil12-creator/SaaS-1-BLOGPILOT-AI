@@ -155,6 +155,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'email-subject-grader',
+    seoTitle: 'Email Subject Line Grader & Analyzer',
+    seoDescription: 'Evaluate email subject lines for length, urgency, personalization, spam-like patterns, and clarity. Treat the score as guidance, not a promise of opens.',
+    searchTerms: ['email subject line grader', 'email subject line analyzer', 'email subject line tester', 'email subject line checker', 'email headline grader'],
     title: 'Email Subject Line Grader',
     description: 'Score any email subject line 0–100 for opens: length, personalization, urgency, spam triggers, power words, and emoji — with instant rewrites',
     category: 'ai',
@@ -211,8 +214,11 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'indexnow-pinger',
+    seoTitle: 'IndexNow URL Submitter & Pinger',
+    seoDescription: 'Notify IndexNow-supported search engines of URL updates. Check or create a key and submit URLs; notification does not guarantee indexing.',
+    searchTerms: ['indexnow pinger', 'indexnow submitter', 'submit url to indexnow', 'indexnow url submission', 'indexnow key checker', 'bing indexnow tool'],
     title: 'IndexNow Pinger',
-    description: 'Ping Bing, Yandex, Naver & Seznam the second a page publishes. Verify or generate your IndexNow key and submit URLs for near-instant indexing',
+    description: 'Notify IndexNow-supported search engines when a page changes. Verify or generate a key and submit URLs; notification does not guarantee indexing',
     category: 'technical-seo',
     icon: 'Megaphone',
     cta: 'Ping IndexNow',
@@ -222,6 +228,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'index-status-checker',
+    seoTitle: 'Google Index Visibility Checker',
+    seoDescription: 'Check whether a page appears in live Google search results and review site-level URL visibility signals. This is a SERP check, not a Search Console report.',
+    searchTerms: ['google index checker', 'google index status checker', 'check if page is indexed', 'website index checker', 'url index checker', 'google indexed pages checker'],
     title: 'Index Status Checker',
     description: 'Check if a page is really in Google\u2019s index and how large your site\u2019s indexed footprint is — live SERP data, not guesswork',
     category: 'technical-seo',
@@ -248,6 +257,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'ai-entity-graph',
+    seoTitle: 'AI Entity Extraction & Knowledge Graph Tool',
+    seoDescription: 'Extract people, products, organizations, and topics from text or a public page, then explore relationships identified in the source.',
+    searchTerms: ['ai entity extraction', 'entity extraction tool', 'knowledge graph generator', 'entity relationship extraction', 'text entity extractor', 'ai knowledge graph'],
     title: 'AI Entity Graph',
     description: 'Extract people, products, organizations, and topics from text or a public page, then explore the relationships found in the source.',
     category: 'ai',
@@ -479,6 +491,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'url-slug-generator',
+    seoTitle: 'SEO URL Slug Generator Online',
+    seoDescription: 'Turn a page title or phrase into a clean, readable URL slug with consistent separators and SEO-friendly formatting.',
+    searchTerms: ['seo slug generator', 'url slug generator', 'seo url generator', 'url slug maker', 'permalink generator', 'slug creator'],
     title: 'URL Slug Generator',
     description: 'Convert any text into a clean, SEO-friendly URL slug. Supports multiple formats and custom separators',
     category: 'seo',
@@ -490,6 +505,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'open-graph-preview',
+    seoTitle: 'Open Graph Preview & Social Card Checker',
+    seoDescription: 'Preview social share cards from Open Graph and related metadata for Facebook, LinkedIn, and X. Review the title, description, and image before sharing.',
+    searchTerms: ['open graph preview', 'open graph checker', 'social media preview tool', 'facebook link preview', 'linkedin post preview', 'twitter card preview'],
     title: 'Open Graph Preview',
     description: 'Preview how your page will appear when shared on Facebook, LinkedIn, and Twitter/X with Open Graph tags',
     category: 'seo',
@@ -516,6 +534,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'redirect-checker',
+    seoTitle: 'HTTP Redirect Checker & Chain Tracer',
+    seoDescription: 'Check a URL redirect and trace its chain with HTTP status codes, including 301, 302, meta refresh, and JavaScript redirects.',
+    searchTerms: ['http redirect checker', 'redirect checker', 'url redirect checker', '301 redirect checker', 'redirect chain checker', 'check url redirects'],
     title: 'Redirect Checker',
     description: 'Check if a URL redirects and trace the full redirect chain with HTTP status codes. Detect 301, 302, meta refresh, and JS redirects',
     category: 'technical-seo',
@@ -527,6 +548,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'http-header-checker',
+    seoTitle: 'HTTP Header Checker for Websites',
+    seoDescription: 'Inspect HTTP response headers for a URL, including security headers, caching directives, content type, and server information.',
+    searchTerms: ['http header checker', 'http response header checker', 'website header checker', 'security headers checker', 'check response headers', 'http headers online'],
     title: 'HTTP Header Checker',
     description: 'View the complete HTTP response headers for any URL. Check security headers, caching, content-type, and server information',
     category: 'technical-seo',
@@ -702,6 +726,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'utm-builder',
+    seoTitle: 'UTM Link Builder & Campaign URL Generator',
+    seoDescription: 'Build campaign URLs with UTM source, medium, campaign, and optional parameters so analytics tools can classify incoming visits.',
+    searchTerms: ['utm builder', 'utm link builder', 'campaign url builder', 'utm parameter generator', 'google analytics url builder', 'campaign tracking url generator'],
     title: 'UTM URL Builder',
     description: 'Build campaign tracking URLs with UTM parameters. Auto-generate utm_source, utm_medium, utm_campaign, and more',
     category: 'developer',
