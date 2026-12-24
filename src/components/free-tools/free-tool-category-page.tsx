@@ -12,35 +12,98 @@ export interface ToolCategoryPageConfig {
   eyebrow: string;
   howTo: string[];
   highlights: string[];
+  sections?: Array<{ heading: string; paragraphs: string[]; bullets?: string[] }>;
+  faqs?: Array<{ question: string; answer: string }>;
 }
 
 export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
   {
     slug: 'seo-tools',
-    title: 'Free SEO Tools',
-    description: 'Free SEO tools for on-page optimization, keyword opportunities, technical checks, content analysis, and search visibility',
-    intro: 'Use BlogPilot’s free SEO toolkit to audit pages, improve metadata, discover keyword gaps, evaluate content structure, and find technical issues that can hold organic growth back',
-    keywords: ['free SEO tools', 'SEO tools', 'on-page SEO tools', 'SEO audit tools'],
+    title: 'Free SEO Tools for Website Audits, Keywords & Optimization',
+    description: 'Use free SEO tools to audit website pages, find keyword gaps, check technical issues, improve on-page elements, and optimize content for search.',
+    intro: 'Find the right free SEO tool for the task in front of you. Audit a page, inspect titles and headings, compare competitor keyword gaps, check technical signals, and improve content before you publish or refresh it.',
+    keywords: ['free SEO tools', 'best free SEO tools', 'website SEO audit', 'on-page SEO tools', 'keyword gap analyzer'],
     categories: ['seo', 'technical-seo', 'structured-data', 'keywords', 'content', 'internal-linking'],
     eyebrow: 'SEO Toolkit',
     howTo: ['Start with a page audit to identify the highest-impact on-page issues.', 'Use keyword and opportunity tools to find topics worth targeting.', 'Apply the fixes and re-check the page before publishing or refreshing content.'],
-    highlights: ['On-page audits', 'Keyword opportunities', 'SERP research', 'Actionable technical checks'],
+    highlights: ['On-page SEO audits', 'Keyword gap analysis', 'Technical SEO checks', 'Content optimization'],
+    sections: [
+      {
+        heading: 'Start with a website SEO audit',
+        paragraphs: [
+          'A useful SEO audit starts with the page a visitor or search engine actually sees. Review the title tag, meta description, heading structure, image alternatives, internal links, and structured data before making broad content changes.',
+          'Use the SEO Page Audit for a page-level review, then open the focused tools below when you need to inspect one issue in more detail.'
+        ],
+        bullets: ['Check titles and meta descriptions', 'Review headings and page structure', 'Inspect images, links, and structured data']
+      },
+      {
+        heading: 'Find search opportunities before writing',
+        paragraphs: [
+          'A keyword gap is useful only when it reveals a topic your audience needs and your site can serve well. Compare competitor coverage, group close variants by intent, and choose a page format that answers the searcher’s task instead of repeating the same phrase across several pages.'
+        ]
+      },
+      {
+        heading: 'Use the right tool for each SEO task',
+        paragraphs: [
+          'For on-page checks, start with an SEO audit. For competitor gaps, use the Keyword Gap Analyzer. For crawling and indexability, move to the technical SEO tools. For readability, headings, and internal links, use the content SEO tools. This keeps the workflow focused and avoids treating one score as a complete measure of SEO performance.'
+        ]
+      }
+    ],
+    faqs: [
+      { question: 'What are free SEO tools used for?', answer: 'Free SEO tools help you inspect pages, research keyword opportunities, check technical signals, improve metadata, and review content structure. Each tool answers a narrower question; no single score guarantees rankings.' },
+      { question: 'Are these tools free to use without an account?', answer: 'Basic use of the public free-tools collection does not require an account. Account-based workflows and other platform features may have separate access requirements.' },
+      { question: 'What should I check first on a new page?', answer: 'Start with search intent, title and meta description, one clear H1, useful headings, crawlability, internal links, and whether the page provides original value for the reader.' }
+    ],
   },
   {
     slug: 'geo-tools',
-    title: 'Free GEO & AI Search Tools',
-    description: 'Free GEO tools for AI-search readiness, crawler access, entity clarity, citations, answer structure, and machine-readable content',
-    intro: 'Prepare content for the shift from traditional search results to answer engines and AI-powered discovery with transparent, deterministic GEO diagnostics',
-    keywords: ['free GEO tools', 'AI search optimization tools', 'generative engine optimization', 'AI citation checker'],
+    title: 'Free GEO Tools for AI Search Visibility & Citation Readiness',
+    description: 'Explore free GEO tools for AI search visibility checks, generative engine optimization, crawler access, source evidence, entities, and answer structure.',
+    intro: 'Use free GEO tools to inspect whether a public page is crawlable, clearly structured, consistent about its entities, and supported by traceable evidence. These checks measure observable readiness signals — not guaranteed rankings or AI citations.',
+    keywords: ['free GEO tools', 'best GEO tools', 'AI search visibility tools', 'generative engine optimization tools', 'AI citation readiness'],
     categories: ['geo'],
     eyebrow: 'GEO / AI Search',
     howTo: ['Run a GEO audit to establish a baseline for crawlability and extractability.', 'Check citations, entities, answer structure, and schema for missing signals.', 'Compare pages and prioritize the observable improvements that strengthen clarity and evidence.'],
-    highlights: ['AI-search audits', 'Citation readiness', 'Entity consistency', 'Answer optimization'],
+    highlights: ['GEO page audits', 'AI crawler access', 'Citation and source checks', 'Entity and answer structure'],
+    sections: [
+      {
+        heading: 'What do GEO tools check?',
+        paragraphs: [
+          'Generative engine optimization (GEO) is the practice of making useful web content easier for answer and AI-search systems to discover, understand, and verify. A practical GEO review looks at crawl access, indexability, clear entities, answer-first structure, visible source links, and machine-readable context.',
+          'BlogPilot’s GEO toolkit separates these observable page signals into focused checks so you can see what a page communicates and where the evidence is incomplete.'
+        ],
+        bullets: ['Crawler and robots access', 'Direct answers and clear headings', 'Entity consistency and structured data', 'Source links, dates, and evidence']
+      },
+      {
+        heading: 'GEO readiness is not the same as an AI citation',
+        paragraphs: [
+          'A page can be crawlable and well structured without being selected as a source in ChatGPT, Gemini, Google AI Overviews, or another answer experience. Citation decisions depend on the system, query, available sources, retrieval, and changing product behavior. A GEO score is a diagnostic summary of the signals this tool checks — it is not an official search-engine score or a prediction of citations.'
+        ]
+      },
+      {
+        heading: 'A practical GEO workflow',
+        paragraphs: [
+          'Start with GEO Audit to establish a page-level baseline. Use AI Crawler Checker to inspect bot access, AI Citation Readiness and Citation & Source Checker to review evidence, then check Entity Consistency and AI Content Structure. Make changes in the source page and run the checks again.'
+        ]
+      },
+      {
+        heading: 'How to evaluate the best GEO tools',
+        paragraphs: [
+          'Compare GEO tools by the work they actually perform: technical crawl checks, entity analysis, citation-source review, AI answer monitoring, or competitor visibility tracking. Prefer clear test inputs, reproducible outputs, dated evidence, and stated limitations over an unexplained score or a promise of guaranteed AI visibility.'
+        ]
+      }
+    ],
+    faqs: [
+      { question: 'Do GEO tools guarantee citations in ChatGPT or Gemini?', answer: 'No. GEO tools can inspect readiness signals such as crawlability, content structure, entities, and source evidence. No tool can guarantee that an AI system will retrieve or cite a particular page.' },
+      { question: 'What is the difference between SEO and GEO?', answer: 'SEO improves how pages are discovered, understood, and presented in traditional search. GEO focuses on making content and its evidence easier for AI-powered answer experiences to retrieve and interpret. Strong technical SEO and useful content support both.' },
+      { question: 'Should I allow AI crawlers in robots.txt?', answer: 'Review each crawler’s purpose and your own publishing policy before changing robots.txt. Search and user-facing retrieval crawlers are not necessarily the same as model-training crawlers; make access decisions intentionally rather than allowing every bot by default.' },
+      { question: 'What should I check first for AI search readiness?', answer: 'Start with public crawl access, indexability, clear page purpose, answer-first sections, consistent entity information, visible citations, and links to primary sources.' }
+    ],
   },
   {
     slug: 'technical-seo-tools',
-    title: 'Free Technical SEO Tools',
-    description: 'Free technical SEO tools for speed, indexability, redirects, HTTP headers, images, sitemaps, robots.txt, and crawl health',
+    title: 'Free Technical SEO Tools for Crawlability, Indexing & Site Health',
+    description: 'Use free technical SEO tools to check page speed, indexability, redirects, HTTP headers, images, XML sitemaps, robots.txt, and crawl health.',
     intro: 'Find technical issues that can interfere with crawling, indexing, rendering, or page experience before they become persistent organic-search problems',
     keywords: ['free technical SEO tools', 'technical SEO checker', 'website SEO audit', 'crawlability tools'],
     categories: ['technical-seo', 'structured-data'],
@@ -50,8 +113,8 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
   },
   {
     slug: 'keyword-research-tools',
-    title: 'Free Keyword Research Tools',
-    description: 'Free keyword research and gap-analysis tools for finding search opportunities, measuring keyword usage, and building stronger content plans',
+    title: 'Free Keyword Research Tools & Competitor Gap Analysis',
+    description: 'Find keyword gaps, inspect search opportunities, review keyword usage, and plan content around search intent with free keyword research tools.',
     intro: 'Turn search demand into focused content decisions by identifying keyword gaps, analyzing density, and connecting queries to realistic content opportunities',
     keywords: ['free keyword research tools', 'keyword gap analyzer', 'keyword SEO tools', 'keyword opportunity tools'],
     categories: ['keywords', 'seo'],
@@ -61,10 +124,10 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
   },
   {
     slug: 'ai-seo-tools',
-    title: 'Free AI SEO Tools',
-    description: 'Free AI and AI-search tools for content analysis, rewriting, summarization, entity understanding, answer structure, and GEO readiness',
-    intro: 'Use AI where it improves research and content workflows while keeping the underlying SEO decisions transparent and reviewable',
-    keywords: ['free AI SEO tools', 'AI SEO tools', 'AI content tools for SEO', 'AI search tools'],
+    title: 'Free AI SEO Tools for Content Analysis & Optimization',
+    description: 'Explore free AI SEO tools for content analysis, rewriting, summarization, entity understanding, answer structure, and search-focused editing.',
+    intro: 'Use AI-assisted tools to review content, clarify structure, summarize research, and improve the editing workflow. Treat generated suggestions as drafts that still need factual review and human judgment.',
+    keywords: ['free AI SEO tools', 'AI SEO tools', 'AI content optimization', 'AI writing tools for SEO'],
     categories: ['ai', 'geo'],
     eyebrow: 'AI + SEO',
     howTo: ['Use AI analysis to understand content, tone, entities, or answer structure.', 'Combine AI-assisted insights with SEO and evidence signals rather than relying on generated text alone.', 'Review the output for accuracy, originality, and usefulness before publishing.'],
@@ -72,8 +135,8 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
   },
   {
     slug: 'content-seo-tools',
-    title: 'Free Content SEO Tools',
-    description: 'Free content and on-page tools for readability, headings, word counts, internal links, snippets, and article structure',
+    title: 'Free Content SEO Tools for Readability, Headings & Links',
+    description: 'Improve article structure, readability, headings, internal links, search snippets, and on-page content quality with free content SEO tools.',
     intro: 'Improve the usefulness and structure of content with focused tools for readability, headings, links, snippets, and publishing-ready SEO details',
     keywords: ['free content SEO tools', 'content optimization tools', 'SEO writing tools', 'article optimization'],
     categories: ['content', 'text', 'internal-linking'],
@@ -189,6 +252,40 @@ export function ToolCategoryPage({
           ))}
         </div>
       </section>
+
+      {config.sections && config.sections.length > 0 && (
+        <section className="mt-14 space-y-10" aria-label={config.title + ' guide'}>
+          {config.sections.map((section) => (
+            <article key={section.heading} className="max-w-4xl">
+              <h2 className="text-xl font-bold tracking-tight">{section.heading}</h2>
+              <div className="mt-3 space-y-3 text-sm leading-7 text-muted-foreground">
+                {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </div>
+              {section.bullets && (
+                <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                  {section.bullets.map((item) => (
+                    <li key={item} className="rounded-xl border border-border bg-card/50 px-4 py-3 text-sm">{item}</li>
+                  ))}
+                </ul>
+              )}
+            </article>
+          ))}
+        </section>
+      )}
+
+      {config.faqs && config.faqs.length > 0 && (
+        <section className="mt-14 max-w-4xl" aria-label="Frequently asked questions">
+          <h2 className="text-2xl font-bold tracking-tight">Frequently asked questions</h2>
+          <div className="mt-5 divide-y divide-border border-y border-border">
+            {config.faqs.map((faq) => (
+              <article key={faq.question} className="py-5">
+                <h3 className="font-semibold">{faq.question}</h3>
+                <p className="mt-2 text-sm leading-7 text-muted-foreground">{faq.answer}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="mt-14 grid gap-6 lg:grid-cols-2">
         <div className="rounded-3xl border border-border bg-card/60 p-7">
