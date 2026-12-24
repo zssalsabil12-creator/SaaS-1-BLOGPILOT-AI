@@ -12,7 +12,7 @@ describe('Internal Link Finder topic extraction', () => {
     );
 
     expect(topics).toContain('sitemap');
-    expect(topics).toContain('robot');
+    expect(topics).toContain('robots');
     expect(topics).toContain('technical');
     expect(topics).not.toContain('help');
     expect(topics).not.toContain('effectively');
@@ -41,6 +41,7 @@ describe('Internal Link Finder topic extraction', () => {
     );
 
     expect(suggestions.some((item) => item.link.title === 'Robots Txt Generator')).toBe(true);
+    expect(suggestions.find((item) => item.link.title === 'Robots Txt Generator')?.suggestedAnchor).toBe('robots');
   });
 
   it('detects commercial intent without treating generic filler as a topic', () => {
