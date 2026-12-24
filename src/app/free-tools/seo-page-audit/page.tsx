@@ -141,10 +141,10 @@ export default function SeoPageAuditPage() {
         <section className="text-center">
           <p className="text-xs font-medium uppercase tracking-widest text-teal-700 dark:text-cyan-400">SEO Tool</p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            SEO Page <span className="text-gradient">Audit</span>
+            Free SEO <span className="text-gradient">Audit & Score</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Run a comprehensive on-page SEO audit on any URL. Check title, meta, headings, images, links, schema, and mobile-friendliness — then get a score out of 100 with prioritized fixes
+            Run a free website SEO audit on any URL. Check title tags, meta descriptions, headings, images, links, and schema, then get a 0–100 score with prioritized fixes
           </p>
         </section>
 
