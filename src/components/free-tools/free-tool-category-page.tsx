@@ -182,10 +182,10 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
   {
     slug: 'ai-seo-tools',
     title: 'Free AI SEO Tools for Content Analysis & Optimization',
-    seoTitle: 'Free AI SEO Tools for Content',
-    description: 'Explore free AI SEO tools for content analysis, rewriting, summarization, entity understanding, answer structure, and search-focused editing.',
+    seoTitle: 'Free AI SEO Tools for Content Optimization',
+    description: 'Explore free AI SEO tools for content optimization, rewriting, summarization, entity analysis, answer structure, and search-focused editing.',
     intro: 'Use AI-assisted tools to review content, clarify structure, summarize research, and improve the editing workflow. Treat generated suggestions as drafts that still need factual review and human judgment.',
-    keywords: ['free AI SEO tools', 'AI SEO tools', 'AI content optimization', 'AI writing tools for SEO'],
+    keywords: ['free AI SEO tools', 'AI SEO tools', 'AI content optimization tools', 'AI writing tools for SEO', 'AI content analysis'],
     categories: ['ai', 'geo'],
     eyebrow: 'AI + SEO',
     howTo: ['Use AI analysis to understand content, tone, entities, or answer structure.', 'Combine AI-assisted insights with SEO and evidence signals rather than relying on generated text alone.', 'Review the output for accuracy, originality, and usefulness before publishing.'],
