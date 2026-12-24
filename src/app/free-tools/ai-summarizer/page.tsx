@@ -21,6 +21,8 @@ interface SummaryResult {
   paragraphs: number;
   wordsIn: number;
   wordsOut: number;
+  lengthTarget: { minWords: number; maxWords: number };
+  meetsLengthTarget: boolean;
   keyPhrases: string[];
   format: string;
 }
@@ -175,7 +177,13 @@ export default function AiSummarizerPage() {
               <div className="mt-4 flex flex-wrap gap-3 text-xs">
                 <span className="rounded-full border border-border bg-muted/30 px-3 py-1 text-muted-foreground">{result.wordsIn.toLocaleString()} → {result.wordsOut.toLocaleString()} words</span>
                 <span className="rounded-full border border-border bg-muted/30 px-3 py-1 text-muted-foreground">{Math.round((result.wordsOut / Math.max(1, result.wordsIn)) * 100)}% of original</span>
+                <span className="rounded-full border border-border bg-muted/30 px-3 py-1 text-muted-foreground">Target: {result.lengthTarget.minWords}–{result.lengthTarget.maxWords} words</span>
               </div>
+              {!result.meetsLengthTarget && (
+                <p className="mt-3 text-xs text-amber-700 dark:text-amber-300">
+                  The AI output did not fully meet the selected length target. Review it for unnecessary detail before using it.
+                </p>
+              )}
 
               <div className="mt-4 rounded-xl border border-border bg-muted/20 p-5">
                 {result.format === 'bullets' ? (
