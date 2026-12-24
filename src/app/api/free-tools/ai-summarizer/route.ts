@@ -73,7 +73,7 @@ export async function POST(req: Request) {
     const prompt =
       `You are a precise summarization assistant. Summarize the following text. ${lengthInstruction}` +
       `Preserve important facts, numbers, and conclusions. Do not invent details. ` +
-      `Do not add commentary. ${formatInstruction}\\n\\nTEXT:\\n${parse.data.text.slice(0, 25000)}`;
+      `Do not add commentary. ${formatInstruction}\n\nTEXT:\n${parse.data.text.slice(0, 25000)}`;
 
     let output = await generateText(prompt, 1200, {
       operation: 'free_tool_ai_summarizer',
@@ -93,15 +93,19 @@ export async function POST(req: Request) {
           : parse.data.format === 'paragraph'
             ? 'Return one concise paragraph only. '
             : 'Return one or two very short sentences only. ') +
-        `DRAFT:\\n${output}`;
-      const compressed = await generateText(compressionPrompt, 700, {
-        operation: 'free_tool_ai_summarizer_compress',
-        source: 'free-tool',
-        freeAiRateLimitKey: `free-ai:${ip}`,
-      });
-      if (countSummaryWords(compressed) < wordsOut) {
-        output = compressed;
-        wordsOut = countSummaryWords(output);
+        `DRAFT:\n${output}`;
+      try {
+        const compressed = await generateText(compressionPrompt, 700, {
+          operation: 'free_tool_ai_summarizer_compress',
+          source: 'free-tool',
+          freeAiRateLimitKey: `free-ai:${ip}`,
+        });
+        if (countSummaryWords(compressed) < wordsOut) {
+          output = compressed;
+          wordsOut = countSummaryWords(output);
+        }
+      } catch {
+        // Keep the first usable summary if the optional compression pass fails.
       }
     }
 
