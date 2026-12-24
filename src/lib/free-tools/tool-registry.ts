@@ -70,6 +70,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'image-seo-analyzer',
+    seoTitle: 'Image SEO Analyzer for Alt Text & Images',
+    seoDescription: 'Audit website images for missing alt text, descriptive filenames, dimensions, file size, lazy loading, and duplicate assets.',
+    searchTerms: ['image seo analyzer', 'image alt text checker', 'image optimization checker', 'alt attribute checker'],
+
     title: 'Image SEO Analyzer',
     description: 'Audit every image on a page for SEO: alt text, descriptive filenames, dimensions, file size, lazy loading, and duplication — with fixes',
     category: 'technical-seo',
@@ -94,6 +98,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'pagespeed-insights',
+    seoTitle: 'Google PageSpeed Insights & Core Web Vitals',
+    seoDescription: 'Run a Google PageSpeed Insights test for Lighthouse performance, accessibility, SEO, and Core Web Vitals field data when available.',
+    searchTerms: ['pagespeed insights', 'core web vitals checker', 'lighthouse test', 'google page speed test'],
+
     title: 'PageSpeed Insights (Google)',
     description: 'Real Google Lighthouse + CrUX report for any public URL: Core Web Vitals (LCP, INP, CLS), performance, accessibility, best practices and SEO scores',
     category: 'technical-seo',
@@ -106,6 +114,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'sitemap-analyzer',
+    seoTitle: 'XML Sitemap Analyzer & URL Checker',
+    seoDescription: 'Inspect an XML sitemap for URL coverage, last-modified values, duplicate entries, and potential crawl-discovery issues.',
+    searchTerms: ['xml sitemap analyzer', 'sitemap checker', 'sitemap validator', 'sitemap url checker'],
+
     title: 'Sitemap Analyzer',
     description: 'Fetch and inspect any sitemap.xml: total URLs, structure, last-modified coverage, and duplicate/orphan detection to keep your site crawlable',
     category: 'technical-seo',
@@ -166,6 +178,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'broken-link-checker',
+    seoTitle: 'Broken Link Checker for Websites',
+    seoDescription: 'Find broken internal and external links on a page, inspect HTTP status codes, and review the anchor text that needs attention.',
+    searchTerms: ['broken link checker', 'website link checker', 'check broken links', '404 link checker'],
+
     title: 'Broken Link Checker',
     description: 'Crawl one page and find every broken internal and external link — HTTP status, anchor text, and a clean report of what to fix first',
     category: 'technical-seo',
@@ -391,6 +407,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'seo-title-analyzer',
+    seoTitle: 'SEO Title & Meta Description Analyzer',
+    seoDescription: 'Analyze title tags and meta descriptions for length, keyword presence, Open Graph data, and search-snippet clarity.',
+    searchTerms: ['seo title analyzer', 'meta description checker', 'title tag checker', 'serp title preview'],
+
     title: 'SEO Title & Meta Analyzer',
     description: "Analyze any page's title tag, meta description, and Open Graph data. Get character counts, keyword presence, and actionable optimization tips",
     category: 'seo',
@@ -448,6 +468,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'robots-txt-generator',
+    seoTitle: 'Robots.txt Generator & Tester',
+    seoDescription: 'Draft and review robots.txt rules for search crawlers, sitemap locations, and selected site paths before publishing changes.',
+    searchTerms: ['robots txt generator', 'robots txt checker', 'robots txt tester', 'search crawler rules'],
+
     title: 'Robots.txt Generator',
     description: 'Generate a properly formatted robots.txt file with rules for search engines, sitemaps, and specific paths',
     category: 'technical-seo',
