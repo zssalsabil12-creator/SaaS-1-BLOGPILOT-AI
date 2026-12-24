@@ -83,9 +83,16 @@ describe('SEO architecture', () => {
       'seo-title-analyzer',
       'broken-link-checker',
     ];
+    const priorityTools = slugs.map((slug) => ALL_TOOLS.find((tool) => tool.slug === slug));
+    expect(priorityTools.every((tool) => Boolean(tool?.seoTitle?.trim()))).toBe(true);
+    expect(priorityTools.every((tool) => Boolean(tool?.seoDescription?.trim()))).toBe(true);
+    expect(priorityTools.every((tool) => Boolean(tool?.searchTerms?.length))).toBe(true);
+
     const titles = slugs.map((slug) => String(toolPageMetadata(slug).title));
+    const descriptions = slugs.map((slug) => String(toolPageMetadata(slug).description));
     expect(new Set(titles).size).toBe(slugs.length);
     expect(titles.every((title) => title.length <= 45)).toBe(true);
+    expect(descriptions.every((description) => description.length <= 158)).toBe(true);
   });
 
   it('publishes a GEO comparison guide that links only to existing free tools', () => {
