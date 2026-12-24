@@ -140,6 +140,34 @@ describe('SEO architecture', () => {
     expect(searchTools('seo title checker').some((tool) => tool.slug === 'seo-title-analyzer')).toBe(true);
   });
 
+  it('matches search aliases for AI writing and core SEO utilities', () => {
+    const targets = [
+      ['detect ai generated text', 'ai-content-detector'],
+      ['paraphrasing tool', 'ai-rewriter'],
+      ['article summarizer', 'ai-summarizer'],
+      ['writing tone checker', 'ai-tone-analyzer'],
+      ['content gap analysis tool', 'content-opportunity-analyzer'],
+      ['meta description generator', 'meta-tag-generator'],
+      ['google search result preview', 'serp-snippet-preview'],
+      ['anchor text checker', 'anchor-text-analyzer'],
+      ['h1 h2 checker', 'heading-structure-analyzer'],
+      ['keyword frequency checker', 'keyword-density'],
+      ['flesch kincaid calculator', 'readability-analyzer'],
+      ['faqpage json ld generator', 'faq-schema-generator'],
+      ['blogposting schema generator', 'article-schema-generator'],
+      ['breadcrumblist json ld', 'breadcrumb-schema-generator'],
+    ] as const;
+
+    for (const [query, slug] of targets) {
+      expect(searchTools(query).some((tool) => tool.slug === slug), query).toBe(true);
+    }
+  });
+
+  it('keeps custom SEO titles unique across the tool library', () => {
+    const titles = ALL_TOOLS.map((tool) => tool.seoTitle?.trim().toLowerCase()).filter(Boolean);
+    expect(new Set(titles).size).toBe(titles.length);
+  });
+
   it('keeps SEO and GEO hubs aligned to the highest-priority keyword clusters', () => {
     const seo = getToolCategoryPage('seo-tools');
     const geo = getToolCategoryPage('geo-tools');
