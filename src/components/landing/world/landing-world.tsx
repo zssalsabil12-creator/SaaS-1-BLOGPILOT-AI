@@ -397,7 +397,7 @@ function useSectionSpy(): number {
    ══════════════════════════════════════════════════════════════════════════ */
 
 const TRUST_FIGURES = [
-  { value: '49', label: 'free SEO & GEO tools' },
+  { value: '50', label: 'free SEO & GEO tools' },
   { value: '9', label: 'article languages' },
   { value: '2,000', label: 'AI credits on Agency' },
   { value: '10', label: 'steps in the growth loop' },
@@ -448,7 +448,7 @@ const PILLARS = [
     index: 'I',
     icon: Search,
     title: 'Find what search is actually asking',
-    description: 'Search demand, SERP patterns, competitor gaps and your own Search Console data — 49 free instruments included, ranked by impact before a draft is written',
+    description: 'Search demand, SERP patterns, competitor gaps and your own Search Console data — 50 free instruments included, ranked by impact before a draft is written',
   },
   {
     phase: 'Content engine',
@@ -491,7 +491,7 @@ const OUTCOMES = [
   {
     kicker: 'Start free',
     title: 'Free SEO tools. Free plan. No credit card',
-    body: 'Run 49 free SEO tools without an account — page audit, keyword gap, GEO audit, page speed and more. The Free plan includes 10 AI credits and one site so you can start growing today',
+    body: 'Run 50 free SEO tools without an account — page audit, keyword gap, GEO audit, page speed and more. The Free plan includes 10 AI credits and one site so you can start growing today',
     href: '/free-tools',
     cta: 'Explore free tools',
   },
@@ -572,7 +572,7 @@ const FAQS = [
   },
   {
     q: 'Is there a really free plan?',
-    a: 'Yes. The Free plan includes 10 AI credits and one connected site — and the full library of 49 SEO and GEO tools is free to use without an account. Start free with no credit card, and upgrade only when you need more volume or autopilot publishing.',
+    a: 'Yes. The Free plan includes 10 AI credits and one connected site — and the full library of 50 SEO and GEO tools is free to use without an account. Start free with no credit card, and upgrade only when you need more volume or autopilot publishing.',
   },
   {
     q: 'Do I need an SEO team to use BlogPilot?',
@@ -751,7 +751,7 @@ function HeroSection() {
             <ArrowUpRight className="size-4" aria-hidden />
           </Link>
           <Link href="/free-tools" className={styles.ctaGhost} data-magnetic>
-            49 free tools
+            50 free tools
           </Link>
         </div>
 
@@ -769,7 +769,7 @@ function HeroSection() {
 
         <dl className="grid grid-cols-3 gap-8 text-right">
           {[
-            { k: 'Tools', v: '49' },
+            { k: 'Tools', v: '50' },
             { k: 'Languages', v: '9' },
             { k: 'Credits / mo', v: '2,000' },
           ].map((s) => (
@@ -1702,7 +1702,7 @@ function ClosingCTA() {
             className={`${styles.label} mt-8 inline-block border-t pt-5`}
             style={{ color: INK_MUTED, borderColor: HAIRLINE }}
           >
-            10 AI credits · 1 site · 49 free tools
+            10 AI credits · 1 site · 50 free tools
           </p>
         </div>
       </Reveal>
