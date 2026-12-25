@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, BadgeDollarSign, MousePointerClick, Search, Sparkles } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import type { PersistedOpportunity } from '@/lib/growth/opportunity-store';
 import { primaryActionFor } from './opportunity-primary-action';
@@ -470,7 +470,11 @@ export function GrowthCommandCenter() {
 
               {m && (
                 <section className="bp-cc-metrics" aria-label="Key figures">
-                  <button onClick={() => setDashboardTab('analytics')} className="bp-cc-metric">
+                  <button onClick={() => setDashboardTab('analytics')} className="bp-cc-metric bp-cc-metric-hero">
+                    <div className="bp-cc-metric-top">
+                      <span className="bp-cc-kpi-icon"><MousePointerClick className="size-[17px]" strokeWidth={1.85} aria-hidden /></span>
+                      <span className="bp-cc-kpi-context">TRAFFIC</span>
+                    </div>
                     <strong>{m.clicks28d.value === null ? '—' : m.clicks28d.value.toLocaleString()}</strong>
                     <span>Clicks · 28 days</span><small>{m.clicks28d.trust}</small>
                     {m.clicksSeries && m.clicksSeries.length > 1 ? (
@@ -478,21 +482,33 @@ export function GrowthCommandCenter() {
                         values={m.clicksSeries.map((p) => p.clicks)}
                         width={160}
                         height={34}
-                        stroke="#5868C8"
+                        stroke="#BBD5FF"
                         fill
                         className="mt-3 w-full"
                       />
                     ) : null}
                   </button>
                   <button onClick={() => setDashboardTab('keywords')} className="bp-cc-metric">
+                    <div className="bp-cc-metric-top">
+                      <span className="bp-cc-kpi-icon"><Search className="size-[17px]" strokeWidth={1.85} aria-hidden /></span>
+                      <span className="bp-cc-kpi-context">SEARCH VISIBILITY</span>
+                    </div>
                     <strong>{m.keywords.value === null ? '—' : m.keywords.value.toLocaleString()}</strong>
                     <span>Ranking keywords</span><small>{m.keywords.trust}</small>
                   </button>
-                  <button onClick={() => setDashboardTab('revenue')} className="bp-cc-metric bp-cc-metric-featured">
+                  <button onClick={() => setDashboardTab('revenue')} className="bp-cc-metric">
+                    <div className="bp-cc-metric-top">
+                      <span className="bp-cc-kpi-icon"><BadgeDollarSign className="size-[17px]" strokeWidth={1.85} aria-hidden /></span>
+                      <span className="bp-cc-kpi-context">REVENUE</span>
+                    </div>
                     <strong>{m.verifiedRevenue30d.cents === null || !m.verifiedRevenue30d.currency ? '—' : fmtMoney(m.verifiedRevenue30d.cents, m.verifiedRevenue30d.currency)}</strong>
                     <span>Verified revenue · 30 days</span><small>{m.verifiedRevenue30d.trust}</small>
                   </button>
                   <button onClick={() => setDashboardTab('ai-visibility')} className="bp-cc-metric">
+                    <div className="bp-cc-metric-top">
+                      <span className="bp-cc-kpi-icon"><Sparkles className="size-[17px]" strokeWidth={1.85} aria-hidden /></span>
+                      <span className="bp-cc-kpi-context">AI READINESS</span>
+                    </div>
                     <strong>{m.aiReadiness.value === null ? '—' : `${m.aiReadiness.value}/100`}</strong>
                     <span>AI readiness</span><small>{m.aiReadiness.articles} articles · {m.aiReadiness.trust}</small>
                   </button>
