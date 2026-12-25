@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { isDeployPreviewDashboardNavigation } from '@/lib/deploy-preview-access';
 
 // Next.js 16 proxy convention (formerly middleware.ts). Runs in the same edge
 // runtime; this implementation only uses Web-standard APIs (crypto.subtle,
@@ -134,13 +135,11 @@ export default async function proxy(request: NextRequest) {
   // Public, read-only design review is enabled only by Netlify's
   // Deploy Preview build context. Restrict the bypass to dashboard page
   // navigation; API routes and state-changing requests remain protected.
-  const isDashboardPage = pathname === '/dashboard' || pathname.startsWith('/dashboard/');
-  const isReadOnlyNavigation = request.method === 'GET' || request.method === 'HEAD';
-  if (
-    process.env.NEXT_PUBLIC_AQUA_VISUAL_DEMO === 'true' &&
-    isDashboardPage &&
-    isReadOnlyNavigation
-  ) {
+  if (isDeployPreviewDashboardNavigation({
+    enabled: process.env.NEXT_PUBLIC_AQUA_VISUAL_DEMO === 'true',
+    pathname,
+    method: request.method,
+  })) {
     return NextResponse.next();
   }
 
