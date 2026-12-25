@@ -6,7 +6,7 @@ import { PLANS } from '@/lib/billing';
 import { PageMasthead } from '@/components/site/page-masthead';
 
 export const metadata: Metadata = {
-  title: 'BlogPilot FAQ: Plans, Credits & Publishing',
+  title: 'FAQ: Plans, Credits & Publishing',
   description: 'Answers on BlogPilot plans and credits, WordPress publishing, AI article workflows, GEO checks, billing, privacy and comparisons with other SEO tools',
   alternates: { canonical: absoluteUrl('/faq') },
 };
