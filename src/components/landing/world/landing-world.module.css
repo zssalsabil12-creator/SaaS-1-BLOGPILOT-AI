@@ -20,13 +20,13 @@
   --sheet: #FFFFFF;
 
   /* ink */
-  --ink: #14171a;
-  --ink-soft: #43443d;
-  --ink-muted: #75736a;
+  --ink: #26364D;
+  --ink-soft: #485D78;
+  --ink-muted: #5D718A;
 
   /* brand */
-  --pine: #1d4b37;
-  --pine-lit: #2f6b4c;
+  --accent-blue: #496A9A;
+  --accent-blue-deep: #385783;
   --copper: #8f5620;
   --copper-lit: #b9641f;
 
@@ -49,8 +49,8 @@
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(120% 78% at 78% 92%, rgba(232, 222, 201, 0.10), transparent 62%),
-    radial-gradient(90% 62% at 16% 8%, rgba(226, 233, 220, 0.08), transparent 66%),
+    radial-gradient(120% 78% at 78% 92%, rgba(239, 234, 224, 0.11), transparent 62%),
+    radial-gradient(90% 62% at 16% 8%, rgba(222, 231, 246, 0.15), transparent 66%),
     linear-gradient(180deg, #FFFEFB 0%, #FCFAF6 58%, #F8F5EE 100%);
 }
 
@@ -58,8 +58,8 @@
 
 .worldFallback {
   background:
-    radial-gradient(120% 78% at 78% 92%, rgba(232, 222, 201, 0.10), transparent 62%),
-    radial-gradient(90% 62% at 16% 8%, rgba(226, 233, 220, 0.08), transparent 66%),
+    radial-gradient(120% 78% at 78% 92%, rgba(239, 234, 224, 0.11), transparent 62%),
+    radial-gradient(90% 62% at 16% 8%, rgba(222, 231, 246, 0.15), transparent 66%),
     linear-gradient(180deg, #FFFEFB 0%, #FCFAF6 58%, #F8F5EE 100%);
 }
 
@@ -171,26 +171,26 @@
   gap: 0.4rem;
   height: 3.05rem;
   padding: 0 1.55rem;
-  border: 1px solid #163d2c;
+  border: 1px solid #385783;
   border-radius: 2px;
-  background: linear-gradient(180deg, #245b42, #1a4834 62%, #143a2a);
-  color: #f7f3ea;
+  background: linear-gradient(180deg, #5678AD, #496A9A 62%, #385783);
+  color: #FFFFFF;
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.16) inset,
-    0 16px 30px -20px rgba(29, 75, 55, 0.85);
+    0 16px 30px -20px rgba(73, 106, 154, 0.24);
   transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1), background 220ms ease;
 }
 
 .ctaPrimary:hover {
   transform: translateY(-2px);
-  background: linear-gradient(180deg, #2b6a4d, #1e5139 62%, #173f2d);
+  background: linear-gradient(180deg, #496A9A, #385783 62%, #2F4B77);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.2) inset,
-    0 22px 38px -20px rgba(29, 75, 55, 0.95);
+    0 22px 38px -20px rgba(73, 106, 154, 0.30);
 }
 
 .ctaGhost {
@@ -225,10 +225,10 @@
   gap: 0.4rem;
   height: 2.85rem;
   padding: 0 1.35rem;
-  border: 1px solid #14171a;
+  border: 1px solid #26364D;
   border-radius: 2px;
-  background: #14171a;
-  color: #f7f3ea;
+  background: #26364D;
+  color: #FFFFFF;
   font-size: 0.9rem;
   font-weight: 600;
   transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), background 220ms ease;
@@ -236,8 +236,8 @@
 
 .ctaInk:hover {
   transform: translateY(-2px);
-  background: #1d4b37;
-  border-color: #1d4b37;
+  background: #496A9A;
+  border-color: #496A9A;
 }
 
 .ctaLink {
@@ -556,8 +556,8 @@
 .priceRow[data-featured='true'] {
   padding-left: 1.15rem;
   padding-right: 1.15rem;
-  background: linear-gradient(90deg, rgba(29, 75, 55, 0.08), rgba(29, 75, 55, 0) 78%);
-  box-shadow: inset 2px 0 0 #1d4b37;
+  background: linear-gradient(90deg, rgba(73, 106, 154, 0.09), rgba(29, 75, 55, 0) 78%);
+  box-shadow: inset 2px 0 0 #496A9A;
 }
 
 .priceCell {
