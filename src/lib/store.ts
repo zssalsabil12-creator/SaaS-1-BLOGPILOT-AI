@@ -9,7 +9,6 @@ export type AppView =
   | 'opportunities'
   | 'generate-article'
   | 'connected-sites'
-  | 'affiliate-credentials'
   | 'history'
   | 'editor'
   | 'billing'
