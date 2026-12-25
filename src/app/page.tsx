@@ -40,10 +40,10 @@ const plans = PLANS.map((plan) => ({
 const copyrightYear = new Date().getFullYear();
 
 const HOME_TITLE =
-  'AI SEO Platform for Organic Traffic, Affiliate Sites & Free SEO Tools | BlogPilot';
+  'SEO & GEO Tools for Publishers | BlogPilot';
 
 const HOME_DESCRIPTION =
-  'Start free — no credit card. Use 50 free SEO tools, research keywords, write AI articles, embed affiliate links, publish to WordPress, and grow organic traffic with GEO and AI-search visibility.';
+  'Research keywords, optimize content, and check AI-search readiness with 50 free SEO and GEO tools. Build a stronger search workflow for your website.';
 
 const homeJsonLd = {
   '@context': 'https://schema.org',
@@ -106,7 +106,8 @@ export const metadata: Metadata = {
     'organic traffic',
     'free SEO tools',
     'keyword research',
-    'affiliate links',
+    'affiliate SEO tools',
+    'SEO tools for publishers',
     'GEO',
     'generative engine optimization',
     'AI search visibility',
