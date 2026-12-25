@@ -253,6 +253,18 @@
   color: #5D718A !important;
 }
 
+/* Utility surfaces inherit the same soft cream neutral as the rest of the
+   workspace instead of the retired grey-green paper fill. */
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bg-muted,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bg-muted\\/60 {
+  background-color: #F7F6F1 !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .border-border,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .border-border\\/70,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .border-border\\/80 {
+  border-color: #EAE6DE !important;
+}
+
 /* One coherent family of frosted glass cards across the whole workspace. */
 .blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-cc-next,
 .blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-cc-brief,
