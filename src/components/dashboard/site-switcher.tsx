@@ -9,7 +9,6 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Globe, LayoutGrid } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import { cn } from '@/lib/utils';
 
@@ -68,8 +67,8 @@ export function SiteSwitcher({ collapsed }: { collapsed?: boolean }) {
   if (collapsed) {
     const current = sites.find((s) => s.id === siteScope);
     return (
-      <div className="flex justify-center px-2 pb-2" title={current ? `${current.name} (${domainOf(current.url)})` : 'All sites'}>
-        <Globe className="size-[18px] text-muted-foreground" aria-label="Site context" />
+      <div className="flex justify-center px-2 pb-2 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground" title={current ? `${current.name} (${domainOf(current.url)})` : 'All sites'}>
+        Sites
       </div>
     );
   }
@@ -82,10 +81,7 @@ export function SiteSwitcher({ collapsed }: { collapsed?: boolean }) {
         </SelectTrigger>
         <SelectContent>
           <SelectItem value="all">
-            <span className="flex items-center gap-2">
-              <LayoutGrid className="size-3.5 text-muted-foreground" />
-              All sites{total > 0 ? ` (${total})` : ''}
-            </span>
+            All sites{total > 0 ? ` (${total})` : ''}
           </SelectItem>
           {sites.map((s) => (
             <SelectItem key={s.id} value={s.id}>

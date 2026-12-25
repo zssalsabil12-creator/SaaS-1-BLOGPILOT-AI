@@ -2,13 +2,15 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, MousePointerClick, Globe, CheckCircle2, Plus, KeyRound, Banknote, Megaphone, Eye, Goal, Sparkles, RefreshCw, Bot } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import type { PersistedOpportunity } from '@/lib/growth/opportunity-store';
 import { primaryActionFor } from './opportunity-primary-action';
 import { OpportunityCard } from './opportunity-card';
-import { EmptyState, InlineError, ListSkeleton, StatSkeleton, SectionCard, IntelligenceLoopBreadCrumb, Sparkline } from './dashboard-primitives';
-import { useTimeGreeting, useTodayFormatted } from '@/hooks/use-hydration-safe-time';
+import { EmptyState, InlineError, ListSkeleton, StatSkeleton, SectionCard, Sparkline } from './dashboard-primitives';
+import { useTodayFormatted } from '@/hooks/use-hydration-safe-time';
+
+const AQUA_VISUAL_DEMO = process.env.NEXT_PUBLIC_AQUA_VISUAL_DEMO === 'true'
 
 interface PlanItem {
   opportunityId: string;
@@ -79,7 +81,6 @@ export function GrowthCommandCenter() {
   const navigateDeep = useAppStore((s) => s.navigateDeep);
   const setDashboardTab = useAppStore((s) => s.setDashboardTab);
   const openEditor = useAppStore((s) => s.openEditor);
-  const user = useAppStore((s) => s.user);
   const siteScope = useAppStore((s) => s.siteScope);
   const setSiteScope = useAppStore((s) => s.setSiteScope);
   const [items, setItems] = useState<PersistedOpportunity[]>([]);
@@ -91,7 +92,6 @@ export function GrowthCommandCenter() {
   const [nextStep, setNextStep] = useState<ActivationStep | null>(null);
   // Hydration-safe dateline: deterministic on server + first paint, real
   // clock values after mount (no impure render-body reads).
-  const greetingText = useTimeGreeting('Welcome');
   const todayLine = useTodayFormatted('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
   const [busyId, setBusyId] = useState<string | null>(null);
   const [toolSeed, setToolSeed] = useState<{ tool: string; summary: string; tab: string } | null>(null);
@@ -184,6 +184,46 @@ export function GrowthCommandCenter() {
   }, [load]);
 
   useEffect(() => {
+    if (AQUA_VISUAL_DEMO) {
+      setItems([]);
+      setTotalActive(0);
+      setError(null);
+      setLoading(false);
+      setSteps(null);
+      setNextStep(null);
+      setOverview(null);
+      setActivity([]);
+      setPendingApprovals(0);
+      setData({
+        metrics: {
+          clicks28d: { value: 12480, trust: 'Sample data' },
+          clicksSeries: [
+            { date: 'Mon', clicks: 1480 },
+            { date: 'Tue', clicks: 1610 },
+            { date: 'Wed', clicks: 1540 },
+            { date: 'Thu', clicks: 1830 },
+            { date: 'Fri', clicks: 1760 },
+            { date: 'Sat', clicks: 2010 },
+            { date: 'Sun', clicks: 2250 },
+          ],
+          keywords: { value: 286, trust: 'Sample data' },
+          verifiedRevenue30d: { cents: 1927056, currency: 'USD', trust: 'Sample data' },
+          affiliateClicks30d: { value: 431, trust: 'Sample data' },
+          aiReadiness: { value: 78, articles: 12, trust: 'Sample data' },
+          observedAiClicks: { value: 236, trust: 'Sample data' },
+          openOpportunities: { value: 0, high: 0, trust: 'Preview only' },
+        },
+        plan: [],
+        freshness: {
+          gscLastSyncAt: null,
+          opportunitiesSeenAt: null,
+          hasGsc: false,
+          siteCount: 1,
+        },
+      });
+      return;
+    }
+
     const c = new AbortController();
     let deferredTimer: number | undefined;
 
@@ -216,6 +256,7 @@ export function GrowthCommandCenter() {
 
   const scopeLoaded = useRef(siteScope);
   useEffect(() => {
+    if (AQUA_VISUAL_DEMO) return
     if (scopeLoaded.current !== siteScope) {
       scopeLoaded.current = siteScope;
       autoRefreshed.current = false;
@@ -276,7 +317,6 @@ export function GrowthCommandCenter() {
     }
   };
 
-  const firstName = user?.name?.split(' ')[0];
   const m = data?.metrics;
   const showOnboarding = steps !== null && steps.some((s) => !s.done);
 
@@ -295,30 +335,30 @@ export function GrowthCommandCenter() {
       <header className="bp-cc-header">
         <div className="min-w-0">
           <div className="bp-cc-eyebrow">
-            <span className="bp-cc-live-dot" aria-hidden />
-            Growth command · {greetingText}{firstName ? `, ${firstName}` : ''}
+            <span>WORKSPACE OVERVIEW</span>
             <span className="bp-cc-date">{todayLine}</span>
+            {AQUA_VISUAL_DEMO && <span className="bp-cc-date">SAMPLE DATA · PREVIEW ONLY</span>}
           </div>
           <div className="mt-3 flex flex-col gap-3 xl:flex-row xl:items-end xl:justify-between">
             <div className="min-w-0 max-w-3xl">
-              <h1 className="bp-cc-title">What should move growth forward today?</h1>
+              <h1 className="bp-cc-title">Your workspace at a glance</h1>
               <p className="bp-cc-subtitle">
-                {loading ? 'Reading your live growth signals…' : totalActive > 0
-                  ? `${totalActive} active opportunities ranked by impact, confidence, and effort.`
-                  : 'Your workspace is clear. Use the next action to seed new intelligence.'}
+                {loading ? 'Loading workspace performance…' : totalActive > 0
+                  ? `${totalActive} priority actions are ready for review.`
+                  : 'A clear view of traffic, search visibility, and revenue.'}
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-2">
-              <Button size="sm" className="btn-brand rounded-xl" onClick={() => setDashboardTab('generate-article')}>
-                <Plus className="mr-1.5 size-3.5" aria-hidden /> New article
+              <Button size="sm" className="btn-brand rounded-lg" onClick={() => setDashboardTab('generate-article')}>
+                New article
               </Button>
               {pendingApprovals > 0 && (
-                <Button size="sm" variant="outline" className="rounded-xl" onClick={() => setDashboardTab('autopilot')}>
-                  <Bot className="mr-1.5 size-3.5" aria-hidden /> Review {pendingApprovals}
+                <Button size="sm" variant="outline" className="rounded-lg" onClick={() => setDashboardTab('autopilot')}>
+                  Review approvals ({pendingApprovals})
                 </Button>
               )}
-              <Button size="sm" variant="ghost" className="rounded-xl" onClick={() => setDashboardTab('opportunities')}>
-                Queue <ArrowRight className="ml-1 size-3.5" aria-hidden />
+              <Button size="sm" variant="ghost" className="rounded-lg" onClick={() => setDashboardTab('opportunities')}>
+                View opportunities
               </Button>
             </div>
           </div>
@@ -360,16 +400,14 @@ export function GrowthCommandCenter() {
             <main className="bp-cc-main">
               {!data?.plan?.length ? (
                 <section className="bp-cc-clear-state">
-                  <div className="bp-cc-clear-icon"><CheckCircle2 className="size-7" /></div>
-                  <span className="bp-cc-mini-label">System status</span>
-                  <h2>Nothing urgent is waiting.</h2>
-                  <p>Connect a site or generate your next article and BlogPilot will begin ranking the next best moves.</p>
-                  <div className="mt-5 flex flex-wrap gap-2">
+                  <span className="bp-cc-mini-label">WORKSPACE STATUS</span>
+                  <h2>No priority actions right now.</h2>
+                  <p>Your workspace is ready. Create content or review the opportunity list when you are ready.</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
                     <Button onClick={() => setDashboardTab((data?.freshness.siteCount ?? 0) === 0 ? 'connected-sites' : 'generate-article')}>
-                      {(data?.freshness.siteCount ?? 0) === 0 ? 'Connect your website' : 'Generate article'}
-                      <ArrowRight className="ml-1.5 size-4" />
+                      {(data?.freshness.siteCount ?? 0) === 0 ? 'Connect website' : 'Create article'}
                     </Button>
-                    <Button variant="outline" onClick={() => setDashboardTab('opportunities')}>Open opportunities</Button>
+                    <Button variant="outline" onClick={() => setDashboardTab('opportunities')}>View opportunities</Button>
                   </div>
                 </section>
               ) : (
@@ -422,7 +460,6 @@ export function GrowthCommandCenter() {
                     {steps.map((s, i) => (
                       <div key={s.id} className={s.done ? 'bp-cc-step is-done' : 'bp-cc-step'}>
                         <span className="bp-cc-step-no">{String(i + 1).padStart(2, '0')}</span>
-                        <CheckCircle2 className="size-4" />
                         <span>{s.label}</span>
                       </div>
                     ))}
@@ -431,63 +468,33 @@ export function GrowthCommandCenter() {
                 </section>
               )}
 
-              <section className="bp-cc-signal-strip">
-                <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-                  <div className="min-w-0">
-                    <span className="bp-cc-mini-label">Intelligence loop</span>
-                    <p className="mt-1 text-xs text-muted-foreground">Data → decision → action → return</p>
-                  </div>
-                  <Button size="sm" variant="ghost" className="shrink-0 rounded-md" onClick={() => refresh()} disabled={loading}>
-                    <RefreshCw className={`size-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden />
-                    <span className="hidden sm:inline ml-1">Refresh</span>
-                  </Button>
-                </div>
-                <div className="mt-3 min-w-0 overflow-x-auto pb-1">
-                  <IntelligenceLoopBreadCrumb activeStep="measure" />
-                </div>
-              </section>
-
               {m && (
                 <section className="bp-cc-metrics" aria-label="Key figures">
                   <button onClick={() => setDashboardTab('analytics')} className="bp-cc-metric">
-                    <span className="bp-cc-metric-top"><MousePointerClick className="size-4" /><ArrowRight className="size-3.5" /></span>
                     <strong>{m.clicks28d.value === null ? '—' : m.clicks28d.value.toLocaleString()}</strong>
-                    <span>Clicks · 28d</span><small>{m.clicks28d.trust}</small>
+                    <span>Clicks · 28 days</span><small>{m.clicks28d.trust}</small>
                     {m.clicksSeries && m.clicksSeries.length > 1 ? (
                       <Sparkline
                         values={m.clicksSeries.map((p) => p.clicks)}
-                        width={120}
-                        height={26}
-                        stroke="#1D4B37"
+                        width={160}
+                        height={34}
+                        stroke="#5868C8"
                         fill
-                        className="mt-2.5 w-full"
+                        className="mt-3 w-full"
                       />
                     ) : null}
                   </button>
                   <button onClick={() => setDashboardTab('keywords')} className="bp-cc-metric">
-                    <span className="bp-cc-metric-top"><KeyRound className="size-4" /><ArrowRight className="size-3.5" /></span>
                     <strong>{m.keywords.value === null ? '—' : m.keywords.value.toLocaleString()}</strong>
-                    <span>Keywords</span><small>{m.keywords.trust}</small>
+                    <span>Ranking keywords</span><small>{m.keywords.trust}</small>
                   </button>
                   <button onClick={() => setDashboardTab('revenue')} className="bp-cc-metric bp-cc-metric-featured">
-                    <span className="bp-cc-metric-top"><Banknote className="size-4" /><ArrowRight className="size-3.5" /></span>
                     <strong>{m.verifiedRevenue30d.cents === null || !m.verifiedRevenue30d.currency ? '—' : fmtMoney(m.verifiedRevenue30d.cents, m.verifiedRevenue30d.currency)}</strong>
-                    <span>Verified revenue · 30d</span><small>{m.verifiedRevenue30d.trust}</small>
-                  </button>
-                  <button onClick={() => setDashboardTab('affiliate-campaigns')} className="bp-cc-metric">
-                    <span className="bp-cc-metric-top"><Megaphone className="size-4" /><ArrowRight className="size-3.5" /></span>
-                    <strong>{m.affiliateClicks30d.value.toLocaleString()}</strong>
-                    <span>Affiliate clicks · 30d</span><small>{m.affiliateClicks30d.trust}</small>
+                    <span>Verified revenue · 30 days</span><small>{m.verifiedRevenue30d.trust}</small>
                   </button>
                   <button onClick={() => setDashboardTab('ai-visibility')} className="bp-cc-metric">
-                    <span className="bp-cc-metric-top"><Eye className="size-4" /><ArrowRight className="size-3.5" /></span>
                     <strong>{m.aiReadiness.value === null ? '—' : `${m.aiReadiness.value}/100`}</strong>
                     <span>AI readiness</span><small>{m.aiReadiness.articles} articles · {m.aiReadiness.trust}</small>
-                  </button>
-                  <button onClick={() => setDashboardTab('opportunities')} className="bp-cc-metric">
-                    <span className="bp-cc-metric-top"><Goal className="size-4" /><ArrowRight className="size-3.5" /></span>
-                    <strong>{m.openOpportunities.value}</strong>
-                    <span>Open opportunities</span><small>{m.openOpportunities.high} high priority · {m.openOpportunities.trust}</small>
                   </button>
                 </section>
               )}
@@ -524,21 +531,16 @@ export function GrowthCommandCenter() {
                 </section>
               )}
 
+              {items.length > 0 && (
               <section className="bp-cc-opportunities">
                 <div className="bp-cc-section-head">
                   <div>
-                    <span className="bp-cc-mini-label">Live opportunity feed</span>
-                    <h2>Where BlogPilot wants your attention</h2>
+                    <span className="bp-cc-mini-label">OPPORTUNITIES</span>
+                    <h2>Priority actions</h2>
                   </div>
                   <span className="bp-cc-count">{totalActive} open</span>
                 </div>
-                {items.length === 0 ? (
-                  <div className="bp-cc-empty-feed">
-                    <MousePointerClick className="size-5" />
-                    <p>No ranked opportunities right now. New signals will appear as your site data changes.</p>
-                  </div>
-                ) : (
-                  <>
+                <>
                     {grouped.map(([cat, list]) => (
                       <section key={cat} className="bp-cc-opportunity-group" aria-label={`${cat} opportunities`}>
                         <div className="bp-cc-group-label">{cat.replace('-', ' ')} · {list.length}</div>
@@ -567,17 +569,16 @@ export function GrowthCommandCenter() {
                         Show all {totalActive} in the queue <ArrowRight className="ml-1 size-3.5" aria-hidden />
                       </Button>
                     )}
-                  </>
-                )}
+                </>
               </section>
+              )}
             </main>
 
             <aside className="bp-cc-aside">
               {data && (
                 <section className="bp-cc-brief">
-                  <div className="bp-cc-brief-orb"><Sparkles className="size-5" /></div>
-                  <span className="bp-cc-mini-label">Intelligence brief</span>
-                  <h2>{m?.openOpportunities.value ?? 0} signals need review</h2>
+                  <span className="bp-cc-mini-label">WORKSPACE SUMMARY</span>
+                  <h2>{(m?.openOpportunities.value ?? 0) > 0 ? `${m?.openOpportunities.value} actions to review` : 'Workspace is up to date'}</h2>
                   <p>
                     {data.freshness.hasGsc
                       ? `Search data synced ${ageLabel(data.freshness.gscLastSyncAt)}. `
@@ -613,22 +614,6 @@ export function GrowthCommandCenter() {
                 </section>
               )}
 
-              {data && (
-                <section className="bp-cc-side-block">
-                  <div className="bp-cc-section-head compact">
-                    <div><span className="bp-cc-mini-label">Data health</span><h2>Freshness</h2></div>
-                  </div>
-                  <div className="bp-cc-fresh-list">
-                    <div><span>Search Console</span><strong>{data.freshness.hasGsc ? ageLabel(data.freshness.gscLastSyncAt) : 'Not connected'}</strong></div>
-                    <div><span>Opportunity queue</span><strong>{ageLabel(data.freshness.opportunitiesSeenAt)}</strong></div>
-                    <div><span>Sites in scope</span><strong>{data.freshness.siteCount}</strong></div>
-                  </div>
-                  <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
-                    Scores are deterministic signals from your workspace data, not guaranteed outcomes.
-                  </p>
-                </section>
-              )}
-
               {activity !== null && activity.length > 0 && (
                 <section className="bp-cc-side-block">
                   <div className="bp-cc-section-head compact">
@@ -658,44 +643,22 @@ export function GrowthCommandCenter() {
   );
 }
 
-function MetricCard({ icon: Icon, label, value, trust, onClick, highlight = false }: { icon: React.ComponentType<{ className?: string }>; label: string; value: string; trust: string; onClick: () => void; highlight?: boolean }) {
-  return (
-    <button
-      onClick={onClick}
-      className="metric-card group flex w-full flex-col gap-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-    >
-      <span className="flex w-full items-center justify-between gap-2">
-        <span className={`metric-icon ${highlight ? '' : 'opacity-90'}`}>
-          <Icon className="size-4" aria-hidden />
-        </span>
-        <ArrowRight className="size-3.5 shrink-0 text-muted-foreground/40 transition-all group-hover:translate-x-0.5 group-hover:text-brand" aria-hidden />
-      </span>
-      <span className="min-w-0">
-        <span className="metric-value block truncate text-foreground">{value}</span>
-        <span className="metric-label mt-1 block truncate">{label}</span>
-        <span className="metric-trust mt-0.5 block truncate">{trust}</span>
-      </span>
-    </button>
-  );
-}
-
 function NextStepButton({ stepId }: { stepId: string }) {
   const setDashboardTab = useAppStore((s) => s.setDashboardTab);
-  const map: Record<string, { label: string; tab: 'connected-sites' | 'opportunities' | 'generate-article' | 'history' | 'monetization' | 'affiliate-campaigns'; icon: typeof Globe }> = {
-    site: { label: 'Connect your website', tab: 'connected-sites', icon: Globe },
-    gsc: { label: 'Connect Search Console', tab: 'connected-sites', icon: Globe },
-    opportunity: { label: 'Run first analysis', tab: 'opportunities', icon: MousePointerClick },
-    action: { label: 'Execute your first action', tab: 'opportunities', icon: MousePointerClick },
-    article: { label: 'Generate your first article', tab: 'generate-article', icon: MousePointerClick },
-    publish: { label: 'Publish an article', tab: 'history', icon: MousePointerClick },
-    click: { label: 'Add monetization', tab: 'monetization', icon: MousePointerClick },
-    revenue: { label: 'Review affiliate campaigns', tab: 'affiliate-campaigns', icon: MousePointerClick },
+  const map: Record<string, { label: string; tab: 'connected-sites' | 'opportunities' | 'generate-article' | 'history' | 'monetization' | 'affiliate-campaigns' }> = {
+    site: { label: 'Connect your website', tab: 'connected-sites' },
+    gsc: { label: 'Connect Search Console', tab: 'connected-sites' },
+    opportunity: { label: 'Run first analysis', tab: 'opportunities' },
+    action: { label: 'Execute your first action', tab: 'opportunities' },
+    article: { label: 'Generate your first article', tab: 'generate-article' },
+    publish: { label: 'Publish an article', tab: 'history' },
+    click: { label: 'Add monetization', tab: 'monetization' },
+    revenue: { label: 'Review affiliate campaigns', tab: 'affiliate-campaigns' },
   };
-  const entry = map[stepId] ?? { label: 'Open opportunities', tab: 'opportunities' as const, icon: MousePointerClick };
-  const Icon = entry.icon;
+  const entry = map[stepId] ?? { label: 'Open opportunities', tab: 'opportunities' as const };
   return (
     <Button size="sm" onClick={() => setDashboardTab(entry.tab)}>
-      <Icon className="mr-1.5 size-3.5" /> {entry.label} <ArrowRight className="ml-1 size-3.5" />
+      {entry.label}
     </Button>
   );
 }

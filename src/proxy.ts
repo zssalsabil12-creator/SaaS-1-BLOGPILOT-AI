@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { isDeployPreviewDashboardNavigation } from '@/lib/deploy-preview-access';
 
 // Next.js 16 proxy convention (formerly middleware.ts). Runs in the same edge
 // runtime; this implementation only uses Web-standard APIs (crypto.subtle,
@@ -130,6 +131,17 @@ function bearerToken(request: NextRequest): string | null {
 
 export default async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // Public, read-only design review is enabled only by Netlify's
+  // Deploy Preview build context. Restrict the bypass to dashboard page
+  // navigation; API routes and state-changing requests remain protected.
+  if (isDeployPreviewDashboardNavigation({
+    enabled: process.env.NEXT_PUBLIC_AQUA_VISUAL_DEMO === 'true',
+    pathname,
+    method: request.method,
+  })) {
+    return NextResponse.next();
+  }
 
   const isStaticAsset = pathname.startsWith('/_next') || pathname.startsWith('/favicon') || STATIC_EXTENSIONS.some(ext => pathname.endsWith(ext));
   if (isStaticAsset) {

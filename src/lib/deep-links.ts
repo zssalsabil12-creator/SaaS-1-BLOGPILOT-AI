@@ -26,7 +26,7 @@ export const DASHBOARD_TABS = [
   'content-strategy', 'analytics', 'revenue', 'generate-article', 'content-brief',
   'calendar', 'history',
   'decay', 'ai-search-auditor', 'ai-visibility', 'monetization', 'distribute', 'link-library',
-  'connected-sites', 'affiliate-campaigns', 'affiliate-credentials', 'editor', 'billing',
+  'connected-sites', 'affiliate-campaigns', 'editor', 'billing',
   'agency', 'reports', 'integrations', 'usage', 'settings',
 ] as const;
 

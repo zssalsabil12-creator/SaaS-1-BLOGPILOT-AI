@@ -32,88 +32,88 @@
   --color-ring: rgb(var(--ring));
   --color-brand: rgb(var(--brand));
   --color-brand-strong: rgb(var(--brand-strong));
-/* ── Legacy alias scales → THE ASSAY OFFICE forest-ink ramp ──────────────
+/* ── Legacy alias scales → blue-slate accent ramp ──────────────
      Six obsolete accent scales (cyan / blue / sky / violet / purple / fuchsia)
      survive as hard-coded utilities in call sites across the marketing pages,
-     auth, and ~60 free tools. They are all remapped here to ONE forest-ink
-     ramp so the whole product speaks a single accent voice.
+     auth, and ~60 free tools. They are all remapped here to one blue/periwinkle
+     ramp so legacy utilities remain visually consistent.
 
      The ramp is tuned for THIS project rather than copied from a palette
-     generator: because the app is light-only on a #F5F1E6 rag-paper ground,
+     generator: because the app is light-only on a #FCFAF6 creamy-white ground,
      the 400 step — the one ~90 call sites actually use as accent text and icon
      color — had to be darkened to clear 4.5:1 against bone (a literal
-     Tailwind-green 400 manages only 3.1:1 there). Every step from 400 down
+     legacy green 400 does not meet small-text contrast). Every step from 400 down
      clears body-text contrast on paper; 300 is for rules and fills only.
 
      Prefer `text-brand` / `bg-brand` in new code. These aliases exist so the
      old call sites render correctly, not so new ones can stay lazy. */
-  --color-assay-ink: #1a3d2d;
-  --color-cyan-50: #F1F5F2;
-  --color-cyan-100: #E3EBE6;
-  --color-cyan-200: #C2D5C8;
-  --color-cyan-300: #9FC4B0;
-  --color-cyan-400: #43745A;
-  --color-cyan-500: #2F6B4C;
-  --color-cyan-600: #1D4B37;
-  --color-cyan-700: #17402F;
-  --color-cyan-800: #123527;
-  --color-cyan-900: #0D2419;
-  --color-cyan-950: #07140D;
-  --color-blue-50: #F1F5F2;
-  --color-blue-100: #E3EBE6;
-  --color-blue-200: #C2D5C8;
-  --color-blue-300: #9FC4B0;
-  --color-blue-400: #43745A;
-  --color-blue-500: #2F6B4C;
-  --color-blue-600: #1D4B37;
-  --color-blue-700: #17402F;
-  --color-blue-800: #123527;
-  --color-blue-900: #0D2419;
-  --color-blue-950: #07140D;
-  --color-sky-50: #F1F5F2;
-  --color-sky-100: #E3EBE6;
-  --color-sky-200: #C2D5C8;
-  --color-sky-300: #9FC4B0;
-  --color-sky-400: #43745A;
-  --color-sky-500: #2F6B4C;
-  --color-sky-600: #1D4B37;
-  --color-sky-700: #17402F;
-  --color-sky-800: #123527;
-  --color-sky-900: #0D2419;
-  --color-sky-950: #07140D;
-  --color-violet-50: #F1F5F2;
-  --color-violet-100: #E3EBE6;
-  --color-violet-200: #C2D5C8;
-  --color-violet-300: #9FC4B0;
-  --color-violet-400: #43745A;
-  --color-violet-500: #2F6B4C;
-  --color-violet-600: #1D4B37;
-  --color-violet-700: #17402F;
-  --color-violet-800: #123527;
-  --color-violet-900: #0D2419;
-  --color-violet-950: #07140D;
-  --color-purple-50: #F1F5F2;
-  --color-purple-100: #E3EBE6;
-  --color-purple-200: #C2D5C8;
-  --color-purple-300: #9FC4B0;
-  --color-purple-400: #43745A;
-  --color-purple-500: #2F6B4C;
-  --color-purple-600: #1D4B37;
-  --color-purple-700: #17402F;
-  --color-purple-800: #123527;
-  --color-purple-900: #0D2419;
-  --color-purple-950: #07140D;
-  --color-fuchsia-50: #F1F5F2;
-  --color-fuchsia-100: #E3EBE6;
-  --color-fuchsia-200: #C2D5C8;
-  --color-fuchsia-300: #9FC4B0;
-  --color-fuchsia-400: #43745A;
-  --color-fuchsia-500: #2F6B4C;
-  --color-fuchsia-600: #1D4B37;
-  --color-fuchsia-700: #17402F;
-  --color-fuchsia-800: #123527;
-  --color-fuchsia-900: #0D2419;
-  --color-fuchsia-950: #07140D;
+  --color-assay-ink: #26364D;
+  --color-cyan-50: #F1F4FA;
+  --color-cyan-100: #E5EBF5;
+  --color-cyan-200: #CAD6EA;
+  --color-cyan-300: #A9BCE0;
+  --color-cyan-400: #496A9A;
+  --color-cyan-500: #385783;
+  --color-cyan-600: #2F4B77;
+  --color-cyan-700: #243A5D;
+  --color-cyan-800: #1C2F4B;
+  --color-cyan-900: #14243B;
+  --color-cyan-950: #0B1627;
+  --color-blue-50: #F1F4FA;
+  --color-blue-100: #E5EBF5;
+  --color-blue-200: #CAD6EA;
+  --color-blue-300: #A9BCE0;
+  --color-blue-400: #496A9A;
+  --color-blue-500: #385783;
+  --color-blue-600: #2F4B77;
+  --color-blue-700: #243A5D;
+  --color-blue-800: #1C2F4B;
+  --color-blue-900: #14243B;
+  --color-blue-950: #0B1627;
+  --color-sky-50: #F1F4FA;
+  --color-sky-100: #E5EBF5;
+  --color-sky-200: #CAD6EA;
+  --color-sky-300: #A9BCE0;
+  --color-sky-400: #496A9A;
+  --color-sky-500: #385783;
+  --color-sky-600: #2F4B77;
+  --color-sky-700: #243A5D;
+  --color-sky-800: #1C2F4B;
+  --color-sky-900: #14243B;
+  --color-sky-950: #0B1627;
+  --color-violet-50: #F1F4FA;
+  --color-violet-100: #E5EBF5;
+  --color-violet-200: #CAD6EA;
+  --color-violet-300: #A9BCE0;
+  --color-violet-400: #496A9A;
+  --color-violet-500: #385783;
+  --color-violet-600: #2F4B77;
+  --color-violet-700: #243A5D;
+  --color-violet-800: #1C2F4B;
+  --color-violet-900: #14243B;
+  --color-violet-950: #0B1627;
+  --color-purple-50: #F1F4FA;
+  --color-purple-100: #E5EBF5;
+  --color-purple-200: #CAD6EA;
+  --color-purple-300: #A9BCE0;
+  --color-purple-400: #496A9A;
+  --color-purple-500: #385783;
+  --color-purple-600: #2F4B77;
+  --color-purple-700: #243A5D;
+  --color-purple-800: #1C2F4B;
+  --color-purple-900: #14243B;
+  --color-purple-950: #0B1627;
+  --color-fuchsia-50: #F1F4FA;
+  --color-fuchsia-100: #E5EBF5;
+  --color-fuchsia-200: #CAD6EA;
+  --color-fuchsia-300: #A9BCE0;
+  --color-fuchsia-400: #496A9A;
+  --color-fuchsia-500: #385783;
+  --color-fuchsia-600: #2F4B77;
+  --color-fuchsia-700: #243A5D;
+  --color-fuchsia-800: #1C2F4B;
+  --color-fuchsia-900: #14243B;
+  --color-fuchsia-950: #0B1627;
   --color-chart-1: rgb(var(--chart-1));
   --color-chart-2: rgb(var(--chart-2));
   --color-chart-3: rgb(var(--chart-3));
@@ -148,64 +148,60 @@
    day, in daylight, beside a window. Light-only is a physical fact about the
    use scene, not a preference — see the retired `dark` token block below.
 
-   Ground: unbleached rag paper (#F5F1E6), warm and slightly grey so it reads
-   as a material rather than as a tinted white.
-   Ink:   warm near-black (#1A1E18) — never #000, which looks like a hole.
-   Stamp: forest ink (#1A3D2D) — identity, action, verified state.
-   Assay: burnt amber (#8F5620) — MONEY ONLY. Revenue figures, monetization
-          verdicts, affiliate impact. If amber appears anywhere else it is a
-          bug, and that asymmetry is what makes money legible at a glance.
+   Ground: creamy white (#FCFAF6), bright without looking cold or grey.
+   Ink:   slate navy (#26364D) for headings and readable body copy.
+   Accent: blue slate (#496A9A), with deeper blue for hover and focus states.
+   Signal: warm amber (#8F5A14) reserved for revenue and monetization context.
    Alert: red / amber-green keep narrow status duty and never carry meaning
           beyond the status dot beside them.
 
-   ── Contrast, verified against the #F5F1E6 ground ──────────────────────────
-   ink #1A1E18      14.97:1   body copy
-   muted #6A6456     5.21:1   secondary copy, mono labels
-   stamp #1A3D2D    10.64:1   accent text, links, buttons
-   assay #8F5620     5.24:1   revenue text (deliberately NOT the brighter
-                              #B8792F, which measures only 2.6:1 on paper)
+   ── Contrast, verified against the #FCFAF6 ground ──────────────────────────
+   ink #26364D      11.73:1  body copy
+   muted #5D718A     4.80:1  secondary copy and labels
+   blue #496A9A      5.29:1  accent text, links, buttons
+   amber #8F5A14     5.53:1  revenue text
    ─────────────────────────────────────────────────────────────────────────── */
 :root {
   /* Corners are spent on controls, never on content. A ledger row, a figure,
      a specimen card: all square. */
   --radius: 0.5rem;
 
-  --background: 244 244 241;
-  --foreground: 17 22 20;
+  --background: 252 250 246;
+  --foreground: 38 54 77;
 
   --card: 255 255 255;
-  --card-foreground: 17 22 20;
+  --card-foreground: 38 54 77;
   --popover: 255 255 255;
-  --popover-foreground: 17 22 20;
+  --popover-foreground: 38 54 77;
 
-  --primary: 17 22 20;
+  --primary: 73 106 154;
   --primary-foreground: 255 255 255;
-  --secondary: 240 241 237;
-  --secondary-foreground: 17 22 20;
-  --muted: 240 241 237;
-  --muted-foreground: 102 107 102;
+  --secondary: 247 246 241;
+  --secondary-foreground: 38 54 77;
+  --muted: 247 246 241;
+  --muted-foreground: 93 113 138;
 
-  --accent: #E7EDE8;
-  --accent-foreground: 17 22 20;
+  --accent: #E8EDF7;
+  --accent-foreground: 38 54 77;
 
   --destructive: #A3362A;
   --destructive-foreground: 255 255 255;
 
-  --border: 226 227 222;
-  --input: #D7D9D2;
-  --ring: 29 75 55;
+  --border: 234 230 222;
+  --input: #E5E0D6;
+  --ring: 73 106 154;
 
-  /* Stamp ink — identity, action, verified state. */
-  --brand: 29 75 55;
-  --brand-strong: 18 53 39;
+  /* Blue-slate brand accent — identity, action, focus and selection. */
+  --brand: 73 106 154;
+  --brand-strong: 56 87 131;
   /* Assay amber — money only. Never decoration. */
   --brand-2: 143 90 20;
   --brand-3: 110 71 16;
 
-  /* Chart series. Each clears 3:1 on the paper ground, and the first three
+  /* Chart series. Each clears 3:1 on the creamy-white ground, and the first three
      are separated by hue AND lightness so they survive grayscale print and
      the common forms of color-vision deficiency. */
-  --chart-1: 47 107 60;
+  --chart-1: 73 106 154;
   --chart-2: 169 112 31;
   --chart-3: 63 78 140;
   --chart-4: 122 106 34;
@@ -2168,7 +2164,7 @@ select {
 .app-backdrop .text-slate-950,.app-backdrop .text-slate-900{color:#111614 !important}
 .app-backdrop .text-slate-800,.app-backdrop .text-slate-700{color:#4a504c !important}
 .app-backdrop .text-slate-600,.app-backdrop .text-slate-500{color:#666b66 !important}
-.app-backdrop .text-cyan-600,.app-backdrop .text-cyan-500,.app-backdrop .text-cyan-400{color:#1d4b37 !important}
+.app-backdrop .text-cyan-600,.app-backdrop .text-cyan-500,.app-backdrop .text-cyan-400{color:#385783 !important}
 .app-backdrop .bg-cyan-400,.app-backdrop .bg-cyan-500{background-color:#8f5a14 !important}
 .app-backdrop .border-slate-200,.app-backdrop .border-slate-300,.app-backdrop .border-border{border-color:#e2e3de !important}
 
@@ -2215,7 +2211,7 @@ select {
 .blogpilot-admin-shell .border-border,
 .blogpilot-admin-shell .border-border\/70,
 .blogpilot-admin-shell .border-border\/80 { border-color: #e2e3de !important; }
-.blogpilot-admin-shell .text-brand { color: #1d4b37 !important; }
+.blogpilot-admin-shell .text-brand { color: #496A9A !important; }
 .blogpilot-admin-shell .text-foreground { color: #111614 !important; }
 .blogpilot-admin-shell .text-muted-foreground { color: #666b66 !important; }
 .blogpilot-admin-shell .bg-foreground { background-color: #111614 !important; }
@@ -2277,19 +2273,19 @@ select {
 
 /* Browser surfaces carry the design (craft-floor): selection,
    caret, scrollbars, focus rings — warm, never default blue/gray */
-::selection { background: rgb(10 119 118 / 0.22); color: #14110C; }
-.dark ::selection { background: rgb(10 119 118 / 0.45); color: #ffffff; }
-input, textarea { caret-color: #1d4b37; }
+::selection { background: rgb(73 106 154 / 0.18); color: #26364D; }
+.dark ::selection { background: rgb(73 106 154 / 0.30); color: #ffffff; }
+input, textarea { caret-color: #496A9A; }
 
 .dashboard-modern-ui :focus-visible,
 .blogpilot-workspace-shell :focus-visible {
-  outline: 2px solid #1d4b37;
+  outline: 2px solid #496A9A;
   outline-offset: 2px;
   border-radius: 6px;
 }
 
 /* Thin cool scrollbar for sidebar + overlays */
-.sidebar-scroll, .bp-thin-scroll { scrollbar-width: thin; scrollbar-color: #cfdcd8 transparent; }
+.sidebar-scroll, .bp-thin-scroll { scrollbar-width: thin; scrollbar-color: #D1DCEB transparent; }
 .sidebar-scroll::-webkit-scrollbar, .bp-thin-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
 .sidebar-scroll::-webkit-scrollbar-thumb, .bp-thin-scroll::-webkit-scrollbar-thumb {
   background: #cfdcd8;
@@ -2453,8 +2449,8 @@ input, textarea { caret-color: #1d4b37; }
   --bp-muted: #666B66;
   --bp-line: rgba(16, 33, 38, 0.10);
   --bp-line-strong: rgba(16, 33, 38, 0.16);
-  --bp-accent: #1D4B37;
-  --bp-accent-strong: #123527;
+  --bp-accent: #496A9A;
+  --bp-accent-strong: #385783;
   --bp-accent-soft: rgba(22, 163, 148, 0.10);
   --bp-signal: #8F5A14;
   --bp-sidebar: #111614;
@@ -2479,8 +2475,8 @@ input, textarea { caret-color: #1d4b37; }
   --bp-muted: #666B66;
   --bp-line: rgba(235, 250, 247, 0.10);
   --bp-line-strong: rgba(235, 250, 247, 0.16);
-  --bp-accent: #1D4B37;
-  --bp-accent-strong: #123527;
+  --bp-accent: #496A9A;
+  --bp-accent-strong: #385783;
   --bp-accent-soft: rgba(76, 213, 192, 0.10);
   --bp-sidebar: #111614;
   --bp-sidebar-deep: #0A100E;
@@ -2964,8 +2960,8 @@ input, textarea { caret-color: #1d4b37; }
   --bp2-muted: #666B66;
   --bp2-line: rgba(17,32,37,.10);
   --bp2-line-strong: rgba(17,32,37,.16);
-  --bp2-accent: #1D4B37;
-  --bp2-accent-2: #2F6B4C;
+  --bp2-accent: #496A9A;
+  --bp2-accent-2: #385783;
   --bp2-signal: #8F5A14;
   --bp2-rail: #111614;
   --bp2-rail-deep: #0A100E;
@@ -2978,8 +2974,8 @@ input, textarea { caret-color: #1d4b37; }
   --bp2-muted: #666B66;
   --bp2-line: rgba(239,248,245,.10);
   --bp2-line-strong: rgba(239,248,245,.16);
-  --bp2-accent: #1D4B37;
-  --bp2-accent-2: #2F6B4C;
+  --bp2-accent: #496A9A;
+  --bp2-accent-2: #385783;
   --bp2-signal: #8F5A14;
   --bp2-rail: #111614;
   --bp2-rail-deep: #0A100E;
@@ -6244,7 +6240,7 @@ html[data-bp-cursor] * {
   transition: opacity 700ms ease;
   background: radial-gradient(
     560px circle at var(--mx, 50%) var(--my, 12%),
-    rgb(10 119 118 / 0.055),
+    rgb(126 148 193 / 0.075),
     transparent 72%
   );
 }

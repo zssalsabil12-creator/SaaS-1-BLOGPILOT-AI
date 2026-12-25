@@ -8,7 +8,7 @@ import {
   TrendingUp, Globe, BarChart3, Coins, Sparkles, AlertTriangle,
   Activity, ExternalLink, CheckCircle2, XCircle, Clock, Zap, Link2, Wrench,
   ArrowRight, RefreshCw, ShieldAlert, Gauge, MousePointerClick, Send, FileWarning,
-  Target, Search, Wallet, ShieldCheck, PlugZap, LayoutGrid, Newspaper, History,
+  Target, Search, Wallet, ShieldCheck, PlugZap, LayoutGrid, Newspaper,
 } from 'lucide-react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useAppStore } from '@/lib/store'
@@ -75,10 +75,11 @@ interface OverviewData {
   insights: { id: string; tone: 'info' | 'warning' | 'success'; title: string; detail: string; href?: string }[];
 }
 
-const COLORS = ['#1D4B37', '#1D4B37', '#C98A2E', '#2F6B4C', '#1F6B43', '#B03A46']
+const COLORS = ['#496A9A', '#6A7FB1', '#8F5A14', '#385783', '#8A7FB2', '#B03A46']
 const TOOLTIP_STYLE = {
-  backgroundColor: 'rgb(11 18 36)', border: '1px solid rgb(30 41 66)',
-  borderRadius: '12px', color: '#E7EDE8', fontSize: '12px',
+  backgroundColor: 'rgb(255 255 255 / 0.96)', border: '1px solid #EAE6DE',
+  borderRadius: '12px', color: '#26364D', fontSize: '12px',
+  boxShadow: '0 12px 28px -18px rgb(38 54 77 / 0.32)',
 } as const
 
 const RANGES = [
@@ -513,9 +514,9 @@ function SeoSection({ gsc, onNavigate }: { gsc: OverviewData['gsc']; onNavigate:
 /* ═══════════════════════ SECTION: Content ═══════════════════════ */
 function ContentSection({ aa, onNavigate }: { aa: OverviewData['articleAnalytics']; onNavigate: (t: string) => void }) {
   const dist = [
-    { name: 'Published', value: aa.statusCounts.PUBLISHED, color: '#1F6B43' },
-    { name: 'Draft', value: aa.statusCounts.DRAFT, color: '#1D4B37' },
-    { name: 'Scheduled', value: aa.statusCounts.SCHEDULED, color: '#1D4B37' },
+    { name: 'Published', value: aa.statusCounts.PUBLISHED, color: '#496A9A' },
+    { name: 'Draft', value: aa.statusCounts.DRAFT, color: '#6A7FB1' },
+    { name: 'Scheduled', value: aa.statusCounts.SCHEDULED, color: '#6A7FB1' },
   ].filter((d) => d.value > 0)
 
   const monthly = [...aa.monthly].slice(-12)
@@ -532,7 +533,7 @@ function ContentSection({ aa, onNavigate }: { aa: OverviewData['articleAnalytics
                     {dist.map((d, i) => <Cell key={i} fill={d.color} />)}
                   </Pie>
                   <Tooltip contentStyle={TOOLTIP_STYLE} />
-                  <Legend wrapperStyle={{ color: '#E7EDE8', fontSize: '12px' }} />
+                  <Legend wrapperStyle={{ color: '#485D78', fontSize: '12px' }} />
                 </PieChart>
               </ResponsiveContainer>
             </div>
@@ -615,12 +616,12 @@ function ContentSection({ aa, onNavigate }: { aa: OverviewData['articleAnalytics
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={monthly}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" vertical={false} />
-                <XAxis dataKey="month" stroke="#8A8F88" fontSize={11} tickLine={false} axisLine={false} />
-                <YAxis stroke="#8A8F88" fontSize={11} allowDecimals={false} tickLine={false} axisLine={false} width={28} />
-                <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: 'rgba(34,211,238,0.06)' }} />
-                <Legend wrapperStyle={{ color: '#E7EDE8', fontSize: '12px' }} />
-                <Bar dataKey="articles" name="Generated" fill="#1D4B37" radius={[4, 4, 0, 0]} maxBarSize={18} />
-                <Bar dataKey="published" name="Published" fill="#1D4B37" radius={[4, 4, 0, 0]} maxBarSize={18} />
+                <XAxis dataKey="month" stroke="#5D718A" fontSize={11} tickLine={false} axisLine={false} />
+                <YAxis stroke="#5D718A" fontSize={11} allowDecimals={false} tickLine={false} axisLine={false} width={28} />
+                <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: 'rgba(119,148,193,0.08)' }} />
+                <Legend wrapperStyle={{ color: '#485D78', fontSize: '12px' }} />
+                <Bar dataKey="articles" name="Generated" fill="#496A9A" radius={[4, 4, 0, 0]} maxBarSize={18} />
+                <Bar dataKey="published" name="Published" fill="#6A7FB1" radius={[4, 4, 0, 0]} maxBarSize={18} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -697,32 +698,29 @@ function MonetizationSection({ monetization, onNavigate }: { monetization: Monet
   if (!monetization.connected) {
     return (
       <div className="rounded-xl border border-dashed border-border bg-card/30 flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-7 text-center sm:text-left">
-        <div className="flex items-center gap-4">
-          <span className="icon-tile size-12 shrink-0"><Wallet className="size-6" /></span>
-          <div>
-            <p className="text-sm font-semibold text-foreground">Monetize your content</p>
-            <p className="mt-0.5 text-xs text-muted-foreground max-w-sm">Connect an affiliate network to start earning from clicks with tracked links.</p>
-          </div>
+        <div className="min-w-0">
+          <p className="text-sm font-semibold text-foreground">Monetize your content</p>
+          <p className="mt-0.5 max-w-sm text-xs text-muted-foreground">Connect an affiliate network to start earning from clicks with tracked links.</p>
         </div>
-        <Button className="rounded-xl bg-brand text-primary-foreground hover:bg-brand/90 shrink-0" onClick={() => onNavigate('affiliate-credentials')}>
+        <Button className="rounded-xl bg-brand text-primary-foreground hover:bg-brand/90 shrink-0" onClick={() => onNavigate('affiliate-campaigns')}>
           Connect an affiliate network <ArrowRight className="ml-1.5 size-4" />
         </Button>
       </div>
     )
   }
   const cards = [
-    { icon: MousePointerClick, label: 'Clicks (30d)', value: monetization.clicks30d, tone: 'text-cyan-400' },
-    { icon: Wallet, label: 'Tracked links', value: monetization.trackedLinks, tone: 'text-violet-400' },
-    { icon: History, label: 'Clicks (total)', value: monetization.clicksTotal, tone: 'text-emerald-400' },
-    { icon: ShieldAlert, label: 'Unsafe links', value: monetization.unsafeLinks, tone: monetization.unsafeLinks > 0 ? 'text-rose-400' : 'text-emerald-400' },
+    { label: 'Clicks · 30 days', value: monetization.clicks30d },
+    { label: 'Tracked links', value: monetization.trackedLinks },
+    { label: 'Total clicks', value: monetization.clicksTotal },
+    { label: 'Unsafe links', value: monetization.unsafeLinks },
   ]
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {cards.map((c) => (
-          <div key={c.label} className="rounded-xl border border-border/60 bg-card/40 p-4">
-            <p className="text-xs text-muted-foreground flex items-center gap-1.5"><c.icon className={cn('size-3.5', c.tone)} /> {c.label}</p>
-            <p className="mt-1.5 text-2xl font-bold text-foreground tabular-nums">{fmtNum(c.value)}</p>
+          <div key={c.label} className="metric-card min-w-0">
+            <p className="metric-label">{c.label}</p>
+            <p className="mt-2 text-2xl font-bold text-foreground tabular-nums">{fmtNum(c.value)}</p>
           </div>
         ))}
       </div>
@@ -734,7 +732,7 @@ function MonetizationSection({ monetization, onNavigate }: { monetization: Monet
               <div key={i} className="flex items-center gap-2 text-xs">
                 <span className="w-5 text-muted-foreground/60 tabular-nums">{i + 1}</span>
                 <span className="flex-1 truncate text-foreground/80">{a.title}</span>
-                <span className="inline-flex items-center gap-1 text-cyan-400 font-semibold"><MousePointerClick className="size-3" /> {a.clicks30d}</span>
+                <span className="font-semibold tabular-nums text-foreground">{a.clicks30d} clicks</span>
               </div>
             ))}
           </div>
@@ -910,7 +908,7 @@ export default function AnalyticsPage() {
   }
 
   const navigate = (tab: string) => {
-    if ((['opportunities', 'content-strategy', 'analytics', 'generate-article', 'history', 'link-library', 'connected-sites', 'affiliate-campaigns', 'affiliate-credentials', 'editor', 'billing'] as string[]).includes(tab)) {
+    if ((['opportunities', 'content-strategy', 'analytics', 'generate-article', 'history', 'link-library', 'connected-sites', 'affiliate-campaigns', 'editor', 'billing'] as string[]).includes(tab)) {
       setDashboardTab(tab as any)
     }
   }

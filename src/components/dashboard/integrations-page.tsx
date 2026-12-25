@@ -10,7 +10,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { CheckCircle2, AlertTriangle, MinusCircle, ArrowRight } from 'lucide-react';
+import { MinusCircle } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import { cn } from '@/lib/utils';
 import { EmptyState, InlineError, ListSkeleton, PageHeader, IntelligenceLoopBreadCrumb } from './dashboard-primitives';
@@ -120,9 +120,6 @@ export function IntegrationsPage() {
                 {list.map((i) => (
                   <Card key={i.id} className="border-border/60">
                     <CardContent className="flex flex-col gap-2 p-4 sm:flex-row sm:items-center">
-                      {i.connected
-                        ? <CheckCircle2 className="size-5 shrink-0 text-emerald-500" />
-                        : <AlertTriangle className="size-5 shrink-0 text-amber-500" />}
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <p className="text-sm font-semibold">{i.name}</p>
@@ -137,8 +134,8 @@ export function IntegrationsPage() {
                         <p className="mt-0.5 text-[11px] text-muted-foreground">Last sync: {ageLabel(i.lastSyncAt)}</p>
                       </div>
                       {!i.connected && (
-                        <Button size="sm" variant="outline" className="shrink-0" onClick={() => setDashboardTab(i.category === 'monetization' ? 'affiliate-credentials' : 'connected-sites')}>
-                          Fix <ArrowRight className="ml-1 size-3.5" />
+                        <Button size="sm" variant="outline" className="shrink-0" onClick={() => setDashboardTab(i.category === 'monetization' ? 'affiliate-campaigns' : 'connected-sites')}>
+                          Fix connection
                         </Button>
                       )}
                     </CardContent>

@@ -1,32 +1,31 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   THE SURVEY — BlogPilot landing styles
+   BLOGPILOT LANDING — clean creamy-white canvas and blue-slate accents.
 
-   One material world, and it is PAPER. The page is a cartographer's table:
-   a sheet of graph paper, a terraced survey model resting on it, and a
-   copper route plotted across the model. The DOM is printed on that table —
-   white sheets laid on the drawing, ink type, hairline rules.
+   The hero uses a quiet ambient gradient rather than a visible grid or heavy
+   paper texture. White surfaces, slate typography and a restrained blue
+   accent keep the landing visually connected to the frosted-glass workspace.
 
    Type voices:
      display  — Bricolage Grotesque, structural headlines
-     serif    — Spectral, the hero and the verdicts (a publication, not a deck)
+     serif    — Spectral, the hero and the verdicts
      sans     — Archivo, body
      mono     — IBM Plex Mono, figures, labels, rules
    ══════════════════════════════════════════════════════════════════════════ */
 
 .world {
   /* broken paper */
-  --paper: #f3efe6;
-  --paper-hi: #fbf9f4;
-  --sheet: #fffefa;
+  --paper: #FCFAF6;
+  --paper-hi: #FFFEFB;
+  --sheet: #FFFFFF;
 
   /* ink */
-  --ink: #14171a;
-  --ink-soft: #43443d;
-  --ink-muted: #75736a;
+  --ink: #26364D;
+  --ink-soft: #485D78;
+  --ink-muted: #5D718A;
 
   /* brand */
-  --pine: #1d4b37;
-  --pine-lit: #2f6b4c;
+  --accent-blue: #496A9A;
+  --accent-blue-deep: #385783;
   --copper: #8f5620;
   --copper-lit: #b9641f;
 
@@ -41,7 +40,7 @@
   color: var(--ink);
 }
 
-/* The paper itself: a warm off-white with a tooth, never a flat fill. */
+/* Ambient light: soft ivory and periwinkle gradients, never a visible texture. */
 .world::before {
   content: "";
   position: absolute;
@@ -49,26 +48,26 @@
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(120% 78% at 78% 92%, rgba(185, 157, 111, 0.16), transparent 58%),
-    radial-gradient(90% 62% at 16% 8%, rgba(120, 142, 150, 0.14), transparent 62%),
-    linear-gradient(180deg, #f8f5ee 0%, #f1ede3 52%, #ece7db 100%);
+    radial-gradient(120% 78% at 78% 92%, rgba(239, 234, 224, 0.11), transparent 62%),
+    radial-gradient(90% 62% at 16% 8%, rgba(222, 231, 246, 0.15), transparent 66%),
+    linear-gradient(180deg, #FFFEFB 0%, #FCFAF6 58%, #F8F5EE 100%);
 }
 
 /* ── the first-paint world ──────────────────────────────────────────────── */
 
 .worldFallback {
   background:
-    radial-gradient(120% 78% at 78% 92%, rgba(185, 157, 111, 0.16), transparent 58%),
-    radial-gradient(90% 62% at 16% 8%, rgba(120, 142, 150, 0.14), transparent 62%),
-    linear-gradient(180deg, #f8f5ee 0%, #f1ede3 52%, #ece7db 100%);
+    radial-gradient(120% 78% at 78% 92%, rgba(239, 234, 224, 0.11), transparent 62%),
+    radial-gradient(90% 62% at 16% 8%, rgba(222, 231, 246, 0.15), transparent 66%),
+    linear-gradient(180deg, #FFFEFB 0%, #FCFAF6 58%, #F8F5EE 100%);
 }
 
 /* ── the veil — a breath of air over the table, not a vignette ─────────── */
 
 .worldVeil {
   background:
-    radial-gradient(135% 100% at 50% 40%, transparent 44%, rgba(96, 86, 66, 0.09) 100%),
-    linear-gradient(180deg, rgba(250, 247, 240, 0.5) 0%, transparent 16%, transparent 78%, rgba(250, 247, 240, 0.42) 100%);
+    radial-gradient(135% 100% at 50% 40%, transparent 44%, rgba(96, 86, 66, 0.035) 100%),
+    linear-gradient(180deg, rgba(255, 254, 251, 0.42) 0%, transparent 16%, transparent 78%, rgba(252, 250, 246, 0.30) 100%);
 }
 
 .grainOverlay {
@@ -76,7 +75,7 @@
   inset: -24px;
   z-index: 55;
   pointer-events: none;
-  opacity: 0.14;
+  opacity: 0.045;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
 }
@@ -171,26 +170,26 @@
   gap: 0.4rem;
   height: 3.05rem;
   padding: 0 1.55rem;
-  border: 1px solid #163d2c;
+  border: 1px solid #385783;
   border-radius: 2px;
-  background: linear-gradient(180deg, #245b42, #1a4834 62%, #143a2a);
-  color: #f7f3ea;
+  background: linear-gradient(180deg, #5577AD, #496A9A 62%, #385783);
+  color: #FFFFFF;
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.16) inset,
-    0 16px 30px -20px rgba(29, 75, 55, 0.85);
+    0 16px 30px -20px rgba(73, 106, 154, 0.24);
   transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1), background 220ms ease;
 }
 
 .ctaPrimary:hover {
   transform: translateY(-2px);
-  background: linear-gradient(180deg, #2b6a4d, #1e5139 62%, #173f2d);
+  background: linear-gradient(180deg, #496A9A, #385783 62%, #2F4B77);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.2) inset,
-    0 22px 38px -20px rgba(29, 75, 55, 0.95);
+    0 22px 38px -20px rgba(73, 106, 154, 0.30);
 }
 
 .ctaGhost {
@@ -225,10 +224,10 @@
   gap: 0.4rem;
   height: 2.85rem;
   padding: 0 1.35rem;
-  border: 1px solid #14171a;
+  border: 1px solid #26364D;
   border-radius: 2px;
-  background: #14171a;
-  color: #f7f3ea;
+  background: #26364D;
+  color: #FFFFFF;
   font-size: 0.9rem;
   font-weight: 600;
   transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), background 220ms ease;
@@ -236,8 +235,8 @@
 
 .ctaInk:hover {
   transform: translateY(-2px);
-  background: #1d4b37;
-  border-color: #1d4b37;
+  background: #496A9A;
+  border-color: #496A9A;
 }
 
 .ctaLink {
@@ -556,8 +555,8 @@
 .priceRow[data-featured='true'] {
   padding-left: 1.15rem;
   padding-right: 1.15rem;
-  background: linear-gradient(90deg, rgba(29, 75, 55, 0.08), rgba(29, 75, 55, 0) 78%);
-  box-shadow: inset 2px 0 0 #1d4b37;
+  background: linear-gradient(90deg, rgba(73, 106, 154, 0.09), rgba(73, 106, 154, 0) 78%);
+  box-shadow: inset 2px 0 0 #496A9A;
 }
 
 .priceCell {

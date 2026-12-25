@@ -54,12 +54,14 @@ describe('tab registry', () => {
       'command', 'opportunities', 'ask', 'autopilot', 'keywords', 'competitors',
       'content-strategy', 'analytics', 'revenue', 'generate-article', 'history',
       'decay', 'ai-visibility', 'monetization', 'distribute', 'link-library',
-      'connected-sites', 'affiliate-campaigns', 'affiliate-credentials', 'editor', 'billing',
+      'connected-sites', 'affiliate-campaigns', 'editor', 'billing',
     ]) {
       expect(isDashboardTab(legacy)).toBe(true);
       expect(DASHBOARD_TABS).toContain(legacy);
     }
     expect(isDashboardTab('growth-center')).toBe(false);
+    expect(isDashboardTab('affiliate-credentials')).toBe(false);
+    expect(DASHBOARD_TABS).not.toContain('affiliate-credentials' as never);
   });
 });
 
