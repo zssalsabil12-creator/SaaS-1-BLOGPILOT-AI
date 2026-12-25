@@ -132,8 +132,15 @@ export default async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Public, read-only design review is enabled only by Netlify's
-  // Deploy Preview build context; it never applies to Production.
-  if (process.env.NEXT_PUBLIC_AQUA_VISUAL_DEMO === 'true' && pathname.startsWith('/dashboard')) {
+  // Deploy Preview build context. Restrict the bypass to dashboard page
+  // navigation; API routes and state-changing requests remain protected.
+  const isDashboardPage = pathname === '/dashboard' || pathname.startsWith('/dashboard/');
+  const isReadOnlyNavigation = request.method === 'GET' || request.method === 'HEAD';
+  if (
+    process.env.NEXT_PUBLIC_AQUA_VISUAL_DEMO === 'true' &&
+    isDashboardPage &&
+    isReadOnlyNavigation
+  ) {
     return NextResponse.next();
   }
 
