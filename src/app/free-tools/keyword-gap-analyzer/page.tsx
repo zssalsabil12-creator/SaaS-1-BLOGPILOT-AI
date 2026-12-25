@@ -104,10 +104,10 @@ export default function KeywordGapAnalyzerPage() {
         <section className="text-center">
           <p className="text-xs font-medium uppercase tracking-widest text-blue-400">SEO Research</p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            Keyword Gap <span className="text-gradient">Analyzer</span>
+            Keyword Gap <span className="text-gradient">Analysis Tool</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Live Google results for every keyword. See which competitors rank where you don&apos;t — and which queries to attack first
+            Compare live Google top-10 results for your keywords. Find competitor ranking gaps and relevant queries your site may be missing
           </p>
         </section>
 
