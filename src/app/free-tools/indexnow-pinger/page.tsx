@@ -80,10 +80,10 @@ export default function IndexNowPingerPage() {
         <section className="text-center">
           <p className="text-xs font-medium uppercase tracking-widest text-blue-400">Technical SEO</p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            IndexNow <span className="text-gradient">Pinger</span>
+            IndexNow URL <span className="text-gradient">Submitter &amp; Pinger</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Ping Bing, Yandex, Naver &amp; Seznam the second a page is published — get new URLs indexed in seconds instead of days
+            Submit URL updates to search engines that support IndexNow. A successful submission sends a notification; it does not guarantee crawling, indexing, or a fixed response time.
           </p>
         </section>
 
