@@ -910,7 +910,7 @@ export default function AnalyticsPage() {
   }
 
   const navigate = (tab: string) => {
-    if ((['opportunities', 'content-strategy', 'analytics', 'generate-article', 'history', 'link-library', 'connected-sites', 'affiliate-campaigns', 'affiliate-credentials', 'editor', 'billing'] as string[]).includes(tab)) {
+    if ((['opportunities', 'content-strategy', 'analytics', 'generate-article', 'history', 'link-library', 'connected-sites', 'affiliate-campaigns', 'editor', 'billing'] as string[]).includes(tab)) {
       setDashboardTab(tab as any)
     }
   }
