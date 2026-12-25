@@ -7,7 +7,7 @@ import { PageMasthead } from '@/components/site/page-masthead';
 
 export const metadata: Metadata = {
   title: 'Pricing — AI SEO Plans from Free to $199/mo',
-  description: 'Compare BlogPilot plans: Free (10 AI credits), Starter $29, Pro $79 with auto-publish, and Agency $199 with unlimited sites. Every plan includes SEO, AI writing and GEO workflows',
+  description: 'Compare BlogPilot Free, Starter, Pro, and Agency plans for SEO research, AI writing, GEO checks, and publishing. Find the right workflow.',
   alternates: { canonical: absoluteUrl('/pricing') },
 };
 
