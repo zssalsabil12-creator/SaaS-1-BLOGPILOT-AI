@@ -41,7 +41,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   if (isDashboard) {
     return (
-      <div className="blogpilot-workspace-shell fixed inset-0 z-0 h-[100svh] w-screen min-w-0 overflow-hidden bg-[#F4F4F1] text-foreground">
+      <div className="blogpilot-workspace-shell fixed inset-0 z-0 h-[100svh] w-screen min-w-0 overflow-hidden bg-[#FCFAF6] text-foreground">
         <SkipLink label="Skip to workspace content" target="#workspace-main" />
         <div className="h-full min-h-0 w-full min-w-0">
           {children}
