@@ -502,3 +502,235 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* -------------------------------------------------------------------------
+   Cross-page normalization — all dashboard tabs share the same quiet
+   business UI: white glass surfaces, consistent typography, restrained
+   borders, and no decorative icon tiles or heading ornaments.
+   ------------------------------------------------------------------------- */
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-dashboard-content {
+  color: #344256 !important;
+  --page-gap: 18px;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .masthead-rule {
+  padding: 4px 0 20px !important;
+  margin: 0 0 22px !important;
+  border-bottom: 1px solid #E7EBF1 !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .masthead-rule h1 {
+  color: #344256 !important;
+  font-family: var(--font-archivo), "Segoe UI", sans-serif !important;
+  font-size: clamp(25px, 2vw, 31px) !important;
+  font-weight: 650 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -.035em !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .masthead-rule p {
+  color: #788394 !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dateline {
+  color: #7D8796 !important;
+  font-size: 10px !important;
+  letter-spacing: .11em !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .section-header {
+  min-height: 34px;
+  padding-bottom: 10px !important;
+  margin-bottom: 14px !important;
+  border-bottom: 1px solid #E8ECF2 !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .section-title {
+  color: #3B485A !important;
+  font-size: 14px !important;
+  font-weight: 650 !important;
+  letter-spacing: -.01em !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .masthead-rule svg,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .section-header svg,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .metric-icon,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .icon-tile {
+  display: none !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .metric-card {
+  min-height: 132px;
+  padding: 18px !important;
+  border: 1px solid #E5EAF1 !important;
+  border-radius: 12px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 1px 3px rgb(31 47 70 / .045) !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .metric-card .metric-value {
+  color: #354255 !important;
+  font-size: 27px !important;
+  line-height: 1.15 !important;
+  font-weight: 650 !important;
+  letter-spacing: -.035em !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .metric-card .metric-label {
+  color: #667386 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .metric-card .metric-trust,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .metric-card .text-xs {
+  color: #929BA8 !important;
+  font-size: 10px !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace [data-slot="card"] {
+  gap: 14px !important;
+  border: 1px solid #E5EAF1 !important;
+  border-radius: 12px !important;
+  background: rgb(255 255 255 / .88) !important;
+  color: #354255 !important;
+  box-shadow: 0 1px 3px rgb(31 47 70 / .04) !important;
+  backdrop-filter: blur(14px) saturate(1.15) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.15) !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace [data-slot="card"]::before {
+  display: none !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace [data-slot="card"]:hover {
+  border-color: #D7DFEB !important;
+  box-shadow: 0 3px 10px rgb(31 47 70 / .055) !important;
+  transform: none !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace [data-slot="card-header"] {
+  padding: 18px 20px 0 !important;
+  gap: 5px !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace [data-slot="card-title"] {
+  color: #3A4758 !important;
+  font-size: 14px !important;
+  font-weight: 650 !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace [data-slot="card-content"] {
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui .rounded-2xl.border,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui .rounded-xl.border {
+  border-color: #E5EAF1 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 3px rgb(31 47 70 / .035) !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui table {
+  border-collapse: separate;
+  border-spacing: 0;
+  color: #455266 !important;
+  font-size: 12px !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui thead th {
+  padding-top: 11px !important;
+  padding-bottom: 11px !important;
+  color: #7D8795 !important;
+  background: #F8FAFC !important;
+  border-bottom: 1px solid #E7EBF1 !important;
+  font-size: 10px !important;
+  font-weight: 650 !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui tbody td {
+  color: #536174 !important;
+  border-bottom: 1px solid #EDF0F4 !important;
+  vertical-align: middle;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui tbody tr:hover td {
+  background: #FAFBFD !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui input,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui textarea,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui select,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui [role="combobox"] {
+  min-height: 38px;
+  border: 1px solid #DDE4ED !important;
+  border-radius: 8px !important;
+  background: #FFFFFF !important;
+  color: #39475A !important;
+  box-shadow: none !important;
+  font-size: 12px !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui input:focus,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui textarea:focus,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui select:focus {
+  border-color: #91A6C8 !important;
+  box-shadow: 0 0 0 3px rgb(102 130 176 / .12) !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui button:not([data-slot="dropdown-menu-trigger"]):not(.bp-nav-item) {
+  transition: background-color .14s ease, border-color .14s ease, color .14s ease !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui button.btn-brand,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui button.bg-brand {
+  min-height: 36px;
+  border-radius: 8px !important;
+  background: #5666D5 !important;
+  border-color: #5666D5 !important;
+  box-shadow: none !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui button.btn-brand:hover,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui button.bg-brand:hover {
+  background: #4858C4 !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui button[variant="outline"],
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui button.border {
+  border-color: #DDE4ED !important;
+  background: #FFFFFF !important;
+  color: #55647A !important;
+  box-shadow: none !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui [data-slot="badge"] {
+  border: 1px solid #E3E8EF !important;
+  border-radius: 6px !important;
+  background: #F5F7FA !important;
+  color: #647184 !important;
+  box-shadow: none !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui .bp-shimmer {
+  border-radius: 10px !important;
+  border-color: #E7EBF1 !important;
+  background-color: #F8FAFC !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-cc-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-cc-metric-top {
+  display: none !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-cc-metric {
+  min-height: 145px;
+  padding: 18px !important;
+  text-align: left !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-cc-aside {
+  gap: 14px !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-cc-brief {
+  padding: 18px !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-cc-brief-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (max-width: 960px) {
+  .blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-cc-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 640px) {
+  .blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .masthead-rule {
+    padding-bottom: 16px !important;
+    margin-bottom: 17px !important;
+  }
+  .blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui [data-slot="card-header"] {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
+  .blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui [data-slot="card-content"] {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
+}
