@@ -312,38 +312,32 @@ function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (
         {hasResults && results && (
           <CommandGroup heading="Workspace">
             {results.articles.map((a) => (
-              <CommandItem key={`a-${a.id}`} className="gap-3" onSelect={() => { openEditor(a.id); onOpenChange(false) }}>
-                <Clock className="size-4 shrink-0 text-muted-foreground" />
+              <CommandItem key={`a-${a.id}`} onSelect={() => { openEditor(a.id); onOpenChange(false) }}>
                 <span className="truncate">{a.title}</span>
               </CommandItem>
             ))}
             {results.opportunities.map((o) => (
-              <CommandItem key={`o-${o.id}`} className="gap-3" onSelect={() => { navigateDeep({ tab: 'opportunities', opportunity: o.id }); onOpenChange(false) }}>
-                <Goal className="size-4 shrink-0 text-muted-foreground" />
+              <CommandItem key={`o-${o.id}`} onSelect={() => { navigateDeep({ tab: 'opportunities', opportunity: o.id }); onOpenChange(false) }}>
                 <span className="truncate">{o.title}</span>
               </CommandItem>
             ))}
             {results.keywords.map((k) => (
-              <CommandItem key={`k-${k}`} className="gap-3" onSelect={() => { navigateDeep({ tab: 'keywords', keyword: k }); onOpenChange(false) }}>
-                <KeyRound className="size-4 shrink-0 text-muted-foreground" />
+              <CommandItem key={`k-${k}`} onSelect={() => { navigateDeep({ tab: 'keywords', keyword: k }); onOpenChange(false) }}>
                 <span className="truncate">{k}</span>
               </CommandItem>
             ))}
             {results.competitors.map((c) => (
-              <CommandItem key={`c-${c.id}`} className="gap-3" onSelect={() => { navigateDeep({ tab: 'competitors', competitor: c.domain }); onOpenChange(false) }}>
-                <Swords className="size-4 shrink-0 text-muted-foreground" />
+              <CommandItem key={`c-${c.id}`} onSelect={() => { navigateDeep({ tab: 'competitors', competitor: c.domain }); onOpenChange(false) }}>
                 <span className="truncate">{c.domain}</span>
               </CommandItem>
             ))}
             {results.campaigns.map((c) => (
-              <CommandItem key={`m-${c.id}`} className="gap-3" onSelect={() => { navigateDeep({ tab: 'affiliate-campaigns', campaign: c.id }); onOpenChange(false) }}>
-                <Megaphone className="size-4 shrink-0 text-muted-foreground" />
+              <CommandItem key={`m-${c.id}`} onSelect={() => { navigateDeep({ tab: 'affiliate-campaigns', campaign: c.id }); onOpenChange(false) }}>
                 <span className="truncate">{c.productName ?? c.name}</span>
               </CommandItem>
             ))}
             {results.sites.map((s) => (
-              <CommandItem key={`s-${s.id}`} className="gap-3" onSelect={() => { go('connected-sites') }}>
-                <Globe className="size-4 shrink-0 text-muted-foreground" />
+              <CommandItem key={`s-${s.id}`} onSelect={() => { go('connected-sites') }}>
                 <span className="truncate">{s.name}</span>
               </CommandItem>
             ))}
@@ -351,25 +345,16 @@ function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (
         )}
         <CommandGroup heading="Navigate">
           {navItems.map((item) => (
-            <CommandItem key={item.id} onSelect={() => go(item.id)} className="gap-3">
-              <item.icon className="size-4 text-muted-foreground" />
+            <CommandItem key={item.id} onSelect={() => go(item.id)}>
               {item.label}
             </CommandItem>
           ))}
         </CommandGroup>
         <CommandGroup heading="Actions">
-          <CommandItem onSelect={() => go('generate-article')} className="gap-3">
-            <PenTool className="size-4 text-muted-foreground" /> New article
-          </CommandItem>
-          <CommandItem onSelect={() => go('autopilot')} className="gap-3">
-            <Bot className="size-4 text-muted-foreground" /> Review autopilot approvals
-          </CommandItem>
-          <CommandItem onSelect={() => go('connected-sites')} className="gap-3">
-            <Globe className="size-4 text-muted-foreground" /> Sync Search Console
-          </CommandItem>
-          <CommandItem onSelect={() => go('billing')} className="gap-3">
-            <Zap className="size-4 text-muted-foreground" /> Upgrade plan
-          </CommandItem>
+          <CommandItem onSelect={() => go('generate-article')}>New article</CommandItem>
+          <CommandItem onSelect={() => go('autopilot')}>Review autopilot approvals</CommandItem>
+          <CommandItem onSelect={() => go('connected-sites')}>Sync Search Console</CommandItem>
+          <CommandItem onSelect={() => go('billing')}>Upgrade plan</CommandItem>
         </CommandGroup>
       </CommandList>
     </CommandDialog>
