@@ -18,6 +18,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   // ── AI Tools ──
   {
     slug: 'ai-content-detector',
+    seoTitle: 'AI Content Detector for Text',
+    seoDescription: 'Check text for patterns associated with AI-generated writing using an estimated score and sentence-level signals. Results are not proof of authorship.',
+    searchTerms: ['ai content detector', 'ai text detector', 'ai writing detector', 'detect ai generated text', 'ai detector for text', 'check if text is ai written'],
     title: 'AI Content Detector',
     description: 'Paste any text to detect whether it was likely written by AI or a human. Get a confidence score and per-sentence AI flags with explanations',
     category: 'ai',
@@ -30,6 +33,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'ai-rewriter',
+    seoTitle: 'Free AI Text Rewriter & Paraphrasing Tool',
+    seoDescription: 'Rewrite, paraphrase, simplify, or expand text with AI. Choose a tone and mode, then review and edit the generated draft before using it.',
+    searchTerms: ['ai text rewriter', 'free ai rewriter', 'paraphrasing tool', 'rewrite text online', 'sentence rewriter', 'rewording tool', 'rewrite paragraph'],
     title: 'AI Content Rewriter',
     description: 'Rewrite, paraphrase, simplify, or expand any text while keeping the original meaning. Choose tone, length, and style with one click',
     category: 'ai',
@@ -42,6 +48,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'ai-summarizer',
+    seoTitle: 'Free AI Text Summarizer & Summary Tool',
+    seoDescription: 'Summarize articles, documents, and transcripts into key points or a short paragraph. Review source details before relying on the summary.',
+    searchTerms: ['ai text summarizer', 'text summarizer', 'article summarizer', 'summarize text online', 'ai summary generator', 'paragraph summarizer'],
     title: 'AI Text Summarizer',
     description: 'Summarize long articles, transcripts, or documents into clear bullet points or a short paragraph. Extract TLDR and key takeaways instantly',
     category: 'ai',
@@ -53,6 +62,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'seo-page-audit',
+    seoTitle: 'Free SEO Audit Tool & SEO Score Checker',
+    seoDescription: 'Audit a page title, meta description, headings, images, internal links, and schema with a free website SEO audit and prioritized 0–100 page score.',
+    searchTerms: ['free seo audit tool', 'website seo audit', 'on page seo checker', 'seo score checker', 'on page seo audit', 'website seo checker', 'seo audit online'],
+
     title: 'SEO Page Audit',
     description: 'Run a comprehensive on-page SEO audit on any URL. Check title, meta, headings, images, links, schema, and get a 0–100 score with fixes',
     category: 'seo',
@@ -66,6 +79,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'image-seo-analyzer',
+    seoTitle: 'Image SEO Analyzer for Alt Text & Images',
+    seoDescription: 'Audit website images for missing alt text, descriptive filenames, dimensions, file size, lazy loading, and duplicate assets.',
+    searchTerms: ['image seo analyzer', 'image alt text checker', 'image optimization checker', 'alt attribute checker'],
+
     title: 'Image SEO Analyzer',
     description: 'Audit every image on a page for SEO: alt text, descriptive filenames, dimensions, file size, lazy loading, and duplication — with fixes',
     category: 'technical-seo',
@@ -78,6 +95,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'page-speed-checker',
+    seoTitle: 'Page Speed & Website Performance Checker',
+    seoDescription: 'Check a page response time, compression, caching, redirect chain, and resource sizes, then review practical performance fixes.',
+    searchTerms: ['page speed checker', 'website speed test', 'website speed checker', 'website performance checker', 'website response time checker', 'response time checker', 'server response time test', 'site speed analysis'],
     title: 'Page Speed & Performance',
     description: 'Measure real response time, compression, caching, redirect chain, and resource size for any URL. Get a performance grade with concrete fixes',
     category: 'technical-seo',
@@ -90,6 +110,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'pagespeed-insights',
+    seoTitle: 'Google PageSpeed Insights & Core Web Vitals',
+    seoDescription: 'Run a Google PageSpeed Insights test for Lighthouse performance, accessibility, SEO, and Core Web Vitals field data when available.',
+    searchTerms: ['pagespeed insights', 'google pagespeed insights', 'page speed insights', 'core web vitals checker', 'core web vitals test', 'lighthouse test', 'lighthouse performance test', 'google page speed test'],
+
     title: 'PageSpeed Insights (Google)',
     description: 'Real Google Lighthouse + CrUX report for any public URL: Core Web Vitals (LCP, INP, CLS), performance, accessibility, best practices and SEO scores',
     category: 'technical-seo',
@@ -102,8 +126,12 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'sitemap-analyzer',
-    title: 'Sitemap Analyzer',
-    description: 'Fetch and inspect any sitemap.xml: total URLs, structure, last-modified coverage, and duplicate/orphan detection to keep your site crawlable',
+    seoTitle: 'Free XML Sitemap Checker & Audit Tool',
+    seoDescription: 'Check XML sitemaps and sitemap indexes for URL coverage, nested sitemaps, last-modified values, URL depth, and parsing issues.',
+    searchTerms: ['xml sitemap checker', 'sitemap audit tool', 'xml sitemap validator', 'sitemap url checker', 'sitemap index checker', 'check sitemap online', 'sitemap analysis'],
+
+    title: 'XML Sitemap Checker',
+    description: 'Check sitemap.xml files and sitemap indexes for URL coverage, nested sitemaps, last-modified values, URL depth, and parsing issues',
     category: 'technical-seo',
     icon: 'Map',
     cta: 'Analyze Sitemap',
@@ -113,6 +141,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'ai-tone-analyzer',
+    seoTitle: 'AI Tone Analyzer for Writing & Text',
+    seoDescription: 'Analyze tone, formality, and emotional register in text to understand how a message may sound to readers or fit a brand voice.',
+    searchTerms: ['ai tone analyzer', 'tone detector', 'text tone analyzer', 'writing tone checker', 'brand voice analyzer'],
     title: 'AI Tone & Style Analyzer',
     description: 'Understand the tone, formality, and emotional register of any text. See personality signals and who it sounds like — human or brand voice',
     category: 'ai',
@@ -124,6 +155,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'email-subject-grader',
+    seoTitle: 'Email Subject Line Grader & Analyzer',
+    seoDescription: 'Evaluate email subject lines for length, urgency, personalization, spam-like patterns, and clarity. Treat the score as guidance, not a promise of opens.',
+    searchTerms: ['email subject line grader', 'email subject line analyzer', 'email subject line tester', 'email subject line checker', 'email headline grader'],
     title: 'Email Subject Line Grader',
     description: 'Score any email subject line 0–100 for opens: length, personalization, urgency, spam triggers, power words, and emoji — with instant rewrites',
     category: 'ai',
@@ -135,8 +169,11 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'schema-validator',
-    title: 'Schema Markup Validator',
-    description: 'Validate JSON-LD and microdata for correctness and required fields: parse errors, missing properties, wrong types, and Google-rich-result hints',
+    seoTitle: 'JSON-LD & Schema Markup Validator',
+    seoDescription: 'Validate JSON-LD and microdata for syntax errors, missing properties, incorrect types, and structured-data implementation issues.',
+    searchTerms: ['json ld validator', 'schema markup validator', 'structured data validator', 'schema.org validator', 'validate schema markup', 'json ld testing tool'],
+    title: 'JSON-LD Schema Validator',
+    description: 'Validate JSON-LD and microdata for syntax errors, missing properties, incorrect types, and structured-data implementation issues',
     category: 'technical-seo',
     icon: 'BadgeCheck',
     cta: 'Validate Schema',
@@ -146,8 +183,12 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'keyword-gap-analyzer',
-    title: 'Keyword Gap Analyzer',
-    description: 'Find keywords your competitors rank for that you do not: paste your domain, competitor domains, and keywords — get live SERP gaps with opportunity scores',
+    seoTitle: 'Free Keyword Gap Analysis Tool for SEO',
+    seoDescription: 'Compare your site with up to three competitors in live Google top-10 results to find relevant keywords where they rank and your site does not.',
+    searchTerms: ['keyword gap analysis tool', 'keyword gap analyzer', 'competitor keyword gap', 'keyword gap checker', 'seo competitor keyword research', 'competitor ranking comparison', 'keyword opportunities'],
+
+    title: 'Keyword Gap Analysis Tool',
+    description: 'Compare your site with up to three competitors on target keywords. Review live Google top-10 results to find relevant queries where competitors appear and your site does not',
     category: 'seo',
     icon: 'SearchCheck',
     cta: 'Find Keyword Gaps',
@@ -158,6 +199,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'broken-link-checker',
+    seoTitle: 'Broken Link Checker for Websites',
+    seoDescription: 'Find broken internal and external links on a page, inspect HTTP status codes, and review the anchor text that needs attention.',
+    searchTerms: ['broken link checker', 'website link checker', 'check broken links', '404 link checker'],
+
     title: 'Broken Link Checker',
     description: 'Crawl one page and find every broken internal and external link — HTTP status, anchor text, and a clean report of what to fix first',
     category: 'technical-seo',
@@ -169,8 +214,11 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'indexnow-pinger',
+    seoTitle: 'IndexNow URL Submitter & Pinger',
+    seoDescription: 'Notify IndexNow-supported search engines of URL updates. Check or create a key and submit URLs; notification does not guarantee indexing.',
+    searchTerms: ['indexnow pinger', 'indexnow submitter', 'submit url to indexnow', 'indexnow url submission', 'indexnow key checker', 'bing indexnow tool'],
     title: 'IndexNow Pinger',
-    description: 'Ping Bing, Yandex, Naver & Seznam the second a page publishes. Verify or generate your IndexNow key and submit URLs for near-instant indexing',
+    description: 'Notify IndexNow-supported search engines when a page changes. Verify or generate a key and submit URLs; notification does not guarantee indexing',
     category: 'technical-seo',
     icon: 'Megaphone',
     cta: 'Ping IndexNow',
@@ -180,8 +228,11 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'index-status-checker',
+    seoTitle: 'Google Index Visibility Checker',
+    seoDescription: 'Check whether a page appears in live Google search results and review site-level URL visibility signals. This is a SERP check, not a Search Console report.',
+    searchTerms: ['google index checker', 'google index status checker', 'check if page is indexed', 'website index checker', 'url index checker', 'google indexed pages checker'],
     title: 'Index Status Checker',
-    description: 'Check if a page is really in Google\u2019s index and how large your site\u2019s indexed footprint is — live SERP data, not guesswork',
+    description: 'Run a live SERP check to see whether a page or domain appears in Google results. For an authoritative page-level indexing decision, use Google Search Console.',
     category: 'technical-seo',
     icon: 'Radar',
     cta: 'Check Index',
@@ -192,6 +243,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'anchor-text-analyzer',
+    seoTitle: 'Anchor Text Analyzer for SEO',
+    seoDescription: 'Review link text on a webpage, distinguish descriptive, generic, and image anchors, and find opportunities to make links clearer.',
+    searchTerms: ['anchor text analyzer', 'anchor text checker', 'seo anchor text analyzer', 'internal link anchor text', 'anchor text optimization'],
     title: 'Anchor Text Analyzer',
     description: 'See exactly what every link on a page says — descriptive vs generic vs image anchors — and fix your link text for better topical rankings',
     category: 'internal-linking',
@@ -203,8 +257,11 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'ai-entity-graph',
+    seoTitle: 'AI Entity Extraction & Knowledge Graph Tool',
+    seoDescription: 'Extract people, products, organizations, and topics from text or a public page, then explore relationships identified in the source.',
+    searchTerms: ['ai entity extraction', 'entity extraction tool', 'knowledge graph generator', 'entity relationship extraction', 'text entity extractor', 'ai knowledge graph'],
     title: 'AI Entity Graph',
-    description: 'Extract the entities inside your content — people, products, topics — and the relations between them. Build topic clusters search engines understand',
+    description: 'Extract people, products, organizations, and topics from text or a public page, then explore the relationships found in the source.',
     category: 'ai',
     icon: 'Network',
     cta: 'Build Entity Graph',
@@ -217,8 +274,12 @@ export const ALL_TOOLS: ToolDefinition[] = [
   // ── GEO / AI Search Tools ──
   {
     slug: 'geo-audit',
-    title: 'GEO & AI Search Audit',
-    description: 'Audit a public page for AI-search crawlability, entity clarity, answer structure, citation readiness, indexability, and extraction signals',
+    seoTitle: 'Free GEO & AEO Audit Tool for AI Search',
+    seoDescription: 'Audit public pages for GEO and AEO readiness, including AI crawler access, indexability, entity clarity, answer structure, and source evidence.',
+    searchTerms: ['geo audit', 'free geo audit tool', 'generative engine optimization audit', 'answer engine optimization audit', 'aeo audit tool', 'ai search audit', 'ai search readiness checker'],
+
+    title: 'GEO & AEO Audit Tool',
+    description: 'Audit a public page for GEO and AEO readiness, including AI-search crawlability, indexability, entity clarity, answer structure, and source evidence',
     category: 'geo',
     icon: 'Radar',
     cta: 'Run GEO Audit',
@@ -229,8 +290,12 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'ai-citation-readiness',
-    title: 'AI Citation Readiness Checker',
-    description: 'Check answerability, evidence, source traceability, freshness, structure, and entity signals that make content easier to evaluate and cite',
+    seoTitle: 'AI Search Citation Readiness Checker',
+    seoDescription: 'Review answer clarity, source links, freshness, structure, and entity signals that support AI-search citation readiness. Not a live citation tracker.',
+    searchTerms: ['ai search citation checker', 'ai citation readiness checker', 'chatgpt citation readiness', 'perplexity citation readiness', 'ai citation checker for websites', 'citation readiness checker', 'ai search citations'],
+
+    title: 'AI Search Citation Readiness Checker',
+    description: 'Review answer clarity, source links, freshness, structure, and entity signals that support AI-search citation readiness. This tool does not track live ChatGPT or Perplexity citations',
     category: 'geo',
     icon: 'FileText',
     cta: 'Check Citation Readiness',
@@ -241,8 +306,12 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'ai-crawler-checker',
-    title: 'AI Crawler & Robots Checker',
-    description: 'Check major AI crawler rules, noindex signals, sitemap discovery, and basic fetchability for a public page',
+    seoTitle: 'AI Crawler Access & robots.txt Checker',
+    seoDescription: 'Check robots.txt rules for OpenAI Search, GPTBot, ClaudeBot, and Google-Extended, plus noindex, sitemap discovery, and page fetchability.',
+    searchTerms: ['ai crawler checker', 'ai crawler access checker', 'robots txt ai crawler', 'openai crawler robots txt', 'oai-searchbot robots txt', 'robots.txt checker for ai bots', 'gptbot robots txt', 'claudebot robots txt', 'google extended robots txt', 'ai bot access checker'],
+
+    title: 'AI Crawler Access Checker',
+    description: 'Check robots.txt rules for OpenAI Search, GPTBot, ClaudeBot, and Google-Extended, plus noindex signals, sitemap discovery, and page fetchability',
     category: 'geo',
     icon: 'Bot',
     cta: 'Check AI Crawlers',
@@ -251,7 +320,26 @@ export const ALL_TOOLS: ToolDefinition[] = [
     isNew: true,
   },
   {
+    slug: 'llms-txt-generator',
+    seoTitle: 'Free llms.txt Generator & Validator',
+    seoDescription: 'Create or validate an llms.txt Markdown file with a site summary, Base URL, sections, and links. Local checks only; no ranking or citation guarantees.',
+    searchTerms: ['llms txt generator', 'llms.txt generator', 'llms txt checker', 'llms txt validator', 'llms.txt file generator', 'llms.txt format checker'],
+    title: 'llms.txt Generator & Validator',
+    description: 'Create or validate a concise llms.txt Markdown overview for AI agents, with a site summary, base URL, sections, and useful links.',
+    category: 'geo',
+    icon: 'FileCode',
+    cta: 'Generate llms.txt',
+    href: '/free-tools/llms-txt-generator',
+    benefit: 'Markdown + checks',
+    isNew: true,
+    popular: true,
+  },
+  {
     slug: 'entity-consistency',
+    seoTitle: 'Entity Consistency Checker for AI Search',
+    seoDescription: 'Find missing or conflicting organization and product identity signals in Open Graph metadata and JSON-LD.',
+    searchTerms: ['entity consistency checker', 'entity seo', 'organization schema checker', 'json ld entity'],
+
     title: 'Entity Consistency Checker',
     description: 'Compare explicit Open Graph and JSON-LD identity signals to detect missing or conflicting entity names',
     category: 'geo',
@@ -263,6 +351,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'ai-content-structure',
+    seoTitle: 'AI Content Structure Analyzer for GEO',
+    seoDescription: 'Review headings, answer sections, visible text, links, schema, and content structure for AI-search readability.',
+    searchTerms: ['ai content structure', 'geo content structure', 'answer structure analyzer', 'ai search content'],
+
     title: 'AI Content Structure Analyzer',
     description: 'Inspect headings, answer-oriented sections, visible text, schema, links, and extractability signals for AI search',
     category: 'geo',
@@ -274,6 +366,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'geo-score',
+    seoTitle: 'GEO Score Calculator for AI Search Readiness',
+    seoDescription: 'Calculate a transparent page-level GEO diagnostic from technical access, content structure, and citation-readiness signals.',
+    searchTerms: ['geo score calculator', 'geo score', 'ai search readiness score'],
+
     title: 'GEO Score Calculator',
     description: 'Calculate a transparent BlogPilot GEO score from technical health, AI-search readiness, and citation readiness',
     category: 'geo',
@@ -286,8 +382,11 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'schema-markup-generator',
-    title: 'Schema & Entity Markup Generator',
-    description: 'Generate clean Schema.org JSON-LD for Organization, Person, WebSite, WebPage, and Article identity signals',
+    seoTitle: 'Free JSON-LD Schema Generator Online',
+    seoDescription: 'Generate copy-ready Schema.org JSON-LD for Organization, Person, WebSite, WebPage, and Article structured data on your website.',
+    searchTerms: ['json ld schema generator', 'json-ld schema generator online', 'schema markup generator', 'free schema markup generator', 'structured data generator', 'schema.org generator', 'website schema generator', 'organization schema generator', 'article schema generator'],
+    title: 'JSON-LD Schema Generator',
+    description: 'Generate copy-ready Schema.org JSON-LD for Organization, Person, WebSite, WebPage, and Article structured data on your website',
     category: 'geo',
     icon: 'FileCode',
     cta: 'Generate Schema Markup',
@@ -298,6 +397,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'citation-source-checker',
+    seoTitle: 'Citation & Source Checker for GEO Content',
+    seoDescription: 'Review visible source links, author and date details, factual claims, and evidence traceability on a public page.',
+    searchTerms: ['citation source checker', 'source checker', 'content citations', 'evidence checker'],
+
     title: 'Citation & Source Checker',
     description: 'Audit a public page for visible source links, citation signals, authorship, dates, numbers, and evidence readiness',
     category: 'geo',
@@ -309,6 +412,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'geo-compare',
+    seoTitle: 'GEO Page Comparison Tool for AI Search',
+    seoDescription: 'Compare two public pages for technical health, AI-search readiness, citation signals, entity clarity, and visible evidence.',
+    searchTerms: ['geo comparison tool', 'compare ai search readiness', 'geo page comparison'],
+
     title: 'GEO Page Comparison',
     description: 'Compare two public pages across technical health, AI-search readiness, citation readiness, and observable evidence signals',
     category: 'geo',
@@ -321,6 +428,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'ai-answer-optimizer',
+    seoTitle: 'AI Answer Optimizer for GEO & AI Search',
+    seoDescription: 'Improve answer-first sections, question-led headings, scannable lists, and supporting context for readers and AI-search systems.',
+    searchTerms: ['ai answer optimizer', 'answer engine optimization', 'answer-first content', 'geo writing'],
+
     title: 'AI Answer Optimizer',
     description: 'Optimize answer structure for direct responses, clear sections, scannable lists, and evidence signals used by AI-search diagnostics',
     category: 'geo',
@@ -335,6 +446,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   // ── SEO Tools ──
   {
     slug: 'content-opportunity-analyzer',
+    seoTitle: 'Content Gap & SEO Opportunity Analyzer',
+    seoDescription: 'Compare a keyword or URL with live search results to identify missing topics, unanswered questions, and practical content improvements for SEO.',
+    searchTerms: ['content gap analysis tool', 'content opportunity analyzer', 'seo content gap', 'content gap finder', 'keyword content gap', 'content opportunity tool'],
     title: 'Content Opportunity Analyzer',
     description: 'Enter a keyword or URL to discover what top search results miss and where you can publish a more competitive article',
     category: 'seo',
@@ -347,6 +461,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'seo-title-analyzer',
+    seoTitle: 'SEO Title & Meta Description Analyzer',
+    seoDescription: 'Analyze title tags and meta descriptions for length, keyword presence, Open Graph data, and search-snippet clarity.',
+    searchTerms: ['seo title analyzer', 'seo title checker', 'meta title checker', 'meta description checker', 'meta description length checker', 'title tag analyzer', 'title tag checker', 'serp title preview'],
+
     title: 'SEO Title & Meta Analyzer',
     description: "Analyze any page's title tag, meta description, and Open Graph data. Get character counts, keyword presence, and actionable optimization tips",
     category: 'seo',
@@ -358,6 +476,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'meta-tag-generator',
+    seoTitle: 'Free SEO Meta Tag Generator',
+    seoDescription: 'Generate copy-ready HTML title, meta description, Open Graph, and Twitter Card tags for a page, then review them before adding to your site.',
+    searchTerms: ['meta tag generator', 'seo meta tag generator', 'meta title generator', 'meta description generator', 'open graph tag generator', 'twitter card generator'],
     title: 'Meta Tag Generator',
     description: 'Generate ready-to-paste HTML meta tags for your pages including title, description, Open Graph, and Twitter Cards',
     category: 'seo',
@@ -370,6 +491,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'serp-snippet-preview',
+    seoTitle: 'Google SERP Snippet Preview Tool',
+    seoDescription: 'Preview a search snippet with its title, display URL, and description. Check pixel-width truncation and refine metadata before publishing.',
+    searchTerms: ['serp snippet preview', 'google snippet preview tool', 'serp preview', 'google search result preview', 'meta title preview', 'search snippet preview'],
     title: 'SERP Snippet Preview',
     description: 'See exactly how your page will look in Google search results. Preview title, URL, and description with pixel-width truncation warnings',
     category: 'seo',
@@ -382,6 +506,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'url-slug-generator',
+    seoTitle: 'SEO URL Slug Generator Online',
+    seoDescription: 'Turn a page title or phrase into a clean, readable URL slug with consistent separators and SEO-friendly formatting.',
+    searchTerms: ['seo slug generator', 'url slug generator', 'seo url generator', 'url slug maker', 'permalink generator', 'slug creator'],
     title: 'URL Slug Generator',
     description: 'Convert any text into a clean, SEO-friendly URL slug. Supports multiple formats and custom separators',
     category: 'seo',
@@ -393,6 +520,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'open-graph-preview',
+    seoTitle: 'Open Graph Preview & Social Card Checker',
+    seoDescription: 'Preview social share cards from Open Graph and related metadata for Facebook, LinkedIn, and X. Review the title, description, and image before sharing.',
+    searchTerms: ['open graph preview', 'open graph checker', 'social media preview tool', 'facebook link preview', 'linkedin post preview', 'twitter card preview'],
     title: 'Open Graph Preview',
     description: 'Preview how your page will appear when shared on Facebook, LinkedIn, and Twitter/X with Open Graph tags',
     category: 'seo',
@@ -404,6 +534,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'robots-txt-generator',
+    seoTitle: 'Robots.txt Generator for SEO',
+    seoDescription: 'Create a robots.txt file with crawler rules, sitemap locations, and path-specific directives for your website.',
+    searchTerms: ['robots txt generator', 'robots.txt generator online', 'robots txt for seo', 'create robots txt file', 'robots txt template', 'search crawler rules'],
+
     title: 'Robots.txt Generator',
     description: 'Generate a properly formatted robots.txt file with rules for search engines, sitemaps, and specific paths',
     category: 'technical-seo',
@@ -415,6 +549,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'redirect-checker',
+    seoTitle: 'HTTP Redirect Checker & Chain Tracer',
+    seoDescription: 'Check a URL redirect and trace its chain with HTTP status codes, including 301, 302, meta refresh, and JavaScript redirects.',
+    searchTerms: ['http redirect checker', 'redirect checker', 'url redirect checker', '301 redirect checker', 'redirect chain checker', 'check url redirects'],
     title: 'Redirect Checker',
     description: 'Check if a URL redirects and trace the full redirect chain with HTTP status codes. Detect 301, 302, meta refresh, and JS redirects',
     category: 'technical-seo',
@@ -426,6 +563,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'http-header-checker',
+    seoTitle: 'HTTP Header Checker for Websites',
+    seoDescription: 'Inspect HTTP response headers for a URL, including security headers, caching directives, content type, and server information.',
+    searchTerms: ['http header checker', 'http response header checker', 'website header checker', 'security headers checker', 'check response headers', 'http headers online'],
     title: 'HTTP Header Checker',
     description: 'View the complete HTTP response headers for any URL. Check security headers, caching, content-type, and server information',
     category: 'technical-seo',
@@ -439,6 +579,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   // ── Content Tools ──
   {
     slug: 'heading-structure-analyzer',
+    seoTitle: 'SEO Heading Structure Checker',
+    seoDescription: 'Analyze a page H1–H6 hierarchy, find missing H1s and skipped heading levels, and review page structure for clarity.',
+    searchTerms: ['heading structure checker', 'seo heading analyzer', 'h1 h2 checker', 'heading tag checker', 'html heading structure'],
     title: 'Heading Structure Analyzer',
     description: "Visualize any page's heading hierarchy (H1–H6). Detect structural issues like missing H1s, skipped levels, and thin sections",
     category: 'content',
@@ -461,6 +604,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'keyword-density',
+    seoTitle: 'Keyword Density Checker for SEO',
+    seoDescription: 'Analyze keyword frequency and density in text, identify repeated terms, and review usage without treating a target density as a ranking formula.',
+    searchTerms: ['keyword density checker', 'keyword density tool', 'check keyword density', 'keyword frequency checker', 'keyword usage analyzer'],
     title: 'Keyword Density Checker',
     description: 'Analyze text for keyword usage and density. Find overused or underused terms and get a full keyword frequency report',
     category: 'keywords',
@@ -473,6 +619,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'readability-analyzer',
+    seoTitle: 'Readability Checker for SEO Content',
+    seoDescription: 'Measure readability with Flesch-Kincaid scores, sentence-length checks, and grade-level estimates to help make content easier to read.',
+    searchTerms: ['readability checker', 'readability score checker', 'flesch kincaid calculator', 'text readability test', 'website content readability'],
     title: 'Readability Analyzer',
     description: 'Check text readability with Flesch-Kincaid, sentence length analysis, and grade level scoring. Ensure your content is easy to read',
     category: 'content',
@@ -497,8 +646,11 @@ export const ALL_TOOLS: ToolDefinition[] = [
   // ── Internal Links ──
   {
     slug: 'internal-link-finder',
-    title: 'Internal Link Opportunity Finder',
-    description: 'Paste your article content and get internal linking suggestions from your Link Library with anchor text, placement, and relevance scores',
+    seoTitle: 'Free Internal Link Finder for SEO',
+    seoDescription: 'Find contextual internal-link opportunities from your Link Library, with relevant destination URLs, suggested anchor text, placement, and relevance signals.',
+    searchTerms: ['internal link', 'internal linking tool', 'internal link finder for seo', 'internal link building tool', 'internal link opportunities', 'internal link suggestions', 'contextual internal links', 'anchor text suggestions'],
+    title: 'Internal Link Finder',
+    description: 'Find contextual internal-link opportunities from your Link Library, with relevant destination URLs, suggested anchor text, placement, and relevance signals',
     category: 'internal-linking',
     icon: 'Link',
     cta: 'Find Opportunities',
@@ -510,6 +662,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   // ── Structured Data ──
   {
     slug: 'faq-schema-generator',
+    seoTitle: 'Free FAQ Schema Generator (JSON-LD)',
+    seoDescription: 'Create copy-ready FAQPage JSON-LD from questions and answers. Review the markup before adding it; search-result display is not guaranteed.',
+    searchTerms: ['faq schema generator', 'faqpage json ld generator', 'faq structured data generator', 'faq markup generator'],
     title: 'FAQ Schema Generator',
     description: 'Generate FAQPage structured data (JSON-LD) for your content. Validate against Google guidelines and copy ready-to-use code',
     category: 'structured-data',
@@ -522,6 +677,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'article-schema-generator',
+    seoTitle: 'Article Schema Generator (JSON-LD)',
+    seoDescription: 'Generate Article or BlogPosting JSON-LD with common structured-data properties for an article page. Review details before adding the markup.',
+    searchTerms: ['article schema generator', 'blogposting schema generator', 'article json ld generator', 'article structured data generator'],
     title: 'Article Schema Generator',
     description: 'Generate Article or BlogPosting structured data (JSON-LD) with all recommended properties for rich search results',
     category: 'structured-data',
@@ -533,6 +691,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'breadcrumb-schema-generator',
+    seoTitle: 'Breadcrumb Schema Generator (JSON-LD)',
+    seoDescription: 'Generate BreadcrumbList JSON-LD for a site navigation hierarchy, with ordered breadcrumb labels and URLs to review before publishing.',
+    searchTerms: ['breadcrumb schema generator', 'breadcrumblist json ld', 'breadcrumb structured data generator', 'breadcrumb markup generator'],
     title: 'Breadcrumb Schema Generator',
     description: 'Generate BreadcrumbList structured data (JSON-LD) for your site navigation. Improves breadcrumb display in search results',
     category: 'structured-data',
@@ -580,6 +741,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'utm-builder',
+    seoTitle: 'UTM Link Builder & Campaign URL Generator',
+    seoDescription: 'Build campaign URLs with UTM source, medium, campaign, and optional parameters so analytics tools can classify incoming visits.',
+    searchTerms: ['utm builder', 'utm link builder', 'campaign url builder', 'utm parameter generator', 'google analytics url builder', 'campaign tracking url generator'],
     title: 'UTM URL Builder',
     description: 'Build campaign tracking URLs with UTM parameters. Auto-generate utm_source, utm_medium, utm_campaign, and more',
     category: 'developer',
@@ -603,7 +767,8 @@ export function searchTools(query: string): ToolDefinition[] {
     (t) =>
       t.title.toLowerCase().includes(q) ||
       t.description.toLowerCase().includes(q) ||
-      t.category.toLowerCase().includes(q)
+      t.category.toLowerCase().includes(q) ||
+      (t.searchTerms ?? []).some((term) => term.toLowerCase().includes(q))
   );
 }
 
