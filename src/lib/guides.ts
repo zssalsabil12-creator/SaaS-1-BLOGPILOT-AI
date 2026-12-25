@@ -399,7 +399,7 @@ export const GUIDES: Guide[] = [
   {
     slug: 'affiliate-marketing-tools-for-publishers',
     title: 'Affiliate Marketing Tools for Publishers',
-    description: 'Compare SEO, content, campaign, and measurement tools for affiliate publishers. Keep visits, clicks, orders, and commissions distinct.'
+    description: 'Compare SEO, content, campaign, and measurement tools for affiliate publishers. Keep visits, clicks, orders, and commissions distinct.',
     eyebrow: 'Affiliate Publisher SEO',
     updated: '2026-12-25',
     readingTime: '9 min read',
