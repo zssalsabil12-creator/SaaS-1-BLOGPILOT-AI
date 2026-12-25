@@ -2,7 +2,7 @@
 
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
-import { Loader2, Newspaper, ArrowRight, AlertTriangle, ChevronRight } from 'lucide-react'
+import { ArrowRight, ChevronRight } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { ProvenanceMark, type Provenance } from './assay-primitives'
 
@@ -78,7 +78,6 @@ export function StatCard({
   value,
   sublabel,
   trend,
-  accent = 'stamp',
   provenance,
 }: {
   label: string
@@ -89,11 +88,6 @@ export function StatCard({
   accent?: 'stamp' | 'slate' | 'assay'
   provenance?: Provenance
 }) {
-  const accentMap: Record<string, string> = {
-    stamp: 'text-brand',
-    slate: 'text-foreground',
-    assay: 'text-brand-2',
-  }
   const trendPositive = trend ? /^[+↗↑]|up/i.test(trend.trim()) : false
   const trendNegative = trend ? /^[-↘↓]|down/i.test(trend.trim()) : false
   return (
@@ -149,9 +143,8 @@ export function SectionCard({
       {(title || action) && (
         <div className="section-header mb-4">
           <div className="min-w-0">
-              {title && <h3 className="section-title truncate">{title}</h3>}
-              {description && <p className="text-xs text-muted-foreground mt-0.5 hidden sm:block">{description}</p>}
-            </div>
+            {title && <h3 className="section-title truncate">{title}</h3>}
+            {description && <p className="text-xs text-muted-foreground mt-0.5 hidden sm:block">{description}</p>}
           </div>
           {action && <div className="shrink-0">{action}</div>}
         </div>
