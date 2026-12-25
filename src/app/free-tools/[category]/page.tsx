@@ -19,7 +19,7 @@ export async function generateMetadata({
   const config = getToolCategoryPage(category);
   if (!config) return {};
   return {
-    title: config.title,
+    title: config.seoTitle ?? config.title,
     description: config.description,
     keywords: config.keywords,
     alternates: { canonical: absoluteUrl('/free-tools/' + config.slug) },
