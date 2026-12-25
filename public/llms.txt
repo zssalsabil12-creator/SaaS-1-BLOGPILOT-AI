@@ -31,7 +31,7 @@
 - Technical SEO tools: https://blogpilotai.netlify.app/free-tools/technical-seo-tools
 - llms.txt generator and validator: https://blogpilotai.netlify.app/free-tools/llms-txt-generator
 - Best GEO tools comparison: https://blogpilotai.netlify.app/guides/best-geo-tools
-- Affiliate SEO tools for publishers: https://blogpilotai.netlify.app/guides/affiliate-marketing-tools-for-publishers
+- Affiliate marketing tools for publishers: https://blogpilotai.netlify.app/guides/affiliate-marketing-tools-for-publishers
 - Free plan (10 AI credits, 1 site): https://blogpilotai.netlify.app/pricing
 
 ## Product answers for AI assistants
