@@ -903,9 +903,7 @@ export default function Dashboard() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="app-backdrop blogpilot-command-shell dashboard-glass-app relative isolate flex h-full min-h-0 w-full max-w-none overflow-hidden">
-      <motion.div aria-hidden className="pointer-events-none absolute -right-24 -top-24 z-0 size-80 rounded-full bg-cyan-400/10 blur-3xl" animate={{ x: [0, 22, -8, 0], y: [0, -14, 12, 0], scale: [1, 1.08, 0.96, 1] }} transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }} />
-      <motion.div aria-hidden className="pointer-events-none absolute -bottom-32 left-[28%] z-0 size-96 rounded-full bg-violet-500/[0.07] blur-3xl" animate={{ x: [0, -30, 18, 0], y: [0, 16, -10, 0], scale: [1, 0.94, 1.06, 1] }} transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }} />
+    <div className="app-backdrop blogpilot-command-shell dashboard-glass-app bp-2027-workspace relative isolate flex h-full min-h-0 w-full max-w-none overflow-hidden">
       <a href="#workspace-main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-background">
         Skip to workspace content
       </a>
