@@ -5,8 +5,8 @@ import { absoluteUrl } from '@/lib/site';
 import { PageMasthead } from '@/components/site/page-masthead';
 
 export const metadata: Metadata = {
-  title: 'AI SEO Platform Features — Research to Revenue',
-  description: 'Explore BlogPilot features: keyword and competitor research, AI article writing, on-page SEO, GEO and AI-citation audits, WordPress publishing, decay detection and revenue analytics',
+  title: 'SEO & GEO Platform Features',
+  description: 'Explore keyword research, AI writing, on-page SEO, GEO audits, WordPress publishing, content refreshes, and analytics in one workflow',
   alternates: { canonical: absoluteUrl('/features') },
 };
 
