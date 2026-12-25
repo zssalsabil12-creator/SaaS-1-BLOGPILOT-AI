@@ -35,7 +35,6 @@ import { ProvenanceMark, type Provenance } from './assay-primitives'
 export function PageHeader({
   title,
   description,
-  icon: Icon,
   action,
   kicker,
 }: {
@@ -50,7 +49,6 @@ export function PageHeader({
       {kicker && (
         <div className="dateline mb-3">
           <p className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
-            {Icon && <Icon className="size-3.5" aria-hidden />}
             {kicker}
           </p>
         </div>
@@ -79,7 +77,6 @@ export function StatCard({
   label,
   value,
   sublabel,
-  icon: Icon,
   trend,
   accent = 'stamp',
   provenance,
@@ -87,7 +84,7 @@ export function StatCard({
   label: string
   value: string | number
   sublabel?: string
-  icon: React.ComponentType<{ className?: string }>
+  icon?: React.ComponentType<{ className?: string }>
   trend?: string
   accent?: 'stamp' | 'slate' | 'assay'
   provenance?: Provenance
@@ -101,10 +98,7 @@ export function StatCard({
   const trendNegative = trend ? /^[-↘↓]|down/i.test(trend.trim()) : false
   return (
     <div className="metric-card group relative">
-      <div className="flex items-start justify-between gap-3">
-        <div className={cn('metric-icon shrink-0', accentMap[accent])}>
-          <Icon className="size-4" aria-hidden />
-        </div>
+      <div className="flex items-start justify-end gap-3">
         {trend && (
           <span
             className={cn(
@@ -139,7 +133,6 @@ export function StatCard({
 export function SectionCard({
   title,
   description,
-  icon: Icon,
   action,
   children,
   className,
@@ -155,9 +148,7 @@ export function SectionCard({
     <section className={cn(className)}>
       {(title || action) && (
         <div className="section-header mb-4">
-          <div className="flex items-baseline gap-2.5 min-w-0">
-            {Icon && <Icon className="size-3.5 shrink-0 translate-y-0.5 text-brand" aria-hidden />}
-            <div className="min-w-0">
+          <div className="min-w-0">
               {title && <h3 className="section-title truncate">{title}</h3>}
               {description && <p className="text-xs text-muted-foreground mt-0.5 hidden sm:block">{description}</p>}
             </div>
@@ -179,15 +170,14 @@ export function CardSkeleton({ className }: { className?: string }) {
 }
 export function StatSkeleton() {
   return (
-    <div className="bp-shimmer rounded-[10px] border border-border/70 px-5 py-5" aria-hidden>
-      <div className="bp-shimmer h-8 w-8 rounded-[6px]" />
-      <div className="bp-shimmer mt-4 h-7 w-2/3 rounded-sm" />
-      <div className="bp-shimmer mt-2 h-3 w-1/3 rounded-sm" />
+    <div className="bp-shimmer rounded-xl border border-border/70 px-5 py-5" aria-hidden>
+      <div className="bp-shimmer h-7 w-2/3 rounded-sm" />
+      <div className="bp-shimmer mt-3 h-3 w-1/2 rounded-sm" />
     </div>
   )
 }
 export function ChartSkeleton() {
-  return <div className="bp-shimmer flex h-[300px] items-center justify-center rounded-[10px] border border-border/70"><Loader2 className="size-6 animate-spin text-muted-foreground/40" /></div>
+  return <div className="bp-shimmer h-[300px] rounded-xl border border-border/70" role="status" aria-label="Loading chart" />
 }
 export function ListSkeleton({ rows = 3 }: { rows?: number }) {
   return (
@@ -211,7 +201,6 @@ export function ListSkeleton({ rows = 3 }: { rows?: number }) {
    `hint` carries the recovery — what to do next — and `actionLabel` names the
    action rather than saying "Click here". */
 export function EmptyState({
-  icon: Icon = Newspaper,
   title,
   description,
   actionLabel,
@@ -232,9 +221,6 @@ export function EmptyState({
       transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
       className="flex flex-col items-center border border-dashed border-border px-6 py-14 text-center"
     >
-      <div className="mb-4 flex size-11 items-center justify-center border border-border bg-muted">
-        <Icon className="size-5 text-muted-foreground" aria-hidden />
-      </div>
       <h3 className="font-display text-lg font-semibold tracking-[-0.015em] text-foreground">{title}</h3>
       <p className="mt-1.5 max-w-md text-sm leading-relaxed text-muted-foreground">{description}</p>
       {hint && <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground/80">{hint}</p>}
@@ -260,7 +246,6 @@ export function InlineError({
 }) {
   return (
     <div className="flex items-center gap-3 border border-destructive/30 bg-destructive/8 px-4 py-3 text-sm text-destructive">
-      <AlertTriangle className="size-4 shrink-0" aria-hidden />
       <span className="flex-1 min-w-0">{message}</span>
       {onRetry && (
         <Button size="sm" variant="ghost" onClick={onRetry} className="shrink-0 text-destructive hover:bg-destructive/10">
@@ -304,15 +289,12 @@ export function Toolbar({
 export function ProNudge({ onUpgrade }: { onUpgrade: () => void }) {
   return (
     <div className="border border-border bg-card p-4 flex items-center gap-4">
-      <div className="size-9 flex items-center justify-center shrink-0 bg-brand">
-        <Newspaper className="size-4 text-primary-foreground" aria-hidden />
-      </div>
       <div className="flex-1 min-w-0">
         <p className="text-sm font-semibold text-foreground">Unlock the full growth engine</p>
         <p className="text-xs text-muted-foreground">Unlimited generations, Autopilot, and full SERP intelligence.</p>
       </div>
       <Button onClick={onUpgrade} size="sm" className="btn-brand shrink-0">
-        Upgrade <ArrowRight className="ml-1 size-3.5" aria-hidden />
+        Upgrade
       </Button>
     </div>
   )
