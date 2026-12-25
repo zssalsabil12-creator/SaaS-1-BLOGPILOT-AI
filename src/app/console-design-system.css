@@ -1232,3 +1232,44 @@
   background: rgb(24 34 28 / 0.18) !important;
   backdrop-filter: blur(1px) !important;
 }
+
+
+/* Final pine-accent cleanup for legacy dashboard controls. */
+.blogpilot-workspace-shell .blogpilot-command-shell,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell {
+  --bp-line: #E9E5DC;
+  --bp-line-strong: #D9D3C7;
+  --bp-muted: #667168;
+  --bp-accent: #1D4B37;
+  --bp-accent-strong: #123527;
+  --bp-accent-soft: #E9F0EA;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item[aria-current="page"] > span:first-of-type,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item[aria-current="page"] > span:first-of-type {
+  background: rgb(29 75 55 / 0.07) !important;
+  border-color: rgb(29 75 55 / 0.14) !important;
+  box-shadow: none !important;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item[aria-current="page"] > span:nth-of-type(2),
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item[aria-current="page"] > span:nth-of-type(2) {
+  background: #1D4B37 !important;
+  box-shadow: none !important;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-active,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-active {
+  background: #1D4B37 !important;
+  box-shadow: 0 0 12px rgb(29 75 55 / 0.18) !important;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-tools,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-tools {
+  scrollbar-color: rgb(24 34 28 / 0.18) transparent !important;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-command-topbar::after,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-command-topbar::after {
+  background: linear-gradient(90deg, transparent, rgb(29 75 55 / 0.22), transparent) !important;
+}
