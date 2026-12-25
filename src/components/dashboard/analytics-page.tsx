@@ -704,7 +704,7 @@ function MonetizationSection({ monetization, onNavigate }: { monetization: Monet
             <p className="mt-0.5 text-xs text-muted-foreground max-w-sm">Connect an affiliate network to start earning from clicks with tracked links.</p>
           </div>
         </div>
-        <Button className="rounded-xl bg-brand text-primary-foreground hover:bg-brand/90 shrink-0" onClick={() => onNavigate('affiliate-credentials')}>
+        <Button className="rounded-xl bg-brand text-primary-foreground hover:bg-brand/90 shrink-0" onClick={() => onNavigate('affiliate-campaigns')}>
           Connect an affiliate network <ArrowRight className="ml-1.5 size-4" />
         </Button>
       </div>
