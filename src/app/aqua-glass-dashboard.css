@@ -438,6 +438,15 @@
   color: inherit;
 }
 
+
+/* Preserve the existing expand/collapse behavior of the desktop navigation. */
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-workspace-sidebar[class~="w-[76px]"] {
+  width: 76px !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-workspace-sidebar[class~="w-[252px]"] {
+  width: 252px !important;
+}
+
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-workspace-sidebar,
   .blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-command-topbar,
