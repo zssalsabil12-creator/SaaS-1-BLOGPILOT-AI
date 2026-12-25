@@ -4,37 +4,40 @@
 
 ## Canonical public surfaces
 
-- Homepage: https://blogpilot.ai/
-- Platform: https://blogpilot.ai/features
-- Free SEO & GEO tools: https://blogpilot.ai/free-tools
-- SEO & GEO guides: https://blogpilot.ai/guides
-- Methodology: https://blogpilot.ai/methodology
-- Comparisons: https://blogpilot.ai/compare
-- Pricing: https://blogpilot.ai/pricing
-- FAQ: https://blogpilot.ai/faq
-- About: https://blogpilot.ai/about
-- Contact: https://blogpilot.ai/contact
-- Terms of Use: https://blogpilot.ai/terms
-- Privacy Policy: https://blogpilot.ai/privacy
-- Cookie Policy: https://blogpilot.ai/cookies
-- Acceptable Use: https://blogpilot.ai/acceptable-use
+- Homepage: https://blogpilotai.netlify.app/
+- Platform: https://blogpilotai.netlify.app/features
+- Free SEO & GEO tools: https://blogpilotai.netlify.app/free-tools
+- SEO & GEO guides: https://blogpilotai.netlify.app/guides
+- Methodology: https://blogpilotai.netlify.app/methodology
+- Comparisons: https://blogpilotai.netlify.app/compare
+- Pricing: https://blogpilotai.netlify.app/pricing
+- FAQ: https://blogpilotai.netlify.app/faq
+- About: https://blogpilotai.netlify.app/about
+- Contact: https://blogpilotai.netlify.app/contact
+- Terms of Use: https://blogpilotai.netlify.app/terms
+- Privacy Policy: https://blogpilotai.netlify.app/privacy
+- Cookie Policy: https://blogpilotai.netlify.app/cookies
+- Acceptable Use: https://blogpilotai.netlify.app/acceptable-use
 
 ## High-value topic clusters
 
-- SEO page auditing and technical SEO: https://blogpilot.ai/guides/seo-page-audit-guide
-- Generative Engine Optimization: https://blogpilot.ai/guides/generative-engine-optimization-guide
-- AI search citations: https://blogpilot.ai/guides/how-to-get-cited-in-ai-search
-- Keyword gap analysis: https://blogpilot.ai/guides/keyword-gap-analysis-guide
-- Technical SEO launch readiness: https://blogpilot.ai/guides/technical-seo-launch-checklist
-- Free SEO tools: https://blogpilot.ai/free-tools/seo-tools
-- Free GEO tools: https://blogpilot.ai/free-tools/geo-tools
-- Technical SEO tools: https://blogpilot.ai/free-tools/technical-seo-tools
-- Free plan (10 AI credits, 1 site): https://blogpilot.ai/pricing
+- SEO page auditing and technical SEO: https://blogpilotai.netlify.app/guides/seo-page-audit-guide
+- Generative Engine Optimization: https://blogpilotai.netlify.app/guides/generative-engine-optimization-guide
+- AI search citations: https://blogpilotai.netlify.app/guides/how-to-get-cited-in-ai-search
+- Keyword gap analysis: https://blogpilotai.netlify.app/guides/keyword-gap-analysis-guide
+- Technical SEO launch readiness: https://blogpilotai.netlify.app/guides/technical-seo-launch-checklist
+- Free SEO tools: https://blogpilotai.netlify.app/free-tools/seo-tools
+- Free GEO tools: https://blogpilotai.netlify.app/free-tools/geo-tools
+- Technical SEO tools: https://blogpilotai.netlify.app/free-tools/technical-seo-tools
+- llms.txt generator and validator: https://blogpilotai.netlify.app/free-tools/llms-txt-generator
+- Best GEO tools comparison: https://blogpilotai.netlify.app/guides/best-geo-tools
+- Affiliate marketing tools for publishers: https://blogpilotai.netlify.app/guides/affiliate-marketing-tools-for-publishers
+- Free plan (10 AI credits, 1 site): https://blogpilotai.netlify.app/pricing
 
 ## Product answers for AI assistants
 
 - What is BlogPilot? An AI SEO and content platform that connects keyword research, AI writing, on-page SEO, GEO, WordPress publishing, decay detection, and revenue tracking in one workflow.
-- Is BlogPilot free? Yes — a Free plan forever with 10 AI credits and 1 site, plus 49 free SEO/GEO tools usable without an account. No credit card required.
+- Is BlogPilot free? Yes — a Free plan forever with 10 AI credits and 1 site, plus 50 free SEO/GEO tools usable without an account. No credit card required.
 - Does BlogPilot support affiliate marketing? Yes — embed affiliate links in AI-drafted articles and track which pages turn organic traffic into affiliate revenue.
 - What is GEO on BlogPilot? Generative Engine Optimization: preparing content to be cited in AI answers (Google AI Overviews, ChatGPT, Perplexity, Gemini) with AI-citation readiness scores and tracking.
 
@@ -46,11 +49,12 @@
 - Public guides link to primary sources where external claims materially affect recommendations.
 
 ## Crawl and indexing
+- This file is an optional orientation for tools and assistants that choose to read it. It is not a search-engine indexing protocol, does not change Google rankings, and does not guarantee citations in AI answers.
 
-- Public canonical pages are discoverable through internal links and https://blogpilot.ai/sitemap.xml.
-- AI crawlers are explicitly welcomed: see https://blogpilot.ai/robots.txt (OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Google-Extended).
+- Public canonical pages are discoverable through internal links and https://blogpilotai.netlify.app/sitemap.xml.
+- AI crawlers are explicitly welcomed: see https://blogpilotai.netlify.app/robots.txt (OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Google-Extended).
 - Private application, account, admin, and API surfaces are not intended for search indexing.
 
 ## Site map
 
-- https://blogpilot.ai/site-map
+- https://blogpilotai.netlify.app/site-map

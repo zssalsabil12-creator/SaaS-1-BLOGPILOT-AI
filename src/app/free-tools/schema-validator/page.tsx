@@ -97,7 +97,7 @@ export default function SchemaValidatorPage() {
         <section className="text-center">
           <p className="text-xs font-medium uppercase tracking-widest text-blue-400">Technical SEO</p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            Schema Markup <span className="text-gradient">Validator</span>
+            JSON-LD Schema <span className="text-gradient">Validator</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
             Check JSON-LD for parse errors, missing required properties, wrong types, and rich-result eligibility — paste code or point it at any URL

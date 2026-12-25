@@ -66,6 +66,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/guides/how-to-get-cited-in-ai-search',
     '/guides/keyword-gap-analysis-guide',
     '/guides/technical-seo-launch-checklist',
+    '/guides/best-geo-tools',
+    '/guides/affiliate-marketing-tools-for-publishers',
   ].map((path) => ({
     url: `${base}${path}`,
     lastModified,

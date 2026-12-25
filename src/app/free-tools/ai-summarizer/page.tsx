@@ -21,6 +21,10 @@ interface SummaryResult {
   paragraphs: number;
   wordsIn: number;
   wordsOut: number;
+  charactersAnalyzed: number;
+  truncatedInput: boolean;
+  lengthTarget: { minWords: number; maxWords: number };
+  meetsLengthTarget: boolean;
   keyPhrases: string[];
   format: string;
 }
@@ -117,13 +121,14 @@ export default function AiSummarizerPage() {
                 className="mt-2 w-full resize-y rounded-xl border border-border bg-muted/50 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none transition focus:border-primary/50 focus:ring-1 focus:ring-primary/30"
               />
               <p className="mt-1 text-xs text-muted-foreground flex items-center justify-between">
-                <span>Min 30 chars · {text.length.toLocaleString()} of 50,000</span>
+                <span>Min 30 chars · {text.length.toLocaleString()} of 50,000 characters</span>
                 {text.length === 0 && (
                   <button type="button" onClick={() => setText(SAMPLE)} className="inline-flex items-center gap-1 text-fuchsia-400 hover:text-fuchsia-300">
                     <Sparkles className="h-3.5 w-3.5" /> Try sample text
                   </button>
                 )}
               </p>
+              <p className="mt-1 text-[11px] text-muted-foreground">For cost control, up to the first 25,000 characters are analyzed per request. Longer text is flagged in the result.</p>
             </div>
 
             <div className="flex items-center justify-between">
@@ -174,8 +179,19 @@ export default function AiSummarizerPage() {
 
               <div className="mt-4 flex flex-wrap gap-3 text-xs">
                 <span className="rounded-full border border-border bg-muted/30 px-3 py-1 text-muted-foreground">{result.wordsIn.toLocaleString()} → {result.wordsOut.toLocaleString()} words</span>
-                <span className="rounded-full border border-border bg-muted/30 px-3 py-1 text-muted-foreground">{Math.round((result.wordsOut / Math.max(1, result.wordsIn)) * 100)}% of original</span>
+                <span className="rounded-full border border-border bg-muted/30 px-3 py-1 text-muted-foreground">{Math.round((result.wordsOut / Math.max(1, result.wordsIn)) * 100)}% of analyzed text</span>
+                <span className="rounded-full border border-border bg-muted/30 px-3 py-1 text-muted-foreground">Target: {result.lengthTarget.minWords}–{result.lengthTarget.maxWords} words</span>
               </div>
+              {result.truncatedInput && (
+                <p className="mt-3 text-xs text-amber-700 dark:text-amber-300">
+                  Only the first {result.charactersAnalyzed.toLocaleString()} characters were analyzed to keep this free request bounded. Split longer documents into parts to summarize the entire text.
+                </p>
+              )}
+              {!result.meetsLengthTarget && (
+                <p className="mt-3 text-xs text-amber-700 dark:text-amber-300">
+                  The AI output did not fully meet the selected length target. Review it for unnecessary detail before using it.
+                </p>
+              )}
 
               <div className="mt-4 rounded-xl border border-border bg-muted/20 p-5">
                 {result.format === 'bullets' ? (

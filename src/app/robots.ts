@@ -9,6 +9,8 @@ const PUBLIC_BOT_RULES = [
   { userAgent: 'ChatGPT-User', allow: '/', disallow: PRIVATE_PATHS },
   { userAgent: 'PerplexityBot', allow: '/', disallow: PRIVATE_PATHS },
   { userAgent: 'ClaudeBot', allow: '/', disallow: PRIVATE_PATHS },
+  { userAgent: 'Claude-SearchBot', allow: '/', disallow: PRIVATE_PATHS },
+  { userAgent: 'Claude-User', allow: '/', disallow: PRIVATE_PATHS },
   { userAgent: 'anthropic-ai', allow: '/', disallow: PRIVATE_PATHS },
   { userAgent: 'Google-Extended', allow: '/', disallow: PRIVATE_PATHS },
   { userAgent: 'Applebot-Extended', allow: '/', disallow: PRIVATE_PATHS },

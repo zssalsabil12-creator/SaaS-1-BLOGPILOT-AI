@@ -51,7 +51,7 @@ describe('PageSpeed Insights client', () => {
 
     const result = await measurePageSpeed('https://example.org/article', 'mobile');
 
-    expect(result).toEqual({ ...cached, configured: false });
+    expect(result).toEqual({ ...cached, configured: false, cacheStatus: 'cached' });
     expect(fetch).not.toHaveBeenCalled();
   });
 
@@ -75,10 +75,49 @@ describe('PageSpeed Insights client', () => {
     expect(result.scores.performance).toBe(90);
     expect(result.configured).toBe(false);
     expect(cache.set).toHaveBeenCalledWith(
-      expect.any(String),
-      expect.objectContaining({ scores: expect.objectContaining({ performance: 90 }) }),
-      1800,
+      expect.stringContaining('pagespeed-insights:v2:'),
+      expect.objectContaining({ scores: expect.objectContaining({ performance: 90 }), cacheStatus: 'live' }),
+      6 * 60 * 60,
     );
+    expect(cache.set).toHaveBeenCalledWith(
+      expect.stringContaining('pagespeed-insights:stale:v1:'),
+      expect.objectContaining({ scores: expect.objectContaining({ performance: 90 }) }),
+      7 * 24 * 60 * 60,
+    );
+  });
+
+  it('serves the last successful measurement with an explicit stale label after HTTP 429', async () => {
+    const stale = {
+      configured: true,
+      url: 'https://example.org/article',
+      strategy: 'mobile' as const,
+      fetchedAt: '2026-12-20T12:00:00.000Z',
+      scores: { performance: 91, accessibility: 99, bestPractices: 100, seo: 100 },
+      lab: {
+        lcp: { value: 1000, label: '1 s' },
+        inp: { value: null, label: null },
+        cls: { value: 0, label: '0' },
+        tbt: { value: 0, label: '0 ms' },
+        fcp: { value: 500, label: '0.5 s' },
+        speedIndex: { value: 600, label: '0.6 s' },
+        ttfb: { value: 100, label: '100 ms' },
+      },
+      field: { overallCategory: null, metrics: {} },
+      originField: { overallCategory: null, metrics: {} },
+      failingAudits: [],
+    };
+    cache.get.mockResolvedValueOnce(null).mockResolvedValueOnce(stale);
+    vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify({
+      error: { message: 'Rate limit exceeded' },
+    }), { status: 429, headers: { 'retry-after': '42' } }));
+
+    const result = await measurePageSpeed('https://example.org/article', 'mobile');
+
+    expect(result.cacheStatus).toBe('stale');
+    expect(result.fetchedAt).toBe(stale.fetchedAt);
+    expect(result.scores.performance).toBe(91);
+    expect(result.cacheNotice).toContain('rate-limited');
+    expect(cache.set).not.toHaveBeenCalled();
   });
 
   it('preserves Google retry timing when it rate limits a request', async () => {

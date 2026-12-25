@@ -52,6 +52,10 @@ export interface PageSpeedFieldExperience {
 
 export interface PageSpeedResult {
   configured: boolean;
+  /** Whether this response came from a fresh request or cache fallback. */
+  cacheStatus?: 'live' | 'cached' | 'stale';
+  /** Present only when a stale result is served because Google is unavailable. */
+  cacheNotice?: string;
   url: string;
   strategy: PageSpeedStrategy;
   fetchedAt: string;
@@ -90,9 +94,23 @@ export async function measurePageSpeed(
   strategy: PageSpeedStrategy = 'mobile',
 ): Promise<PageSpeedResult> {
   const key = env('PAGESPEED_API_KEY') || env('GOOGLE_PAGESPEED_API_KEY');
-  const cacheKey = `pagespeed-insights:v1:${hashKeyParts(url, strategy)}`;
+  const cacheHash = hashKeyParts(url, strategy);
+  const cacheKey = `pagespeed-insights:v2:${cacheHash}`;
+  const staleCacheKey = `pagespeed-insights:stale:v1:${cacheHash}`;
+  const legacyCacheKey = `pagespeed-insights:v1:${cacheHash}`;
   const cached = await cacheGet<PageSpeedResult>(cacheKey);
-  if (cached) return { ...cached, configured: Boolean(key) };
+  if (cached) return { ...cached, configured: Boolean(key), cacheStatus: 'cached' };
+
+  // Keep the last successful real Google result separately. Also read the
+  // previous 30-minute cache during rollout so existing warm cache entries
+  // can be reused instead of being discarded after the cache-key version bump.
+  const stale =
+    (await cacheGet<PageSpeedResult>(staleCacheKey)) ??
+    (await cacheGet<PageSpeedResult>(legacyCacheKey));
+  const staleFallback = (notice: string): PageSpeedResult | null =>
+    stale
+      ? { ...stale, configured: Boolean(key), cacheStatus: 'stale', cacheNotice: notice }
+      : null;
 
   const params = new URLSearchParams({ url, strategy });
   // Google accepts a limited number of PageSpeed requests without a key.
@@ -103,13 +121,19 @@ export async function measurePageSpeed(
     params.append('category', c);
   }
 
-  const res = await fetch(`${PSI_ENDPOINT}?${params.toString()}`, {
-    method: 'GET',
-    // PSI genuinely loads the page in a browser; a short timeout is the most
-    // common reason a first attempt seems to fail. Allow up to 90s.
-    signal: AbortSignal.timeout(90_000),
-    headers: { Accept: 'application/json' },
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${PSI_ENDPOINT}?${params.toString()}`, {
+      method: 'GET',
+      // PSI genuinely loads the page in a browser; allow up to 90 seconds.
+      signal: AbortSignal.timeout(90_000),
+      headers: { Accept: 'application/json' },
+    });
+  } catch {
+    const fallback = staleFallback('Google PageSpeed could not be reached. Showing the last successful measurement; run a new test when the service is available.');
+    if (fallback) return fallback;
+    throw new PageSpeedUnavailableError('Google PageSpeed Insights is temporarily unreachable. Please try again later.', 503);
+  }
 
   if (res.status === 400) {
     const body = await res.json().catch(() => ({}));
@@ -131,6 +155,8 @@ export async function measurePageSpeed(
     );
   }
   if (res.status === 429) {
+    const fallback = staleFallback('Google rate-limited this request. Showing the last successful measurement from the date shown below; this is not a new test.');
+    if (fallback) return fallback;
     const retryAfterHeader = res.headers.get('retry-after');
     const retryAfterValue = retryAfterHeader ? Number(retryAfterHeader) : NaN;
     const retryAfterSeconds = Number.isFinite(retryAfterValue)
@@ -143,6 +169,10 @@ export async function measurePageSpeed(
     );
   }
   if (!res.ok) {
+    if (res.status >= 500) {
+      const fallback = staleFallback('Google PageSpeed is temporarily unavailable. Showing the last successful measurement from the date shown below.');
+      if (fallback) return fallback;
+    }
     throw new PageSpeedUnavailableError(
       `PageSpeed Insights API error (HTTP ${res.status}).`,
       503,
@@ -185,6 +215,7 @@ export async function measurePageSpeed(
 
   const result: PageSpeedResult = {
     configured: Boolean(key),
+    cacheStatus: 'live',
     url,
     strategy,
     fetchedAt: new Date().toISOString(),
@@ -208,9 +239,13 @@ export async function measurePageSpeed(
     failingAudits,
   };
 
-  // Cache only successful, real Google responses. This reduces repeat PSI
-  // requests without fabricating scores or caching quota/error responses.
-  await cacheSet(cacheKey, result, 30 * 60);
+  // Cache successful real Google responses for six hours to reduce repeat
+  // quota consumption. Keep a seven-day stale copy for transparent fallback
+  // during Google 429 / 5xx / network incidents.
+  await Promise.all([
+    cacheSet(cacheKey, result, 6 * 60 * 60),
+    cacheSet(staleCacheKey, result, 7 * 24 * 60 * 60),
+  ]);
   return result;
 }
 

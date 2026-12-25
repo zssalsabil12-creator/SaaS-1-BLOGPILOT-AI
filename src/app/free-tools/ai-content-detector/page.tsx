@@ -106,7 +106,7 @@ export default function AiContentDetectorPage() {
             AI Content <span className="text-gradient">Detector</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Detect whether text was written by AI or a human. Get a confidence score, per-sentence flags, and actionable tips to make content sound more natural
+            Check text for patterns associated with AI-generated writing. Review the estimated score and sentence-level signals; results are not proof of authorship.
           </p>
         </section>
 

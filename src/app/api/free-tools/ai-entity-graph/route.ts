@@ -6,7 +6,6 @@ import { apiError } from '@/lib/api-error';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 import { checkTextLength, checkUrlLength, checkBodySize } from '@/lib/input-limits';
 import { generateTextChecked, isGeminiConfigured, isOpenRouterConfigured } from '@/lib/gemini';
-import { AIUnavailableError } from '@/lib/ai/errors';
 import type { AiUsageContext } from '@/lib/ai/types';
 import { parseTriples, type RawTriple } from '@/lib/free-tools/entity-graph';
 
@@ -22,7 +21,7 @@ const bodySchema = z
 export interface EntityNode {
   name: string;
   type: string;
-  mentions: number;
+  relationCount: number;
 }
 
 export interface EntityEdge {
@@ -37,7 +36,7 @@ export interface EntityGraphResult {
   edges: EntityEdge[];
   totalRelations: number;
   providersUsed: string[];
-  samplesAnalyzed: number;
+  chunksAnalyzed: number;
   source: 'text' | 'url';
   recommendations: string[];
 }
@@ -72,11 +71,11 @@ async function extractChunk(chunk: string, usageContext: AiUsageContext): Promis
     `Return ONLY valid JSON matching this exact schema: ` +
     `{"triples":[{"source":"OpenAI","sourceType":"Organization","relation":"develops","target":"GPT","targetType":"Product"}]}. ` +
     `For example, the sentence "OpenAI develops GPT" must become one triple with source OpenAI, relation develops, and target GPT. ` +
-    `Use the real names from the text, keep each relation as a short lowercase verb phrase, and return up to 20 triples. ` +
+    `Use the real names from the text, keep each relation as a short lowercase verb phrase, and return up to 40 triples. ` +
     `Allowed entity types: Person, Organization, Topic, Place, Product, Other. ` +
     `Do not describe the text, explain your answer, or add facts not stated. Do not wrap JSON in Markdown. ` +
     `If the text contains no direct subject–relationship–object fact, return exactly {"triples":[]}.\n\nTEXT:\n${chunk}`;
-  const out = await generateTextChecked(prompt, 900, usageContext);
+  const out = await generateTextChecked(prompt, 1600, usageContext);
   const triples = parseTriples(out.text);
   if (triples.length === 0) {
     const response = out.text.trim();
@@ -152,36 +151,25 @@ export async function POST(req: Request) {
       source: 'free-tool',
       freeAiRateLimitKey: `free-ai:${ip}`,
     };
-    // Limit public free requests to two sections and process them concurrently.
-    // This keeps the endpoint inside the serverless execution window.
+    // Analyze up to two text windows in one provider call. Sending them
+    // concurrently doubled bursts against the same free-tier provider quota
+    // and could make otherwise valid graph requests fail under load.
     const maxAnalyzedChars = CHUNK_SIZE * 2 - CHUNK_OVERLAP;
     const truncatedInput = text.length > maxAnalyzedChars;
     const chunks = chunkText(text.slice(0, maxAnalyzedChars)).slice(0, 2);
+    const combinedText = chunks.join('\n\n[CONTENT SECTION]\n\n');
+    const extraction = await extractChunk(combinedText, usageContext);
+    const parsedChunks = [extraction.triples];
     const providers = new Set<string>();
-    const extractionResults = await Promise.all(chunks.map(async (chunk) => {
-      try {
-        return await extractChunk(chunk, usageContext);
-      } catch (error) {
-        // Preserve explicit quota errors and retain other failures so an
-        // upstream outage is never misreported as "no extractable entities".
-        if (error instanceof AIUnavailableError && error.status === 429) throw error;
-        return { triples: [] as RawTriple[], model: '', failure: error };
-      }
-    }));
-    const parsedChunks = extractionResults.map((result) => result.triples);
-    const failedSamples = extractionResults.filter((result) => result.triples.length === 0).length;
-    for (const result of extractionResults) {
-      if (!result.model) continue;
+    if (extraction.model) {
       providers.add(
-        result.model.startsWith('@cf/') ? 'Cloudflare'
-          : result.model.startsWith('gemini-') ? 'Gemini'
-            : result.model.includes('/') ? 'OpenRouter' : 'AI',
+        extraction.model.startsWith('@cf/') ? 'Cloudflare'
+          : extraction.model.startsWith('gemini-') ? 'Gemini'
+            : extraction.model.includes('/') ? 'OpenRouter' : 'AI',
       );
     }
 
-    if (parsedChunks.every((c) => c.length === 0)) {
-      const firstFailure = extractionResults.find((result) => 'failure' in result)?.failure;
-      if (firstFailure) throw firstFailure;
+    if (extraction.triples.length === 0) {
       return NextResponse.json(
         { ok: false, error: 'The AI response did not contain structured entity relationships. Try text that clearly states facts such as "Company A develops Product B".' },
         { status: 422 },
@@ -196,11 +184,11 @@ export async function POST(req: Request) {
       const key = rawName.toLowerCase();
       const existing = entityMap.get(key);
       if (existing) {
-        existing.mentions += 1;
+        existing.relationCount += 1;
         return existing.name;
       }
       const name = cleanName(rawName);
-      const node: EntityNode = { name, type: EXPECTED_TYPES.has(type) ? type : 'Other', mentions: 1 };
+      const node: EntityNode = { name, type: EXPECTED_TYPES.has(type) ? type : 'Other', relationCount: 1 };
       entityMap.set(key, node);
       return name;
     };
@@ -221,29 +209,26 @@ export async function POST(req: Request) {
 
     // If sample text came from a URL, the main subject (title) is unknown to
     // the model output; the top-mention entity is still surfaced separately.
-    const entities = [...entityMap.values()].sort((a, b) => b.mentions - a.mentions).slice(0, 40);
+    const entities = [...entityMap.values()].sort((a, b) => b.relationCount - a.relationCount).slice(0, 40);
     const edges = [...edgeMap.values()]
       .sort((a, b) => b.count - a.count)
       .slice(0, 50);
     const totalRelations = edges.reduce((s, e) => s + e.count, 0);
 
-    const samplesAnalyzed = chunks.length;
+    const chunksAnalyzed = chunks.length;
     const recommendations: string[] = [];
-    if (failedSamples > 0) {
-      recommendations.push(`One or more content sections produced no entities — the graph is based on the ${samplesAnalyzed - failedSamples} section(s) that succeeded.`);
-    }
     if (truncatedInput) {
-      recommendations.push('Only the first two content sections were analyzed to keep the free scan fast. Shorten the text to focus the graph on the most important material.');
+      recommendations.push(`Only the first ${maxAnalyzedChars.toLocaleString()} characters were analyzed in overlapping chunks. Split longer content into separate scans to inspect later sections.`);
     }
     if (entities.length >= 30) {
-      recommendations.push('Rich entity set detected — paginate topic clusters around your top 5 entities to capture more ranking surface.');
+      recommendations.push('A broad set of entities was detected — group the most relevant ones into focused topic clusters, and keep each section useful to readers.');
     }
-    const scattered = entities.filter((e) => e.mentions <= 2).length;
+    const scattered = entities.filter((e) => e.relationCount <= 2).length;
     if (scattered > entities.length / 2) {
-      recommendations.push('Most entities appear only once — your content may lack a focused central subject. Tie each section back to one core entity.');
+      recommendations.push('Many entities are connected to only one or two extracted relations. Check whether key entities need more context and whether important connections were missed.');
     }
     if (recommendations.length === 0) {
-      recommendations.push('Healthy entity density — search engines can reliably map this content to its topics. Cover unanswered subtopics to deepen the graph.');
+      recommendations.push('The scan found a connected set of entities and relationships. Verify that each relationship is accurate and that the main topic has enough supporting context.');
     }
 
     return NextResponse.json({
@@ -253,7 +238,7 @@ export async function POST(req: Request) {
         edges,
         totalRelations,
         providersUsed: [...providers],
-        samplesAnalyzed,
+        chunksAnalyzed,
         source,
         recommendations,
       },

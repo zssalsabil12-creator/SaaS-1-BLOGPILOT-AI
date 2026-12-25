@@ -82,7 +82,7 @@ export default function PageSpeedCheckerPage() {
         <section className="text-center">
           <p className="text-xs font-medium uppercase tracking-widest text-blue-400">Technical SEO</p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            Page Speed & <span className="text-gradient">Performance</span>
+            Page Speed <span className="text-gradient">Checker & Performance Test</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
             Measure real response time, compression, caching, and redirects for any URL. Get a performance grade with concrete fixes

@@ -104,7 +104,7 @@ export default function SchemaMarkupGeneratorPage() {
       <div className="space-y-8">
         <section className="text-center">
           <p className="text-xs font-medium uppercase tracking-widest text-cyan-600 dark:text-cyan-300">GEO / Structured Data</p>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">Schema &amp; Entity Markup Generator</h1>
+          <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">Free <span className="text-gradient">JSON-LD Schema Generator</span></h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
             Generate clean Schema.org JSON-LD for entity and page identity. Add consistent names, URLs, sameAs links, and article authorship without writing the markup by hand
           </p>

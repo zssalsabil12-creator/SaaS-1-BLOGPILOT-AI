@@ -4,11 +4,11 @@ import { absoluteUrl } from '@/lib/site';
 import { PageMasthead } from '@/components/site/page-masthead';
 
 export const metadata: Metadata = {
-  title: 'Methodology — How BlogPilot Measures SEO & GEO',
+  title: 'SEO & GEO Methodology',
   description: 'See how BlogPilot separates observed evidence from inference, scores SEO and GEO signals with documented weights, and states every limit before you act',
   alternates: { canonical: absoluteUrl('/methodology') },
   openGraph: {
-    title: 'Methodology — How BlogPilot Measures SEO & GEO',
+    title: 'SEO & GEO Methodology',
     description: 'See how BlogPilot separates observed evidence from inference, scores SEO and GEO signals with documented weights, and states every limit before you act',
     url: absoluteUrl('/methodology'),
     type: 'article',
