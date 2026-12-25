@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { apiError } from '@/lib/api-error';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 import { checkTextLength, checkBodySize } from '@/lib/input-limits';
+import { countSummaryWords, getSummaryWordRange, prepareSummaryInput } from '@/lib/free-tools/summary-length';
 import { generateText, isGeminiConfigured, isOpenRouterConfigured } from '@/lib/gemini';
 
 const bodySchema = z.object({
@@ -11,17 +12,13 @@ const bodySchema = z.object({
   length: z.enum(['short', 'medium', 'long']).default('medium'),
 });
 
-const LENGTH_GUIDE: Record<string, string> = {
-  short: 'Keep it very brief — around 3 to 5 bullet points or a 3-sentence paragraph.',
-  medium: 'Provide a balanced summary — around 6 to 8 bullet points or a short paragraph of ~120 words.',
-  long: 'Provide a thorough summary covering all major points.',
-};
-
 export interface SummaryResult {
   summary: string;
   paragraphs: number;
   wordsIn: number;
   wordsOut: number;
+  lengthTarget: { minWords: number; maxWords: number };
+  meetsLengthTarget: boolean;
   keyPhrases: string[];
   format: string;
 }
@@ -62,19 +59,59 @@ export async function POST(req: Request) {
           ? 'Return ONLY a single flowing paragraph summary.'
           : 'Return ONLY a very short tl;dr summary of 1 to 2 sentences.';
 
-    const prompt =
-      `You are a skilled summarization assistant. Summarize the following text. ${LENGTH_GUIDE[parse.data.length]} ` +
-      `Preserve the most important facts, numbers, and conclusions. Do not invent details not present. ` +
-      `Do not add commentary. ${formatInstruction}\n\nTEXT:\n${parse.data.text.slice(0, 25000)}`;
+    const preparedInput = prepareSummaryInput(parse.data.text);
+    const { wordsIn, charactersAnalyzed, truncatedInput } = preparedInput;
+    const lengthTarget = getSummaryWordRange(wordsIn, parse.data.length);
+    const lengthInstruction =
+      `The source contains ${wordsIn} words. The summary MUST contain ${lengthTarget.minWords} to ${lengthTarget.maxWords} words in total. ` +
+      `This is a strict length target, not a suggestion. Do not restate the source or make the summary nearly as long as the original. ` +
+      (parse.data.length === 'short'
+        ? 'Keep only the essential conclusion and the most important supporting facts. '
+        : parse.data.length === 'medium'
+          ? 'Compress the source substantially while preserving the central claims, important figures, and decisions. '
+          : 'Retain the major arguments and supporting facts, but remove repetition and secondary detail. ');
 
-    const output = await generateText(prompt, 1200, {
+    const prompt =
+      `You are a precise summarization assistant. Summarize the following text. ${lengthInstruction}` +
+      `Preserve important facts, numbers, and conclusions. Do not invent details. ` +
+      `Do not add commentary. ${formatInstruction}\n\nTEXT:\n${preparedInput.text}`;
+
+    let output = await generateText(prompt, 1200, {
       operation: 'free_tool_ai_summarizer',
       source: 'free-tool',
       freeAiRateLimitKey: `free-ai:${ip}`,
     });
+    let wordsOut = countSummaryWords(output);
+
+    // One bounded second pass prevents a near-verbatim response from being
+    // presented as a successful summary when the model ignores the length.
+    if (wordsOut > lengthTarget.maxWords) {
+      const compressionPrompt =
+        `Compress this draft into ${lengthTarget.minWords}-${lengthTarget.maxWords} words. ` +
+        `Keep the central claims, important figures, and conclusions. Do not add information. ` +
+        (parse.data.format === 'bullets'
+          ? 'Return only concise markdown bullets, with no heading. '
+          : parse.data.format === 'paragraph'
+            ? 'Return one concise paragraph only. '
+            : 'Return one or two very short sentences only. ') +
+        `DRAFT:\n${output}`;
+      try {
+        const compressed = await generateText(compressionPrompt, 700, {
+          operation: 'free_tool_ai_summarizer_compress',
+          source: 'free-tool',
+          freeAiRateLimitKey: `free-ai:${ip}`,
+        });
+        if (countSummaryWords(compressed) < wordsOut) {
+          output = compressed;
+          wordsOut = countSummaryWords(output);
+        }
+      } catch {
+        // Keep the first usable summary if the optional compression pass fails.
+      }
+    }
 
     // Extract key noun phrases via a simple heuristic (top frequent meaningful words).
-    const words = parse.data.text.toLowerCase().replace(/[^a-z0-9'\s]/g, ' ').split(/\s+/).filter(Boolean);
+    const words = preparedInput.text.toLowerCase().replace(/[^a-z0-9'\s]/g, ' ').split(/\s+/).filter(Boolean);
     const stop = new Set(['the','a','an','and','or','but','of','to','in','on','for','with','is','are','was','were','it','this','that','as','at','by','from','be','been','being','not','no','so','if','then','than','too','very','can','will','just','also','more','most','about','into','over','after','before','their','there','they','which','what','when','where','who','how','your','you','our','we','has','have','had','do','does','did']);
     const freq = new Map<string, number>();
     for (const w of words) if (!stop.has(w) && w.length > 3) freq.set(w, (freq.get(w) || 0) + 1);
@@ -83,8 +120,7 @@ export async function POST(req: Request) {
       .slice(0, 8)
       .map(([w]) => w);
 
-    const wordsIn = parse.data.text.split(/\s+/).filter(Boolean).length;
-    const wordsOut = output.split(/\s+/).filter(Boolean).length;
+    const meetsLengthTarget = wordsOut >= lengthTarget.minWords && wordsOut <= lengthTarget.maxWords;
     const paragraphs = output.split(/\n\s*\n/).filter((p) => p.trim()).length;
 
     return NextResponse.json({
@@ -93,6 +129,10 @@ export async function POST(req: Request) {
       paragraphs,
       wordsIn,
       wordsOut,
+      charactersAnalyzed,
+      truncatedInput,
+      lengthTarget,
+      meetsLengthTarget,
       keyPhrases,
       format: parse.data.format,
     });
