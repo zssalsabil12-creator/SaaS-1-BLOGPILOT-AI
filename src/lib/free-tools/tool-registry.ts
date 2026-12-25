@@ -592,6 +592,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'word-counter',
+    seoTitle: 'Free Word Counter & Text Analyzer',
+    seoDescription: 'Count words, characters, sentences, and paragraphs, estimate reading time, and review frequent terms in your text with a free word counter.',
+    searchTerms: ["word counter","free word counter","character counter","sentence counter","paragraph counter","reading time calculator","keyword frequency counter"],
     title: 'Word Counter & Text Analyzer',
     description: 'Count words, characters, sentences, and paragraphs. Get reading time, speaking time, and keyword frequency analysis',
     category: 'text',
@@ -633,6 +636,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'text-case-converter',
+    seoTitle: 'Free Text Case Converter — Upper, Lower & Title Case',
+    seoDescription: 'Convert text to uppercase, lowercase, title case, sentence case, camelCase, and other common formats in a free browser-based text case converter.',
+    searchTerms: ["text case converter","uppercase converter","lowercase converter","title case converter","sentence case converter","camel case converter","change text case"],
     title: 'Text Case Converter',
     description: 'Convert text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, and more. Quick text transformation',
     category: 'text',
@@ -707,6 +713,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   // ── Developer Tools ──
   {
     slug: 'json-formatter',
+    seoTitle: 'Free JSON Formatter & Validator',
+    seoDescription: 'Format, validate, and minify JSON online. Identify syntax errors and copy readable, properly formatted JSON for development workflows.',
+    searchTerms: ["json formatter","json validator","format json online","json beautifier","json minifier","json syntax checker","pretty print json"],
     title: 'JSON Formatter & Validator',
     description: 'Format, validate, minify, and fix JSON data. Detect syntax errors and pretty-print JSON for readability',
     category: 'developer',
@@ -719,6 +728,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'url-encoder',
+    seoTitle: 'Free URL Encoder & Decoder Tool',
+    seoDescription: 'Encode or decode URL components and query-string values so special characters are handled safely in links and web requests.',
+    searchTerms: ["url encoder","url decoder","percent encoding tool","encode url online","decode url online","query string encoder","url escape tool"],
     title: 'URL Encoder / Decoder',
     description: 'Encode or decode URLs and query parameters. Useful for handling special characters in links and API calls',
     category: 'developer',
@@ -730,6 +742,9 @@ export const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     slug: 'base64-tool',
+    seoTitle: 'Free Base64 Encoder & Decoder Tool',
+    seoDescription: 'Encode text to Base64 or decode Base64 strings back to readable UTF-8 text in your browser, including common non-ASCII characters.',
+    searchTerms: ["base64 encoder","base64 decoder","encode base64 online","decode base64 online","base64 converter","utf 8 base64","base64 string decoder"],
     title: 'Base64 Encoder / Decoder',
     description: 'Encode text to Base64 or decode Base64 strings back to text. Works with UTF-8 and handles special characters',
     category: 'developer',
