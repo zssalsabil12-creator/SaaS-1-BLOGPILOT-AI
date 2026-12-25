@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Plus } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import type { PersistedOpportunity } from '@/lib/growth/opportunity-store';
 import { primaryActionFor } from './opportunity-primary-action';
