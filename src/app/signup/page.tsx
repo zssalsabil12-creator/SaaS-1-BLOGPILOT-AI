@@ -129,7 +129,7 @@ export default function SignupPage() {
         />
 
         <Link href="/" className="relative z-10 inline-flex items-center gap-3" aria-label="BlogPilot home">
-          <span className="font-display text-[26px] font-semibold leading-none tracking-[-0.045em] text-[#14171A]">
+          <span className="font-display text-[26px] font-semibold leading-none tracking-[-0.045em] text-[#26364D]">
             BlogPilot<span className="text-[#8F5A14]">.</span>
           </span>
         </Link>
@@ -139,10 +139,10 @@ export default function SignupPage() {
             <Gift className="h-3.5 w-3.5" />
             10 free credits — no card required
           </div>
-          <h2 className="font-serif text-[2.15rem] font-normal leading-[1.1] tracking-[-0.028em] text-balance text-[#14171A]">
-            Start building content with <span className="text-[#1D4B37]">evidence</span> today
+          <h2 className="font-serif text-[2.15rem] font-normal leading-[1.1] tracking-[-0.028em] text-balance text-[#26364D]">
+            Start building content with <span className="text-[#496A9A]">evidence</span> today
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[#4A504C]">
+          <p className="mt-4 text-sm leading-relaxed text-[#485D78]">
             Start with a connected workflow for SEO research, content, GEO readiness,
             and publishing — then scale when the workflow proves useful
           </p>
@@ -257,7 +257,7 @@ export default function SignupPage() {
                 <Button
                   type="submit"
                   disabled={isLoading}
-                  className="h-11 w-full rounded-[3px] bg-[#111614] text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-[#1D4B37]"
+                  className="h-11 w-full rounded-[3px] bg-[#496A9A] text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-[#385783]"
                 >
                   {isLoading ? (
                     <span className="inline-flex items-center gap-2">
