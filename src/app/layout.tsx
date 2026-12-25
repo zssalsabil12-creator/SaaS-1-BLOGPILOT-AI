@@ -5,6 +5,7 @@ import './workspace-design-system.css';
 import './paper-design-system.css';
 import './site-design-system.css';
 import './console-design-system.css';
+import './aqua-glass-dashboard.css';
 import { ThemeProvider } from '@/components/theme-provider';
 import { AppShell } from '@/components/app-shell';
 import { SITE_NAME, SITE_TAGLINE, getSiteUrl } from '@/lib/site';
