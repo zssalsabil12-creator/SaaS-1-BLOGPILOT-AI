@@ -36,7 +36,6 @@ export type DashboardTab =
   | 'link-library'
   | 'connected-sites'
   | 'affiliate-campaigns'
-  | 'affiliate-credentials'
   | 'editor'
   | 'billing'
   | 'agency'
