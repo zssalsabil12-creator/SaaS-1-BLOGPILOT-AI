@@ -1,35 +1,27 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   THE SURVEY — the public site shell
+   PUBLIC SITE — the creamy-white, blue-slate visual system.
 
-   This file is the last stylesheet in the cascade, so it wins over every
-   earlier system. It does three things:
+   The public site shares the dashboard's calm palette: an ivory-white
+   canvas (#FCFAF6), clean white surfaces, warm hairline borders, slate
+   typography and restrained blue/periwinkle accents. No graph grid or
+   heavy paper-grain treatment is used on the page background.
 
-   1. Re-points the `--site-*` tokens from the retired teal/ink world to the
-      current one: broken paper, warm ink, pine, copper. Every public page
-      that consumes those tokens changes character in one edit.
-   2. Puts the whole public site on the same material as the landing — a
-      sheet of graph paper under a studio light, with white assay sheets
-      laid on it.
-   3. Squares off the surfaces. The landing is a ledger of cut sheets, not a
-      set of floating rounded cards; 24px radii and glassy teal shadows
-      belong to a different product.
-
-   Nothing here changes behaviour. It is a restyle.
+   This layer changes presentation only; it does not change page behaviour.
    ══════════════════════════════════════════════════════════════════════════ */
 
 :root {
   /* ── the world ──────────────────────────────────────────────────────── */
   --site-canvas: 252 250 246; /* light creamy white */
   --site-surface: 255 255 253; /* clean warm-white surface */
-  --site-ink: 20 23 26; /* warm ink */
-  --site-ink-soft: 67 68 61;
+  --site-ink: 38 54 77; /* slate navy */
+  --site-ink-soft: 93 113 138; /* accessible blue-grey */
   --site-line: 234 230 222; /* soft warm hairline */
-  --site-teal: 29 75 55; /* pine — identity (the token name is historical) */
-  --site-teal-bright: 47 107 76; /* lit pine */
-  --site-copper: 143 86 32; /* money only */
+  --site-teal: 73 106 154; /* blue accent; legacy token name */
+  --site-teal-bright: 56 87 131; /* deeper hover blue */
+  --site-copper: 143 90 20; /* restrained warm signal */
 
-  --site-rule: rgb(20 23 26 / 0.14);
-  --site-rule-soft: rgb(20 23 26 / 0.07);
+  --site-rule: rgb(38 54 77 / 0.14);
+  --site-rule-soft: rgb(38 54 77 / 0.07);
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -40,8 +32,8 @@
   background-color: rgb(var(--site-canvas));
   background-image:
     radial-gradient(76rem 42rem at 50% -12%, rgb(255 255 255 / 0.96), transparent 70%),
-    radial-gradient(48rem 34rem at 94% 8%, rgb(232 222 201 / 0.13), transparent 72%),
-    radial-gradient(52rem 38rem at 2% 100%, rgb(226 233 220 / 0.10), transparent 74%),
+    radial-gradient(48rem 34rem at 94% 8%, rgb(222 231 246 / 0.16), transparent 72%),
+    radial-gradient(52rem 38rem at 2% 100%, rgb(239 234 224 / 0.11), transparent 74%),
     linear-gradient(180deg, #FFFEFB 0%, #FCFAF6 100%);
   background-size: auto;
   background-attachment: scroll;
@@ -77,8 +69,8 @@ body::after {
   z-index: -1;
   pointer-events: none;
   background-image:
-    radial-gradient(52rem 30rem at 88% -14%, rgb(232 222 201 / 0.10), transparent 68%),
-    radial-gradient(38rem 26rem at 4% 10%, rgb(226 233 220 / 0.07), transparent 70%);
+    radial-gradient(52rem 30rem at 88% -14%, rgb(222 231 246 / 0.18), transparent 68%),
+    radial-gradient(38rem 26rem at 4% 10%, rgb(235 231 222 / 0.11), transparent 70%);
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -489,12 +481,11 @@ body::after {
     filter 700ms var(--ease-out-expo) var(--reveal-delay, 0ms);
 }
 
-/* The pointer spotlight is a teal wash from the retired world. On paper it
-   reads as a smudge; it is replaced by a faint warm lift. */
+/* A soft periwinkle pointer light, kept faint enough to preserve the clean canvas. */
 .site-spotlight {
   background: radial-gradient(
     560px circle at var(--mx, 50%) var(--my, 12%),
-    rgb(196 150 92 / 0.05),
+    rgb(126 148 193 / 0.075),
     transparent 72%
   );
 }
