@@ -341,7 +341,7 @@ export function GrowthCommandCenter() {
           </div>
           <div className="mt-3 flex flex-col gap-3 xl:flex-row xl:items-end xl:justify-between">
             <div className="min-w-0 max-w-3xl">
-              <h1 className="bp-cc-title">Growth overview</h1>
+              <h1 className="bp-cc-title">Your workspace at a glance</h1>
               <p className="bp-cc-subtitle">
                 {loading ? 'Loading workspace performance…' : totalActive > 0
                   ? `${totalActive} priority actions are ready for review.`
