@@ -184,7 +184,8 @@ function ToolsGridWithFilter() {
         (t) =>
           t.title.toLowerCase().includes(q) ||
           t.description.toLowerCase().includes(q) ||
-          t.category.includes(q)
+          t.category.includes(q) ||
+          (t.searchTerms ?? []).some((term) => term.toLowerCase().includes(q))
       );
     }
     return result;
@@ -295,11 +296,11 @@ export function ToolsHub() {
             <span>The instruments</span>
           </div>
           <h1 className="masthead__title">
-            Free tools to research, understand &amp; grow
+            Free SEO Tools for Website Audits, Keywords &amp; AI Search
           </h1>
           <p className="masthead__lede">
-            Free SEO, GEO, and content intelligence tools for modern search — including
-            AI-search readiness diagnostics. No signup required for basic use
+            Explore 50 free SEO, GEO, technical SEO, keyword research, and AI-search tools.
+            Audit pages, find content opportunities, and inspect readiness signals — no signup required for basic use.
           </p>
           <div className="masthead__actions">
             <Link href="/free-tools/content-opportunity-analyzer" className="site-action">
@@ -478,12 +479,12 @@ export function ToolsHub() {
         </motion.div>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { href: '/free-tools/seo-tools', title: 'Free SEO Tools', desc: 'On-page audits, SEO analysis, and search opportunities.' },
-            { href: '/free-tools/geo-tools', title: 'GEO & AI Search Tools', desc: 'AI-search readiness, citations, entities, and answer structure.' },
-            { href: '/free-tools/technical-seo-tools', title: 'Technical SEO Tools', desc: 'Indexability, speed, redirects, headers, sitemaps, and schema.' },
-            { href: '/free-tools/keyword-research-tools', title: 'Keyword Research Tools', desc: 'Keyword gaps, targeting, density, and opportunity discovery.' },
-            { href: '/free-tools/ai-seo-tools', title: 'AI SEO Tools', desc: 'AI-assisted content analysis and modern search workflows.' },
-            { href: '/free-tools/content-seo-tools', title: 'Content SEO Tools', desc: 'Headings, readability, internal links, snippets, and article structure.' },
+            { href: '/free-tools/seo-tools', title: 'Free SEO Tools', desc: 'Run website SEO audits, check on-page elements, and find practical optimization opportunities.' },
+            { href: '/free-tools/geo-tools', title: 'Free GEO & AI Search Tools', desc: 'Check AI crawler access, citation readiness, entities, and answer structure — without promising citations.' },
+            { href: '/free-tools/technical-seo-tools', title: 'Technical SEO Tools', desc: 'Inspect crawlability, indexability, page speed, redirects, HTTP headers, and sitemaps.' },
+            { href: '/free-tools/keyword-research-tools', title: 'Keyword Research Tools', desc: 'Explore competitor keyword gaps and organize topics around search intent.' },
+            { href: '/free-tools/ai-seo-tools', title: 'Free AI SEO Tools', desc: 'Review content, summarize material, analyze entities, and improve editorial workflows.' },
+            { href: '/free-tools/content-seo-tools', title: 'Content SEO Tools', desc: 'Improve headings, readability, internal links, snippets, and article structure.' },
           ].map((hub) => (
             <Link key={hub.href} href={hub.href} className="group rounded-2xl border border-border bg-card/50 p-5 transition hover:-translate-y-0.5 hover:border-foreground/20 hover:bg-card">
               <h3 className="font-semibold tracking-tight group-hover:text-brand">{hub.title}</h3>
@@ -540,7 +541,7 @@ export function ToolsHub() {
           {[
             { step: '01', icon: Search, title: 'Enter a keyword or URL', description: 'Paste a target keyword, article URL, or website to start the analysis' },
             { step: '02', icon: BarChart3, title: 'Analyze top results', description: 'We fetch real ranking pages and extract headings, word counts, FAQs, and content gaps' },
-            { step: '03', icon: FileText, title: 'Build a better article', description: 'Use the insights to craft a more comprehensive article with BlogPilot AI' },
+            { step: '03', icon: FileText, title: 'Improve and verify the page', description: 'Apply the relevant fixes, strengthen the content, and rerun the checks before publishing' },
           ].map((item) => (
             <motion.div
               key={item.step}
@@ -580,7 +581,7 @@ export function ToolsHub() {
             Not just another <span className="text-brand">free tool page</span>
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Every tool is built on the same engine that powers our AI article generator — real data, real analysis, real results
+            Each tool focuses on a defined task. Review the findings, follow the evidence, and use related tools when a deeper check is needed.
           </p>
         </motion.div>
 
@@ -593,10 +594,10 @@ export function ToolsHub() {
           {[
             { icon: Search, title: 'Real SERP Data', desc: 'Results from actual search rankings, not random data.' },
             { icon: Goal, title: 'Actionable Output', desc: 'Scores that explain why and what to improve.' },
-            { icon: Link2, title: 'Link Library Integration', desc: 'Your links matched to content opportunities.' },
-            { icon: Sparkles, title: 'AI-Powered Structure', desc: 'Recommended headings and FAQs from real analysis.' },
-            { icon: Check, title: 'No Signup Required', desc: 'Use every tool without creating an account.' },
-            { icon: ArrowRight, title: 'One-Click Generation', desc: 'Turn analysis into a published article instantly.' },
+            { icon: Link2, title: 'Connected Topic Clusters', desc: 'Move between related tools and guides through contextual internal links.' },
+            { icon: Sparkles, title: 'Evidence-Aware Guidance', desc: 'Separate observed page signals from recommendations and assumptions.' },
+            { icon: Check, title: 'Free Basic Use', desc: 'Run the public tools without creating an account.' },
+            { icon: ArrowRight, title: 'Clear Next Steps', desc: 'Use each result to decide what to fix or investigate next.' },
           ].map((item, i) => (
             <motion.div
               key={item.title}
@@ -630,7 +631,7 @@ export function ToolsHub() {
               Ready to build better content?
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-muted-foreground md:text-lg">
-              Start with the free analyzer, then let the growth engine turn opportunities into ranking, cited, revenue-generating content — automatically
+              Start with a free checker, understand what the result shows, and decide which content or technical improvement to make next
             </p>
             <p className="mx-auto mt-2 max-w-lg font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
               Free tool → opportunities → account → connect site → execute on autopilot
