@@ -41,7 +41,7 @@ export function PageHeader({
 }: {
   title: string
   description?: string
-  icon?: React.ComponentType<{ className?: string }>
+  icon?: React.ComponentType<{ className?: string; strokeWidth?: number }>
   action?: React.ReactNode
   kicker?: string
 }) {
@@ -92,7 +92,7 @@ export function StatCard({
   label: string
   value: string | number
   sublabel?: string
-  icon?: React.ComponentType<{ className?: string }>
+  icon?: React.ComponentType<{ className?: string; strokeWidth?: number }>
   trend?: string
   accent?: 'stamp' | 'slate' | 'assay'
   provenance?: Provenance
@@ -148,7 +148,7 @@ export function SectionCard({
 }: {
   title?: string
   description?: string
-  icon?: React.ComponentType<{ className?: string }>
+  icon?: React.ComponentType<{ className?: string; strokeWidth?: number }>
   action?: React.ReactNode
   children: React.ReactNode
   className?: string
@@ -222,7 +222,7 @@ export function EmptyState({
   onAction,
   hint,
 }: {
-  icon?: React.ComponentType<{ className?: string }>
+  icon?: React.ComponentType<{ className?: string; strokeWidth?: number }>
   title: string
   description: string
   actionLabel?: string
