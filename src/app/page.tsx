@@ -40,7 +40,7 @@ const plans = PLANS.map((plan) => ({
 const copyrightYear = new Date().getFullYear();
 
 const HOME_TITLE =
-  'SEO & GEO Tools for Publishers | BlogPilot';
+  'AI SEO & GEO Tools for Publishers | BlogPilot';
 
 const HOME_DESCRIPTION =
   'Research keywords, optimize content, and check AI-search readiness with 50 free SEO and GEO tools. Build a stronger search workflow for your website.';
