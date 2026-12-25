@@ -29,6 +29,8 @@ interface FieldExperience {
 
 interface PsyResult {
   configured: boolean;
+  cacheStatus?: 'live' | 'cached' | 'stale';
+  cacheNotice?: string;
   url: string;
   strategy: 'mobile' | 'desktop';
   fetchedAt: string;
@@ -115,7 +117,7 @@ export default function PageSpeedInsightsPage() {
         <section className="text-center">
           <p className="text-xs font-medium uppercase tracking-widest text-blue-400">Technical SEO</p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            PageSpeed <span className="text-gradient">Insights</span>
+            Google PageSpeed <span className="text-gradient">Insights &amp; Core Web Vitals</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
             Real Lighthouse + CrUX data from Google&apos;s PageSpeed Insights API: Core Web Vitals and a complete scorecard for any public URL
@@ -193,6 +195,18 @@ export default function PageSpeedInsightsPage() {
             </div>
           )}
 
+          {result?.cacheStatus === 'stale' && (
+            <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-500/20 bg-amber-500/5 px-4 py-3 text-sm text-amber-700 dark:text-amber-300">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>{result.cacheNotice || 'Google could not complete a new test. The result below is the last successful measurement, not a new run.'}</span>
+            </div>
+          )}
+          {result?.cacheStatus === 'cached' && (
+            <div className="mt-4 flex items-start gap-2 rounded-xl border border-blue-500/20 bg-blue-500/5 px-4 py-3 text-sm text-blue-700 dark:text-blue-300">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>Showing a recent cached Google result from the timestamp below. This avoids unnecessary repeat requests to PageSpeed Insights.</span>
+            </div>
+          )}
           {result && !result.configured && (
             <div className="mt-4 flex items-start gap-2 rounded-xl border border-blue-500/20 bg-blue-500/5 px-4 py-3 text-sm text-blue-700 dark:text-blue-300">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
