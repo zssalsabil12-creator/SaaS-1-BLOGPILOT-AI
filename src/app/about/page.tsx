@@ -4,12 +4,12 @@ import { absoluteUrl } from '@/lib/site';
 import { LegalDoc, type LegalSection } from '@/components/legal/legal-doc';
 
 export const metadata: Metadata = {
-  title: 'About — Find the Signal. Build the Page. Sustain the Growth',
+  title: 'About BlogPilot',
   description:
     'BlogPilot is a website optimisation platform that connects SEO research, content improvement, technical analysis, and AI-search readiness in one workflow',
   alternates: { canonical: absoluteUrl('/about') },
   openGraph: {
-    title: 'About BlogPilot — Find the Signal. Build the Page. Sustain the Growth',
+    title: 'About BlogPilot AI | Our mission and approach',
     description:
       'BlogPilot connects SEO research, content improvement, technical analysis, and AI-search readiness in one workflow for publishers and marketing teams',
     url: absoluteUrl('/about'),
