@@ -4,7 +4,7 @@ import { absoluteUrl } from '@/lib/site';
 import { LegalDoc, type LegalSection } from '@/components/legal/legal-doc';
 
 export const metadata: Metadata = {
-  title: 'About BlogPilot',
+  title: 'About',
   description:
     'BlogPilot is a website optimisation platform that connects SEO research, content improvement, technical analysis, and AI-search readiness in one workflow',
   alternates: { canonical: absoluteUrl('/about') },
