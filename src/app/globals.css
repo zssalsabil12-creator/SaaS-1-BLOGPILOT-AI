@@ -39,7 +39,7 @@
      ramp so the whole product speaks a single accent voice.
 
      The ramp is tuned for THIS project rather than copied from a palette
-     generator: because the app is light-only on a #F5F1E6 rag-paper ground,
+     generator: because the app is light-only on a #FCFAF6 rag-paper ground,
      the 400 step — the one ~90 call sites actually use as accent text and icon
      color — had to be darkened to clear 4.5:1 against bone (a literal
      Tailwind-green 400 manages only 3.1:1 there). Every step from 400 down
@@ -148,7 +148,7 @@
    day, in daylight, beside a window. Light-only is a physical fact about the
    use scene, not a preference — see the retired `dark` token block below.
 
-   Ground: unbleached rag paper (#F5F1E6), warm and slightly grey so it reads
+   Ground: unbleached rag paper (#FCFAF6), warm and slightly grey so it reads
    as a material rather than as a tinted white.
    Ink:   warm near-black (#1A1E18) — never #000, which looks like a hole.
    Stamp: forest ink (#1A3D2D) — identity, action, verified state.
@@ -158,11 +158,11 @@
    Alert: red / amber-green keep narrow status duty and never carry meaning
           beyond the status dot beside them.
 
-   ── Contrast, verified against the #F5F1E6 ground ──────────────────────────
-   ink #1A1E18      14.97:1   body copy
-   muted #6A6456     5.21:1   secondary copy, mono labels
-   stamp #1A3D2D    10.64:1   accent text, links, buttons
-   assay #8F5620     5.24:1   revenue text (deliberately NOT the brighter
+   ── Contrast, verified against the #FCFAF6 ground ──────────────────────────
+   ink #1A1E18      16.21:1   body copy
+   muted #6A6456     5.64:1   secondary copy, mono labels
+   stamp #1A3D2D    11.52:1   accent text, links, buttons
+   assay #8F5620     5.72:1   revenue text (deliberately NOT the brighter
                               #B8792F, which measures only 2.6:1 on paper)
    ─────────────────────────────────────────────────────────────────────────── */
 :root {
@@ -170,7 +170,7 @@
      a specimen card: all square. */
   --radius: 0.5rem;
 
-  --background: 244 244 241;
+  --background: 252 250 246;
   --foreground: 17 22 20;
 
   --card: 255 255 255;
@@ -180,9 +180,9 @@
 
   --primary: 17 22 20;
   --primary-foreground: 255 255 255;
-  --secondary: 240 241 237;
+  --secondary: 247 245 239;
   --secondary-foreground: 17 22 20;
-  --muted: 240 241 237;
+  --muted: 247 245 239;
   --muted-foreground: 102 107 102;
 
   --accent: #E7EDE8;
@@ -191,8 +191,8 @@
   --destructive: #A3362A;
   --destructive-foreground: 255 255 255;
 
-  --border: 226 227 222;
-  --input: #D7D9D2;
+  --border: 233 229 220;
+  --input: #DDD8CD;
   --ring: 29 75 55;
 
   /* Stamp ink — identity, action, verified state. */
@@ -2163,22 +2163,22 @@ select {
 
 /* ── Public-site palette harmonization ───────────────────────────────── */
 .app-backdrop .bg-white,.app-backdrop .bg-card{background-color:#ffffff !important}
-.app-backdrop .bg-slate-50,.app-backdrop .bg-slate-100{background-color:#f0f1ed !important}
+.app-backdrop .bg-slate-50,.app-backdrop .bg-slate-100{background-color:#F7F5EF !important}
 .app-backdrop .bg-slate-900,.app-backdrop .bg-slate-950{background-color:#111614 !important}
 .app-backdrop .text-slate-950,.app-backdrop .text-slate-900{color:#111614 !important}
 .app-backdrop .text-slate-800,.app-backdrop .text-slate-700{color:#4a504c !important}
 .app-backdrop .text-slate-600,.app-backdrop .text-slate-500{color:#666b66 !important}
 .app-backdrop .text-cyan-600,.app-backdrop .text-cyan-500,.app-backdrop .text-cyan-400{color:#1d4b37 !important}
 .app-backdrop .bg-cyan-400,.app-backdrop .bg-cyan-500{background-color:#8f5a14 !important}
-.app-backdrop .border-slate-200,.app-backdrop .border-slate-300,.app-backdrop .border-border{border-color:#e2e3de !important}
+.app-backdrop .border-slate-200,.app-backdrop .border-slate-300,.app-backdrop .border-border{border-color:#E9E5DC !important}
 
 /* ── Dashboard / admin harmonization ───────────────────────────────── */
 .blogpilot-workspace-shell {
   --dashboard-surface: #FFFFFF;
-  --dashboard-surface-soft: #F0F1ED;
+  --dashboard-surface-soft: #F7F5EF;
   --dashboard-ink: #111614;
   --dashboard-muted: #666B66;
-  --dashboard-border: #E2E3DE;
+  --dashboard-border: #E9E5DC;
 }
 .blogpilot-workspace-shell .bg-background,
 .blogpilot-workspace-shell .bg-card { background-color: var(--dashboard-surface) !important; }
@@ -2207,14 +2207,14 @@ select {
 }
 .blogpilot-admin-shell header {
   background: rgba(255,253,248,.94) !important;
-  border-color: #e2e3de !important;
+  border-color: #E9E5DC !important;
 }
 .blogpilot-admin-shell .bg-background,
 .blogpilot-admin-shell .bg-card { background-color: #ffffff !important; }
-.blogpilot-admin-shell .bg-muted { background-color: #f0f1ed !important; }
+.blogpilot-admin-shell .bg-muted { background-color: #F7F5EF !important; }
 .blogpilot-admin-shell .border-border,
 .blogpilot-admin-shell .border-border\/70,
-.blogpilot-admin-shell .border-border\/80 { border-color: #e2e3de !important; }
+.blogpilot-admin-shell .border-border\/80 { border-color: #E9E5DC !important; }
 .blogpilot-admin-shell .text-brand { color: #1d4b37 !important; }
 .blogpilot-admin-shell .text-foreground { color: #111614 !important; }
 .blogpilot-admin-shell .text-muted-foreground { color: #666b66 !important; }
@@ -2437,7 +2437,7 @@ input, textarea { caret-color: #1d4b37; }
    A new dashboard-only visual system. No product logic is changed here.
    --------------------------------------------------------------------------
    Principles:
-   - ink navigation rail + quiet workspace canvas
+   - warm-white navigation rail + quiet cream workspace canvas
    - floating command bar instead of a heavy app header
    - bento metrics with restrained depth
    - strong type hierarchy, signal colors and fast motion
@@ -2445,8 +2445,8 @@ input, textarea { caret-color: #1d4b37; }
    ========================================================================== */
 
 .blogpilot-command-shell {
-  --bp-canvas: #F4F4F1;
-  --bp-canvas-deep: #EDEEE9;
+  --bp-canvas: #FCFAF6;
+  --bp-canvas-deep: #F2EEE5;
   --bp-panel: rgb(255 255 255 / 0.92);
   --bp-panel-solid: #FFFFFF;
   --bp-ink: #111614;
@@ -2457,11 +2457,11 @@ input, textarea { caret-color: #1d4b37; }
   --bp-accent-strong: #123527;
   --bp-accent-soft: rgba(22, 163, 148, 0.10);
   --bp-signal: #8F5A14;
-  --bp-sidebar: #111614;
-  --bp-sidebar-deep: #0A100E;
-  --bp-sidebar-line: rgba(235, 250, 247, 0.10);
-  --bp-sidebar-ink: #F7F8F5;
-  --bp-sidebar-muted: rgb(247 248 245 / 0.58);
+  --bp-sidebar: #FFFEFB;
+  --bp-sidebar-deep: #F7F5EF;
+  --bp-sidebar-line: rgba(17, 22, 20, 0.10);
+  --bp-sidebar-ink: #111614;
+  --bp-sidebar-muted: rgb(102 107 102 / 0.72);
 
   background:
     radial-gradient(circle at 88% -8%, rgba(22, 163, 148, 0.08), transparent 30rem),
@@ -2471,8 +2471,8 @@ input, textarea { caret-color: #1d4b37; }
 }
 
 .dark .blogpilot-command-shell {
-  --bp-canvas: #F4F4F1;
-  --bp-canvas-deep: #EDEEE9;
+  --bp-canvas: #FCFAF6;
+  --bp-canvas-deep: #F2EEE5;
   --bp-panel: rgb(255 255 255 / 0.92);
   --bp-panel-solid: #FFFFFF;
   --bp-ink: #111614;
@@ -2482,11 +2482,11 @@ input, textarea { caret-color: #1d4b37; }
   --bp-accent: #1D4B37;
   --bp-accent-strong: #123527;
   --bp-accent-soft: rgba(76, 213, 192, 0.10);
-  --bp-sidebar: #111614;
-  --bp-sidebar-deep: #0A100E;
-  --bp-sidebar-line: rgba(235, 250, 247, 0.09);
-  --bp-sidebar-ink: #F7F8F5;
-  --bp-sidebar-muted: rgb(247 248 245 / 0.58);
+  --bp-sidebar: #FFFEFB;
+  --bp-sidebar-deep: #F7F5EF;
+  --bp-sidebar-line: rgba(17, 22, 20, 0.10);
+  --bp-sidebar-ink: #111614;
+  --bp-sidebar-muted: rgb(102 107 102 / 0.72);
 
   background:
     radial-gradient(circle at 86% -8%, rgba(76, 213, 192, 0.08), transparent 30rem),
@@ -2957,7 +2957,7 @@ input, textarea { caret-color: #1d4b37; }
    ========================================================================== */
 
 .blogpilot-command-shell {
-  --bp2-bg: #F4F4F1;
+  --bp2-bg: #FCFAF6;
   --bp2-panel: rgb(255 255 255 / 0.94);
   --bp2-panel-solid: #FFFFFF;
   --bp2-ink: #111614;
@@ -2967,11 +2967,11 @@ input, textarea { caret-color: #1d4b37; }
   --bp2-accent: #1D4B37;
   --bp2-accent-2: #2F6B4C;
   --bp2-signal: #8F5A14;
-  --bp2-rail: #111614;
-  --bp2-rail-deep: #0A100E;
+  --bp2-rail: #FFFEFB;
+  --bp2-rail-deep: #F7F5EF;
 }
 .dark .blogpilot-command-shell {
-  --bp2-bg: #F4F4F1;
+  --bp2-bg: #FCFAF6;
   --bp2-panel: rgb(255 255 255 / 0.94);
   --bp2-panel-solid: #FFFFFF;
   --bp2-ink: #111614;
@@ -2981,8 +2981,8 @@ input, textarea { caret-color: #1d4b37; }
   --bp2-accent: #1D4B37;
   --bp2-accent-2: #2F6B4C;
   --bp2-signal: #8F5A14;
-  --bp2-rail: #111614;
-  --bp2-rail-deep: #0A100E;
+  --bp2-rail: #FFFEFB;
+  --bp2-rail-deep: #F7F5EF;
   background:
     radial-gradient(circle at 88% -10%, rgba(79,215,194,.065), transparent 28rem),
     linear-gradient(180deg, #071013 0%, #050b0e 100%) !important;

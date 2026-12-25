@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   THE CONSOLE — the BlogPilot workspace (2026-10)
+   THE CONSOLE — BlogPilot's light workspace
 
    This is the last stylesheet in the cascade, so it is the final word on
    every token and every surface inside the authenticated workspace.
@@ -15,11 +15,10 @@
 
    - ONE accent (pine). Copper is reserved for money. No mint, no teal, no
      violet, no gradient.
-   - The rail is INK. The workspace is where you operate; the marketing site
-     is where you read. A dark instrument rail against a paper canvas makes
-     that difference visible the moment you sign in.
-   - The canvas is the same graph paper the public site sits on, so the
-     product and its marketing are visibly the same company.
+   - The rail and canvas are both light paper surfaces, with pine navigation
+     states. The dashboard feels open without losing a clear navigation edge.
+   - The canvas matches the public site's near-white cream, so the product
+     and its marketing are visibly the same company.
    - Content surfaces are cut sheets (3px), not floating rounded cards.
    - Every figure is a tabular mono numeral, and every chart is drawn from
      the same five-colour series palette.
@@ -27,34 +26,34 @@
 
 .blogpilot-workspace-shell {
   /* ── paper canvas ─────────────────────────────────────────────────── */
-  --ws-canvas: #f1ede3;
+  --ws-canvas: #FCFAF6;
   --ws-surface: #ffffff;
-  --ws-surface-soft: #f5f2ea;
+  --ws-surface-soft: #F7F5EF;
   --ws-surface-raised: #ffffff;
 
   /* ── ink ───────────────────────────────────────────────────────────── */
   --ws-ink: #14171a;
   --ws-ink-soft: #43443d;
   --ws-muted: #75736a;
-  --ws-line: #e2ded2;
-  --ws-line-strong: #cec9b8;
+  --ws-line: #E9E5DC;
+  --ws-line-strong: #D9D3C7;
 
   /* ── the one accent ────────────────────────────────────────────────── */
   --ws-accent: #1d4b37;
   --ws-accent-hover: #123527;
-  --ws-accent-soft: #e6ede7;
-  --ws-accent-line: #bdd0c2;
+  --ws-accent-soft: #E9F0EA;
+  --ws-accent-line: #CBD9CD;
 
   /* ── money ─────────────────────────────────────────────────────────── */
   --ws-signal: #8f5620;
 
   /* ── the ink rail ──────────────────────────────────────────────────── */
-  --ws-sidebar: #0e1216;
-  --ws-sidebar-deep: #080b0e;
-  --ws-sidebar-ink: #ece7dc;
-  --ws-sidebar-muted: rgba(236, 231, 220, 0.52);
-  --ws-sidebar-line: rgba(236, 231, 220, 0.1);
-  --ws-sidebar-accent: #7fc9a0;
+  --ws-sidebar: #FFFEFB;
+  --ws-sidebar-deep: #F7F5EF;
+  --ws-sidebar-ink: #18221C;
+  --ws-sidebar-muted: #667168;
+  --ws-sidebar-line: rgba(24, 34, 28, 0.1);
+  --ws-sidebar-accent: #1D4B37;
 
   /* ── elevation: two layers, never a halo ───────────────────────────── */
   --ws-elevation-1: 0 1px 2px rgb(28 24 16 / 0.05);
@@ -80,7 +79,7 @@
 
 .blogpilot-workspace-shell .blogpilot-command-shell.dashboard-glass-app {
   --bp-canvas: var(--ws-canvas);
-  --bp-canvas-deep: #e9e4d8;
+  --bp-canvas-deep: #F2EEE5;
   --bp-panel: var(--ws-surface);
   --bp-panel-solid: #ffffff;
   --bp-ink: var(--ws-ink);
@@ -132,7 +131,7 @@
 
 .blogpilot-workspace-shell .dashboard-modern-ui {
   --bp-canvas: var(--ws-canvas);
-  --bp-canvas-deep: #e9e4d8;
+  --bp-canvas-deep: #F2EEE5;
   --bp-panel: var(--ws-surface);
   --bp-panel-solid: #ffffff;
   --bp-ink: var(--ws-ink);
@@ -147,180 +146,134 @@
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   the rail — an ink instrument
+   the rail — warm paper, pine navigation
    ══════════════════════════════════════════════════════════════════════════ */
-
 .blogpilot-workspace-shell .bp-workspace-sidebar {
   background: var(--ws-sidebar) !important;
-  border-right: 1px solid rgba(236, 231, 220, 0.09) !important;
-  box-shadow: 1px 0 0 rgb(236 231 220 / 0.03) inset !important;
+  border-right: 1px solid var(--ws-sidebar-line) !important;
+  box-shadow: 1px 0 0 rgb(24 34 28 / 0.025) inset !important;
   color: var(--ws-sidebar-ink) !important;
 }
-
 .blogpilot-workspace-shell .bp-workspace-sidebar .sticky.top-0,
 .blogpilot-workspace-shell .bp-workspace-sidebar .sticky.bottom-0 {
   background: var(--ws-sidebar) !important;
-  border-color: rgba(236, 231, 220, 0.09) !important;
+  border-color: var(--ws-sidebar-line) !important;
   backdrop-filter: none !important;
 }
-
 .blogpilot-workspace-shell .bp-workspace-sidebar .bp-sidebar-logo {
-  border: 1px solid rgba(236, 231, 220, 0.16) !important;
+  border: 1px solid rgb(29 75 55 / 0.18) !important;
   border-radius: 9px !important;
   background: linear-gradient(150deg, #245b42, #163d2c 60%, #10301f) !important;
-  box-shadow: 0 8px 20px -12px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.16) !important;
+  box-shadow: 0 6px 16px -12px rgb(17 22 20 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.16) !important;
 }
-
-/* Group captions */
 .blogpilot-workspace-shell .bp-workspace-sidebar nav button[aria-expanded] {
-  color: rgba(236, 231, 220, 0.42) !important;
+  color: var(--ws-sidebar-muted) !important;
   letter-spacing: 0.16em !important;
   font-size: 10px !important;
 }
-
 .blogpilot-workspace-shell .bp-workspace-sidebar nav button[aria-expanded]:hover {
   color: var(--ws-sidebar-ink) !important;
 }
-
 .blogpilot-workspace-shell .bp-workspace-sidebar nav button[aria-expanded] .bg-brand {
   background: var(--ws-sidebar-accent) !important;
 }
-
-/* Navigation items */
 .blogpilot-workspace-shell .bp-workspace-sidebar .bp-nav-item {
   min-height: 36px;
   border: 1px solid transparent !important;
   border-radius: 6px !important;
-  color: rgba(236, 231, 220, 0.6) !important;
+  color: var(--ws-sidebar-muted) !important;
   background: transparent !important;
   box-shadow: none !important;
   transform: none !important;
   transition: background-color 130ms ease, color 130ms ease, border-color 130ms ease !important;
 }
-
 .blogpilot-workspace-shell .bp-workspace-sidebar .bp-nav-item:hover {
   color: var(--ws-sidebar-ink) !important;
-  background: rgba(236, 231, 220, 0.07) !important;
+  background: rgb(29 75 55 / 0.055) !important;
   border-color: transparent !important;
   transform: none !important;
 }
-
 .blogpilot-workspace-shell .bp-workspace-sidebar .bp-nav-item[aria-current='page'] {
-  color: #f4f1e8 !important;
-  background: rgba(127, 201, 160, 0.12) !important;
-  border-color: rgba(127, 201, 160, 0.24) !important;
+  color: var(--ws-accent-hover) !important;
+  background: rgb(29 75 55 / 0.075) !important;
+  border-color: var(--ws-accent-line) !important;
   box-shadow: inset 2px 0 0 var(--ws-sidebar-accent) !important;
 }
-
 .blogpilot-workspace-shell .bp-workspace-sidebar .bp-nav-item[aria-current='page'] svg {
   color: var(--ws-sidebar-accent) !important;
 }
-
-/* The framer-motion active surface and rail */
-.blogpilot-workspace-shell .bp-workspace-sidebar .bp-nav-item > span {
-  box-shadow: none !important;
-}
-
-/* The active SURFACE: a faint pine wash, not a solid chip. */
+.blogpilot-workspace-shell .bp-workspace-sidebar .bp-nav-item > span { box-shadow: none !important; }
 .blogpilot-workspace-shell .bp-workspace-sidebar .bp-nav-item > span[class*='bg-brand/'] {
-  background: rgba(127, 201, 160, 0.1) !important;
-  border-color: rgba(127, 201, 160, 0.22) !important;
+  background: rgb(29 75 55 / 0.07) !important;
+  border-color: rgb(29 75 55 / 0.14) !important;
   border-radius: 6px !important;
   box-shadow: none !important;
 }
-
-/* The active RAIL: the one solid pine mark on the rail. */
 .blogpilot-workspace-shell .bp-workspace-sidebar .bp-nav-item > span[class*='w-[3px]'] {
   background: var(--ws-sidebar-accent) !important;
   border-radius: 0 2px 2px 0 !important;
 }
-
 .blogpilot-workspace-shell .bp-workspace-sidebar .sticky.bottom-0 button {
-  color: rgba(236, 231, 220, 0.55) !important;
+  color: var(--ws-sidebar-muted) !important;
   background: transparent !important;
 }
-
 .blogpilot-workspace-shell .bp-workspace-sidebar .sticky.bottom-0 button:hover {
   color: var(--ws-sidebar-ink) !important;
-  background: rgba(236, 231, 220, 0.07) !important;
+  background: rgb(29 75 55 / 0.055) !important;
 }
-
 .blogpilot-workspace-shell .bp-workspace-sidebar .sidebar-scroll {
-  scrollbar-color: rgba(236, 231, 220, 0.16) transparent !important;
+  scrollbar-color: rgb(24 34 28 / 0.2) transparent !important;
 }
-
-.blogpilot-workspace-shell .bp-workspace-sidebar .sidebar-scroll::-webkit-scrollbar {
-  width: 6px;
-}
-
+.blogpilot-workspace-shell .bp-workspace-sidebar .sidebar-scroll::-webkit-scrollbar { width: 6px; }
 .blogpilot-workspace-shell .bp-workspace-sidebar .sidebar-scroll::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: rgba(236, 231, 220, 0.14) !important;
+  background: rgb(24 34 28 / 0.16) !important;
 }
-
-/* The wordmark and the site switcher sit on ink */
 .blogpilot-workspace-shell .bp-workspace-sidebar .text-muted-foreground {
   color: var(--ws-sidebar-muted) !important;
 }
-
 .blogpilot-workspace-shell .bp-workspace-sidebar .text-foreground {
   color: var(--ws-sidebar-ink) !important;
 }
-
 .blogpilot-workspace-shell .bp-workspace-sidebar .text-brand {
   color: var(--ws-sidebar-accent) !important;
 }
-
-/* The wordmark is the one place the workspace CSS forced ink; on the ink
-   rail it has to be bone. */
 .blogpilot-workspace-shell .bp-workspace-sidebar .sticky.top-0 p:first-child {
   color: var(--ws-sidebar-ink) !important;
 }
-
 .blogpilot-workspace-shell .bp-workspace-sidebar .sticky.top-0 p:first-child .text-brand {
   color: var(--ws-sidebar-accent) !important;
 }
-
-/* The site switcher is a surface on the rail, not a hole punched in it. */
 .blogpilot-workspace-shell .bp-workspace-sidebar [role='combobox'],
 .blogpilot-workspace-shell .bp-workspace-sidebar .select-trigger,
 .blogpilot-workspace-shell .bp-workspace-sidebar button:has(> span.truncate) {
-  border-color: rgba(236, 231, 220, 0.12) !important;
-  background: rgba(236, 231, 220, 0.06) !important;
+  border-color: var(--ws-line) !important;
+  background: var(--ws-surface-soft) !important;
   color: var(--ws-sidebar-ink) !important;
 }
-
-.blogpilot-workspace-shell .bp-workspace-sidebar [role='combobox']:hover {
-  background: rgba(236, 231, 220, 0.1) !important;
-}
-
+.blogpilot-workspace-shell .bp-workspace-sidebar [role='combobox']:hover { background: #F2EEE5 !important; }
 .blogpilot-workspace-shell .bp-workspace-sidebar input,
 .blogpilot-workspace-shell .bp-workspace-sidebar select,
 .blogpilot-workspace-shell .bp-workspace-sidebar button[class*='bg-white'],
 .blogpilot-workspace-shell .bp-workspace-sidebar .bp-mobile-nav-glass {
   color: var(--ws-sidebar-ink) !important;
-  background: rgba(236, 231, 220, 0.07) !important;
-  border-color: rgba(236, 231, 220, 0.12) !important;
+  background: var(--ws-surface-soft) !important;
+  border-color: var(--ws-line) !important;
 }
-
-/* The mobile "Ask AI" plate on the rail */
 .blogpilot-workspace-shell .bp-workspace-sidebar button[class*='border-brand'] {
-  border-color: rgba(127, 201, 160, 0.26) !important;
-  background: rgba(127, 201, 160, 0.1) !important;
-  color: var(--ws-sidebar-ink) !important;
+  border-color: var(--ws-accent-line) !important;
+  background: var(--ws-accent-soft) !important;
+  color: var(--ws-accent-hover) !important;
 }
-
 .blogpilot-workspace-shell .bp-workspace-sidebar button[class*='border-brand'] svg {
   color: var(--ws-sidebar-accent) !important;
 }
-
 .blogpilot-workspace-shell .bp-mobile-nav-glass {
   background: var(--ws-sidebar) !important;
-  border-right-color: rgba(236, 231, 220, 0.1) !important;
-  box-shadow: 22px 0 60px -32px rgb(0 0 0 / 0.7) !important;
+  border-right-color: var(--ws-sidebar-line) !important;
+  box-shadow: 18px 0 42px -30px rgb(17 22 20 / 0.22) !important;
   backdrop-filter: none !important;
 }
-
 .blogpilot-workspace-shell .bp-mobile-nav-glass .text-muted-foreground {
   color: var(--ws-sidebar-muted) !important;
 }
@@ -331,7 +284,7 @@
 
 .blogpilot-workspace-shell .bp-command-topbar {
   min-height: 60px !important;
-  background: rgb(250 248 243 / 0.92) !important;
+  background: rgb(252 250 246 / 0.94) !important;
   border-bottom: 1px solid var(--ws-line) !important;
   backdrop-filter: blur(18px) saturate(130%) !important;
   box-shadow: none !important;

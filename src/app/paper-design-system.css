@@ -36,7 +36,7 @@
    Re-asserted here, not just in globals.css, because the private families
    below are the ones 40+ components actually read. */
 :root {
-  --background: 244 244 241;
+  --background: 252 250 246;
   --foreground: 17 22 20;
   --card: 255 255 255;
   --card-foreground: 17 22 20;
@@ -44,15 +44,15 @@
   --popover-foreground: 17 22 20;
   --primary: 17 22 20;
   --primary-foreground: 255 255 255;
-  --secondary: 240 241 237;
+  --secondary: 247 245 239;
   --secondary-foreground: 17 22 20;
-  --muted: 240 241 237;
+  --muted: 247 245 239;
   --muted-foreground: 102 107 102;
   --accent: #E7EDE8;
   --accent-foreground: 17 22 20;
   --destructive: #A3362A;
   --destructive-foreground: 255 255 255;
-  --border: 226 227 222;
+  --border: 233 229 220;
   --input: #D7D9D2;
   --ring: 29 75 55;
 
@@ -69,13 +69,13 @@
 
   /* Derived surfaces. Every one is a real material distinction on the same
      sheet: the ground, a pressed sheet laid on it, and a second sheet. */
-  --paper: 244 244 241;
+  --paper: 252 250 246;
   --paper-sheet: 255 255 255;
-  --paper-sheet-2: 240 241 237;
+  --paper-sheet-2: 247 245 239;
   --ink: 17 22 20;
   --ink-soft: 74 80 76;
-  --rule: 226 227 222;
-  --rule-soft: 236 237 232;
+  --rule: 233 229 220;
+  --rule-soft: 242 239 232;
   --stamp: 29 75 55;
   --assay: 143 90 20;
 
@@ -136,32 +136,32 @@
    product instead of three. */
 :root {
   /* site-* — marketing, pricing, legal */
-  --site-canvas: 244 244 241;
+  --site-canvas: 252 250 246;
   --site-surface: 255 255 255;
   --site-ink: 17 22 20;
   --site-ink-soft: 102 107 102;
-  --site-line: 226 227 222;
+  --site-line: 233 229 220;
   --site-teal: 29 75 55;
   --site-teal-bright: 63 98 52;
   --site-copper: 143 90 20;
 
   /* ws-* — authenticated workspace */
-  --ws-canvas: #F4F4F1;
+  --ws-canvas: #FCFAF6;
   --ws-surface: #FFFFFF;
-  --ws-surface-soft: #F0F1ED;
+  --ws-surface-soft: #F7F5EF;
   --ws-surface-raised: #FFFFFF;
   --ws-ink: #111614;
   --ws-ink-soft: #4A504C;
   --ws-muted: #666B66;
-  --ws-line: #E2E3DE;
-  --ws-line-strong: #CFD1C9;
+  --ws-line: #E9E5DC;
+  --ws-line-strong: #D9D3C7;
   --ws-accent: #1D4B37;
   --ws-accent-hover: #123527;
   --ws-accent-soft: #E7EDE8;
   --ws-accent-line: #C3D4C7;
   --ws-signal: #8F5A14;
-  --ws-sidebar: #FFFFFF;
-  --ws-sidebar-deep: #F4F4F1;
+  --ws-sidebar: #FFFEFB;
+  --ws-sidebar-deep: #F7F5EF;
   --ws-sidebar-ink: #111614;
   --ws-sidebar-muted: #666B66;
   --ws-elevation-1: 0 1px 1px rgb(17 22 20 / 0.04);
@@ -170,12 +170,12 @@
 
   /* dashboard-* — legacy shell harmonization */
   --dashboard-surface: #FFFFFF;
-  --dashboard-surface-soft: #F0F1ED;
+  --dashboard-surface-soft: #F7F5EF;
   --dashboard-ink: #111614;
   --dashboard-muted: #666B66;
-  --dashboard-border: #E2E3DE;
+  --dashboard-border: #E9E5DC;
   --dashboard-card-bg: rgb(255 255 255 / 0.82);
-  --dashboard-card-line: rgb(226 227 222 / 0.9);
+  --dashboard-card-line: rgb(233 229 220 / 0.9);
   --dashboard-card-shadow: 0 18px 44px -34px rgb(17 22 20 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.7);
 }
 
@@ -206,8 +206,8 @@
 }
 
 .blogpilot-workspace-shell .blogpilot-command-shell.dashboard-glass-app {
-  --bp-canvas: #F4F4F1;
-  --bp-canvas-deep: #EDEEE9;
+  --bp-canvas: #FCFAF6;
+  --bp-canvas-deep: #F2EEE5;
   --bp-panel: rgb(255 255 255 / 0.92);
   --bp-panel-solid: #FFFFFF;
   --bp-ink: #111614;
@@ -218,13 +218,13 @@
   --bp-accent-strong: #123527;
   --bp-accent-soft: rgb(29 75 55 / 0.09);
   --bp-signal: #8F5A14;
-  --bp-sidebar: #111614;
-  --bp-sidebar-deep: #0A100E;
-  --bp-sidebar-line: rgb(255 255 255 / 0.1);
-  --bp-sidebar-ink: #F7F8F5;
-  --bp-sidebar-muted: rgb(247 248 245 / 0.58);
+  --bp-sidebar: #FFFEFB;
+  --bp-sidebar-deep: #F7F5EF;
+  --bp-sidebar-line: rgb(17 22 20 / 0.1);
+  --bp-sidebar-ink: #111614;
+  --bp-sidebar-muted: rgb(102 107 102 / 0.72);
 
-  --bp2-bg: #F4F4F1;
+  --bp2-bg: #FCFAF6;
   --bp2-panel: rgb(255 255 255 / 0.94);
   --bp2-panel-solid: #FFFFFF;
   --bp2-ink: #111614;
@@ -234,10 +234,10 @@
   --bp2-accent: #1D4B37;
   --bp2-accent-2: #2F6B4C;
   --bp2-signal: #8F5A14;
-  --bp2-rail: #111614;
-  --bp2-rail-deep: #0A100E;
+  --bp2-rail: #FFFEFB;
+  --bp2-rail-deep: #F7F5EF;
 
-  background: #f4f4f1 !important;
+  background: #FCFAF6 !important;
   color: var(--bp-ink);
 }
 
@@ -599,7 +599,7 @@ select {
 
 /* ── Loading: a sheet being weighed, not a pulsing rectangle ── */
 .bp-shimmer {
-  background-color: rgb(240 241 237);
+  background-color: rgb(247 245 239);
 }
 .bp-shimmer::after {
   background: linear-gradient(100deg, transparent 32%, rgb(255 255 255 / 0.9) 50%, transparent 68%);
@@ -633,10 +633,10 @@ select {
 .blogpilot-workspace-shell .bg-background,
 .blogpilot-workspace-shell .bg-card { background-color: #ffffff !important; }
 .blogpilot-workspace-shell .bg-muted,
-.blogpilot-workspace-shell .bg-muted\/60 { background-color: #f0f1ed !important; }
+.blogpilot-workspace-shell .bg-muted\/60 { background-color: #F7F5EF !important; }
 .blogpilot-workspace-shell .border-border,
 .blogpilot-workspace-shell .border-border\/70,
-.blogpilot-workspace-shell .border-border\/80 { border-color: #e2e3de !important; }
+.blogpilot-workspace-shell .border-border\/80 { border-color: #E9E5DC !important; }
 .blogpilot-workspace-shell .text-foreground { color: #111614 !important; }
 .blogpilot-workspace-shell .text-muted-foreground { color: #666b66 !important; }
 .blogpilot-workspace-shell .text-brand { color: #1d4b37 !important; }
