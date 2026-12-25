@@ -742,7 +742,7 @@
    avoiding heavy blur, dark panels, neon colour or decorative glass effects.
    ------------------------------------------------------------------------- */
 .blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace {
-  --background: 245 248 252;
+  --background: 252 250 246;
   --foreground: 49 64 84;
   --card: 255 255 255;
   --card-foreground: 49 64 84;
@@ -750,22 +750,22 @@
   --popover-foreground: 49 64 84;
   --primary: 86 104 205;
   --primary-foreground: 255 255 255;
-  --secondary: 237 242 249;
+  --secondary: 247 246 241;
   --secondary-foreground: 67 85 113;
-  --muted: 239 244 250;
+  --muted: 247 246 241;
   --muted-foreground: 105 120 142;
   --accent: 235 240 255;
   --accent-foreground: 77 94 184;
-  --border: 224 232 242;
-  --input: 218 228 241;
+  --border: 234 230 222;
+  --input: 229 224 214;
   --ring: 129 151 204;
   --brand: 86 104 205;
   --brand-strong: 68 87 185;
   background:
-    radial-gradient(ellipse 58rem 38rem at 16% -14%, rgb(196 218 248 / .30), transparent 72%),
-    radial-gradient(ellipse 50rem 36rem at 92% 5%, rgb(222 218 250 / .23), transparent 74%),
-    radial-gradient(ellipse 52rem 36rem at 78% 108%, rgb(207 231 236 / .20), transparent 76%),
-    linear-gradient(145deg, #F4F8FC 0%, #F8FAFD 48%, #F2F6FB 100%) !important;
+    radial-gradient(ellipse 58rem 38rem at 16% -14%, rgb(196 218 248 / .18), transparent 72%),
+    radial-gradient(ellipse 50rem 36rem at 92% 5%, rgb(222 218 250 / .13), transparent 74%),
+    radial-gradient(ellipse 52rem 36rem at 78% 108%, rgb(238 229 211 / .17), transparent 76%),
+    linear-gradient(145deg, #FCFBF8 0%, #FFFEFC 48%, #FAF8F2 100%) !important;
   color: #314054 !important;
 }
 .blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace::before {
