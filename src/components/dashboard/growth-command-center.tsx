@@ -2,12 +2,12 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, MousePointerClick, Globe, CheckCircle2, Plus, KeyRound, Banknote, Megaphone, Eye, Goal, Sparkles, RefreshCw, Bot } from 'lucide-react';
+import { ArrowRight, Globe, Plus } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import type { PersistedOpportunity } from '@/lib/growth/opportunity-store';
 import { primaryActionFor } from './opportunity-primary-action';
 import { OpportunityCard } from './opportunity-card';
-import { EmptyState, InlineError, ListSkeleton, StatSkeleton, SectionCard, IntelligenceLoopBreadCrumb, Sparkline } from './dashboard-primitives';
+import { EmptyState, InlineError, ListSkeleton, StatSkeleton, SectionCard, Sparkline } from './dashboard-primitives';
 import { useTimeGreeting, useTodayFormatted } from '@/hooks/use-hydration-safe-time';
 
 const AQUA_VISUAL_DEMO = process.env.NEXT_PUBLIC_AQUA_VISUAL_DEMO === 'true'
@@ -338,31 +338,30 @@ export function GrowthCommandCenter() {
       <header className="bp-cc-header">
         <div className="min-w-0">
           <div className="bp-cc-eyebrow">
-            <span className="bp-cc-live-dot" aria-hidden />
-            Growth command · {greetingText}{firstName ? `, ${firstName}` : ''}
+            <span>WORKSPACE OVERVIEW</span>
             <span className="bp-cc-date">{todayLine}</span>
-            {AQUA_VISUAL_DEMO && <span className="bp-cc-date">Visual preview · sample data</span>}
+            {AQUA_VISUAL_DEMO && <span className="bp-cc-date">SAMPLE DATA · PREVIEW ONLY</span>}
           </div>
           <div className="mt-3 flex flex-col gap-3 xl:flex-row xl:items-end xl:justify-between">
             <div className="min-w-0 max-w-3xl">
-              <h1 className="bp-cc-title">What should move growth forward today?</h1>
+              <h1 className="bp-cc-title">Growth overview</h1>
               <p className="bp-cc-subtitle">
-                {loading ? 'Reading your live growth signals…' : totalActive > 0
-                  ? `${totalActive} active opportunities ranked by impact, confidence, and effort.`
-                  : 'Your workspace is clear. Use the next action to seed new intelligence.'}
+                {loading ? 'Loading workspace performance…' : totalActive > 0
+                  ? `${totalActive} priority actions are ready for review.`
+                  : 'A clear view of traffic, search visibility, and revenue.'}
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-2">
-              <Button size="sm" className="btn-brand rounded-xl" onClick={() => setDashboardTab('generate-article')}>
-                <Plus className="mr-1.5 size-3.5" aria-hidden /> New article
+              <Button size="sm" className="btn-brand rounded-lg" onClick={() => setDashboardTab('generate-article')}>
+                New article
               </Button>
               {pendingApprovals > 0 && (
-                <Button size="sm" variant="outline" className="rounded-xl" onClick={() => setDashboardTab('autopilot')}>
-                  <Bot className="mr-1.5 size-3.5" aria-hidden /> Review {pendingApprovals}
+                <Button size="sm" variant="outline" className="rounded-lg" onClick={() => setDashboardTab('autopilot')}>
+                  Review approvals ({pendingApprovals})
                 </Button>
               )}
-              <Button size="sm" variant="ghost" className="rounded-xl" onClick={() => setDashboardTab('opportunities')}>
-                Queue <ArrowRight className="ml-1 size-3.5" aria-hidden />
+              <Button size="sm" variant="ghost" className="rounded-lg" onClick={() => setDashboardTab('opportunities')}>
+                View opportunities
               </Button>
             </div>
           </div>
@@ -404,16 +403,14 @@ export function GrowthCommandCenter() {
             <main className="bp-cc-main">
               {!data?.plan?.length ? (
                 <section className="bp-cc-clear-state">
-                  <div className="bp-cc-clear-icon"><CheckCircle2 className="size-7" /></div>
-                  <span className="bp-cc-mini-label">System status</span>
-                  <h2>Nothing urgent is waiting.</h2>
-                  <p>Connect a site or generate your next article and BlogPilot will begin ranking the next best moves.</p>
-                  <div className="mt-5 flex flex-wrap gap-2">
+                  <span className="bp-cc-mini-label">WORKSPACE STATUS</span>
+                  <h2>No priority actions right now.</h2>
+                  <p>Your workspace is ready. Create content or review the opportunity list when you are ready.</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
                     <Button onClick={() => setDashboardTab((data?.freshness.siteCount ?? 0) === 0 ? 'connected-sites' : 'generate-article')}>
-                      {(data?.freshness.siteCount ?? 0) === 0 ? 'Connect your website' : 'Generate article'}
-                      <ArrowRight className="ml-1.5 size-4" />
+                      {(data?.freshness.siteCount ?? 0) === 0 ? 'Connect website' : 'Create article'}
                     </Button>
-                    <Button variant="outline" onClick={() => setDashboardTab('opportunities')}>Open opportunities</Button>
+                    <Button variant="outline" onClick={() => setDashboardTab('opportunities')}>View opportunities</Button>
                   </div>
                 </section>
               ) : (
@@ -475,63 +472,33 @@ export function GrowthCommandCenter() {
                 </section>
               )}
 
-              <section className="bp-cc-signal-strip">
-                <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-                  <div className="min-w-0">
-                    <span className="bp-cc-mini-label">Intelligence loop</span>
-                    <p className="mt-1 text-xs text-muted-foreground">Data → decision → action → return</p>
-                  </div>
-                  <Button size="sm" variant="ghost" className="shrink-0 rounded-md" onClick={() => refresh()} disabled={loading || AQUA_VISUAL_DEMO}>
-                    <RefreshCw className={`size-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden />
-                    <span className="hidden sm:inline ml-1">Refresh</span>
-                  </Button>
-                </div>
-                <div className="mt-3 min-w-0 overflow-x-auto pb-1">
-                  <IntelligenceLoopBreadCrumb activeStep="measure" />
-                </div>
-              </section>
-
               {m && (
                 <section className="bp-cc-metrics" aria-label="Key figures">
                   <button onClick={() => setDashboardTab('analytics')} className="bp-cc-metric">
-                    <span className="bp-cc-metric-top"><MousePointerClick className="size-4" /><ArrowRight className="size-3.5" /></span>
                     <strong>{m.clicks28d.value === null ? '—' : m.clicks28d.value.toLocaleString()}</strong>
-                    <span>Clicks · 28d</span><small>{m.clicks28d.trust}</small>
+                    <span>Clicks · 28 days</span><small>{m.clicks28d.trust}</small>
                     {m.clicksSeries && m.clicksSeries.length > 1 ? (
                       <Sparkline
                         values={m.clicksSeries.map((p) => p.clicks)}
-                        width={120}
-                        height={26}
-                        stroke="#1D4B37"
+                        width={160}
+                        height={34}
+                        stroke="#5868C8"
                         fill
-                        className="mt-2.5 w-full"
+                        className="mt-3 w-full"
                       />
                     ) : null}
                   </button>
                   <button onClick={() => setDashboardTab('keywords')} className="bp-cc-metric">
-                    <span className="bp-cc-metric-top"><KeyRound className="size-4" /><ArrowRight className="size-3.5" /></span>
                     <strong>{m.keywords.value === null ? '—' : m.keywords.value.toLocaleString()}</strong>
-                    <span>Keywords</span><small>{m.keywords.trust}</small>
+                    <span>Ranking keywords</span><small>{m.keywords.trust}</small>
                   </button>
                   <button onClick={() => setDashboardTab('revenue')} className="bp-cc-metric bp-cc-metric-featured">
-                    <span className="bp-cc-metric-top"><Banknote className="size-4" /><ArrowRight className="size-3.5" /></span>
                     <strong>{m.verifiedRevenue30d.cents === null || !m.verifiedRevenue30d.currency ? '—' : fmtMoney(m.verifiedRevenue30d.cents, m.verifiedRevenue30d.currency)}</strong>
-                    <span>Verified revenue · 30d</span><small>{m.verifiedRevenue30d.trust}</small>
-                  </button>
-                  <button onClick={() => setDashboardTab('affiliate-campaigns')} className="bp-cc-metric">
-                    <span className="bp-cc-metric-top"><Megaphone className="size-4" /><ArrowRight className="size-3.5" /></span>
-                    <strong>{m.affiliateClicks30d.value.toLocaleString()}</strong>
-                    <span>Affiliate clicks · 30d</span><small>{m.affiliateClicks30d.trust}</small>
+                    <span>Verified revenue · 30 days</span><small>{m.verifiedRevenue30d.trust}</small>
                   </button>
                   <button onClick={() => setDashboardTab('ai-visibility')} className="bp-cc-metric">
-                    <span className="bp-cc-metric-top"><Eye className="size-4" /><ArrowRight className="size-3.5" /></span>
                     <strong>{m.aiReadiness.value === null ? '—' : `${m.aiReadiness.value}/100`}</strong>
                     <span>AI readiness</span><small>{m.aiReadiness.articles} articles · {m.aiReadiness.trust}</small>
-                  </button>
-                  <button onClick={() => setDashboardTab('opportunities')} className="bp-cc-metric">
-                    <span className="bp-cc-metric-top"><Goal className="size-4" /><ArrowRight className="size-3.5" /></span>
-                    <strong>{m.openOpportunities.value}</strong>
-                    <span>Open opportunities</span><small>{m.openOpportunities.high} high priority · {m.openOpportunities.trust}</small>
                   </button>
                 </section>
               )}
@@ -568,21 +535,16 @@ export function GrowthCommandCenter() {
                 </section>
               )}
 
+              {items.length > 0 && (
               <section className="bp-cc-opportunities">
                 <div className="bp-cc-section-head">
                   <div>
-                    <span className="bp-cc-mini-label">Live opportunity feed</span>
-                    <h2>Where BlogPilot wants your attention</h2>
+                    <span className="bp-cc-mini-label">OPPORTUNITIES</span>
+                    <h2>Priority actions</h2>
                   </div>
                   <span className="bp-cc-count">{totalActive} open</span>
                 </div>
-                {items.length === 0 ? (
-                  <div className="bp-cc-empty-feed">
-                    <MousePointerClick className="size-5" />
-                    <p>No ranked opportunities right now. New signals will appear as your site data changes.</p>
-                  </div>
-                ) : (
-                  <>
+                <>
                     {grouped.map(([cat, list]) => (
                       <section key={cat} className="bp-cc-opportunity-group" aria-label={`${cat} opportunities`}>
                         <div className="bp-cc-group-label">{cat.replace('-', ' ')} · {list.length}</div>
@@ -611,17 +573,16 @@ export function GrowthCommandCenter() {
                         Show all {totalActive} in the queue <ArrowRight className="ml-1 size-3.5" aria-hidden />
                       </Button>
                     )}
-                  </>
-                )}
+                </>
               </section>
+              )}
             </main>
 
             <aside className="bp-cc-aside">
               {data && (
                 <section className="bp-cc-brief">
-                  <div className="bp-cc-brief-orb"><Sparkles className="size-5" /></div>
-                  <span className="bp-cc-mini-label">Intelligence brief</span>
-                  <h2>{m?.openOpportunities.value ?? 0} signals need review</h2>
+                  <span className="bp-cc-mini-label">WORKSPACE SUMMARY</span>
+                  <h2>{(m?.openOpportunities.value ?? 0) > 0 ? `${m?.openOpportunities.value} actions to review` : 'Workspace is up to date'}</h2>
                   <p>
                     {data.freshness.hasGsc
                       ? `Search data synced ${ageLabel(data.freshness.gscLastSyncAt)}. `
@@ -654,22 +615,6 @@ export function GrowthCommandCenter() {
                         </button>
                       ))}
                   </div>
-                </section>
-              )}
-
-              {data && (
-                <section className="bp-cc-side-block">
-                  <div className="bp-cc-section-head compact">
-                    <div><span className="bp-cc-mini-label">Data health</span><h2>Freshness</h2></div>
-                  </div>
-                  <div className="bp-cc-fresh-list">
-                    <div><span>Search Console</span><strong>{data.freshness.hasGsc ? ageLabel(data.freshness.gscLastSyncAt) : 'Not connected'}</strong></div>
-                    <div><span>Opportunity queue</span><strong>{ageLabel(data.freshness.opportunitiesSeenAt)}</strong></div>
-                    <div><span>Sites in scope</span><strong>{data.freshness.siteCount}</strong></div>
-                  </div>
-                  <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
-                    Scores are deterministic signals from your workspace data, not guaranteed outcomes.
-                  </p>
                 </section>
               )}
 
