@@ -8,7 +8,7 @@ import {
   TrendingUp, Globe, BarChart3, Coins, Sparkles, AlertTriangle,
   Activity, ExternalLink, CheckCircle2, XCircle, Clock, Zap, Link2, Wrench,
   ArrowRight, RefreshCw, ShieldAlert, Gauge, MousePointerClick, Send, FileWarning,
-  Target, Search, Wallet, ShieldCheck, PlugZap, LayoutGrid, Newspaper, History,
+  Target, Search, Wallet, ShieldCheck, PlugZap, LayoutGrid, Newspaper,
 } from 'lucide-react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useAppStore } from '@/lib/store'
