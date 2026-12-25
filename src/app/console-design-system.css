@@ -27,34 +27,34 @@
 
 .blogpilot-workspace-shell {
   /* ── paper canvas ─────────────────────────────────────────────────── */
-  --ws-canvas: #f1ede3;
+  --ws-canvas: #FCFAF6;
   --ws-surface: #ffffff;
-  --ws-surface-soft: #f5f2ea;
+  --ws-surface-soft: #F7F6F1;
   --ws-surface-raised: #ffffff;
 
   /* ── ink ───────────────────────────────────────────────────────────── */
-  --ws-ink: #14171a;
-  --ws-ink-soft: #43443d;
-  --ws-muted: #75736a;
-  --ws-line: #e2ded2;
-  --ws-line-strong: #cec9b8;
+  --ws-ink: #26364D;
+  --ws-ink-soft: #485D78;
+  --ws-muted: #5D718A;
+  --ws-line: #EAE6DE;
+  --ws-line-strong: #CAD6EA;
 
   /* ── the one accent ────────────────────────────────────────────────── */
-  --ws-accent: #1d4b37;
-  --ws-accent-hover: #123527;
-  --ws-accent-soft: #e6ede7;
-  --ws-accent-line: #bdd0c2;
+  --ws-accent: #496A9A;
+  --ws-accent-hover: #385783;
+  --ws-accent-soft: #E8EDF7;
+  --ws-accent-line: #CAD6EA;
 
   /* ── money ─────────────────────────────────────────────────────────── */
   --ws-signal: #8f5620;
 
   /* ── the ink rail ──────────────────────────────────────────────────── */
-  --ws-sidebar: #0e1216;
-  --ws-sidebar-deep: #080b0e;
-  --ws-sidebar-ink: #ece7dc;
-  --ws-sidebar-muted: rgba(236, 231, 220, 0.52);
-  --ws-sidebar-line: rgba(236, 231, 220, 0.1);
-  --ws-sidebar-accent: #7fc9a0;
+  --ws-sidebar: rgb(255 255 255 / 0.72);
+  --ws-sidebar-deep: rgb(247 249 253 / 0.82);
+  --ws-sidebar-ink: #26364D;
+  --ws-sidebar-muted: #5D718A;
+  --ws-sidebar-line: rgb(255 255 255 / 0.9);
+  --ws-sidebar-accent: #496A9A;
 
   /* ── elevation: two layers, never a halo ───────────────────────────── */
   --ws-elevation-1: 0 1px 2px rgb(28 24 16 / 0.05);
@@ -62,7 +62,7 @@
   --ws-elevation-3: 0 2px 4px rgb(28 24 16 / 0.06), 0 20px 46px -22px rgb(28 24 16 / 0.3);
 
   /* ── the chart series ──────────────────────────────────────────────── */
-  --chart-1: #1d4b37; /* pine — the signal */
+  --chart-1: #496A9A; /* blue-slate accent */
   --chart-2: #a4681f; /* copper — the money */
   --chart-3: #2b3238; /* ink — the structure */
   --chart-4: #7a6a4e; /* clay */
@@ -383,7 +383,7 @@
   border-radius: 6px !important;
   background: var(--ws-accent) !important;
   color: #ffffff !important;
-  box-shadow: 0 8px 18px -12px rgb(29 75 55 / 0.7) !important;
+  box-shadow: 0 8px 18px -12px rgb(73 106 154 / 0.24) !important;
 }
 
 .blogpilot-workspace-shell .bp-command-topbar button.btn-brand:hover {
@@ -616,7 +616,7 @@
 .blogpilot-workspace-shell .dashboard-modern-ui select:focus,
 .blogpilot-workspace-shell .dashboard-modern-ui textarea:focus {
   border-color: var(--ws-accent) !important;
-  box-shadow: 0 0 0 3px rgb(29 75 55 / 0.12) !important;
+  box-shadow: 0 0 0 3px rgb(73 106 154 / 0.12) !important;
 }
 
 .blogpilot-workspace-shell .dashboard-modern-ui input::placeholder {
@@ -660,7 +660,7 @@
 
 .blogpilot-workspace-shell .dashboard-glass-app .bp-cc-live-dot {
   background: var(--ws-accent) !important;
-  box-shadow: 0 0 0 3px rgb(29 75 55 / 0.12) !important;
+  box-shadow: 0 0 0 3px rgb(73 106 154 / 0.12) !important;
 }
 
 .blogpilot-workspace-shell .dashboard-glass-app .bp-cc-next,
