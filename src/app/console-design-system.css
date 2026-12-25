@@ -1052,18 +1052,18 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
   --ws-surface-raised: rgb(255 255 255 / 0.82);
   --ws-ink: #25354A;
   --ws-ink-soft: #52657D;
-  --ws-muted: #6C7E94;
+  --ws-muted: #5C7189;
   --ws-line: rgb(255 255 255 / 0.86);
   --ws-line-strong: rgb(177 196 219 / 0.56);
   --ws-accent: #4F719F;
   --ws-accent-hover: #3C5F8C;
   --ws-accent-soft: rgb(117 157 207 / 0.14);
   --ws-accent-line: rgb(111 151 199 / 0.34);
-  --ws-signal: #A87952;
+  --ws-signal: #936440;
   --ws-sidebar: rgb(255 255 255 / 0.56);
   --ws-sidebar-deep: rgb(245 249 255 / 0.70);
   --ws-sidebar-ink: #273951;
-  --ws-sidebar-muted: #71839A;
+  --ws-sidebar-muted: #5C7189;
   --ws-sidebar-line: rgb(255 255 255 / 0.82);
   --ws-elevation-1: 0 2px 8px -5px rgb(70 93 126 / 0.16), 0 1px 2px rgb(80 105 139 / 0.045);
   --ws-elevation-2: 0 12px 32px -20px rgb(58 83 120 / 0.22), 0 3px 9px -7px rgb(70 98 137 / 0.12);
@@ -1087,7 +1087,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
   --secondary: 231 239 249;
   --secondary-foreground: 52 76 106;
   --muted: 235 242 250;
-  --muted-foreground: 108 126 148;
+  --muted-foreground: 92 113 137;
   --accent: 232 239 250;
   --accent-foreground: 58 86 124;
   --border: 220 231 243;
@@ -1240,7 +1240,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar .font-mono {
-  color: #71839A !important;
+  color: #5C7189 !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 11px !important;
   font-weight: 550 !important;
@@ -1262,7 +1262,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
   min-height: 30px;
   margin: 0 0 5px !important;
   padding: 6px 10px !important;
-  color: #7A8BA1 !important;
+  color: #5C7189 !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 11px !important;
   font-weight: 650 !important;
@@ -1276,7 +1276,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
   gap: 12px !important;
   border: 1px solid transparent !important;
   border-radius: 14px !important;
-  color: #62758D !important;
+  color: #526A84 !important;
   background: transparent !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 13px !important;
@@ -1302,7 +1302,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar .bp-nav-item:hover > svg {
-  color: #5278AA !important;
+  color: #4F719F !important;
   transform: translateX(1px);
 }
 
@@ -1315,7 +1315,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar .bp-nav-item[aria-current="page"] > svg {
-  color: #4D76AA !important;
+  color: #4F719F !important;
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar .bp-nav-item > span[class*="bg-brand/"] {
@@ -1323,7 +1323,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar kbd {
-  color: #7A8BA1 !important;
+  color: #5C7189 !important;
   border: 1px solid rgb(255 255 255 / .94) !important;
   border-radius: 7px !important;
   background: rgb(243 247 253 / .8) !important;
@@ -1351,7 +1351,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 .blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar .sticky.bottom-0 button {
   min-height: 38px !important;
   border-radius: 12px !important;
-  color: #75879E !important;
+  color: #5C7189 !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 12px !important;
 }
@@ -1371,7 +1371,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-mobile-nav-glass .text-muted-foreground {
-  color: #71839A !important;
+  color: #5C7189 !important;
 }
 
 /* ── Floating topbar: a pane of clear water ───────────────────────────── */
@@ -1404,7 +1404,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-command-topbar .text-muted-foreground {
-  color: #73859B !important;
+  color: #5C7189 !important;
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-command-topbar button {
@@ -1421,7 +1421,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
   min-width: 42px;
   border: 1px solid rgb(255 255 255 / .96) !important;
   background: rgb(246 249 254 / .72) !important;
-  color: #70839B !important;
+  color: #5C7189 !important;
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-command-topbar button[aria-label="Search workspace"]:hover {
@@ -1539,7 +1539,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
   padding: 7px 11px !important;
   border: 1px solid rgb(255 255 255 / .94) !important;
   border-radius: 999px !important;
-  color: #5E7592 !important;
+  color: #5C7189 !important;
   background: rgb(255 255 255 / .56) !important;
   box-shadow: 0 3px 12px -10px rgb(74 100 142 / .3), inset 0 1px 0 #FFFFFF !important;
   backdrop-filter: blur(16px) !important;
@@ -1560,7 +1560,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-date {
   padding-left: 10px;
   border-left: 1px solid rgb(166 188 216 / .52) !important;
-  color: #788CA5 !important;
+  color: #5C7189 !important;
   font-size: 11px !important;
   font-weight: 500 !important;
 }
@@ -1579,7 +1579,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-subtitle {
   max-width: 700px;
   margin-top: 12px !important;
-  color: #647A95 !important;
+  color: #5C7189 !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 14px !important;
   line-height: 1.65 !important;
@@ -1644,7 +1644,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-next-index {
   margin-left: 10px;
-  color: #748AA5 !important;
+  color: #5C7189 !important;
   font-family: var(--font-plex-mono), monospace !important;
   font-size: 10px !important;
 }
@@ -1658,7 +1658,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
   padding: 5px 9px;
   border: 1px solid rgb(255 255 255 / .94);
   border-radius: 999px;
-  color: #5E7693;
+  color: #5C7189;
   background: rgb(255 255 255 / .62);
   box-shadow: inset 0 1px 0 #FFFFFF;
   font-family: var(--font-archivo), sans-serif;
@@ -1688,7 +1688,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-next-copy {
   max-width: 68ch;
   margin-top: 9px !important;
-  color: #647A95 !important;
+  color: #5C7189 !important;
   font-size: 13px !important;
   line-height: 1.65 !important;
 }
@@ -1748,7 +1748,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
   place-items: center;
   border: 1px solid rgb(255 255 255 / .98) !important;
   border-radius: 12px !important;
-  color: #587DAE !important;
+  color: #4F719F !important;
   background: linear-gradient(145deg, rgb(230 241 255 / .96), rgb(238 239 255 / .76)) !important;
   box-shadow: 0 4px 12px -9px rgb(72 103 154 / .28), inset 0 1px 0 #FFFFFF !important;
 }
@@ -1770,7 +1770,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-metric > span:not(.bp-cc-metric-top) {
   display: block;
   margin-top: 6px;
-  color: #647A94 !important;
+  color: #5C7189 !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 11.5px !important;
   font-weight: 600 !important;
@@ -1780,7 +1780,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-metric small {
   display: block;
   margin-top: 5px;
-  color: #6C7F98 !important;
+  color: #5C7189 !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 10px !important;
 }
@@ -1793,7 +1793,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-metric-featured .bp-cc-metric-top svg:first-child {
-  color: #A87952 !important;
+  color: #936440 !important;
   background: linear-gradient(145deg, #FFF1E5, #FBE9D9) !important;
 }
 
@@ -1826,13 +1826,13 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
   place-items: center;
   border: 1px solid rgb(255 255 255 / .96) !important;
   border-radius: 14px !important;
-  color: #557BAE !important;
+  color: #4F719F !important;
   background: linear-gradient(145deg, rgb(228 239 255 / .96), rgb(237 234 255 / .82)) !important;
   box-shadow: 0 6px 15px -11px rgb(76 103 153 / .42), inset 0 1px 0 #FFFFFF !important;
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-brief .bp-cc-mini-label {
-  color: #5E7898 !important;
+  color: #5C7189 !important;
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-brief h2 {
@@ -1847,7 +1847,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-brief p {
   margin-top: 10px;
-  color: #627A96 !important;
+  color: #5C7189 !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 12px !important;
   line-height: 1.7 !important;
@@ -1875,7 +1875,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-brief-actions button:last-child {
   border: 1px solid rgb(255 255 255 / .96) !important;
-  color: #55749A !important;
+  color: #4F719F !important;
   background: rgb(255 255 255 / .56) !important;
 }
 
@@ -1930,7 +1930,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
   padding: 5px 9px;
   border: 1px solid rgb(255 255 255 / .98);
   border-radius: 999px;
-  color: #5F7897 !important;
+  color: #5C7189 !important;
   background: rgb(255 255 255 / .62);
   box-shadow: inset 0 1px 0 #FFFFFF;
   font-family: var(--font-archivo), sans-serif !important;
@@ -1962,7 +1962,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
   place-items: center;
   border: 1px solid rgb(255 255 255 / .95);
   border-radius: 10px;
-  color: #58779E;
+  color: #4F719F;
   background: linear-gradient(145deg, #EDF4FD, #F4F2FD);
   font-family: var(--font-plex-mono), monospace;
   font-size: 10px;
@@ -1980,7 +1980,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-plan-row span:not(.bp-cc-plan-no) {
   display: block;
   margin-top: 4px;
-  color: #6C8099 !important;
+  color: #5C7189 !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 10px !important;
   letter-spacing: 0 !important;
@@ -2011,7 +2011,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-signal-strip .text-xs {
-  color: #6C8098 !important;
+  color: #5C7189 !important;
   font-size: 11px !important;
 }
 
@@ -2020,7 +2020,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
   padding: 6px 10px !important;
   border: 1px solid rgb(255 255 255 / .94) !important;
   border-radius: 11px !important;
-  color: #627B98 !important;
+  color: #5C7189 !important;
   background: rgb(255 255 255 / .60) !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 10px !important;
@@ -2028,7 +2028,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-step.is-done {
   border-color: rgb(255 255 255 / .98) !important;
-  color: #3B7E70 !important;
+  color: #347565 !important;
   background: linear-gradient(110deg, rgb(225 245 238 / .9), rgb(237 247 246 / .74)) !important;
 }
 
@@ -2059,7 +2059,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-fresh-list > div > span {
-  color: #6D819A !important;
+  color: #5C7189 !important;
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-fresh-list strong {
@@ -2088,7 +2088,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-activity small {
   display: block;
   margin-top: 3px;
-  color: #6C8098 !important;
+  color: #5C7189 !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 10px !important;
 }
@@ -2106,7 +2106,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-clear-state p {
   max-width: 58ch;
-  color: #687E97 !important;
+  color: #5C7189 !important;
   font-size: 13px !important;
   line-height: 1.7;
 }
@@ -2146,7 +2146,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
   place-items: center;
   border: 1px solid rgb(255 255 255 / .98) !important;
   border-radius: 12px !important;
-  color: #577DAF !important;
+  color: #4F719F !important;
   background: linear-gradient(145deg, #EAF3FF, #F0F0FF) !important;
   box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 11px -9px rgb(65 96 146 / .32) !important;
 }
@@ -2161,7 +2161,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 
 .blogpilot-workspace-shell .bp-2027-workspace .metric-label {
   margin-top: 7px !important;
-  color: #5F7692 !important;
+  color: #5C7189 !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 12px !important;
   font-weight: 600 !important;
@@ -2170,7 +2170,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .metric-trust {
-  color: #6D8199 !important;
+  color: #5C7189 !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 10px !important;
   letter-spacing: 0 !important;
@@ -2223,7 +2223,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 .blogpilot-workspace-shell .bp-2027-workspace .icon-tile {
   border: 1px solid rgb(255 255 255 / .94) !important;
   border-radius: 12px !important;
-  color: #567BAA !important;
+  color: #4F719F !important;
   background: linear-gradient(145deg, #EDF4FF, #F1EFFF) !important;
   box-shadow: inset 0 1px 0 #FFFFFF !important;
 }
@@ -2249,7 +2249,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 
 .blogpilot-workspace-shell .bp-2027-workspace input::placeholder,
 .blogpilot-workspace-shell .bp-2027-workspace textarea::placeholder {
-  color: #7B8EA5 !important;
+  color: #5C7189 !important;
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .recharts-default-tooltip {
@@ -2272,7 +2272,7 @@ blur adds depth, not decoration. Every panel stays calm and content-first.
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .dashboard-modern-ui table th {
-  color: #617A97 !important;
+  color: #5C7189 !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 11px !important;
   font-weight: 650 !important;
