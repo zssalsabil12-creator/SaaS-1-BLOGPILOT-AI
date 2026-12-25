@@ -69,6 +69,12 @@ export interface ToolDefinition {
   icon: string;
   cta: string;
   href: string;
+  /** Search-engine title; used only in metadata, not in the visible tool name. */
+  seoTitle?: string;
+  /** Search-engine description; keep factual and unique to the tool. */
+  seoDescription?: string;
+  /** Additional natural-language phrases visitors can use in the free-tools search. */
+  searchTerms?: string[];
   featured?: boolean;
   isNew?: boolean;
   benefit?: string;
