@@ -15,9 +15,9 @@
 
 .world {
   /* broken paper */
-  --paper: #f3efe6;
-  --paper-hi: #fbf9f4;
-  --sheet: #fffefa;
+  --paper: #FCFAF6;
+  --paper-hi: #FFFEFB;
+  --sheet: #FFFFFF;
 
   /* ink */
   --ink: #14171a;
@@ -49,26 +49,26 @@
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(120% 78% at 78% 92%, rgba(185, 157, 111, 0.16), transparent 58%),
-    radial-gradient(90% 62% at 16% 8%, rgba(120, 142, 150, 0.14), transparent 62%),
-    linear-gradient(180deg, #f8f5ee 0%, #f1ede3 52%, #ece7db 100%);
+    radial-gradient(120% 78% at 78% 92%, rgba(232, 222, 201, 0.10), transparent 62%),
+    radial-gradient(90% 62% at 16% 8%, rgba(226, 233, 220, 0.08), transparent 66%),
+    linear-gradient(180deg, #FFFEFB 0%, #FCFAF6 58%, #F8F5EE 100%);
 }
 
 /* ── the first-paint world ──────────────────────────────────────────────── */
 
 .worldFallback {
   background:
-    radial-gradient(120% 78% at 78% 92%, rgba(185, 157, 111, 0.16), transparent 58%),
-    radial-gradient(90% 62% at 16% 8%, rgba(120, 142, 150, 0.14), transparent 62%),
-    linear-gradient(180deg, #f8f5ee 0%, #f1ede3 52%, #ece7db 100%);
+    radial-gradient(120% 78% at 78% 92%, rgba(232, 222, 201, 0.10), transparent 62%),
+    radial-gradient(90% 62% at 16% 8%, rgba(226, 233, 220, 0.08), transparent 66%),
+    linear-gradient(180deg, #FFFEFB 0%, #FCFAF6 58%, #F8F5EE 100%);
 }
 
 /* ── the veil — a breath of air over the table, not a vignette ─────────── */
 
 .worldVeil {
   background:
-    radial-gradient(135% 100% at 50% 40%, transparent 44%, rgba(96, 86, 66, 0.09) 100%),
-    linear-gradient(180deg, rgba(250, 247, 240, 0.5) 0%, transparent 16%, transparent 78%, rgba(250, 247, 240, 0.42) 100%);
+    radial-gradient(135% 100% at 50% 40%, transparent 44%, rgba(96, 86, 66, 0.035) 100%),
+    linear-gradient(180deg, rgba(255, 254, 251, 0.42) 0%, transparent 16%, transparent 78%, rgba(252, 250, 246, 0.30) 100%);
 }
 
 .grainOverlay {
@@ -76,7 +76,7 @@
   inset: -24px;
   z-index: 55;
   pointer-events: none;
-  opacity: 0.14;
+  opacity: 0.045;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
 }
