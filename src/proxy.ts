@@ -131,6 +131,12 @@ function bearerToken(request: NextRequest): string | null {
 export default async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // Public, read-only design review is enabled only by Netlify's
+  // Deploy Preview build context; it never applies to Production.
+  if (process.env.NEXT_PUBLIC_AQUA_VISUAL_DEMO === 'true' && pathname.startsWith('/dashboard')) {
+    return NextResponse.next();
+  }
+
   const isStaticAsset = pathname.startsWith('/_next') || pathname.startsWith('/favicon') || STATIC_EXTENSIONS.some(ext => pathname.endsWith(ext));
   if (isStaticAsset) {
     return NextResponse.next();
