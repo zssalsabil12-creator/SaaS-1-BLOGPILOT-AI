@@ -395,7 +395,108 @@ export const GUIDES: Guide[] = [
       { label: 'Bing Webmaster Tools: AI Performance Report', href: 'https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c' },
       { label: 'Bing Webmaster Blog: Introducing AI Performance', href: 'https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/' }
     ]
+  },,
+  {
+    slug: 'affiliate-marketing-tools-for-publishers',
+    title: 'Affiliate SEO Tools for Publishers: Build a Practical Growth Stack',
+    description: 'A practical guide to keyword research, content audits, internal links, campaign tracking, and compliant affiliate publishing workflows.',
+    eyebrow: 'Affiliate Publisher SEO',
+    updated: '2026-12-25',
+    readingTime: '9 min read',
+    intro: 'Affiliate publishers need more than a list of software. They need a repeatable way to discover useful topics, create original comparisons, keep pages technically healthy, connect readers to relevant offers, and measure outcomes without confusing clicks with commissions. This guide explains the jobs a practical affiliate SEO stack should cover — and where BlogPilot’s free tools fit.',
+    sections: [
+      {
+        heading: 'Choose tools around the publisher workflow, not a long feature checklist',
+        paragraphs: [
+          'An affiliate website usually combines editorial research, product or service comparisons, search optimization, link maintenance, disclosure practices, and performance reporting. A useful tool stack should reduce friction across those tasks. It does not need to be one oversized platform, and it should not be judged by the number of features on a pricing page.',
+          'Start by identifying the bottleneck: finding topics with real demand, improving an existing article, checking technical problems, organizing internal links, or understanding which campaigns generate visits. Select one tool for the problem you can measure. Add another only when it provides a distinct capability rather than duplicating the same report.'
+        ],
+        bullets: [
+          'Research: keyword opportunities, competitor gaps, and search intent.',
+          'Editorial: briefs, useful comparisons, original evidence, and content refreshes.',
+          'Technical: crawlability, page speed, metadata, structured data, and broken links.',
+          'Measurement: tagged campaign URLs, analytics, and separate affiliate-network reports.'
+        ]
+      },
+      {
+        heading: 'Find topics where your site can add something original',
+        paragraphs: [
+          'Keyword volume alone is not a content plan. Group related phrases by the task behind the search: learning, comparing alternatives, evaluating a product, or solving a specific problem. Check the current search results and ask whether your site can contribute experience, testing, expert explanation, original images, or a decision framework that is not already repeated across competing pages.',
+          'Use a keyword-gap workflow to identify missing competitor topics, then manually review relevance and intent before creating a page. A gap is an opportunity to investigate, not an instruction to publish. Avoid making several thin pages for near-identical phrases; one complete resource is usually more useful than a cluster of near-duplicates.'
+        ]
+      },
+      {
+        heading: 'Build reviews and comparison pages around evidence',
+        paragraphs: [
+          'A strong affiliate review explains what was evaluated, how it was evaluated, which factors mattered to the intended reader, and what the trade-offs are. Include meaningful differences between alternatives, practical limitations, updated prices or availability only when verified, and evidence from first-hand use where you claim to have tested something. Do not imply that you used or tested a product when you did not.',
+          'Do not simply reuse manufacturer descriptions or merchant feed copy. Google identifies pages that add no original value beyond copied merchant information as thin affiliation. Its review guidance recommends user-focused evaluation, evidence of experience, quantitative measurements where useful, clear pros and cons, and explanations of why a recommendation is appropriate for a particular use case.',
+          'An AI writing assistant can help organize a draft or improve clarity, but it cannot manufacture first-hand experience. Review all generated claims, verify details against primary sources, and remove statements that cannot be supported.'
+        ],
+        bullets: [
+          'State the evaluation method and the date the information was checked.',
+          'Separate observed facts, personal experience, and editorial judgment.',
+          'Explain who should — and should not — choose each option.',
+          'Keep prices, feature availability, and policy claims current and sourced.'
+        ]
+      },
+      {
+        heading: 'Improve on-page SEO and internal discovery',
+        paragraphs: [
+          'Each important article should have a descriptive title, a concise summary, one clear primary heading, useful section headings, descriptive image alternatives, and internal links that genuinely help readers continue their research. Link from relevant informational pages to comparison pages where the connection is natural; avoid repeating exact-match anchors mechanically.',
+          'Audit the page before and after a substantial update. Check the title and description, headings, image attributes, internal links, canonical URL, structured data, and status code. Use internal-link suggestions as a shortlist for editorial review, not as a reason to insert irrelevant links.'
+        ]
+      },
+      {
+        heading: 'Keep technical SEO and page experience under control',
+        paragraphs: [
+          'A useful article can still underperform when it is difficult to crawl, loads slowly, returns the wrong status, or is missing from the site’s internal navigation. Review redirects, broken internal links, sitemap coverage, robots rules, canonical URLs, mobile layout, and performance on representative devices.',
+          'Use structured data only when it accurately describes visible page content and meets the relevant search-engine policies. Schema markup is not a shortcut to rankings or a guarantee of a rich result. Treat automated scores as diagnostic clues and verify critical findings against the page and primary documentation.'
+        ]
+      },
+      {
+        heading: 'Measure campaigns without confusing visits with revenue',
+        paragraphs: [
+          'UTM parameters help analytics platforms classify traffic by source, medium, campaign, and related values. Use a consistent naming convention, avoid personal or sensitive data in tracking parameters, and test that campaign URLs resolve to the intended canonical destination. A UTM builder creates tagged links; it does not itself collect analytics or attribute commissions.',
+          'Keep the measurement chain clear: a tagged visit is not the same as an affiliate-link click, an approved order, or a commission paid. Use your analytics platform for site sessions and landing-page behavior, and use each affiliate network’s own reporting and terms for clicks, qualifying purchases, reversals, and commissions. Reconcile the reports before drawing conclusions about revenue.'
+        ]
+      },
+      {
+        heading: 'Disclose affiliate relationships clearly',
+        paragraphs: [
+          'When a publisher may earn a commission from a recommendation, explain that relationship in plain language where readers can notice it. Place the disclosure close to the relevant recommendation or affiliate link instead of hiding it in a general policy page or behind an optional click. The exact legal requirements can depend on the publisher’s location, audience, platform, and affiliate-program agreement, so review the rules that apply to your business.',
+          'The US Federal Trade Commission’s guidance specifically discusses affiliate links and says disclosures should be clear and conspicuous. Some affiliate programs also prescribe exact wording and placement. For example, Amazon Associates requires participants to identify themselves as an Associate using the statement in its current operating agreement. Read the current terms for every program you join.'
+        ]
+      },
+      {
+        heading: 'A lean tool stack using BlogPilot’s free tools',
+        paragraphs: [
+          'For keyword opportunities, begin with the Keyword Gap Analyzer and Content Opportunity Analyzer. For a page that is already drafted or published, run the SEO Page Audit, then use the Internal Link Finder to identify relevant destinations in your own content. Use the UTM URL Builder to standardize campaign parameters, and use your analytics and affiliate-network accounts for the actual reporting.',
+          'BlogPilot brings several SEO and content checks together, but it is not an affiliate network, merchant marketplace, or substitute for the reporting and compliance tools supplied by each affiliate program. Its public tools help with research and optimization tasks; the publisher remains responsible for product testing, editorial judgment, link disclosures, tracking setup, and commission reconciliation.'
+        ]
+      },
+      {
+        heading: 'A practical weekly review',
+        paragraphs: [
+          'Choose a small set of important pages and review them on a consistent schedule. Check whether the page still answers the query, whether product or pricing information has changed, whether key links work, whether technical signals are healthy, and whether campaign naming is consistent. Prioritize edits that improve reader decisions or fix a verifiable problem.',
+          'Record the date, page, issue, change, and result you observed. Organic visibility, visits, affiliate clicks, approved orders, and commissions are different metrics with different reporting sources. Keeping them separate makes it easier to see what actually improved and prevents a content update from being credited for a revenue change it did not cause.'
+        ]
+      }
+    ],
+    tools: [
+      { label: 'Keyword Gap Analyzer', href: '/free-tools/keyword-gap-analyzer' },
+      { label: 'Content Opportunity Analyzer', href: '/free-tools/content-opportunity-analyzer' },
+      { label: 'SEO Page Audit', href: '/free-tools/seo-page-audit' },
+      { label: 'Internal Link Finder', href: '/free-tools/internal-link-finder' },
+      { label: 'UTM URL Builder', href: '/free-tools/utm-builder' }
+    ],
+    sources: [
+      { label: 'Google Search Central: Spam policies — thin affiliation', href: 'https://developers.google.com/search/docs/essentials/spam-policies' },
+      { label: 'Google Search Central: Write high quality reviews', href: 'https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews' },
+      { label: 'FTC: Endorsement Guides — affiliate marketing questions', href: 'https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking' },
+      { label: 'Amazon Associates Program Operating Agreement', href: 'https://affiliate-program.amazon.com/help/operating/agreement' }
+    ]
   },
+
 ];
 
 export function getGuide(slug: string) {
