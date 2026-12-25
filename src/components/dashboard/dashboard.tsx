@@ -89,7 +89,7 @@ const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Overview',
     items: [
-      { id: 'command', label: 'Command Center' },
+      { id: 'command', label: 'Overview' },
     ],
   },
   {
