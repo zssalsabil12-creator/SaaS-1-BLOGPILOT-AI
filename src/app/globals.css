@@ -2273,8 +2273,8 @@ select {
 
 /* Browser surfaces carry the design (craft-floor): selection,
    caret, scrollbars, focus rings — warm, never default blue/gray */
-::selection { background: rgb(10 119 118 / 0.22); color: #14110C; }
-.dark ::selection { background: rgb(10 119 118 / 0.45); color: #ffffff; }
+::selection { background: rgb(73 106 154 / 0.18); color: #26364D; }
+.dark ::selection { background: rgb(73 106 154 / 0.30); color: #ffffff; }
 input, textarea { caret-color: #496A9A; }
 
 .dashboard-modern-ui :focus-visible,
@@ -2285,7 +2285,7 @@ input, textarea { caret-color: #496A9A; }
 }
 
 /* Thin cool scrollbar for sidebar + overlays */
-.sidebar-scroll, .bp-thin-scroll { scrollbar-width: thin; scrollbar-color: #cfdcd8 transparent; }
+.sidebar-scroll, .bp-thin-scroll { scrollbar-width: thin; scrollbar-color: #D1DCEB transparent; }
 .sidebar-scroll::-webkit-scrollbar, .bp-thin-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
 .sidebar-scroll::-webkit-scrollbar-thumb, .bp-thin-scroll::-webkit-scrollbar-thumb {
   background: #cfdcd8;
@@ -6240,7 +6240,7 @@ html[data-bp-cursor] * {
   transition: opacity 700ms ease;
   background: radial-gradient(
     560px circle at var(--mx, 50%) var(--my, 12%),
-    rgb(10 119 118 / 0.055),
+    rgb(126 148 193 / 0.075),
     transparent 72%
   );
 }
