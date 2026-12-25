@@ -81,10 +81,10 @@ export default function SitemapAnalyzerPage() {
         <section className="text-center">
           <p className="text-xs font-medium uppercase tracking-widest text-blue-400">Technical SEO</p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            Sitemap <span className="text-gradient">Analyzer</span>
+            XML Sitemap <span className="text-gradient">Checker</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Fetch and inspect any sitemap.xml or sitemap index — URL count, domain distribution, lastmod coverage, depth, and HTTP/media issues — to keep your site fully crawlable
+            Check any sitemap.xml or sitemap index for URL coverage, nested sitemaps, last-modified values, URL depth, and parsing issues that can affect crawl discovery
           </p>
         </section>
 
@@ -108,7 +108,7 @@ export default function SitemapAnalyzerPage() {
             <div className="flex items-center justify-between">
               <button type="submit" disabled={loading} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1D4B37] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition hover:shadow-brand/45 disabled:cursor-not-allowed disabled:opacity-60">
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-                {loading ? 'Analyzing…' : 'Analyze Sitemap'}
+                {loading ? 'Checking…' : 'Check Sitemap'}
               </button>
               {result && (
                 <button type="button" onClick={reset} className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground">
