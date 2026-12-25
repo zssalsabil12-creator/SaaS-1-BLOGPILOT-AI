@@ -6,7 +6,7 @@
  */
 
 .blogpilot-workspace-shell {
-  --ws-canvas: #F4F7FB;
+  --ws-canvas: #FCFAF6;
   --ws-surface: rgb(255 255 255 / 0.74);
   --ws-surface-soft: rgb(255 255 255 / 0.54);
   --ws-surface-raised: rgb(255 255 255 / 0.88);
@@ -626,8 +626,8 @@
   padding-top: 11px !important;
   padding-bottom: 11px !important;
   color: #7D8795 !important;
-  background: #F8FAFC !important;
-  border-bottom: 1px solid #E7EBF1 !important;
+  background: #FBF9F5 !important;
+  border-bottom: 1px solid #EAE6DE !important;
   font-size: 10px !important;
   font-weight: 650 !important;
   letter-spacing: .08em !important;
@@ -635,11 +635,11 @@
 }
 .blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui tbody td {
   color: #536174 !important;
-  border-bottom: 1px solid #EDF0F4 !important;
+  border-bottom: 1px solid #EEEAE2 !important;
   vertical-align: middle;
 }
 .blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui tbody tr:hover td {
-  background: #FAFBFD !important;
+  background: #FBF9F5 !important;
 }
 .blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui input,
 .blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui textarea,
@@ -682,16 +682,16 @@
   box-shadow: none !important;
 }
 .blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui [data-slot="badge"] {
-  border: 1px solid #E3E8EF !important;
+  border: 1px solid #EAE6DE !important;
   border-radius: 6px !important;
-  background: #F5F7FA !important;
-  color: #647184 !important;
+  background: #F7F6F1 !important;
+  color: #5D718A !important;
   box-shadow: none !important;
 }
 .blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .dashboard-modern-ui .bp-shimmer {
   border-radius: 10px !important;
-  border-color: #E7EBF1 !important;
-  background-color: #F8FAFC !important;
+  border-color: #EAE6DE !important;
+  background-color: #F7F6F1 !important;
 }
 .blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-cc-metrics {
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
@@ -753,7 +753,7 @@
   --secondary: 247 246 241;
   --secondary-foreground: 67 85 113;
   --muted: 247 246 241;
-  --muted-foreground: 105 120 142;
+  --muted-foreground: 93 113 138;
   --accent: 235 240 255;
   --accent-foreground: 77 94 184;
   --border: 234 230 222;
