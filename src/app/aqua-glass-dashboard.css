@@ -734,3 +734,108 @@
     padding-right: 15px !important;
   }
 }
+
+
+/* -------------------------------------------------------------------------
+   Final reference match: quiet white business dashboard, not a decorative
+   glass/AI canvas. The earlier Aqua tokens remain for component compatibility
+   but the visible authenticated shell is now deliberately calm and flat.
+   ------------------------------------------------------------------------- */
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace {
+  --background: 246 247 249;
+  --foreground: 55 66 82;
+  --card: 255 255 255;
+  --card-foreground: 55 66 82;
+  --popover: 255 255 255;
+  --popover-foreground: 55 66 82;
+  --primary: 86 102 213;
+  --primary-foreground: 255 255 255;
+  --secondary: 241 243 247;
+  --secondary-foreground: 73 84 102;
+  --muted: 242 244 247;
+  --muted-foreground: 117 126 140;
+  --accent: 239 241 255;
+  --accent-foreground: 78 94 198;
+  --border: 229 233 239;
+  --input: 221 226 234;
+  --ring: 131 145 218;
+  --brand: 86 102 213;
+  --brand-strong: 71 87 197;
+  background: #F5F6F8 !important;
+  color: #374252 !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace::before {
+  display: none !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .main-scroll {
+  background: #F5F6F8 !important;
+  background-image: none !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-workspace-sidebar,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-workspace-sidebar .sticky.top-0,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-workspace-sidebar .sticky.bottom-0,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-command-topbar {
+  background: #FFFFFF !important;
+  border-color: #E5E8EE !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-workspace-sidebar {
+  border-right: 1px solid #E5E8EE !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-nav-item,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-nav-item:hover,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-nav-item[aria-current="page"] {
+  box-shadow: none !important;
+  transform: none !important;
+  backdrop-filter: none !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-nav-item[aria-current="page"] {
+  background: #EEF0FF !important;
+  border-color: #E0E4FF !important;
+  color: #4F60C8 !important;
+  box-shadow: inset 2px 0 0 #5868D5 !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-cc-header {
+  border-color: #E5E8EE !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-cc-next,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-cc-clear-state,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-cc-brief,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-cc-side-block,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-cc-plan,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-cc-opportunities,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-cc-onboarding,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-cc-resume,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-cc-metric,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace [data-slot="card"],
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .metric-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E4E8EE !important;
+  border-radius: 9px !important;
+  box-shadow: 0 1px 2px rgb(28 39 57 / .035) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace [data-slot="card"]::before {
+  display: none !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-cc-metric:hover,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .metric-card:hover,
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace [data-slot="card"]:hover {
+  transform: none !important;
+  border-color: #D5DCE7 !important;
+  box-shadow: 0 2px 6px rgb(28 39 57 / .055) !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .bp-cc-metric-featured {
+  background: #FFFFFF !important;
+  border-color: #E0E4F2 !important;
+}
+.blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .recharts-default-tooltip {
+  background: #FFFFFF !important;
+  border: 1px solid #E1E6EE !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgb(28 39 57 / .08) !important;
+  backdrop-filter: none !important;
+}
