@@ -1058,7 +1058,7 @@
   --ws-accent-hover: #145236;
   --ws-accent-soft: #E9F3EC;
   --ws-accent-line: #CDE1D2;
-  --ws-signal: #A96B2E;
+  --ws-signal: #985A27;
   --ws-sidebar: #FFFEFC;
   --ws-sidebar-deep: #F8FAF7;
   --ws-sidebar-ink: #18231D;
@@ -1686,7 +1686,7 @@
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-metric-featured .bp-cc-metric-top svg:first-child {
   border-color: #F0E0CC !important;
-  color: #A96B2E !important;
+  color: #985A27 !important;
   background: #FBF1E5 !important;
 }
 
@@ -2121,7 +2121,7 @@
 .blogpilot-workspace-shell .bp-2027-workspace input:focus,
 .blogpilot-workspace-shell .bp-2027-workspace textarea:focus,
 .blogpilot-workspace-shell .bp-2027-workspace select:focus {
-  border-color: #78A989 !important;
+  border-color: #28744F !important;
   box-shadow: 0 0 0 3px rgb(43 139 93 / 0.11) !important;
 }
 
