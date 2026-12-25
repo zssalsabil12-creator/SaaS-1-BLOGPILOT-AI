@@ -697,12 +697,9 @@ function MonetizationSection({ monetization, onNavigate }: { monetization: Monet
   if (!monetization.connected) {
     return (
       <div className="rounded-xl border border-dashed border-border bg-card/30 flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-7 text-center sm:text-left">
-        <div className="flex items-center gap-4">
-          <span className="icon-tile size-12 shrink-0"><Wallet className="size-6" /></span>
-          <div>
-            <p className="text-sm font-semibold text-foreground">Monetize your content</p>
-            <p className="mt-0.5 text-xs text-muted-foreground max-w-sm">Connect an affiliate network to start earning from clicks with tracked links.</p>
-          </div>
+        <div className="min-w-0">
+          <p className="text-sm font-semibold text-foreground">Monetize your content</p>
+          <p className="mt-0.5 max-w-sm text-xs text-muted-foreground">Connect an affiliate network to start earning from clicks with tracked links.</p>
         </div>
         <Button className="rounded-xl bg-brand text-primary-foreground hover:bg-brand/90 shrink-0" onClick={() => onNavigate('affiliate-campaigns')}>
           Connect an affiliate network <ArrowRight className="ml-1.5 size-4" />
@@ -711,18 +708,18 @@ function MonetizationSection({ monetization, onNavigate }: { monetization: Monet
     )
   }
   const cards = [
-    { icon: MousePointerClick, label: 'Clicks (30d)', value: monetization.clicks30d, tone: 'text-cyan-400' },
-    { icon: Wallet, label: 'Tracked links', value: monetization.trackedLinks, tone: 'text-violet-400' },
-    { icon: History, label: 'Clicks (total)', value: monetization.clicksTotal, tone: 'text-emerald-400' },
-    { icon: ShieldAlert, label: 'Unsafe links', value: monetization.unsafeLinks, tone: monetization.unsafeLinks > 0 ? 'text-rose-400' : 'text-emerald-400' },
+    { label: 'Clicks · 30 days', value: monetization.clicks30d },
+    { label: 'Tracked links', value: monetization.trackedLinks },
+    { label: 'Total clicks', value: monetization.clicksTotal },
+    { label: 'Unsafe links', value: monetization.unsafeLinks },
   ]
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {cards.map((c) => (
-          <div key={c.label} className="rounded-xl border border-border/60 bg-card/40 p-4">
-            <p className="text-xs text-muted-foreground flex items-center gap-1.5"><c.icon className={cn('size-3.5', c.tone)} /> {c.label}</p>
-            <p className="mt-1.5 text-2xl font-bold text-foreground tabular-nums">{fmtNum(c.value)}</p>
+          <div key={c.label} className="metric-card min-w-0">
+            <p className="metric-label">{c.label}</p>
+            <p className="mt-2 text-2xl font-bold text-foreground tabular-nums">{fmtNum(c.value)}</p>
           </div>
         ))}
       </div>
@@ -734,7 +731,7 @@ function MonetizationSection({ monetization, onNavigate }: { monetization: Monet
               <div key={i} className="flex items-center gap-2 text-xs">
                 <span className="w-5 text-muted-foreground/60 tabular-nums">{i + 1}</span>
                 <span className="flex-1 truncate text-foreground/80">{a.title}</span>
-                <span className="inline-flex items-center gap-1 text-cyan-400 font-semibold"><MousePointerClick className="size-3" /> {a.clicks30d}</span>
+                <span className="font-semibold tabular-nums text-foreground">{a.clicks30d} clicks</span>
               </div>
             ))}
           </div>
