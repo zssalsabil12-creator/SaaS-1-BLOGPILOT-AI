@@ -821,7 +821,7 @@
 .blogpilot-workspace-shell .dashboard-glass-app.bp-2027-workspace .metric-card {
   background: rgb(255 255 255 / .78) !important;
   border: 1px solid rgb(255 255 255 / .94) !important;
-  border-radius: 12px !important;
+  border-radius: 16px !important;
   box-shadow: 0 5px 18px -14px rgb(54 77 120 / .28), 0 1px 3px rgb(54 77 120 / .035) !important;
   backdrop-filter: blur(13px) saturate(1.12) !important;
   -webkit-backdrop-filter: blur(13px) saturate(1.12) !important;
