@@ -6,8 +6,8 @@
 
    ── Why this file exists ────────────────────────────────────────────────
    Before this rebrand the project ran THREE visual systems side by side:
-     · `site-*`      warm teal/sand, Fraunces + Newsreader  (marketing, pricing)
-     · `--bp-*`      midnight ink + teal + gold            (dashboard shell)
+     · `site-*`      creamy white + blue-slate accents          (marketing, pricing)
+     · `--bp-*`      legacy workspace aliases, now blue-slate       (dashboard shell)
      · hardcoded hex literary-warm                        (the landing)
    plus FOUR private token families (`--site-*`, `--ws-*`, `--bp-*`, `--bp2-*`)
    and eight stacked override passes inside one 6,000-line globals.css. A page
@@ -129,9 +129,9 @@
   --rise: 18px;
 }
 
-/* ── The four legacy private families, folded into one ─────────────────────
+/* ── The four legacy private families, folded into one blue-slate palette ──
    Every component that reads `--ws-*`, `--bp-*`, `--bp2-*`, `--site-*` or
-   `--dashboard-*` now receives assay values. This is the single edit that
+   `--dashboard-*` now receives blue-slate values. This is the single edit that
    makes the marketing site, the dashboard, and the free tools look like one
    product instead of three. */
 :root {
