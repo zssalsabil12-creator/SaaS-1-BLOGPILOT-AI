@@ -9,3 +9,8 @@
   # Prisma postinstall uses this to generate the PostgreSQL client for Netlify.
   # DATABASE_URL remains a secret in Netlify's UI; do not put it in this file.
   DATABASE_PROVIDER = "postgresql"
+
+# Free, read-only dashboard preview. This flag is scoped to PR previews only.
+# It uses illustrative sample data and never connects to production accounts or databases.
+[context.deploy-preview.environment]
+  NEXT_PUBLIC_AQUA_VISUAL_DEMO = "true"
