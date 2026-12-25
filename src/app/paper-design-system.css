@@ -37,31 +37,31 @@
    below are the ones 40+ components actually read. */
 :root {
   --background: 252 250 246;
-  --foreground: 17 22 20;
+  --foreground: 38 54 77;
   --card: 255 255 255;
-  --card-foreground: 17 22 20;
+  --card-foreground: 38 54 77;
   --popover: 255 255 255;
-  --popover-foreground: 17 22 20;
-  --primary: 17 22 20;
+  --popover-foreground: 38 54 77;
+  --primary: 73 106 154;
   --primary-foreground: 255 255 255;
   --secondary: 247 246 241;
-  --secondary-foreground: 17 22 20;
+  --secondary-foreground: 38 54 77;
   --muted: 247 246 241;
-  --muted-foreground: 102 107 102;
-  --accent: #F1EFE7;
-  --accent-foreground: 17 22 20;
+  --muted-foreground: 93 113 138;
+  --accent: #E8EDF7;
+  --accent-foreground: 38 54 77;
   --destructive: #A3362A;
   --destructive-foreground: 255 255 255;
   --border: 234 230 222;
   --input: #E5E0D6;
-  --ring: 29 75 55;
+  --ring: 73 106 154;
 
-  --brand: 29 75 55;
-  --brand-strong: 18 53 39;
+  --brand: 73 106 154;
+  --brand-strong: 56 87 131;
   --brand-2: 143 90 20;
   --brand-3: 110 71 16;
 
-  --chart-1: 47 107 60;
+  --chart-1: 73 106 154;
   --chart-2: 169 112 31;
   --chart-3: 63 78 140;
   --chart-4: 122 106 34;
@@ -72,11 +72,11 @@
   --paper: 252 250 246;
   --paper-sheet: 255 255 255;
   --paper-sheet-2: 247 246 241;
-  --ink: 17 22 20;
-  --ink-soft: 74 80 76;
+  --ink: 38 54 77;
+  --ink-soft: 93 113 138;
   --rule: 234 230 222;
   --rule-soft: 242 239 232;
-  --stamp: 29 75 55;
+  --stamp: 73 106 154;
   --assay: 143 90 20;
 
   /* Elevation: a physical sheet on a physical desk. Every shadow carries an
@@ -138,11 +138,11 @@
   /* site-* — marketing, pricing, legal */
   --site-canvas: 252 250 246;
   --site-surface: 255 255 255;
-  --site-ink: 17 22 20;
-  --site-ink-soft: 102 107 102;
+  --site-ink: 38 54 77;
+  --site-ink-soft: 93 113 138;
   --site-line: 234 230 222;
-  --site-teal: 29 75 55;
-  --site-teal-bright: 63 98 52;
+  --site-teal: 73 106 154;
+  --site-teal-bright: 56 87 131;
   --site-copper: 143 90 20;
 
   /* ws-* — authenticated workspace */
@@ -150,20 +150,20 @@
   --ws-surface: #FFFFFF;
   --ws-surface-soft: #F7F6F1;
   --ws-surface-raised: #FFFFFF;
-  --ws-ink: #111614;
-  --ws-ink-soft: #4A504C;
-  --ws-muted: #69665F;
+  --ws-ink: #26364D;
+  --ws-ink-soft: #485D78;
+  --ws-muted: #5D718A;
   --ws-line: #EAE6DE;
   --ws-line-strong: #D8D1C5;
-  --ws-accent: #1D4B37;
-  --ws-accent-hover: #123527;
-  --ws-accent-soft: #E7EDE8;
-  --ws-accent-line: #C3D4C7;
+  --ws-accent: #496A9A;
+  --ws-accent-hover: #385783;
+  --ws-accent-soft: #E8EDF7;
+  --ws-accent-line: #CAD6EA;
   --ws-signal: #8F5A14;
   --ws-sidebar: #FFFFFF;
   --ws-sidebar-deep: #FCFAF6;
-  --ws-sidebar-ink: #111614;
-  --ws-sidebar-muted: #666B66;
+  --ws-sidebar-ink: #26364D;
+  --ws-sidebar-muted: #5D718A;
   --ws-elevation-1: 0 1px 1px rgb(17 22 20 / 0.04);
   --ws-elevation-2: 0 1px 2px rgb(17 22 20 / 0.05), 0 8px 20px -14px rgb(17 22 20 / 0.18);
   --ws-elevation-3: 0 2px 4px rgb(17 22 20 / 0.05), 0 18px 40px -20px rgb(17 22 20 / 0.26);
@@ -171,8 +171,8 @@
   /* dashboard-* — legacy shell harmonization */
   --dashboard-surface: #FFFFFF;
   --dashboard-surface-soft: #F7F6F1;
-  --dashboard-ink: #111614;
-  --dashboard-muted: #69665F;
+  --dashboard-ink: #26364D;
+  --dashboard-muted: #5D718A;
   --dashboard-border: #EAE6DE;
   --dashboard-card-bg: rgb(255 255 255 / 0.82);
   --dashboard-card-line: rgb(234 230 222 / 0.9);
@@ -214,9 +214,9 @@
   --bp-muted: #666B66;
   --bp-line: rgb(17 22 20 / 0.11);
   --bp-line-strong: rgb(17 22 20 / 0.17);
-  --bp-accent: #1D4B37;
-  --bp-accent-strong: #123527;
-  --bp-accent-soft: rgb(29 75 55 / 0.09);
+  --bp-accent: #496A9A;
+  --bp-accent-strong: #385783;
+  --bp-accent-soft: rgb(73 106 154 / 0.10);
   --bp-signal: #8F5A14;
   --bp-sidebar: #111614;
   --bp-sidebar-deep: #0A100E;
@@ -231,8 +231,8 @@
   --bp2-muted: #666B66;
   --bp2-line: rgb(17 22 20 / 0.11);
   --bp2-line-strong: rgb(17 22 20 / 0.17);
-  --bp2-accent: #1D4B37;
-  --bp2-accent-2: #2F6B4C;
+  --bp2-accent: #496A9A;
+  --bp2-accent-2: #385783;
   --bp2-signal: #8F5A14;
   --bp2-rail: #111614;
   --bp2-rail-deep: #0A100E;
@@ -251,7 +251,7 @@
    from the palette is the cheapest signal that a page was built rather than
    assembled, and it is the one most often skipped. */
 ::selection {
-  background: rgb(29 75 55 / 0.16);
+  background: rgb(73 106 154 / 0.16);
   color: rgb(var(--ink));
 }
 input,
@@ -620,7 +620,7 @@ select {
 .app-backdrop .text-slate-950,
 .app-backdrop .text-slate-900 { color: rgb(var(--ink)) !important; }
 .app-backdrop .text-slate-800,
-.app-backdrop .text-slate-700 { color: rgb(58 62 52) !important; }
+.app-backdrop .text-slate-700 { color: rgb(72 93 120) !important; }
 .app-backdrop .text-slate-600,
 .app-backdrop .text-slate-500 { color: rgb(var(--ink-soft)) !important; }
 .app-backdrop .text-cyan-600,
@@ -639,17 +639,17 @@ select {
 .blogpilot-workspace-shell .border-border\/80 { border-color: #e2e3de !important; }
 .blogpilot-workspace-shell .text-foreground { color: #111614 !important; }
 .blogpilot-workspace-shell .text-muted-foreground { color: #666b66 !important; }
-.blogpilot-workspace-shell .text-brand { color: #1d4b37 !important; }
-.blogpilot-workspace-shell .text-brand-strong { color: #123527 !important; }
-.blogpilot-workspace-shell .bg-brand { background-color: #1d4b37 !important; }
+.blogpilot-workspace-shell .text-brand { color: #496A9A !important; }
+.blogpilot-workspace-shell .text-brand-strong { color: #385783 !important; }
+.blogpilot-workspace-shell .bg-brand { background-color: #496A9A !important; }
 .blogpilot-workspace-shell .btn-brand {
-  background: #1d4b37 !important;
+  background: #496A9A !important;
   color: #ffffff !important;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 -1px 0 rgb(0 0 0 / 0.16) !important;
 }
-.blogpilot-workspace-shell .btn-brand:hover { background: #123527 !important; }
+.blogpilot-workspace-shell .btn-brand:hover { background: #385783 !important; }
 .blogpilot-workspace-shell .bg-brand\/10,
-.blogpilot-workspace-shell .bg-brand\/\[0\.06\] { background-color: rgb(29 75 55 / 0.07) !important; }
+.blogpilot-workspace-shell .bg-brand\/\[0\.06\] { background-color: rgb(73 106 154 / 0.08) !important; }
 
 .blogpilot-admin-shell header {
   background: rgb(255 255 255 / 0.94) !important;
