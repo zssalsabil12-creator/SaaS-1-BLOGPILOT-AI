@@ -5,7 +5,7 @@ import { CookieSettingsTrigger } from '@/components/cookie-settings-trigger';
 
 export const metadata: Metadata = {
   title: 'Cookie Policy',
-  description: 'How BlogPilot AI uses cookies and similar browser storage',
+  description: 'Learn how BlogPilot uses cookies and similar browser storage, what each category does, and how to manage your consent preferences.',
   alternates: { canonical: absoluteUrl('/cookies') },
 };
 
