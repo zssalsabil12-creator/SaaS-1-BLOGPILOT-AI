@@ -170,7 +170,7 @@
      a specimen card: all square. */
   --radius: 0.5rem;
 
-  --background: 244 244 241;
+  --background: 252 250 246;
   --foreground: 17 22 20;
 
   --card: 255 255 255;
@@ -180,19 +180,19 @@
 
   --primary: 17 22 20;
   --primary-foreground: 255 255 255;
-  --secondary: 240 241 237;
+  --secondary: 247 246 241;
   --secondary-foreground: 17 22 20;
-  --muted: 240 241 237;
+  --muted: 247 246 241;
   --muted-foreground: 102 107 102;
 
-  --accent: #E7EDE8;
+  --accent: #F1EFE7;
   --accent-foreground: 17 22 20;
 
   --destructive: #A3362A;
   --destructive-foreground: 255 255 255;
 
-  --border: 226 227 222;
-  --input: #D7D9D2;
+  --border: 234 230 222;
+  --input: #E5E0D6;
   --ring: 29 75 55;
 
   /* Stamp ink — identity, action, verified state. */
