@@ -398,12 +398,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'affiliate-marketing-tools-for-publishers',
-    title: 'Affiliate SEO Tools for Publishers: Build a Practical Growth Stack',
-    description: 'A practical guide to keyword research, content audits, internal links, campaign tracking, and compliant affiliate publishing workflows.',
+    title: 'Affiliate Marketing Tools for Publishers',
+    description: 'Compare SEO, content, campaign, and measurement tools for affiliate publishers. Keep visits, clicks, orders, and commissions distinct.'
     eyebrow: 'Affiliate Publisher SEO',
     updated: '2026-12-25',
     readingTime: '9 min read',
-    intro: 'Affiliate publishers need more than a list of software. They need a repeatable way to discover useful topics, create original comparisons, keep pages technically healthy, connect readers to relevant offers, and measure outcomes without confusing clicks with commissions. This guide explains the jobs a practical affiliate SEO stack should cover — and where BlogPilot’s free tools fit.',
+    intro: 'The best affiliate marketing tools for publishers depend on the work that needs to get done: discovering useful topics, creating original comparisons, keeping pages technically healthy, connecting readers to relevant offers, and measuring outcomes without confusing clicks with commissions. This guide explains how to build a practical SEO and content stack — and where BlogPilot’s free tools fit. It is not a list of affiliate networks or commission-management platforms.',
     sections: [
       {
         heading: 'Choose tools around the publisher workflow, not a long feature checklist',
