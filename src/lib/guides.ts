@@ -395,7 +395,7 @@ export const GUIDES: Guide[] = [
       { label: 'Bing Webmaster Tools: AI Performance Report', href: 'https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c' },
       { label: 'Bing Webmaster Blog: Introducing AI Performance', href: 'https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/' }
     ]
-  },,
+  },
   {
     slug: 'affiliate-marketing-tools-for-publishers',
     title: 'Affiliate SEO Tools for Publishers: Build a Practical Growth Stack',
