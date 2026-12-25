@@ -1033,3 +1033,202 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ==========================================================================
+   Final warm-paper enforcement for all dashboard shells
+   Keep the workspace consistently warm and light, including legacy rails,
+   mobile drawers and any shell rendered beneath a .dark root class.
+   ========================================================================== */
+
+.blogpilot-workspace-shell .blogpilot-command-shell,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell {
+  --bp-canvas: #FCFAF6;
+  --bp-canvas-deep: #F2EEE5;
+  --bp-sidebar: #FFFEFB;
+  --bp-sidebar-deep: #F7F5EF;
+  --bp-sidebar-line: rgba(24, 34, 28, 0.10);
+  --bp-sidebar-ink: #18221C;
+  --bp-sidebar-muted: #667168;
+  --bp2-bg: #FCFAF6;
+  --bp2-panel: rgb(255 255 255 / 0.96);
+  --bp2-panel-solid: #FFFFFF;
+  --bp2-ink: #18221C;
+  --bp2-muted: #667168;
+  --bp2-line: #E9E5DC;
+  --bp2-line-strong: #D9D3C7;
+  --bp2-accent: #1D4B37;
+  --bp2-accent-2: #2F6B4C;
+  --bp2-signal: #8F5A14;
+  --bp2-rail: #FFFEFB;
+  --bp2-rail-deep: #F7F5EF;
+  --dash-bg: 252 250 246;
+  --dash-surface: 255 255 255;
+  --dash-surface-2: 247 245 239;
+  --dash-line: 233 229 220;
+  --dash-ink: 17 22 20;
+  --dash-muted: 102 107 102;
+  background: linear-gradient(180deg, #FCFAF6 0%, #F2EEE5 100%) !important;
+  color: #111614 !important;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar,
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail,
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer {
+  background: linear-gradient(180deg, #FFFEFB 0%, #F7F5EF 100%) !important;
+  color: #18221C !important;
+  border-color: #E9E5DC !important;
+  box-shadow: 8px 0 28px -28px rgb(24 34 28 / 0.28) !important;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .sticky.top-0,
+.blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .sticky.bottom-0,
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .sticky.top-0,
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .sticky.bottom-0,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .sticky.top-0,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .sticky.bottom-0,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .sticky.top-0,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .sticky.bottom-0 {
+  background: #FFFEFB !important;
+  color: #18221C !important;
+  border-color: #E9E5DC !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .text-foreground,
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .text-foreground,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .text-foreground,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .text-foreground {
+  color: #18221C !important;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .text-muted-foreground,
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .text-muted-foreground,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .text-muted-foreground,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .text-muted-foreground {
+  color: #667168 !important;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item,
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-menu,
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-tool,
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .group.relative.flex,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-menu,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-tool,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .group.relative.flex {
+  color: #667168 !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item:hover,
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-menu:hover,
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-tool:hover,
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .group.relative.flex:hover,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item:hover,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-menu:hover,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-tool:hover,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .group.relative.flex:hover {
+  color: #123527 !important;
+  background: #F0F4EF !important;
+  border-color: #E9E5DC !important;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item[aria-current="page"],
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-tool[aria-current="page"],
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .group.relative.flex[aria-current="page"],
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item[aria-current="page"],
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-tool[aria-current="page"],
+.dark .blogpilot-workspace-shell .bp-nav-drawer .group.relative.flex[aria-current="page"] {
+  color: #123527 !important;
+  background: #E9F0EA !important;
+  border-color: #CBD9CD !important;
+  box-shadow: inset 2px 0 0 #1D4B37 !important;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item[aria-current="page"] svg,
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-tool[aria-current="page"] svg,
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .group.relative.flex[aria-current="page"] svg,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item[aria-current="page"] svg,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-tool[aria-current="page"] svg,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .group.relative.flex[aria-current="page"] svg {
+  color: #1D4B37 !important;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-sidebar-logo,
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-rail-logo,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-sidebar-logo,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-rail-logo {
+  color: #FFFFFF !important;
+  background: linear-gradient(145deg, #245B42, #163D2C 60%, #10301F) !important;
+  border-color: rgb(29 75 55 / 0.18) !important;
+  box-shadow: 0 6px 16px -12px rgb(17 22 20 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.16) !important;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-command-topbar,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-command-topbar {
+  background: rgb(252 250 246 / 0.96) !important;
+  color: #18221C !important;
+  border-color: #E9E5DC !important;
+  box-shadow: 0 8px 26px -24px rgb(24 34 28 / 0.24), inset 0 1px 0 #FFFFFF !important;
+  backdrop-filter: blur(14px) saturate(110%) !important;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief {
+  border: 1px solid #E9E5DC !important;
+  background: linear-gradient(165deg, #FFFFFF, #F7F5EF 78%) !important;
+  color: #18221C !important;
+  box-shadow: 0 8px 24px -22px rgb(24 34 28 / 0.28) !important;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief .bp-cc-mini-label,
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief h2,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief .bp-cc-mini-label,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief h2 {
+  color: #18221C !important;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief p,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief p {
+  color: #667168 !important;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief-orb,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief-orb {
+  background: radial-gradient(circle, rgb(29 75 55 / 0.10), transparent 68%) !important;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief-actions button,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief-actions button {
+  border-color: #1D4B37 !important;
+  background: #1D4B37 !important;
+  color: #FFFFFF !important;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief-actions button:hover,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief-actions button:hover {
+  background: #123527 !important;
+  border-color: #123527 !important;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-date,
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-eyebrow,
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-mini-label,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-date,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-eyebrow,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-mini-label {
+  color: #667168 !important;
+}
+
+.blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-scrim,
+.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-scrim {
+  background: rgb(24 34 28 / 0.18) !important;
+  backdrop-filter: blur(1px) !important;
+}
