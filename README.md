@@ -152,7 +152,6 @@ blogpilot-ai/
 │   │   │   ├── editor-page.tsx    # Full-screen TipTap editor
 │   │   │   ├── analytics-page.tsx
 │   │   │   ├── connected-sites-page.tsx
-│   │   │   ├── affiliate-credentials-page.tsx
 │   │   │   ├── billing-page.tsx
 │   │   │   └── upgrade-dialog.tsx
 │   │   └── ui/                    # 40+ shadcn/ui components
