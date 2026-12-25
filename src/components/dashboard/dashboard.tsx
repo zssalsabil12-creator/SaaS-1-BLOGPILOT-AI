@@ -102,9 +102,6 @@ const LinkLibraryPage = dynamic(() => import('./link-library-page').then((m) => 
 interface NavItem {
   id: DashboardTab
   label: string
-  icon: React.ComponentType<{ className?: string }>
-  /** The single-letter keyboard shortcut that jumps to this tab. */
-  hint?: string
 }
 
 interface NavGroup {
@@ -116,53 +113,53 @@ const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Overview',
     items: [
-      { id: 'command', label: 'Command Center', icon: LayoutDashboard, hint: 'C' },
+      { id: 'command', label: 'Command Center' },
     ],
   },
   {
     label: 'Discover',
     items: [
-      { id: 'opportunities', label: 'Opportunities', icon: Goal, hint: 'O' },
-      { id: 'keywords', label: 'Keywords', icon: KeyRound },
-      { id: 'competitors', label: 'Competitors', icon: Swords },
-      { id: 'content-strategy', label: 'Content Strategy', icon: Layers, hint: 'S' },
-      { id: 'analytics', label: 'Rankings', icon: BarChart3, hint: 'A' },
-      { id: 'decay', label: 'Decay & Recovery', icon: History },
-      { id: 'ai-search-auditor', label: 'AI Search', icon: Globe },
-      { id: 'ai-visibility', label: 'AI Visibility', icon: Eye },
+      { id: 'opportunities', label: 'Opportunities' },
+      { id: 'keywords', label: 'Keywords' },
+      { id: 'competitors', label: 'Competitors' },
+      { id: 'content-strategy', label: 'Content Strategy' },
+      { id: 'analytics', label: 'Rankings' },
+      { id: 'decay', label: 'Decay & Recovery' },
+      { id: 'ai-search-auditor', label: 'AI Search' },
+      { id: 'ai-visibility', label: 'AI Visibility' },
     ],
   },
   {
     label: 'Create',
     items: [
-      { id: 'generate-article', label: 'Generate Article', icon: PenTool, hint: 'G' },
-      { id: 'content-brief', label: 'Content Pipeline', icon: Workflow },
-      { id: 'calendar', label: 'Content Calendar', icon: CalendarDays },
-      { id: 'history', label: 'Articles', icon: Clock, hint: 'H' },
-      { id: 'distribute', label: 'Distribute', icon: Share2 },
-      { id: 'link-library', label: 'Link Library', icon: Link2, hint: 'L' },
+      { id: 'generate-article', label: 'Generate Article' },
+      { id: 'content-brief', label: 'Content Pipeline' },
+      { id: 'calendar', label: 'Content Calendar' },
+      { id: 'history', label: 'Articles' },
+      { id: 'distribute', label: 'Distribute' },
+      { id: 'link-library', label: 'Link Library' },
     ],
   },
   {
     label: 'Grow',
     items: [
-      { id: 'monetization', label: 'Monetization', icon: DollarSign },
-      { id: 'revenue', label: 'Revenue', icon: Banknote },
-      { id: 'affiliate-campaigns', label: 'Affiliate Campaigns', icon: Megaphone },
-      { id: 'ask', label: 'Ask AI', icon: MessageCircleQuestion },
-      { id: 'autopilot', label: 'Autopilot', icon: Bot },
+      { id: 'monetization', label: 'Monetization' },
+      { id: 'revenue', label: 'Revenue' },
+      { id: 'affiliate-campaigns', label: 'Affiliate Campaigns' },
+      { id: 'ask', label: 'Ask AI' },
+      { id: 'autopilot', label: 'Autopilot' },
     ],
   },
   {
     label: 'Manage',
     items: [
-      { id: 'connected-sites', label: 'Connected Sites', icon: Globe },
-      { id: 'agency', label: 'Agency', icon: Users },
-      { id: 'reports', label: 'Reports', icon: FileText },
-      { id: 'integrations', label: 'Integrations', icon: Plug },
-      { id: 'usage', label: 'Usage', icon: Gauge },
-      { id: 'billing', label: 'Billing', icon: CreditCard },
-      { id: 'settings', label: 'Settings', icon: Settings },
+      { id: 'connected-sites', label: 'Connected Sites' },
+      { id: 'agency', label: 'Agency' },
+      { id: 'reports', label: 'Reports' },
+      { id: 'integrations', label: 'Integrations' },
+      { id: 'usage', label: 'Usage' },
+      { id: 'billing', label: 'Billing' },
+      { id: 'settings', label: 'Settings' },
     ],
   },
 ]
@@ -354,7 +351,7 @@ function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (
   )
 }
 
-const NAV_COLLAPSE_KEY = 'bp_nav_collapsed_groups_v2'
+const NAV_COLLAPSE_KEY = 'bp_nav_collapsed_groups'
 
 function readCollapsedGroups(): Record<string, boolean> {
   try {
@@ -375,9 +372,8 @@ function SidebarContent({
 }) {
   const { currentDashboardTab, toggleSidebar } = useAppStore()
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>(() => {
-    if (typeof window === 'undefined') return { Grow: true, Manage: true }
-    const saved = readCollapsedGroups()
-    return Object.keys(saved).length > 0 ? saved : { Grow: true, Manage: true }
+    if (typeof window === 'undefined') return {}
+    return readCollapsedGroups()
   })
   const toggleGroup = (label: string) => {
     setCollapsedGroups((prev) => {
