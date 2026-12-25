@@ -75,10 +75,11 @@ interface OverviewData {
   insights: { id: string; tone: 'info' | 'warning' | 'success'; title: string; detail: string; href?: string }[];
 }
 
-const COLORS = ['#1D4B37', '#1D4B37', '#C98A2E', '#2F6B4C', '#1F6B43', '#B03A46']
+const COLORS = ['#496A9A', '#6A7FB1', '#8F5A14', '#385783', '#8A7FB2', '#B03A46']
 const TOOLTIP_STYLE = {
-  backgroundColor: 'rgb(11 18 36)', border: '1px solid rgb(30 41 66)',
-  borderRadius: '12px', color: '#E7EDE8', fontSize: '12px',
+  backgroundColor: 'rgb(255 255 255 / 0.96)', border: '1px solid #EAE6DE',
+  borderRadius: '12px', color: '#26364D', fontSize: '12px',
+  boxShadow: '0 12px 28px -18px rgb(38 54 77 / 0.32)',
 } as const
 
 const RANGES = [
@@ -513,9 +514,9 @@ function SeoSection({ gsc, onNavigate }: { gsc: OverviewData['gsc']; onNavigate:
 /* ═══════════════════════ SECTION: Content ═══════════════════════ */
 function ContentSection({ aa, onNavigate }: { aa: OverviewData['articleAnalytics']; onNavigate: (t: string) => void }) {
   const dist = [
-    { name: 'Published', value: aa.statusCounts.PUBLISHED, color: '#1F6B43' },
-    { name: 'Draft', value: aa.statusCounts.DRAFT, color: '#1D4B37' },
-    { name: 'Scheduled', value: aa.statusCounts.SCHEDULED, color: '#1D4B37' },
+    { name: 'Published', value: aa.statusCounts.PUBLISHED, color: '#496A9A' },
+    { name: 'Draft', value: aa.statusCounts.DRAFT, color: '#6A7FB1' },
+    { name: 'Scheduled', value: aa.statusCounts.SCHEDULED, color: '#6A7FB1' },
   ].filter((d) => d.value > 0)
 
   const monthly = [...aa.monthly].slice(-12)
@@ -532,7 +533,7 @@ function ContentSection({ aa, onNavigate }: { aa: OverviewData['articleAnalytics
                     {dist.map((d, i) => <Cell key={i} fill={d.color} />)}
                   </Pie>
                   <Tooltip contentStyle={TOOLTIP_STYLE} />
-                  <Legend wrapperStyle={{ color: '#E7EDE8', fontSize: '12px' }} />
+                  <Legend wrapperStyle={{ color: '#485D78', fontSize: '12px' }} />
                 </PieChart>
               </ResponsiveContainer>
             </div>
@@ -615,12 +616,12 @@ function ContentSection({ aa, onNavigate }: { aa: OverviewData['articleAnalytics
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={monthly}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" vertical={false} />
-                <XAxis dataKey="month" stroke="#8A8F88" fontSize={11} tickLine={false} axisLine={false} />
-                <YAxis stroke="#8A8F88" fontSize={11} allowDecimals={false} tickLine={false} axisLine={false} width={28} />
-                <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: 'rgba(34,211,238,0.06)' }} />
-                <Legend wrapperStyle={{ color: '#E7EDE8', fontSize: '12px' }} />
-                <Bar dataKey="articles" name="Generated" fill="#1D4B37" radius={[4, 4, 0, 0]} maxBarSize={18} />
-                <Bar dataKey="published" name="Published" fill="#1D4B37" radius={[4, 4, 0, 0]} maxBarSize={18} />
+                <XAxis dataKey="month" stroke="#5D718A" fontSize={11} tickLine={false} axisLine={false} />
+                <YAxis stroke="#5D718A" fontSize={11} allowDecimals={false} tickLine={false} axisLine={false} width={28} />
+                <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: 'rgba(119,148,193,0.08)' }} />
+                <Legend wrapperStyle={{ color: '#485D78', fontSize: '12px' }} />
+                <Bar dataKey="articles" name="Generated" fill="#496A9A" radius={[4, 4, 0, 0]} maxBarSize={18} />
+                <Bar dataKey="published" name="Published" fill="#6A7FB1" radius={[4, 4, 0, 0]} maxBarSize={18} />
               </BarChart>
             </ResponsiveContainer>
           </div>
