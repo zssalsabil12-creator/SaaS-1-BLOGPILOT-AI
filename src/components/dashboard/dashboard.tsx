@@ -717,6 +717,8 @@ function MainContent({ onOpenPalette, onOpenShortcuts, hideHeader = false }: { o
   )
 }
 
+const AQUA_VISUAL_DEMO = process.env.NEXT_PUBLIC_AQUA_VISUAL_DEMO === 'true'
+
 export default function Dashboard() {
   const { isSidebarOpen, currentDashboardTab, setDashboardTab, user } = useAppStore()
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -798,6 +800,18 @@ export default function Dashboard() {
   }, [pathname])
 
   useEffect(() => {
+    if (AQUA_VISUAL_DEMO) {
+      useAppStore.getState().restoreSession({
+        id: 'aqua-visual-preview',
+        email: 'preview@example.invalid',
+        name: 'Preview Workspace',
+        credits: 10,
+        subscription: { plan: 'preview', status: 'active' },
+      })
+      setAuthChecking(false)
+      return
+    }
+
     let cancelled = false
     let timedOut = false
     const controller = new AbortController()
