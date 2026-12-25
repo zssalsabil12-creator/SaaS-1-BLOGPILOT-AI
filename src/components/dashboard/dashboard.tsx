@@ -19,7 +19,6 @@ import {
   Layers,
   Megaphone,
   Link2,
-  X,
   LayoutDashboard,
   MessageCircleQuestion,
   Bot,
@@ -642,8 +641,8 @@ function MainContent({ onOpenPalette, hideHeader = false }: { onOpenPalette: () 
           {showNudge && (
             <div className="mb-5 flex gap-2">
               <div className="flex-1"><ProNudge onUpgrade={() => setDashboardTab('billing')} /></div>
-              <Button variant="ghost" size="icon" onClick={dismissNudge} aria-label="Dismiss upgrade suggestion" className="size-8 shrink-0 text-muted-foreground">
-                <X className="size-4" />
+              <Button variant="ghost" size="sm" onClick={dismissNudge} aria-label="Dismiss upgrade suggestion" className="shrink-0 text-xs text-muted-foreground">
+                Dismiss
               </Button>
             </div>
           )}
