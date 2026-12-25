@@ -10,6 +10,8 @@ import { OpportunityCard } from './opportunity-card';
 import { EmptyState, InlineError, ListSkeleton, StatSkeleton, SectionCard, IntelligenceLoopBreadCrumb, Sparkline } from './dashboard-primitives';
 import { useTimeGreeting, useTodayFormatted } from '@/hooks/use-hydration-safe-time';
 
+const AQUA_VISUAL_DEMO = process.env.NEXT_PUBLIC_AQUA_VISUAL_DEMO === 'true'
+
 interface PlanItem {
   opportunityId: string;
   title: string;
@@ -184,6 +186,46 @@ export function GrowthCommandCenter() {
   }, [load]);
 
   useEffect(() => {
+    if (AQUA_VISUAL_DEMO) {
+      setItems([]);
+      setTotalActive(0);
+      setError(null);
+      setLoading(false);
+      setSteps(null);
+      setNextStep(null);
+      setOverview(null);
+      setActivity([]);
+      setPendingApprovals(0);
+      setData({
+        metrics: {
+          clicks28d: { value: 12480, trust: 'Sample data' },
+          clicksSeries: [
+            { date: 'Mon', clicks: 1480 },
+            { date: 'Tue', clicks: 1610 },
+            { date: 'Wed', clicks: 1540 },
+            { date: 'Thu', clicks: 1830 },
+            { date: 'Fri', clicks: 1760 },
+            { date: 'Sat', clicks: 2010 },
+            { date: 'Sun', clicks: 2250 },
+          ],
+          keywords: { value: 286, trust: 'Sample data' },
+          verifiedRevenue30d: { cents: 1927056, currency: 'USD', trust: 'Sample data' },
+          affiliateClicks30d: { value: 431, trust: 'Sample data' },
+          aiReadiness: { value: 78, articles: 12, trust: 'Sample data' },
+          observedAiClicks: { value: 236, trust: 'Sample data' },
+          openOpportunities: { value: 0, high: 0, trust: 'Preview only' },
+        },
+        plan: [],
+        freshness: {
+          gscLastSyncAt: null,
+          opportunitiesSeenAt: null,
+          hasGsc: false,
+          siteCount: 1,
+        },
+      });
+      return;
+    }
+
     const c = new AbortController();
     let deferredTimer: number | undefined;
 
@@ -216,6 +258,7 @@ export function GrowthCommandCenter() {
 
   const scopeLoaded = useRef(siteScope);
   useEffect(() => {
+    if (AQUA_VISUAL_DEMO) return
     if (scopeLoaded.current !== siteScope) {
       scopeLoaded.current = siteScope;
       autoRefreshed.current = false;
@@ -298,6 +341,7 @@ export function GrowthCommandCenter() {
             <span className="bp-cc-live-dot" aria-hidden />
             Growth command · {greetingText}{firstName ? `, ${firstName}` : ''}
             <span className="bp-cc-date">{todayLine}</span>
+            {AQUA_VISUAL_DEMO && <span className="bp-cc-date">Visual preview · sample data</span>}
           </div>
           <div className="mt-3 flex flex-col gap-3 xl:flex-row xl:items-end xl:justify-between">
             <div className="min-w-0 max-w-3xl">
@@ -437,7 +481,7 @@ export function GrowthCommandCenter() {
                     <span className="bp-cc-mini-label">Intelligence loop</span>
                     <p className="mt-1 text-xs text-muted-foreground">Data → decision → action → return</p>
                   </div>
-                  <Button size="sm" variant="ghost" className="shrink-0 rounded-md" onClick={() => refresh()} disabled={loading}>
+                  <Button size="sm" variant="ghost" className="shrink-0 rounded-md" onClick={() => refresh()} disabled={loading || AQUA_VISUAL_DEMO}>
                     <RefreshCw className={`size-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden />
                     <span className="hidden sm:inline ml-1">Refresh</span>
                   </Button>
