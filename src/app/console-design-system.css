@@ -1051,7 +1051,7 @@
   --ws-surface-raised: #FFFFFF;
   --ws-ink: #18231D;
   --ws-ink-soft: #46554B;
-  --ws-muted: #718077;
+  --ws-muted: #66756A;
   --ws-line: #E7ECE7;
   --ws-line-strong: #D8E2D9;
   --ws-accent: #1D6747;
@@ -1062,7 +1062,7 @@
   --ws-sidebar: #FFFEFC;
   --ws-sidebar-deep: #F8FAF7;
   --ws-sidebar-ink: #18231D;
-  --ws-sidebar-muted: #748278;
+  --ws-sidebar-muted: #66756A;
   --ws-sidebar-line: #E8EDE8;
   --ws-elevation-1: 0 1px 2px rgb(24 35 29 / 0.035), 0 5px 14px -10px rgb(24 35 29 / 0.12);
   --ws-elevation-2: 0 1px 2px rgb(24 35 29 / 0.035), 0 12px 28px -18px rgb(24 35 29 / 0.18);
@@ -1183,7 +1183,7 @@
   min-height: 30px;
   margin: 0 0 5px !important;
   padding: 6px 10px !important;
-  color: #89958C !important;
+  color: #66756A !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 11px !important;
   font-weight: 650 !important;
@@ -1247,7 +1247,7 @@
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar kbd {
-  color: #89958C !important;
+  color: #66756A !important;
   border: 1px solid #E7ECE7 !important;
   border-radius: 6px !important;
   background: #F7F9F6 !important;
@@ -1275,7 +1275,7 @@
 .blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar .sticky.bottom-0 button {
   min-height: 38px !important;
   border-radius: 11px !important;
-  color: #78867C !important;
+  color: #66756A !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 12px !important;
 }
@@ -1327,7 +1327,7 @@
   min-width: 42px;
   border: 1px solid #E5ECE5 !important;
   background: #F9FBF8 !important;
-  color: #77847A !important;
+  color: #66756A !important;
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-command-topbar button[aria-label="Search workspace"]:hover {
@@ -1465,7 +1465,7 @@
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-date {
   padding-left: 10px;
   border-left: 1px solid #DCE6DD !important;
-  color: #7B897F !important;
+  color: #66756A !important;
   font-size: 11px !important;
   font-weight: 500 !important;
 }
@@ -1536,7 +1536,7 @@
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-mini-label {
-  color: #6D7E72 !important;
+  color: #66756A !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 11px !important;
   font-weight: 650 !important;
@@ -1546,7 +1546,7 @@
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-next-index {
   margin-left: 10px;
-  color: #9AA79D !important;
+  color: #66756A !important;
   font-family: var(--font-plex-mono), monospace !important;
   font-size: 10px !important;
 }
@@ -1664,7 +1664,7 @@
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-metric > span:not(.bp-cc-metric-top) {
   display: block;
   margin-top: 6px;
-  color: #69786E !important;
+  color: #66756A !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 11.5px !important;
   font-weight: 600 !important;
@@ -1674,7 +1674,7 @@
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-metric small {
   display: block;
   margin-top: 5px;
-  color: #94A097 !important;
+  color: #66756A !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 10px !important;
 }
@@ -1816,7 +1816,7 @@
   padding: 5px 9px;
   border: 1px solid #E5ECE5;
   border-radius: 999px;
-  color: #6F7D73 !important;
+  color: #66756A !important;
   background: #F7FAF7;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 10px !important;
@@ -1847,7 +1847,7 @@
   place-items: center;
   border: 1px solid #E5ECE5;
   border-radius: 9px;
-  color: #6F8173;
+  color: #66756A;
   background: #F7FAF7;
   font-family: var(--font-plex-mono), monospace;
   font-size: 10px;
@@ -1865,7 +1865,7 @@
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-plan-row span:not(.bp-cc-plan-no) {
   display: block;
   margin-top: 4px;
-  color: #87938A !important;
+  color: #66756A !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 10px !important;
   letter-spacing: 0 !important;
@@ -1894,7 +1894,7 @@
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-signal-strip .text-xs {
-  color: #8B978E !important;
+  color: #66756A !important;
   font-size: 11px !important;
 }
 
@@ -1903,7 +1903,7 @@
   padding: 6px 10px !important;
   border: 1px solid #E8EEE8 !important;
   border-radius: 10px !important;
-  color: #69796E !important;
+  color: #66756A !important;
   background: #FBFCFA !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 10px !important;
@@ -1942,7 +1942,7 @@
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-fresh-list > div > span {
-  color: #79877D !important;
+  color: #66756A !important;
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-fresh-list strong {
@@ -1971,7 +1971,7 @@
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-activity small {
   display: block;
   margin-top: 3px;
-  color: #89958C !important;
+  color: #66756A !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 10px !important;
 }
@@ -1995,7 +1995,7 @@
 
 .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-clear-state p {
   max-width: 58ch;
-  color: #6D7C72 !important;
+  color: #66756A !important;
   font-size: 13px !important;
   line-height: 1.7;
 }
@@ -2040,7 +2040,7 @@
 
 .blogpilot-workspace-shell .bp-2027-workspace .metric-label {
   margin-top: 7px !important;
-  color: #6D7C72 !important;
+  color: #66756A !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 12px !important;
   font-weight: 600 !important;
@@ -2049,7 +2049,7 @@
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .metric-trust {
-  color: #8A978D !important;
+  color: #66756A !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 10px !important;
   letter-spacing: 0 !important;
@@ -2127,7 +2127,7 @@
 
 .blogpilot-workspace-shell .bp-2027-workspace input::placeholder,
 .blogpilot-workspace-shell .bp-2027-workspace textarea::placeholder {
-  color: #96A198 !important;
+  color: #66756A !important;
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .recharts-default-tooltip {
@@ -2139,7 +2139,7 @@
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .recharts-cartesian-axis-tick text {
-  fill: #829086 !important;
+  fill: #66756A !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 11px !important;
 }
@@ -2149,7 +2149,7 @@
 }
 
 .blogpilot-workspace-shell .bp-2027-workspace .dashboard-modern-ui table th {
-  color: #7B897F !important;
+  color: #66756A !important;
   font-family: var(--font-archivo), sans-serif !important;
   font-size: 11px !important;
   font-weight: 650 !important;
