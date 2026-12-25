@@ -60,6 +60,8 @@ describe('tab registry', () => {
       expect(DASHBOARD_TABS).toContain(legacy);
     }
     expect(isDashboardTab('growth-center')).toBe(false);
+    expect(isDashboardTab('affiliate-credentials')).toBe(false);
+    expect(DASHBOARD_TABS).not.toContain('affiliate-credentials' as never);
   });
 });
 
