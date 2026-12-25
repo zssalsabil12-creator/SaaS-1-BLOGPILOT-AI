@@ -1035,241 +1035,1245 @@
 }
 
 
+
 /* ==========================================================================
-   Final warm-paper enforcement for all dashboard shells
-   Keep the workspace consistently warm and light, including legacy rails,
-   mobile drawers and any shell rendered beneath a .dark root class.
+   BLOGPILOT 2027 — MODERN AI GROWTH WORKSPACE
+   Design principle: warm, calm and unmistakably advanced.
+   No ledger metaphors, no tiny mono labels, no hard square cards, no
+   decorative neon. The product's intelligence is expressed by hierarchy,
+   useful data, purposeful color and tactile interaction.
    ========================================================================== */
 
-.blogpilot-workspace-shell .blogpilot-command-shell,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell {
-  --bp-canvas: #FCFAF6;
-  --bp-canvas-deep: #F2EEE5;
-  --bp-sidebar: #FFFEFB;
-  --bp-sidebar-deep: #F7F5EF;
-  --bp-sidebar-line: rgba(24, 34, 28, 0.10);
-  --bp-sidebar-ink: #18221C;
-  --bp-sidebar-muted: #667168;
-  --bp2-bg: #FCFAF6;
-  --bp2-panel: rgb(255 255 255 / 0.96);
-  --bp2-panel-solid: #FFFFFF;
-  --bp2-ink: #18221C;
-  --bp2-muted: #667168;
-  --bp2-line: #E9E5DC;
-  --bp2-line-strong: #D9D3C7;
-  --bp2-accent: #1D4B37;
-  --bp2-accent-2: #2F6B4C;
-  --bp2-signal: #8F5A14;
-  --bp2-rail: #FFFEFB;
-  --bp2-rail-deep: #F7F5EF;
-  --dash-bg: 252 250 246;
-  --dash-surface: 255 255 255;
-  --dash-surface-2: 247 245 239;
-  --dash-line: 233 229 220;
-  --dash-ink: 17 22 20;
-  --dash-muted: 102 107 102;
-  background: linear-gradient(180deg, #FCFAF6 0%, #F2EEE5 100%) !important;
-  color: #111614 !important;
+.blogpilot-workspace-shell {
+  --ws-canvas: #FCFAF6;
+  --ws-surface: #FFFFFF;
+  --ws-surface-soft: #F6F8F5;
+  --ws-surface-raised: #FFFFFF;
+  --ws-ink: #18231D;
+  --ws-ink-soft: #46554B;
+  --ws-muted: #718077;
+  --ws-line: #E7ECE7;
+  --ws-line-strong: #D8E2D9;
+  --ws-accent: #1D6747;
+  --ws-accent-hover: #145236;
+  --ws-accent-soft: #E9F3EC;
+  --ws-accent-line: #CDE1D2;
+  --ws-signal: #A96B2E;
+  --ws-sidebar: #FFFEFC;
+  --ws-sidebar-deep: #F8FAF7;
+  --ws-sidebar-ink: #18231D;
+  --ws-sidebar-muted: #748278;
+  --ws-sidebar-line: #E8EDE8;
+  --ws-elevation-1: 0 1px 2px rgb(24 35 29 / 0.035), 0 5px 14px -10px rgb(24 35 29 / 0.12);
+  --ws-elevation-2: 0 1px 2px rgb(24 35 29 / 0.035), 0 12px 28px -18px rgb(24 35 29 / 0.18);
+  --ws-elevation-3: 0 2px 5px rgb(24 35 29 / 0.045), 0 20px 42px -22px rgb(24 35 29 / 0.22);
+  --bp-radius-sm: 10px;
+  --bp-radius-md: 14px;
+  --bp-radius-lg: 18px;
+  --bp-radius-xl: 22px;
 }
 
-.blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar,
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail,
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer {
-  background: linear-gradient(180deg, #FFFEFB 0%, #F7F5EF 100%) !important;
-  color: #18221C !important;
-  border-color: #E9E5DC !important;
-  box-shadow: 8px 0 28px -28px rgb(24 34 28 / 0.28) !important;
+.blogpilot-workspace-shell .bp-2027-workspace {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 92% 0%, rgb(218 235 222 / 0.30), transparent 32rem),
+    linear-gradient(180deg, #FCFAF6 0%, #F8F9F5 100%) !important;
+  color: var(--ws-ink) !important;
+  font-family: var(--font-archivo), "Segoe UI", sans-serif !important;
 }
 
-.blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .sticky.top-0,
-.blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .sticky.bottom-0,
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .sticky.top-0,
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .sticky.bottom-0,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .sticky.top-0,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .sticky.bottom-0,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .sticky.top-0,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .sticky.bottom-0 {
-  background: #FFFEFB !important;
-  color: #18221C !important;
-  border-color: #E9E5DC !important;
+.blogpilot-workspace-shell .bp-2027-workspace::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 76% 4%, rgb(255 255 255 / 0.72), transparent 25rem),
+    linear-gradient(135deg, transparent 0%, rgb(255 255 255 / 0.10) 100%);
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace,
+.blogpilot-workspace-shell .bp-2027-workspace * {
+  scrollbar-color: #D6E0D7 transparent;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .text-foreground {
+  color: var(--ws-ink) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .text-muted-foreground {
+  color: var(--ws-muted) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .text-brand,
+.blogpilot-workspace-shell .bp-2027-workspace .text-brand-strong {
+  color: var(--ws-accent) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bg-background,
+.blogpilot-workspace-shell .bp-2027-workspace .bg-card {
+  background: var(--ws-surface) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bg-muted {
+  background: var(--ws-surface-soft) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .border-border {
+  border-color: var(--ws-line) !important;
+}
+
+/* ── Navigation: quiet, spacious, unmistakably active ─────────────────── */
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar {
+  width: 260px;
+  background: linear-gradient(180deg, #FFFEFC 0%, #FAFBF8 100%) !important;
+  border-right: 1px solid var(--ws-sidebar-line) !important;
+  box-shadow: 10px 0 34px -32px rgb(24 35 29 / 0.28) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar > div > .sticky.top-0 {
+  padding: 22px 18px 18px !important;
+  background: rgb(255 254 252 / 0.94) !important;
+  border-bottom: 1px solid var(--ws-sidebar-line) !important;
+  backdrop-filter: blur(16px) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-sidebar-logo {
+  width: 42px !important;
+  height: 42px !important;
+  flex: 0 0 42px !important;
+  border: 1px solid rgb(29 103 71 / 0.12) !important;
+  border-radius: 14px !important;
+  color: #FFFFFF !important;
+  background: linear-gradient(145deg, #2C805A 0%, #1D6747 58%, #155236 100%) !important;
+  box-shadow: 0 7px 18px -12px rgb(29 103 71 / 0.52), inset 0 1px 0 rgb(255 255 255 / 0.22) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar .font-display {
+  color: #17251D !important;
+  font-family: var(--font-display-face), var(--font-archivo), sans-serif !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.045em !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar .font-mono {
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 550 !important;
+  letter-spacing: 0.015em !important;
+  text-transform: none !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar .sidebar-scroll {
+  padding-top: 16px !important;
+  padding-bottom: 14px !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar nav {
+  gap: 18px !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar nav button[aria-expanded] {
+  min-height: 30px;
+  margin: 0 0 5px !important;
+  padding: 6px 10px !important;
+  color: #89958C !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.025em !important;
+  text-transform: none !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar nav button[aria-expanded]:hover {
+  color: var(--ws-ink) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar .bp-nav-item {
+  min-height: 42px !important;
+  padding: 9px 12px !important;
+  gap: 12px !important;
+  border: 1px solid transparent !important;
+  border-radius: 13px !important;
+  color: #67756B !important;
+  background: transparent !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 550 !important;
+  letter-spacing: -0.01em !important;
   box-shadow: none !important;
+  transform: none !important;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar .bp-nav-item > svg {
+  width: 18px !important;
+  height: 18px !important;
+  color: #839087 !important;
+  transition: color 160ms ease, transform 160ms ease !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar .bp-nav-item:hover {
+  color: #1F3A2B !important;
+  background: #F3F7F3 !important;
+  border-color: #EAF0EA !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar .bp-nav-item:hover > svg {
+  color: var(--ws-accent) !important;
+  transform: translateX(1px);
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar .bp-nav-item[aria-current="page"] {
+  color: #155236 !important;
+  background: linear-gradient(100deg, #EAF4ED 0%, #F2F7F2 100%) !important;
+  border-color: #D7E8DA !important;
+  box-shadow: inset 3px 0 0 #2A8058, 0 2px 8px -8px rgb(29 103 71 / 0.24) !important;
+  font-weight: 650 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar .bp-nav-item[aria-current="page"] > svg {
+  color: #1D6747 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar .bp-nav-item > span[class*="bg-brand/"] {
+  display: none !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar kbd {
+  color: #89958C !important;
+  border: 1px solid #E7ECE7 !important;
+  border-radius: 6px !important;
+  background: #F7F9F6 !important;
+  font-size: 10px !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar [role="combobox"],
+.blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar .select-trigger {
+  min-height: 40px !important;
+  border: 1px solid #E6ECE6 !important;
+  border-radius: 12px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 2px 8px -7px rgb(24 35 29 / 0.24) !important;
+  color: #34463A !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar .sticky.bottom-0 {
+  padding: 12px !important;
+  background: rgb(255 254 252 / 0.96) !important;
+  border-top: 1px solid var(--ws-sidebar-line) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar .sticky.bottom-0 button {
+  min-height: 38px !important;
+  border-radius: 11px !important;
+  color: #78867C !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 12px !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-workspace-sidebar .sticky.bottom-0 button:hover {
+  color: #1D6747 !important;
+  background: #F0F5F0 !important;
+}
+
+/* ── Command bar: floating, translucent, and useful ───────────────────── */
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-command-topbar {
+  position: sticky !important;
+  top: 12px !important;
+  z-index: 30 !important;
+  min-height: 66px !important;
+  margin: 12px 18px 0 !important;
+  border: 1px solid rgb(226 234 226 / 0.92) !important;
+  border-radius: 18px !important;
+  background: rgb(255 255 255 / 0.82) !important;
+  box-shadow: 0 8px 28px -24px rgb(28 46 34 / 0.40), inset 0 1px 0 rgb(255 255 255 / 0.95) !important;
+  backdrop-filter: blur(22px) saturate(145%) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-command-topbar > div {
+  min-height: 64px !important;
+  padding: 11px 20px !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-command-topbar h1 {
+  color: #1B2A20 !important;
+  font-family: var(--font-display-face), var(--font-archivo), sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.035em !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-command-topbar button {
+  min-height: 38px !important;
+  border-radius: 11px !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-command-topbar button[aria-label="Search workspace"] {
+  min-width: 42px;
+  border: 1px solid #E5ECE5 !important;
+  background: #F9FBF8 !important;
+  color: #77847A !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-command-topbar button[aria-label="Search workspace"]:hover {
+  border-color: #CADBCD !important;
+  background: #FFFFFF !important;
+  color: #1D6747 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-command-topbar button[aria-label="Ask AI"] {
+  border: 1px solid #D4E6D9 !important;
+  background: #EDF5EF !important;
+  color: #1D6747 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-command-topbar button.btn-brand {
+  min-height: 40px !important;
+  padding: 0 16px !important;
+  border: 1px solid #1D6747 !important;
+  border-radius: 12px !important;
+  color: #FFFFFF !important;
+  background: linear-gradient(135deg, #267B53, #1D6747 72%) !important;
+  box-shadow: 0 5px 12px -9px rgb(29 103 71 / 0.72) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-command-topbar button.btn-brand:hover {
+  background: linear-gradient(135deg, #1D6747, #155236) !important;
+  box-shadow: 0 8px 18px -12px rgb(29 103 71 / 0.68) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-command-page-wrap {
+  width: min(100%, 1500px) !important;
+  max-width: 1500px !important;
+  padding: 28px 30px 48px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .main-scroll {
+  scrollbar-gutter: stable;
+}
+
+/* ── Typography: confident sans, reserved mono ────────────────────────── */
+
+.blogpilot-workspace-shell .bp-2027-workspace,
+.blogpilot-workspace-shell .bp-2027-workspace .dashboard-modern-ui {
+  font-family: var(--font-archivo), "Segoe UI", sans-serif !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .dashboard-modern-ui h1,
+.blogpilot-workspace-shell .bp-2027-workspace .dashboard-modern-ui h2,
+.blogpilot-workspace-shell .bp-2027-workspace .dashboard-modern-ui h3 {
+  color: #19261E !important;
+  font-family: var(--font-display-face), var(--font-archivo), sans-serif !important;
+  letter-spacing: -0.035em !important;
+  text-transform: none !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .dashboard-modern-ui .font-mono,
+.blogpilot-workspace-shell .bp-2027-workspace .dashboard-modern-ui .font-mono * {
+  font-family: var(--font-plex-mono), ui-monospace, monospace !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .masthead-rule {
+  padding: 0 0 20px !important;
+  margin-bottom: 24px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .masthead-rule h1 {
+  max-width: 54ch;
+  color: #19261E !important;
+  font-family: var(--font-display-face), var(--font-archivo), sans-serif !important;
+  font-size: clamp(1.8rem, 2.6vw, 2.45rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.05em !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .masthead-rule .dateline p:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid #DCEADE;
+  border-radius: 999px;
+  color: #246B49 !important;
+  background: #EFF6F0;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.025em !important;
+  text-transform: none !important;
+}
+
+/* ── Growth command center: insight-led composition ────────────────────── */
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-command-center {
+  display: grid;
+  gap: 22px !important;
+  color: var(--ws-ink) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-header {
+  padding: 4px 0 2px !important;
+  margin-bottom: 2px !important;
+  border: 0 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-eyebrow {
+  display: inline-flex !important;
+  width: fit-content;
+  align-items: center;
+  gap: 8px !important;
+  padding: 7px 11px !important;
+  border: 1px solid #E2ECE3 !important;
+  border-radius: 999px !important;
+  color: #52675A !important;
+  background: rgb(255 255 255 / 0.78) !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.015em !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-live-dot {
+  width: 7px !important;
+  height: 7px !important;
+  background: #2A9564 !important;
+  box-shadow: 0 0 0 4px rgb(42 149 100 / 0.11) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-date {
+  padding-left: 10px;
+  border-left: 1px solid #DCE6DD !important;
+  color: #7B897F !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-title {
+  max-width: 850px;
+  margin: 0 !important;
+  color: #18271F !important;
+  font-family: var(--font-display-face), var(--font-archivo), sans-serif !important;
+  font-size: clamp(2rem, 3.5vw, 3.1rem) !important;
+  line-height: 1.04 !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.055em !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-subtitle {
+  max-width: 700px;
+  margin-top: 12px !important;
+  color: #67766C !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.65fr) minmax(285px, 0.85fr) !important;
+  gap: 20px !important;
+  align-items: start !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-main,
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-aside {
+  display: grid;
+  min-width: 0;
+  gap: 18px !important;
+  align-content: start;
+}
+
+/* Focused next action card */
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-next {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 24px !important;
+  border: 1px solid #DCEBDE !important;
+  border-radius: 21px !important;
+  background:
+    radial-gradient(circle at 94% 4%, rgb(222 241 226 / 0.88), transparent 18rem),
+    linear-gradient(120deg, #FFFFFF 0%, #F4F9F4 100%) !important;
+  box-shadow: 0 10px 26px -22px rgb(34 91 57 / 0.30), inset 0 1px 0 #FFFFFF !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-next::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, #3B9B68, #1D6747);
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-next-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-mini-label {
+  color: #6D7E72 !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.035em !important;
+  text-transform: none !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-next-index {
+  margin-left: 10px;
+  color: #9AA79D !important;
+  font-family: var(--font-plex-mono), monospace !important;
+  font-size: 10px !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-next-signals {
+  display: inline-flex;
+  gap: 7px;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-next-signals span {
+  padding: 5px 9px;
+  border: 1px solid #E2EAE2;
+  border-radius: 999px;
+  color: #617367;
+  background: rgb(255 255 255 / 0.74);
+  font-family: var(--font-archivo), sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-next-body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-next-title {
+  display: inline-block;
+  max-width: 62ch;
+  color: #1A2B20 !important;
+  font-family: var(--font-display-face), var(--font-archivo), sans-serif !important;
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.04em !important;
+  text-align: left;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-next-copy {
+  max-width: 68ch;
+  margin-top: 9px !important;
+  color: #63736A !important;
+  font-size: 13px !important;
+  line-height: 1.65 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-next .btn-brand {
+  min-height: 42px !important;
+  flex: 0 0 auto;
+  padding: 0 16px !important;
+  border-radius: 12px !important;
+}
+
+/* Six key metrics — consistent geometry, distinct meaning */
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-metrics {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-metric,
+.blogpilot-workspace-shell .bp-2027-workspace .metric-card {
+  min-width: 0;
+  min-height: 142px !important;
+  padding: 17px 18px !important;
+  border: 1px solid #E7ECE7 !important;
+  border-radius: 17px !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FEFFFE 100%) !important;
+  box-shadow: 0 4px 14px -12px rgb(24 35 29 / 0.18) !important;
+  text-align: left;
+  transition: transform 170ms ease, border-color 170ms ease, box-shadow 170ms ease !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-metric:hover,
+.blogpilot-workspace-shell .bp-2027-workspace .metric-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: #D3E3D5 !important;
+  box-shadow: 0 12px 25px -20px rgb(24 74 44 / 0.28) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-metric-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px !important;
+  color: #859389 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-metric-top svg:first-child,
+.blogpilot-workspace-shell .bp-2027-workspace .metric-icon {
+  width: 34px !important;
+  height: 34px !important;
+  padding: 8px !important;
+  border: 1px solid #E0EBE1 !important;
+  border-radius: 11px !important;
+  color: #28754E !important;
+  background: #F0F6F0 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-metric strong,
+.blogpilot-workspace-shell .bp-2027-workspace .metric-value {
+  display: block;
+  overflow: hidden;
+  color: #1B2A21 !important;
+  font-family: var(--font-display-face), var(--font-archivo), sans-serif !important;
+  font-size: clamp(1.55rem, 2vw, 1.9rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.045em !important;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-metric > span:not(.bp-cc-metric-top) {
+  display: block;
+  margin-top: 6px;
+  color: #69786E !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-metric small {
+  display: block;
+  margin-top: 5px;
+  color: #94A097 !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 10px !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-metric-featured {
+  border-color: #EBDCC8 !important;
+  background: linear-gradient(145deg, #FFFDF9 0%, #FBF3E9 100%) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-metric-featured .bp-cc-metric-top svg:first-child {
+  border-color: #F0E0CC !important;
+  color: #A96B2E !important;
+  background: #FBF1E5 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-metric-featured strong {
+  color: #985A27 !important;
+}
+
+/* Side AI brief and data health */
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-brief {
+  position: relative;
+  overflow: hidden;
+  padding: 22px !important;
+  border: 1px solid #DCE9DE !important;
+  border-radius: 20px !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgb(220 240 225 / 0.86), transparent 13rem),
+    linear-gradient(145deg, #FFFFFF 0%, #F3F8F3 100%) !important;
+  color: #1B2A21 !important;
+  box-shadow: var(--ws-elevation-2) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-brief-orb {
+  display: grid;
+  width: 42px !important;
+  height: 42px !important;
+  margin-bottom: 16px;
+  place-items: center;
+  border: 1px solid #D8E8DA !important;
+  border-radius: 14px !important;
+  color: #26764D !important;
+  background: linear-gradient(145deg, #EDF6EE, #DDEEE0) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-brief .bp-cc-mini-label {
+  color: #5C7763 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-brief h2 {
+  margin-top: 7px;
+  color: #1B2A21 !important;
+  font-family: var(--font-display-face), var(--font-archivo), sans-serif !important;
+  font-size: 21px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.04em !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-brief p {
+  margin-top: 10px;
+  color: #65756A !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 12px !important;
+  line-height: 1.7 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-brief-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 17px;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-brief-actions button {
+  min-height: 36px !important;
+  border-radius: 10px !important;
+  font-size: 11px !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-brief-actions button:first-child {
+  border: 1px solid #1D6747 !important;
+  color: #FFFFFF !important;
+  background: #1D6747 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-brief-actions button:last-child {
+  border: 1px solid #DBE7DC !important;
+  color: #42634D !important;
+  background: rgb(255 255 255 / 0.74) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-side-block,
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-onboarding,
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-plan,
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-opportunities,
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-resume,
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-clear-state,
+.blogpilot-workspace-shell .bp-2027-workspace .card-premium,
+.blogpilot-workspace-shell .bp-2027-workspace .opp-card,
+.blogpilot-workspace-shell .bp-2027-workspace .chart-card,
+.blogpilot-workspace-shell .bp-2027-workspace .data-card {
+  border: 1px solid #E7ECE7 !important;
+  border-radius: 18px !important;
+  background: #FFFFFF !important;
+  box-shadow: var(--ws-elevation-1) !important;
   backdrop-filter: none !important;
 }
 
-.blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .text-foreground,
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .text-foreground,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .text-foreground,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .text-foreground {
-  color: #18221C !important;
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-plan,
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-opportunities,
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-onboarding,
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-side-block {
+  padding: 20px !important;
 }
 
-.blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .text-muted-foreground,
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .text-muted-foreground,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .text-muted-foreground,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .text-muted-foreground {
-  color: #667168 !important;
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px !important;
+  margin-bottom: 14px !important;
+  border-bottom: 1px solid #EDF1ED !important;
 }
 
-.blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item,
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-menu,
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-tool,
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .group.relative.flex,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-menu,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-tool,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .group.relative.flex {
-  color: #667168 !important;
-  background-color: transparent !important;
-  border-color: transparent !important;
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-section-head h2 {
+  margin-top: 4px;
+  color: #1C2B22 !important;
+  font-family: var(--font-display-face), var(--font-archivo), sans-serif !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.035em !important;
+  text-transform: none !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-count,
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-progress-count {
+  padding: 5px 9px;
+  border: 1px solid #E5ECE5;
+  border-radius: 999px;
+  color: #6F7D73 !important;
+  background: #F7FAF7;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-plan-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px 8px !important;
+  border-color: #EEF1ED !important;
+  border-radius: 12px !important;
+  transition: background 150ms ease, padding 150ms ease;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-plan-row:hover {
+  padding-left: 12px !important;
+  background: #F7FAF7 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-plan-no {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  place-items: center;
+  border: 1px solid #E5ECE5;
+  border-radius: 9px;
+  color: #6F8173;
+  background: #F7FAF7;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 10px;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-plan-row strong {
+  display: block;
+  color: #26372B !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+  line-height: 1.45;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-plan-row span:not(.bp-cc-plan-no) {
+  display: block;
+  margin-top: 4px;
+  color: #87938A !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 10px !important;
+  letter-spacing: 0 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #28744F !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 650 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-link:hover {
+  color: #145236 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-signal-strip {
+  padding: 16px 18px !important;
+  border: 1px solid #E7ECE7 !important;
+  border-radius: 16px !important;
+  background: rgb(255 255 255 / 0.82) !important;
   box-shadow: none !important;
 }
 
-.blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item:hover,
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-menu:hover,
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-tool:hover,
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .group.relative.flex:hover,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item:hover,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-menu:hover,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-tool:hover,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .group.relative.flex:hover {
-  color: #123527 !important;
-  background: #F0F4EF !important;
-  border-color: #E9E5DC !important;
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-signal-strip .text-xs {
+  color: #8B978E !important;
+  font-size: 11px !important;
 }
 
-.blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item[aria-current="page"],
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-tool[aria-current="page"],
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .group.relative.flex[aria-current="page"],
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item[aria-current="page"],
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-tool[aria-current="page"],
-.dark .blogpilot-workspace-shell .bp-nav-drawer .group.relative.flex[aria-current="page"] {
-  color: #123527 !important;
-  background: #E9F0EA !important;
-  border-color: #CBD9CD !important;
-  box-shadow: inset 2px 0 0 #1D4B37 !important;
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-step {
+  min-height: 34px;
+  padding: 6px 10px !important;
+  border: 1px solid #E8EEE8 !important;
+  border-radius: 10px !important;
+  color: #69796E !important;
+  background: #FBFCFA !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 10px !important;
 }
 
-.blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item[aria-current="page"] svg,
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-tool[aria-current="page"] svg,
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .group.relative.flex[aria-current="page"] svg,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item[aria-current="page"] svg,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-tool[aria-current="page"] svg,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-drawer .group.relative.flex[aria-current="page"] svg {
-  color: #1D4B37 !important;
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-step.is-done {
+  border-color: #CFE3D3 !important;
+  color: #236A46 !important;
+  background: #EFF7F0 !important;
 }
 
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-sidebar-logo,
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-rail-logo,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-sidebar-logo,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-rail-logo {
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-progress {
+  height: 7px !important;
+  border-radius: 999px !important;
+  background: #EDF2ED !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-progress span {
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, #2B8B5D, #58A979) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-fresh-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid #EEF2EE;
+  font-family: var(--font-archivo), sans-serif;
+  font-size: 11px;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-fresh-list > div:last-child {
+  border-bottom: 0;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-fresh-list > div > span {
+  color: #79877D !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-fresh-list strong {
+  color: #34493A !important;
+  font-weight: 650;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-activity li {
+  display: flex;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #EEF2EE;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-activity li:last-child {
+  border-bottom: 0;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-activity strong {
+  color: #324337 !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 650 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-activity small {
+  display: block;
+  margin-top: 3px;
+  color: #89958C !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 10px !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-metric-featured,
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-next,
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-brief {
+  isolation: isolate;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-clear-state {
+  padding: 28px !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-clear-state h2 {
+  margin-top: 10px;
+  color: #1C2B22 !important;
+  font-family: var(--font-display-face), var(--font-archivo), sans-serif !important;
+  font-size: 23px !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-cc-clear-state p {
+  max-width: 58ch;
+  color: #6D7C72 !important;
+  font-size: 13px !important;
+  line-height: 1.7;
+}
+
+/* ── Shared pages: smooth cards, clear controls and real hierarchy ─────── */
+
+.blogpilot-workspace-shell .bp-2027-workspace .card-premium,
+.blogpilot-workspace-shell .bp-2027-workspace .opp-card,
+.blogpilot-workspace-shell .bp-2027-workspace .chart-card,
+.blogpilot-workspace-shell .bp-2027-workspace .data-card,
+.blogpilot-workspace-shell .bp-2027-workspace .metric-card {
+  border: 1px solid #E7ECE7 !important;
+  border-radius: 17px !important;
+  background: #FFFFFF !important;
+  box-shadow: var(--ws-elevation-1) !important;
+  backdrop-filter: none !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .card-premium:hover,
+.blogpilot-workspace-shell .bp-2027-workspace .opp-card:hover {
+  border-color: #CFE1D2 !important;
+  box-shadow: var(--ws-elevation-3) !important;
+  transform: translateY(-2px) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .metric-card {
+  padding: 18px !important;
+  min-height: 130px !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .metric-icon {
+  display: grid;
+  width: 36px !important;
+  height: 36px !important;
+  padding: 9px !important;
+  place-items: center;
+  border: 1px solid #DDEADD !important;
+  border-radius: 12px !important;
+  color: #246F4B !important;
+  background: #F0F6F0 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .metric-label {
+  margin-top: 7px !important;
+  color: #6D7C72 !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .metric-trust {
+  color: #8A978D !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 10px !important;
+  letter-spacing: 0 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .section-header {
+  padding-bottom: 12px !important;
+  margin-bottom: 16px !important;
+  border-bottom: 1px solid #EAEFEA !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .section-title {
+  color: #314338 !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .ledger-row {
+  border-radius: 10px !important;
+  border-bottom-color: #EDF1ED !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .ledger-row:hover {
+  background: #F7FAF7 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .btn-brand,
+.blogpilot-workspace-shell .bp-2027-workspace button.bg-foreground {
+  min-height: 38px;
+  border: 1px solid #1D6747 !important;
+  border-radius: 12px !important;
   color: #FFFFFF !important;
-  background: linear-gradient(145deg, #245B42, #163D2C 60%, #10301F) !important;
-  border-color: rgb(29 75 55 / 0.18) !important;
-  box-shadow: 0 6px 16px -12px rgb(17 22 20 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.16) !important;
+  background: #1D6747 !important;
+  box-shadow: 0 5px 12px -10px rgb(29 103 71 / 0.65) !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-weight: 650 !important;
+  transition: background 150ms ease, box-shadow 150ms ease, transform 150ms ease !important;
 }
 
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-command-topbar,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-command-topbar {
-  background: rgb(252 250 246 / 0.96) !important;
-  color: #18221C !important;
-  border-color: #E9E5DC !important;
-  box-shadow: 0 8px 26px -24px rgb(24 34 28 / 0.24), inset 0 1px 0 #FFFFFF !important;
-  backdrop-filter: blur(14px) saturate(110%) !important;
+.blogpilot-workspace-shell .bp-2027-workspace .btn-brand:hover,
+.blogpilot-workspace-shell .bp-2027-workspace button.bg-foreground:hover {
+  background: #155236 !important;
+  box-shadow: 0 8px 18px -12px rgb(29 103 71 / 0.64) !important;
+  transform: translateY(-1px);
 }
 
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief {
-  border: 1px solid #E9E5DC !important;
-  background: linear-gradient(165deg, #FFFFFF, #F7F5EF 78%) !important;
-  color: #18221C !important;
-  box-shadow: 0 8px 24px -22px rgb(24 34 28 / 0.28) !important;
-}
-
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief .bp-cc-mini-label,
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief h2,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief .bp-cc-mini-label,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief h2 {
-  color: #18221C !important;
-}
-
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief p,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief p {
-  color: #667168 !important;
-}
-
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief-orb,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief-orb {
-  background: radial-gradient(circle, rgb(29 75 55 / 0.10), transparent 68%) !important;
-}
-
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief-actions button,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief-actions button {
-  border-color: #1D4B37 !important;
-  background: #1D4B37 !important;
-  color: #FFFFFF !important;
-}
-
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief-actions button:hover,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-brief-actions button:hover {
-  background: #123527 !important;
-  border-color: #123527 !important;
-}
-
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-date,
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-eyebrow,
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-mini-label,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-date,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-eyebrow,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-cc-mini-label {
-  color: #667168 !important;
-}
-
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-scrim,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-nav-scrim {
-  background: rgb(24 34 28 / 0.18) !important;
-  backdrop-filter: blur(1px) !important;
-}
-
-
-/* Final pine-accent cleanup for legacy dashboard controls. */
-.blogpilot-workspace-shell .blogpilot-command-shell,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell {
-  --bp-line: #E9E5DC;
-  --bp-line-strong: #D9D3C7;
-  --bp-muted: #667168;
-  --bp-accent: #1D4B37;
-  --bp-accent-strong: #123527;
-  --bp-accent-soft: #E9F0EA;
-}
-
-.blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item[aria-current="page"] > span:first-of-type,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item[aria-current="page"] > span:first-of-type {
-  background: rgb(29 75 55 / 0.07) !important;
-  border-color: rgb(29 75 55 / 0.14) !important;
+.blogpilot-workspace-shell .bp-2027-workspace .icon-tile {
+  border: 1px solid #E1EBE1 !important;
+  border-radius: 12px !important;
+  color: #26754C !important;
+  background: #F1F7F1 !important;
   box-shadow: none !important;
 }
 
-.blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item[aria-current="page"] > span:nth-of-type(2),
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .dashboard-sidebar .bp-nav-item[aria-current="page"] > span:nth-of-type(2) {
-  background: #1D4B37 !important;
+.blogpilot-workspace-shell .bp-2027-workspace input,
+.blogpilot-workspace-shell .bp-2027-workspace textarea,
+.blogpilot-workspace-shell .bp-2027-workspace select {
+  min-height: 40px;
+  border: 1px solid #DFE8DF !important;
+  border-radius: 11px !important;
+  background: #FFFFFF !important;
+  color: #26382C !important;
   box-shadow: none !important;
 }
 
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-active,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-active {
-  background: #1D4B37 !important;
-  box-shadow: 0 0 12px rgb(29 75 55 / 0.18) !important;
+.blogpilot-workspace-shell .bp-2027-workspace input:focus,
+.blogpilot-workspace-shell .bp-2027-workspace textarea:focus,
+.blogpilot-workspace-shell .bp-2027-workspace select:focus {
+  border-color: #78A989 !important;
+  box-shadow: 0 0 0 3px rgb(43 139 93 / 0.11) !important;
 }
 
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-tools,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-navigation-rail .bp-rail-tools {
-  scrollbar-color: rgb(24 34 28 / 0.18) transparent !important;
+.blogpilot-workspace-shell .bp-2027-workspace input::placeholder,
+.blogpilot-workspace-shell .bp-2027-workspace textarea::placeholder {
+  color: #96A198 !important;
 }
 
-.blogpilot-workspace-shell .blogpilot-command-shell .bp-command-topbar::after,
-.dark .blogpilot-workspace-shell .blogpilot-command-shell .bp-command-topbar::after {
-  background: linear-gradient(90deg, transparent, rgb(29 75 55 / 0.22), transparent) !important;
+.blogpilot-workspace-shell .bp-2027-workspace .recharts-default-tooltip {
+  border: 1px solid #E5ECE5 !important;
+  border-radius: 12px !important;
+  background: #FFFFFF !important;
+  box-shadow: var(--ws-elevation-2) !important;
+  font-family: var(--font-archivo), sans-serif !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .recharts-cartesian-axis-tick text {
+  fill: #829086 !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 11px !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .recharts-cartesian-grid line {
+  stroke: #EAF0EA !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .dashboard-modern-ui table th {
+  color: #7B897F !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.015em !important;
+  text-transform: none !important;
+  border-bottom-color: #E9EFE9 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .dashboard-modern-ui table td {
+  border-bottom-color: #EEF2EE !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .dashboard-modern-ui table tr:hover td {
+  background: #F7FAF7 !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .status-dot {
+  box-shadow: 0 0 0 3px rgb(45 128 84 / 0.09) !important;
+}
+
+.blogpilot-workspace-shell .bp-2027-workspace .bp-shimmer {
+  border-radius: 12px !important;
+  background: #EDF3ED !important;
+}
+
+/* Provenance stays visible, but reads like product metadata rather than a stamp. */
+.blogpilot-workspace-shell .bp-2027-workspace .assay-stamp,
+.blogpilot-workspace-shell .bp-2027-workspace .provenance {
+  border: 1px solid #E4EBE4 !important;
+  border-radius: 999px !important;
+  color: #65756A !important;
+  background: #F7FAF7 !important;
+  font-family: var(--font-archivo), sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.01em !important;
+  box-shadow: none !important;
+}
+
+/* ── Responsive refinements ───────────────────────────────────────────── */
+
+@media (max-width: 1180px) {
+  .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-aside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-brief {
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 850px) {
+  .blogpilot-workspace-shell .bp-2027-workspace .bp-command-page-wrap {
+    padding: 22px 20px 40px !important;
+  }
+  .blogpilot-workspace-shell .bp-2027-workspace .bp-command-topbar {
+    top: 8px !important;
+    margin: 8px 10px 0 !important;
+    border-radius: 15px !important;
+  }
+  .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .blogpilot-workspace-shell .bp-2027-workspace .bp-command-page-wrap {
+    padding: 18px 14px 32px !important;
+  }
+  .blogpilot-workspace-shell .bp-2027-workspace .bp-command-topbar {
+    min-height: 56px !important;
+    margin: 6px 8px 0 !important;
+    border-radius: 13px !important;
+  }
+  .blogpilot-workspace-shell .bp-2027-workspace .bp-command-topbar > div {
+    min-height: 54px !important;
+    padding: 8px 12px !important;
+  }
+  .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-title {
+    font-size: 2rem !important;
+  }
+  .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-eyebrow {
+    flex-wrap: wrap;
+  }
+  .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-next {
+    padding: 18px !important;
+  }
+  .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-next-body {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-next-body .btn-brand {
+    width: 100%;
+    justify-content: center;
+  }
+  .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+  .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-metric {
+    min-height: 128px !important;
+    padding: 13px !important;
+    border-radius: 14px !important;
+  }
+  .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-metric strong {
+    font-size: 1.35rem !important;
+  }
+  .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .blogpilot-workspace-shell .bp-2027-workspace .bp-cc-brief {
+    grid-row: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blogpilot-workspace-shell .bp-2027-workspace *,
+  .blogpilot-workspace-shell .bp-2027-workspace *::before,
+  .blogpilot-workspace-shell .bp-2027-workspace *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
