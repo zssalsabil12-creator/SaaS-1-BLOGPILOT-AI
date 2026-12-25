@@ -84,7 +84,6 @@ const ContentBriefPage = dynamic(() => import('./content-brief-page'), { loading
 const ContentCalendarPage = dynamic(() => import('./content-calendar-page'), { loading: () => <TabFallback />, ssr: false })
 const HistoryPage = dynamic(() => import('./history-page'), { loading: () => <TabFallback />, ssr: false })
 const ConnectedSitesPage = dynamic(() => import('./connected-sites-page'), { loading: () => <TabFallback />, ssr: false })
-const PaymentCredentialsPage = dynamic(() => import('./payment-credentials-page'), { loading: () => <TabFallback />, ssr: false })
 const AffiliateCampaignsPage = dynamic(() => import('./affiliate-campaigns-page'), { loading: () => <TabFallback />, ssr: false })
 const BillingPage = dynamic(() => import('./billing-page'), { loading: () => <TabFallback />, ssr: false })
 const EditorPage = dynamic(() => import('./editor-page'), { loading: () => <TabFallback />, ssr: false })
@@ -169,7 +168,6 @@ const NAV_GROUPS: NavGroup[] = [
       { id: 'reports', label: 'Reports', icon: FileText },
       { id: 'integrations', label: 'Integrations', icon: Plug },
       { id: 'usage', label: 'Usage', icon: Gauge },
-      { id: 'affiliate-credentials', label: 'External Credentials', icon: Wallet },
       { id: 'billing', label: 'Billing', icon: CreditCard },
       { id: 'settings', label: 'Settings', icon: Settings },
     ],
@@ -177,7 +175,7 @@ const NAV_GROUPS: NavGroup[] = [
 ]
 
 const TAB_TITLES: Record<DashboardTab, string> = {
-  command: 'Growth Command Center',
+  command: 'Growth overview',
   opportunities: 'Opportunity Ledger',
   ask: 'Ask Growth Engine',
   autopilot: 'Autopilot',
@@ -198,7 +196,6 @@ const TAB_TITLES: Record<DashboardTab, string> = {
   'link-library': 'Link Library',
   'connected-sites': 'Connected Sites',
   'affiliate-campaigns': 'Affiliate Campaigns',
-  'affiliate-credentials': 'External Payment Credentials',
   billing: 'Billing',
   editor: 'Editor',
   agency: 'Agency Ledger',
@@ -230,7 +227,6 @@ const TAB_DESCRIPTIONS: Record<DashboardTab, string> = {
   'link-library': 'Manage affiliate, product, tool, and resource links for AI content generation',
   'connected-sites': 'Manage WordPress and publishing destinations',
   'affiliate-campaigns': 'Commercial content clusters with real click tracking',
-  'affiliate-credentials': 'Optional third-party payment credentials for your external business. BlogPilot subscription billing is managed separately through Polar.',
   billing: 'Plans, credits and payment methods',
   editor: 'Edit your article',
   agency: 'Clients, sites, team roles and invitations',
@@ -253,14 +249,14 @@ function CreditsPill({ compact = false }: { compact?: boolean }) {
       )}
       title={`${credits} generation credits available`}
     >
-      <Zap className={cn('shrink-0 text-brand', compact ? 'size-3.5' : 'size-4')} />
-      {!compact && (
+      {compact ? (
+        <span className="text-[11px] font-semibold tabular-nums">{credits} credits</span>
+      ) : (
         <div className="flex min-w-0 flex-1 flex-col">
           <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">Credits</span>
           <span className="text-sm font-bold tabular-nums">{credits}</span>
         </div>
       )}
-      {compact && <span className="text-xs font-bold tabular-nums">{credits}</span>}
       {!compact && low && <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-400">Low</span>}
     </div>
   )
@@ -380,7 +376,7 @@ function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (
   )
 }
 
-const NAV_COLLAPSE_KEY = 'bp_nav_collapsed_groups'
+const NAV_COLLAPSE_KEY = 'bp_nav_collapsed_groups_v2'
 
 function readCollapsedGroups(): Record<string, boolean> {
   try {
@@ -401,8 +397,9 @@ function SidebarContent({
 }) {
   const { currentDashboardTab, toggleSidebar } = useAppStore()
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>(() => {
-    if (typeof window === 'undefined') return {}
-    return readCollapsedGroups()
+    if (typeof window === 'undefined') return { Grow: true, Manage: true }
+    const saved = readCollapsedGroups()
+    return Object.keys(saved).length > 0 ? saved : { Grow: true, Manage: true }
   })
   const toggleGroup = (label: string) => {
     setCollapsedGroups((prev) => {
@@ -416,7 +413,6 @@ function SidebarContent({
     onMobileClose?.()
   }
   const renderNavItem = (item: NavItem) => {
-    const Icon = item.icon
     const isActive = currentDashboardTab === item.id
     const button = (
       <button
@@ -438,16 +434,10 @@ function SidebarContent({
         {isActive && !collapsed && (
           <motion.span layoutId="dashboard-active-rail" aria-hidden className="absolute left-0 top-1/2 z-10 h-6 w-[3px] -translate-y-1/2 rounded-r-full bg-brand" transition={{ type: 'spring', stiffness: 420, damping: 30 }} />
         )}
-        <Icon className={cn('relative z-10 size-[18px] shrink-0', isActive ? 'text-brand' : 'text-muted-foreground group-hover:text-foreground')} aria-hidden />
-        {!collapsed && (
-          <>
-            <span className="relative z-10 truncate text-[13px]">{item.label}</span>
-            {item.hint ? (
-              <kbd className="relative z-10 ml-auto hidden shrink-0 rounded-[3px] border border-white/10 px-1.5 py-0.5 font-mono text-[9px] font-medium tracking-wide text-white/35 lg:inline">
-                {item.hint}
-              </kbd>
-            ) : null}
-          </>
+        {collapsed ? (
+          <span className="relative z-10 text-[11px] font-semibold uppercase text-muted-foreground">{item.label.slice(0, 1)}</span>
+        ) : (
+          <span className="relative z-10 truncate text-[13px]">{item.label}</span>
         )}
       </button>
     )
@@ -511,7 +501,6 @@ function SidebarContent({
         <nav aria-label="Workspace navigation" className="flex flex-col gap-4 px-3 pb-2">
           {NAV_GROUPS.map((group) => {
             const isCollapsed = Boolean(collapsedGroups[group.label])
-            const hasActive = group.items.some((i) => i.id === currentDashboardTab)
             return (
               <div key={group.label}>
                 {!collapsed ? (
@@ -523,8 +512,7 @@ function SidebarContent({
                     className="mb-1.5 flex w-full items-center gap-1 rounded px-3 py-1 text-left font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <span className="flex-1 truncate">{group.label}</span>
-                    {hasActive && !isCollapsed && <span className="size-1.5 rounded-full bg-brand" aria-hidden />}
-                    <ChevronDown className={cn('size-3.5 transition-transform duration-200', isCollapsed && '-rotate-90')} aria-hidden />
+                    <span className="ml-auto text-[10px] font-medium text-muted-foreground/60" aria-hidden>{isCollapsed ? '+' : '−'}</span>
                   </button>
                 ) : (
                   <div className="mx-auto mb-2 h-px w-6 bg-border/60" aria-hidden />
@@ -539,8 +527,8 @@ function SidebarContent({
       </ScrollArea>
       {/* Compact workspace utility footer */}
       <div className={cn('shrink-0 border-t border-border bg-transparent px-3 py-2.5', collapsed && 'px-2')}>
-        <Button variant="ghost" onClick={toggleSidebar} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} className={cn('w-full rounded-xl text-muted-foreground hover:bg-muted hover:text-foreground', collapsed && 'px-2')} size={collapsed ? 'icon' : 'sm'}>
-          {collapsed ? <ChevronsRight className="size-4" /> : <><ChevronsLeft className="size-4" /><span className="ml-1">Collapse</span></>}
+        <Button variant="ghost" onClick={toggleSidebar} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} className={cn('w-full rounded-xl text-xs text-muted-foreground hover:bg-muted hover:text-foreground', collapsed && 'px-2')} size="sm">
+          {collapsed ? 'Expand' : 'Collapse sidebar'}
         </Button>
       </div>
     </div>
@@ -568,10 +556,10 @@ function readNudge(): boolean {
 }
 function notifyNudge() { nudgeListeners.forEach((fn) => fn()) }
 
-function MainContent({ onOpenPalette, onOpenShortcuts, hideHeader = false }: { onOpenPalette: () => void; onOpenShortcuts: () => void; hideHeader?: boolean }) {
+function MainContent({ onOpenPalette, hideHeader = false }: { onOpenPalette: () => void; hideHeader?: boolean }) {
   const { currentDashboardTab, user, setDashboardTab, currentArticleId } = useAppStore()
   const pageTitle = TAB_TITLES[currentDashboardTab] || 'Dashboard'
-  const groupLabel = NAV_GROUPS.find((g) => g.items.some((i) => i.id === currentDashboardTab))?.label
+  const groupLabel = currentDashboardTab === 'command' ? undefined : NAV_GROUPS.find((g) => g.items.some((i) => i.id === currentDashboardTab))?.label
   const isEditor = currentDashboardTab === 'editor'
   const nudgeDismissed = useSyncExternalStore(subscribeNudge, readNudge, () => false)
   const dismissNudge = () => {
@@ -601,7 +589,6 @@ function MainContent({ onOpenPalette, onOpenShortcuts, hideHeader = false }: { o
       case 'distribute': return <DistributePage />
       case 'link-library': return <LinkLibraryPage />
       case 'connected-sites': return <ConnectedSitesPage />
-      case 'affiliate-credentials': return <PaymentCredentialsPage />
       case 'affiliate-campaigns': return <AffiliateCampaignsPage />
       case 'billing': return <BillingPage />
       case 'agency': return <AgencyPage />
@@ -637,51 +624,34 @@ function MainContent({ onOpenPalette, onOpenShortcuts, hideHeader = false }: { o
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               onClick={onOpenPalette}
-              className="hidden items-center gap-2 rounded-md border border-border/80 bg-card/80 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:border-brand/30 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline-flex"
+              className="rounded-lg border border-border/80 bg-white/70 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-brand/30 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label="Search workspace"
             >
-              <Search className="size-3.5" aria-hidden />
-              <span className="hidden 2xl:inline">Search workspace</span>
-              <kbd className="ml-1 hidden rounded-[3px] border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] font-medium tracking-wide text-muted-foreground lg:inline">
-                ⌘K
-              </kbd>
+              Search
             </button>
             <button
               onClick={() => setDashboardTab('ask')}
-              className="hidden items-center gap-1.5 rounded-md border border-brand/15 bg-brand/[0.06] px-3 py-1.5 text-xs font-semibold text-brand-strong transition-all hover:border-brand/30 hover:bg-brand/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:inline-flex"
+              className="rounded-lg border border-brand/15 bg-brand/[0.06] px-3 py-1.5 text-xs font-semibold text-brand-strong transition-colors hover:border-brand/30 hover:bg-brand/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label="Ask AI"
             >
-              <MessageCircleQuestion className="size-3.5" aria-hidden />
-              <span>Ask AI</span>
-            </button>
-            <button
-              onClick={onOpenShortcuts}
-              className="hidden size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline-flex"
-              aria-label="Keyboard shortcuts (press ?)"
-              title="Keyboard shortcuts (?)"
-            >
-              <Keyboard className="size-4" aria-hidden />
+              Ask AI
             </button>
             <button
               onClick={() => setDashboardTab('generate-article')}
-              className="btn-brand inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-white shadow-sm shadow-brand/30 transition-all hover:shadow-md hover:shadow-brand/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98]"
+              className="btn-brand rounded-lg px-3.5 py-2 text-xs font-semibold text-white"
               aria-label="Create a new article"
             >
-              <Plus className="size-3.5" aria-hidden />
-              <span className="hidden md:inline">New article</span>
-              <span className="md:hidden">New</span>
+              New article
             </button>
-            <span className="mx-0.5 hidden h-5 w-px bg-border lg:block" aria-hidden />
             <div className="hidden lg:block"><CreditsPill compact /></div>
             <NotificationsBell />
             <button
               type="button"
               onClick={() => setDashboardTab('settings')}
-              className="grid size-9 shrink-0 place-items-center rounded-lg border border-transparent text-muted-foreground transition-colors hover:border-border hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label="Account settings"
-              title="Account settings"
             >
-              <Settings className="size-4" aria-hidden />
+              Settings
             </button>
           </div>
         </div>
@@ -928,10 +898,7 @@ export default function Dashboard() {
           <header className="bp-command-topbar topbar-hairline sticky top-0 z-30 flex items-center gap-3 border-b border-border bg-background/95 px-4 py-3 backdrop-blur">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="shrink-0">
-                  <Menu className="size-5" />
-                  <span className="sr-only">Open menu</span>
-                </Button>
+                <Button variant="ghost" size="sm" className="shrink-0">Menu</Button>
               </SheetTrigger>
               <SheetContent side="left" className="bp-mobile-nav-glass w-72 border-border bg-background/70 p-0">
                 <SheetTitle className="sr-only">Workspace navigation</SheetTitle>
@@ -944,16 +911,16 @@ export default function Dashboard() {
                 <p className="truncate text-[11px] leading-tight text-muted-foreground">Workspace</p>
               </div>
               <div className="flex shrink-0 items-center gap-1.5">
-                <button onClick={() => setPaletteOpen(true)} className="flex size-8 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Search workspace">
-                  <Search className="size-4" />
+                <button onClick={() => setPaletteOpen(true)} className="rounded-lg border border-border bg-white/70 px-3 py-2 text-xs text-muted-foreground" aria-label="Search workspace">
+                  Search
                 </button>
-                <button onClick={() => setDashboardTab('generate-article')} className="inline-flex size-8 items-center justify-center rounded-lg bg-brand text-white transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Create a new article">
-                  <Plus className="size-4" />
+                <button onClick={() => setDashboardTab('generate-article')} className="rounded-lg bg-brand px-3 py-2 text-xs font-semibold text-white" aria-label="Create a new article">
+                  New
                 </button>
               </div>
             </div>
           </header>
-          <MainContent onOpenPalette={() => setPaletteOpen(true)} onOpenShortcuts={() => setShortcutsOpen(true)} hideHeader />
+          <MainContent onOpenPalette={() => setPaletteOpen(true)} hideHeader />
         </div>
       ) : (
         <>
@@ -968,7 +935,7 @@ export default function Dashboard() {
           </motion.aside>
 
           <main id="workspace-main" className="relative z-10 flex min-w-0 flex-1 flex-col overflow-hidden" tabIndex={-1}>
-            <MainContent onOpenPalette={() => setPaletteOpen(true)} onOpenShortcuts={() => setShortcutsOpen(true)} />
+            <MainContent onOpenPalette={() => setPaletteOpen(true)} />
           </main>
         </>
       )}
