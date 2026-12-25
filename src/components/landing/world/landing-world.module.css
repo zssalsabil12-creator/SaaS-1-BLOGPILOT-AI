@@ -1,14 +1,13 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   THE SURVEY — BlogPilot landing styles
+   BLOGPILOT LANDING — clean creamy-white canvas and blue-slate accents.
 
-   One material world, and it is PAPER. The page is a cartographer's table:
-   a sheet of graph paper, a terraced survey model resting on it, and a
-   copper route plotted across the model. The DOM is printed on that table —
-   white sheets laid on the drawing, ink type, hairline rules.
+   The hero uses a quiet ambient gradient rather than a visible grid or heavy
+   paper texture. White surfaces, slate typography and a restrained blue
+   accent keep the landing visually connected to the frosted-glass workspace.
 
    Type voices:
      display  — Bricolage Grotesque, structural headlines
-     serif    — Spectral, the hero and the verdicts (a publication, not a deck)
+     serif    — Spectral, the hero and the verdicts
      sans     — Archivo, body
      mono     — IBM Plex Mono, figures, labels, rules
    ══════════════════════════════════════════════════════════════════════════ */
@@ -41,7 +40,7 @@
   color: var(--ink);
 }
 
-/* The paper itself: a warm off-white with a tooth, never a flat fill. */
+/* Ambient light: soft ivory and periwinkle gradients, never a visible texture. */
 .world::before {
   content: "";
   position: absolute;
@@ -556,7 +555,7 @@
 .priceRow[data-featured='true'] {
   padding-left: 1.15rem;
   padding-right: 1.15rem;
-  background: linear-gradient(90deg, rgba(73, 106, 154, 0.09), rgba(29, 75, 55, 0) 78%);
+  background: linear-gradient(90deg, rgba(73, 106, 154, 0.09), rgba(73, 106, 154, 0) 78%);
   box-shadow: inset 2px 0 0 #496A9A;
 }
 
