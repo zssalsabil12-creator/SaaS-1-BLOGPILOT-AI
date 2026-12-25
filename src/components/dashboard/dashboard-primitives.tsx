@@ -37,10 +37,11 @@ export function PageHeader({
   description,
   action,
   kicker,
+  icon: Icon,
 }: {
   title: string
   description?: string
-  icon?: React.ComponentType<{ className?: string }>
+  icon?: React.ComponentType<{ className?: string; strokeWidth?: number }>
   action?: React.ReactNode
   kicker?: string
 }) {
@@ -54,11 +55,18 @@ export function PageHeader({
         </div>
       )}
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div className="min-w-0">
-          <h1 className="font-display text-[30px] font-semibold leading-[1.06] tracking-[-0.02em] text-foreground text-balance sm:text-[38px]">
-            {title}
-          </h1>
-          {description && <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-muted-foreground">{description}</p>}
+        <div className="flex min-w-0 items-start gap-3.5">
+          {Icon && (
+            <span className="bp-page-icon mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-[14px]" aria-hidden>
+              <Icon className="size-[21px]" strokeWidth={1.8} />
+            </span>
+          )}
+          <div className="min-w-0">
+            <h1 className="font-display text-[30px] font-semibold leading-[1.12] tracking-[-0.025em] text-foreground text-balance sm:text-[38px]">
+              {title}
+            </h1>
+            {description && <p className="mt-2.5 max-w-2xl text-[14px] leading-relaxed text-muted-foreground">{description}</p>}
+          </div>
         </div>
         {action && <div className="shrink-0">{action}</div>}
       </div>
@@ -79,11 +87,12 @@ export function StatCard({
   sublabel,
   trend,
   provenance,
+  icon: Icon,
 }: {
   label: string
   value: string | number
   sublabel?: string
-  icon?: React.ComponentType<{ className?: string }>
+  icon?: React.ComponentType<{ className?: string; strokeWidth?: number }>
   trend?: string
   accent?: 'stamp' | 'slate' | 'assay'
   provenance?: Provenance
@@ -92,7 +101,12 @@ export function StatCard({
   const trendNegative = trend ? /^[-↘↓]|down/i.test(trend.trim()) : false
   return (
     <div className="metric-card group relative">
-      <div className="flex items-start justify-end gap-3">
+      <div className="flex items-start justify-between gap-3">
+        {Icon ? (
+          <span className="metric-icon flex size-9 shrink-0 items-center justify-center rounded-[12px]" aria-hidden>
+            <Icon className="size-[17px]" strokeWidth={1.85} />
+          </span>
+        ) : <span aria-hidden className="size-9" />}
         {trend && (
           <span
             className={cn(
@@ -130,10 +144,11 @@ export function SectionCard({
   action,
   children,
   className,
+  icon: Icon,
 }: {
   title?: string
   description?: string
-  icon?: React.ComponentType<{ className?: string }>
+  icon?: React.ComponentType<{ className?: string; strokeWidth?: number }>
   action?: React.ReactNode
   children: React.ReactNode
   className?: string
@@ -142,9 +157,16 @@ export function SectionCard({
     <section className={cn(className)}>
       {(title || action) && (
         <div className="section-header mb-4">
-          <div className="min-w-0">
-            {title && <h3 className="section-title truncate">{title}</h3>}
-            {description && <p className="text-xs text-muted-foreground mt-0.5 hidden sm:block">{description}</p>}
+          <div className="flex min-w-0 items-center gap-2.5">
+            {Icon && (
+              <span className="bp-section-icon flex size-8 shrink-0 items-center justify-center rounded-[10px]" aria-hidden>
+                <Icon className="size-[16px]" strokeWidth={1.9} />
+              </span>
+            )}
+            <div className="min-w-0">
+              {title && <h3 className="section-title truncate">{title}</h3>}
+              {description && <p className="mt-0.5 hidden text-[12.5px] leading-relaxed text-muted-foreground sm:block">{description}</p>}
+            </div>
           </div>
           {action && <div className="shrink-0">{action}</div>}
         </div>
@@ -200,7 +222,7 @@ export function EmptyState({
   onAction,
   hint,
 }: {
-  icon?: React.ComponentType<{ className?: string }>
+  icon?: React.ComponentType<{ className?: string; strokeWidth?: number }>
   title: string
   description: string
   actionLabel?: string

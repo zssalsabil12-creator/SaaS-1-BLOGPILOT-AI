@@ -4,12 +4,36 @@ import { useState, useEffect, useSyncExternalStore } from 'react'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion'
 import {
+  BadgeDollarSign,
+  BarChart3,
+  Building2,
+  CalendarDays,
+  CircleDollarSign,
+  ClipboardList,
+  CreditCard,
+  Eye,
+  FilePlus,
+  FileText,
+  Gauge,
+  Globe,
+  Layers,
+  LayoutDashboard,
+  Lightbulb,
+  Link,
+  MessageCircleQuestion,
+  MousePointerClick,
+  PenLine,
+  Plug,
+  Search,
+  Settings,
+  Share2,
+  Target,
+  TrendingDown,
+  Workflow,
   ChevronRight,
   Menu,
-  Search,
-  MessageCircleQuestion,
   Keyboard,
-  Settings,
+  type LucideIcon,
 } from 'lucide-react'
 import dynamic from 'next/dynamic'
 import { cn } from '@/lib/utils'
@@ -139,6 +163,38 @@ const NAV_GROUPS: NavGroup[] = [
     ],
   },
 ]
+
+
+const NAV_ICON_BY_TAB: Record<DashboardTab, LucideIcon> = {
+  command: LayoutDashboard,
+  opportunities: Lightbulb,
+  ask: MessageCircleQuestion,
+  autopilot: Workflow,
+  keywords: Search,
+  competitors: Target,
+  'content-strategy': Layers,
+  analytics: BarChart3,
+  revenue: CircleDollarSign,
+  'generate-article': FilePlus,
+  'content-brief': ClipboardList,
+  calendar: CalendarDays,
+  history: FileText,
+  decay: TrendingDown,
+  'ai-search-auditor': Search,
+  'ai-visibility': Eye,
+  monetization: BadgeDollarSign,
+  distribute: Share2,
+  'link-library': Link,
+  'connected-sites': Globe,
+  'affiliate-campaigns': MousePointerClick,
+  editor: PenLine,
+  billing: CreditCard,
+  agency: Building2,
+  reports: FileText,
+  integrations: Plug,
+  usage: Gauge,
+  settings: Settings,
+}
 
 const TAB_TITLES: Record<DashboardTab, string> = {
   command: 'Growth overview',
@@ -364,6 +420,7 @@ function SidebarContent({
   }
   const renderNavItem = (item: NavItem) => {
     const isActive = currentDashboardTab === item.id
+    const Icon = NAV_ICON_BY_TAB[item.id]
     const button = (
       <button
         key={item.id}
@@ -371,7 +428,7 @@ function SidebarContent({
         aria-current={isActive ? 'page' : undefined}
         title={collapsed ? item.label : undefined}
         className={cn(
-          'bp-nav-item group relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+          'bp-nav-item group relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
           collapsed && 'justify-center px-2',
           isActive
             ? 'bg-brand/[0.1] font-semibold text-foreground'
@@ -384,11 +441,10 @@ function SidebarContent({
         {isActive && !collapsed && (
           <motion.span layoutId="dashboard-active-rail" aria-hidden className="absolute left-0 top-1/2 z-10 h-6 w-[3px] -translate-y-1/2 rounded-r-full bg-brand" transition={{ type: 'spring', stiffness: 420, damping: 30 }} />
         )}
-        {collapsed ? (
-          <span className="relative z-10 text-[11px] font-semibold uppercase text-muted-foreground">{item.label.slice(0, 1)}</span>
-        ) : (
-          <span className="relative z-10 truncate text-[13px]">{item.label}</span>
-        )}
+        <span className={cn('bp-nav-icon relative z-10 flex size-8 shrink-0 items-center justify-center rounded-[10px]', isActive && 'is-active')}>
+          <Icon className="size-[17px]" strokeWidth={1.85} aria-hidden />
+        </span>
+        {!collapsed && <span className="relative z-10 truncate text-[13.5px]">{item.label}</span>}
       </button>
     )
     if (collapsed) {
@@ -577,21 +633,24 @@ function MainContent({ onOpenPalette, hideHeader = false }: { onOpenPalette: () 
               className="rounded-lg border border-border/80 bg-white/70 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-brand/30 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label="Search workspace"
             >
-              Search
+              <Search className="size-4" strokeWidth={1.9} aria-hidden />
+              <span className="hidden sm:inline">Search</span>
             </button>
             <button
               onClick={() => setDashboardTab('ask')}
               className="rounded-lg border border-brand/15 bg-brand/[0.06] px-3 py-1.5 text-xs font-semibold text-brand-strong transition-colors hover:border-brand/30 hover:bg-brand/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label="Ask AI"
             >
-              Ask AI
+              <MessageCircleQuestion className="size-4" strokeWidth={1.9} aria-hidden />
+              <span className="hidden sm:inline">Ask AI</span>
             </button>
             <button
               onClick={() => setDashboardTab('generate-article')}
               className="btn-brand rounded-lg px-3.5 py-2 text-xs font-semibold text-white"
               aria-label="Create a new article"
             >
-              New article
+              <FilePlus className="size-4" strokeWidth={1.9} aria-hidden />
+              <span className="hidden sm:inline">New article</span>
             </button>
             <div className="hidden lg:block"><CreditsPill compact /></div>
             <NotificationsBell />
@@ -601,7 +660,8 @@ function MainContent({ onOpenPalette, hideHeader = false }: { onOpenPalette: () 
               className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label="Account settings"
             >
-              Settings
+              <Settings className="size-4" strokeWidth={1.9} aria-hidden />
+              <span className="hidden sm:inline">Settings</span>
             </button>
           </div>
         </div>
