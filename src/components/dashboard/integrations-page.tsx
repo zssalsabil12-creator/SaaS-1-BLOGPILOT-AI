@@ -120,9 +120,6 @@ export function IntegrationsPage() {
                 {list.map((i) => (
                   <Card key={i.id} className="border-border/60">
                     <CardContent className="flex flex-col gap-2 p-4 sm:flex-row sm:items-center">
-                      {i.connected
-                        ? <CheckCircle2 className="size-5 shrink-0 text-emerald-500" />
-                        : <AlertTriangle className="size-5 shrink-0 text-amber-500" />}
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <p className="text-sm font-semibold">{i.name}</p>
@@ -138,7 +135,7 @@ export function IntegrationsPage() {
                       </div>
                       {!i.connected && (
                         <Button size="sm" variant="outline" className="shrink-0" onClick={() => setDashboardTab(i.category === 'monetization' ? 'affiliate-campaigns' : 'connected-sites')}>
-                          Fix <ArrowRight className="ml-1 size-3.5" />
+                          Fix connection
                         </Button>
                       )}
                     </CardContent>
