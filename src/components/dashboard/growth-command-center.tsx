@@ -2,13 +2,13 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Globe, Plus } from 'lucide-react';
+import { ArrowRight, Plus } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import type { PersistedOpportunity } from '@/lib/growth/opportunity-store';
 import { primaryActionFor } from './opportunity-primary-action';
 import { OpportunityCard } from './opportunity-card';
 import { EmptyState, InlineError, ListSkeleton, StatSkeleton, SectionCard, Sparkline } from './dashboard-primitives';
-import { useTimeGreeting, useTodayFormatted } from '@/hooks/use-hydration-safe-time';
+import { useTodayFormatted } from '@/hooks/use-hydration-safe-time';
 
 const AQUA_VISUAL_DEMO = process.env.NEXT_PUBLIC_AQUA_VISUAL_DEMO === 'true'
 
@@ -81,7 +81,6 @@ export function GrowthCommandCenter() {
   const navigateDeep = useAppStore((s) => s.navigateDeep);
   const setDashboardTab = useAppStore((s) => s.setDashboardTab);
   const openEditor = useAppStore((s) => s.openEditor);
-  const user = useAppStore((s) => s.user);
   const siteScope = useAppStore((s) => s.siteScope);
   const setSiteScope = useAppStore((s) => s.setSiteScope);
   const [items, setItems] = useState<PersistedOpportunity[]>([]);
@@ -93,7 +92,6 @@ export function GrowthCommandCenter() {
   const [nextStep, setNextStep] = useState<ActivationStep | null>(null);
   // Hydration-safe dateline: deterministic on server + first paint, real
   // clock values after mount (no impure render-body reads).
-  const greetingText = useTimeGreeting('Welcome');
   const todayLine = useTodayFormatted('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
   const [busyId, setBusyId] = useState<string | null>(null);
   const [toolSeed, setToolSeed] = useState<{ tool: string; summary: string; tab: string } | null>(null);
@@ -319,7 +317,6 @@ export function GrowthCommandCenter() {
     }
   };
 
-  const firstName = user?.name?.split(' ')[0];
   const m = data?.metrics;
   const showOnboarding = steps !== null && steps.some((s) => !s.done);
 
@@ -463,7 +460,6 @@ export function GrowthCommandCenter() {
                     {steps.map((s, i) => (
                       <div key={s.id} className={s.done ? 'bp-cc-step is-done' : 'bp-cc-step'}>
                         <span className="bp-cc-step-no">{String(i + 1).padStart(2, '0')}</span>
-                        <CheckCircle2 className="size-4" />
                         <span>{s.label}</span>
                       </div>
                     ))}
@@ -647,44 +643,22 @@ export function GrowthCommandCenter() {
   );
 }
 
-function MetricCard({ icon: Icon, label, value, trust, onClick, highlight = false }: { icon: React.ComponentType<{ className?: string }>; label: string; value: string; trust: string; onClick: () => void; highlight?: boolean }) {
-  return (
-    <button
-      onClick={onClick}
-      className="metric-card group flex w-full flex-col gap-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-    >
-      <span className="flex w-full items-center justify-between gap-2">
-        <span className={`metric-icon ${highlight ? '' : 'opacity-90'}`}>
-          <Icon className="size-4" aria-hidden />
-        </span>
-        <ArrowRight className="size-3.5 shrink-0 text-muted-foreground/40 transition-all group-hover:translate-x-0.5 group-hover:text-brand" aria-hidden />
-      </span>
-      <span className="min-w-0">
-        <span className="metric-value block truncate text-foreground">{value}</span>
-        <span className="metric-label mt-1 block truncate">{label}</span>
-        <span className="metric-trust mt-0.5 block truncate">{trust}</span>
-      </span>
-    </button>
-  );
-}
-
 function NextStepButton({ stepId }: { stepId: string }) {
   const setDashboardTab = useAppStore((s) => s.setDashboardTab);
-  const map: Record<string, { label: string; tab: 'connected-sites' | 'opportunities' | 'generate-article' | 'history' | 'monetization' | 'affiliate-campaigns'; icon: typeof Globe }> = {
-    site: { label: 'Connect your website', tab: 'connected-sites', icon: Globe },
-    gsc: { label: 'Connect Search Console', tab: 'connected-sites', icon: Globe },
-    opportunity: { label: 'Run first analysis', tab: 'opportunities', icon: MousePointerClick },
-    action: { label: 'Execute your first action', tab: 'opportunities', icon: MousePointerClick },
-    article: { label: 'Generate your first article', tab: 'generate-article', icon: MousePointerClick },
-    publish: { label: 'Publish an article', tab: 'history', icon: MousePointerClick },
-    click: { label: 'Add monetization', tab: 'monetization', icon: MousePointerClick },
-    revenue: { label: 'Review affiliate campaigns', tab: 'affiliate-campaigns', icon: MousePointerClick },
+  const map: Record<string, { label: string; tab: 'connected-sites' | 'opportunities' | 'generate-article' | 'history' | 'monetization' | 'affiliate-campaigns' }> = {
+    site: { label: 'Connect your website', tab: 'connected-sites' },
+    gsc: { label: 'Connect Search Console', tab: 'connected-sites' },
+    opportunity: { label: 'Run first analysis', tab: 'opportunities' },
+    action: { label: 'Execute your first action', tab: 'opportunities' },
+    article: { label: 'Generate your first article', tab: 'generate-article' },
+    publish: { label: 'Publish an article', tab: 'history' },
+    click: { label: 'Add monetization', tab: 'monetization' },
+    revenue: { label: 'Review affiliate campaigns', tab: 'affiliate-campaigns' },
   };
-  const entry = map[stepId] ?? { label: 'Open opportunities', tab: 'opportunities' as const, icon: MousePointerClick };
-  const Icon = entry.icon;
+  const entry = map[stepId] ?? { label: 'Open opportunities', tab: 'opportunities' as const };
   return (
     <Button size="sm" onClick={() => setDashboardTab(entry.tab)}>
-      <Icon className="mr-1.5 size-3.5" /> {entry.label} <ArrowRight className="ml-1 size-3.5" />
+      {entry.label}
     </Button>
   );
 }
