@@ -137,7 +137,7 @@ export function IntegrationsPage() {
                         <p className="mt-0.5 text-[11px] text-muted-foreground">Last sync: {ageLabel(i.lastSyncAt)}</p>
                       </div>
                       {!i.connected && (
-                        <Button size="sm" variant="outline" className="shrink-0" onClick={() => setDashboardTab(i.category === 'monetization' ? 'affiliate-credentials' : 'connected-sites')}>
+                        <Button size="sm" variant="outline" className="shrink-0" onClick={() => setDashboardTab(i.category === 'monetization' ? 'affiliate-campaigns' : 'connected-sites')}>
                           Fix <ArrowRight className="ml-1 size-3.5" />
                         </Button>
                       )}
