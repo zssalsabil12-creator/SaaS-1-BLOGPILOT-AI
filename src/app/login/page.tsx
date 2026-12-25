@@ -62,13 +62,13 @@ export default function LoginPage() {
       </div>
 
       {/* Brand panel (desktop) */}
-      <div className="relative hidden w-[42%] flex-col justify-between overflow-hidden border-r border-[#D6D0C0] bg-[#F1EDE3] p-10 pt-16 lg:flex">
+      <div className="relative hidden w-[42%] flex-col justify-between overflow-hidden border-r border-[#EAE6DE] bg-[#FCFAF6] p-10 pt-16 lg:flex">
         <div
           className="pointer-events-none absolute inset-0 opacity-70"
           style={{
             backgroundImage:
-              'linear-gradient(to right, rgba(109,122,128,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(109,122,128,.05) 1px, transparent 1px)',
-            backgroundSize: '22px 22px',
+              'radial-gradient(34rem 25rem at 8% 8%, rgba(255,255,255,.82), transparent 70%), radial-gradient(30rem 20rem at 92% 88%, rgba(232,222,201,.10), transparent 72%)',
+            backgroundSize: 'auto',
           }}
           aria-hidden="true"
         />
@@ -76,7 +76,7 @@ export default function LoginPage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(30rem 22rem at 8% 12%, rgba(47,107,76,.09), transparent 68%), radial-gradient(26rem 18rem at 92% 88%, rgba(196,150,92,.12), transparent 70%)',
+              'radial-gradient(34rem 24rem at 8% 12%, rgba(255,255,255,.56), transparent 70%), radial-gradient(26rem 18rem at 92% 88%, rgba(232,222,201,.08), transparent 72%)',
           }}
           aria-hidden="true"
         />
