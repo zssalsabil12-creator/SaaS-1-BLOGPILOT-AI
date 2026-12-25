@@ -148,22 +148,18 @@
    day, in daylight, beside a window. Light-only is a physical fact about the
    use scene, not a preference — see the retired `dark` token block below.
 
-   Ground: unbleached rag paper (#F5F1E6), warm and slightly grey so it reads
-   as a material rather than as a tinted white.
-   Ink:   warm near-black (#1A1E18) — never #000, which looks like a hole.
-   Stamp: forest ink (#1A3D2D) — identity, action, verified state.
-   Assay: burnt amber (#8F5620) — MONEY ONLY. Revenue figures, monetization
-          verdicts, affiliate impact. If amber appears anywhere else it is a
-          bug, and that asymmetry is what makes money legible at a glance.
+   Ground: creamy white (#FCFAF6), bright without looking cold or grey.
+   Ink:   slate navy (#26364D) for headings and readable body copy.
+   Accent: blue slate (#496A9A), with deeper blue for hover and focus states.
+   Signal: warm amber (#8F5A14) reserved for revenue and monetization context.
    Alert: red / amber-green keep narrow status duty and never carry meaning
           beyond the status dot beside them.
 
-   ── Contrast, verified against the #F5F1E6 ground ──────────────────────────
-   ink #1A1E18      14.97:1   body copy
-   muted #6A6456     5.21:1   secondary copy, mono labels
-   stamp #1A3D2D    10.64:1   accent text, links, buttons
-   assay #8F5620     5.24:1   revenue text (deliberately NOT the brighter
-                              #B8792F, which measures only 2.6:1 on paper)
+   ── Contrast, verified against the #FCFAF6 ground ──────────────────────────
+   ink #26364D      11.73:1  body copy
+   muted #5D718A     4.80:1  secondary copy and labels
+   blue #496A9A      5.29:1  accent text, links, buttons
+   amber #8F5A14     5.53:1  revenue text
    ─────────────────────────────────────────────────────────────────────────── */
 :root {
   /* Corners are spent on controls, never on content. A ledger row, a figure,
@@ -171,41 +167,41 @@
   --radius: 0.5rem;
 
   --background: 252 250 246;
-  --foreground: 17 22 20;
+  --foreground: 38 54 77;
 
   --card: 255 255 255;
-  --card-foreground: 17 22 20;
+  --card-foreground: 38 54 77;
   --popover: 255 255 255;
-  --popover-foreground: 17 22 20;
+  --popover-foreground: 38 54 77;
 
-  --primary: 17 22 20;
+  --primary: 73 106 154;
   --primary-foreground: 255 255 255;
   --secondary: 247 246 241;
-  --secondary-foreground: 17 22 20;
+  --secondary-foreground: 38 54 77;
   --muted: 247 246 241;
-  --muted-foreground: 102 107 102;
+  --muted-foreground: 93 113 138;
 
-  --accent: #F1EFE7;
-  --accent-foreground: 17 22 20;
+  --accent: #E8EDF7;
+  --accent-foreground: 38 54 77;
 
   --destructive: #A3362A;
   --destructive-foreground: 255 255 255;
 
   --border: 234 230 222;
   --input: #E5E0D6;
-  --ring: 29 75 55;
+  --ring: 73 106 154;
 
-  /* Stamp ink — identity, action, verified state. */
-  --brand: 29 75 55;
-  --brand-strong: 18 53 39;
+  /* Blue-slate brand accent — identity, action, focus and selection. */
+  --brand: 73 106 154;
+  --brand-strong: 56 87 131;
   /* Assay amber — money only. Never decoration. */
   --brand-2: 143 90 20;
   --brand-3: 110 71 16;
 
-  /* Chart series. Each clears 3:1 on the paper ground, and the first three
+  /* Chart series. Each clears 3:1 on the creamy-white ground, and the first three
      are separated by hue AND lightness so they survive grayscale print and
      the common forms of color-vision deficiency. */
-  --chart-1: 47 107 60;
+  --chart-1: 73 106 154;
   --chart-2: 169 112 31;
   --chart-3: 63 78 140;
   --chart-4: 122 106 34;
