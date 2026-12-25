@@ -96,10 +96,10 @@ export default function AiRewriterPage() {
         <section className="text-center">
           <p className="text-xs font-medium uppercase tracking-widest text-fuchsia-400">AI Tool</p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            AI Content <span className="text-gradient">Rewriter</span>
+            AI Text Rewriter <span className="text-gradient">&amp; Paraphrasing Tool</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Rewrite, paraphrase, simplify, expand, or change the tone of any text in seconds. Pick a mode, choose a style, and get natural, human-quality output
+            Rewrite, paraphrase, simplify, expand, or change the tone of text. Choose a mode and style, then review and refine the generated draft.
           </p>
         </section>
 
