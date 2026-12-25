@@ -225,7 +225,7 @@ export default function SeoTitleAnalyzerPage() {
         <section className="text-center">
           <p className="text-xs font-medium uppercase tracking-widest text-teal-700 dark:text-cyan-400">Free Tool</p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            SEO Title & <span className="text-gradient">Meta Analyzer</span>
+            SEO Title & Meta <span className="text-gradient">Description Analyzer</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
             Enter any URL to analyze its title tag, meta description, and heading structure.
