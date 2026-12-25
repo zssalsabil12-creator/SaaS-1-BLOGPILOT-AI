@@ -71,7 +71,7 @@ export default function IndexStatusCheckerPage() {
             Index Status <span className="text-gradient">Checker</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Check whether a page or domain appears in available search results. Use Google Search Console for an authoritative page-level indexing decision.
+            Run a live SERP check to see whether a page or domain appears in Google results. Use Google Search Console for an authoritative page-level indexing decision.
           </p>
         </section>
 
