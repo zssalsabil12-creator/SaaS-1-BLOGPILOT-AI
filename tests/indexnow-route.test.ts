@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GET as getIndexNowKey } from '@/app/indexnow-key.txt/route';
+import { DEFAULT_INDEXNOW_KEY } from '@/lib/indexnow';
 import { POST as submitIndexNow } from '@/app/api/indexnow/submit/route';
 
 afterEach(() => {
@@ -18,7 +19,16 @@ describe('IndexNow verification key route', () => {
     expect(await response.text()).toBe('ab12cd34-ef56');
   });
 
-  it('does not expose a missing or invalid key', async () => {
+  it('serves the built-in public verification key when the environment override is empty', async () => {
+    vi.stubEnv('INDEXNOW_KEY', '');
+    const response = await getIndexNowKey();
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get('x-robots-tag')).toBe('noindex, nofollow');
+    expect(await response.text()).toBe(DEFAULT_INDEXNOW_KEY);
+  });
+
+  it('does not expose an invalid key', async () => {
     vi.stubEnv('INDEXNOW_KEY', 'invalid_key');
     const response = await getIndexNowKey();
 
@@ -88,7 +98,7 @@ describe('IndexNow submission route', () => {
 
   it('can submit the current public sitemap in one request', async () => {
     vi.stubEnv('CRON_SECRET', 'a-valid-cron-secret-123');
-    vi.stubEnv('INDEXNOW_KEY', 'ab12cd34-ef56');
+    vi.stubEnv('INDEXNOW_KEY', '');
     vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://example.com');
     vi.stubEnv('APP_URL', '');
 
@@ -111,6 +121,7 @@ describe('IndexNow submission route', () => {
     expect(payload.data.rejected).toBe(0);
 
     const sent = JSON.parse(String((fetchMock.mock.calls[0] as [string, RequestInit])[1].body));
+    expect(sent.key).toBe(DEFAULT_INDEXNOW_KEY);
     expect(sent.urlList.every((url: string) => url.startsWith('https://example.com/'))).toBe(true);
     expect(sent.urlList.some((url: string) => /\/api\/|\/dashboard|\/admin|\/login|\/signup/.test(url))).toBe(false);
   });

@@ -1,4 +1,4 @@
-import { isValidIndexNowKey } from '@/lib/indexnow';
+import { getIndexNowKey, isValidIndexNowKey } from '@/lib/indexnow';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -8,7 +8,7 @@ export const revalidate = 0;
  * it proves control of this host to participating search engines.
  */
 export async function GET() {
-  const key = process.env.INDEXNOW_KEY?.trim();
+  const key = getIndexNowKey();
 
   if (!isValidIndexNowKey(key)) {
     return new Response('Not Found', {
