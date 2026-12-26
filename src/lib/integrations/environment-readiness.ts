@@ -22,6 +22,13 @@ export function isSerperConfigured(env: Environment = process.env): boolean {
   return present(env, 'SERPER_API_KEY');
 }
 
+function providerIsEnabled(env: Environment, provider: string, configured: boolean): boolean {
+  if (!configured) return false;
+  const override = env[`AI_${provider.toUpperCase()}_ENABLED`];
+  if (override == null || override.trim() === '') return true;
+  return ['1', 'true', 'yes', 'on'].includes(override.trim().toLowerCase());
+}
+
 function missingNames(env: Environment, names: string[]): string[] {
   return names.filter((name) => !present(env, name));
 }
@@ -58,14 +65,18 @@ export function getServerIntegrationReadiness(
   env: Environment = process.env,
 ): ServerIntegrationReadiness[] {
   const aiProviders = [
-    present(env, 'AI_CLOUDFLARE_WORKER_URL') && present(env, 'AI_CLOUDFLARE_WORKER_TOKEN')
-      ? 'Cloudflare Worker'
-      : null,
-    present(env, 'GROQ_API_KEY') ? 'Groq' : null,
-    present(env, 'OPENROUTER_API_KEY') ? 'OpenRouter' : null,
-    present(env, 'GEMINI_API_KEY') || present(env, 'GOOGLE_GENERATIVE_API_KEY')
-      ? 'Gemini'
-      : null,
+    providerIsEnabled(
+      env,
+      'cloudflare',
+      present(env, 'AI_CLOUDFLARE_WORKER_URL') && present(env, 'AI_CLOUDFLARE_WORKER_TOKEN'),
+    ) ? 'Cloudflare Worker' : null,
+    providerIsEnabled(env, 'groq', present(env, 'GROQ_API_KEY')) ? 'Groq' : null,
+    providerIsEnabled(env, 'openrouter', present(env, 'OPENROUTER_API_KEY')) ? 'OpenRouter' : null,
+    providerIsEnabled(
+      env,
+      'gemini',
+      present(env, 'GEMINI_API_KEY') || present(env, 'GOOGLE_GENERATIVE_API_KEY'),
+    ) ? 'Gemini' : null,
   ].filter((provider): provider is string => provider !== null);
 
   const polarProducts = [
@@ -109,15 +120,20 @@ export function getServerIntegrationReadiness(
       lastError: null,
       setupLocation: 'server',
     },
-    readiness(
-      'article-worker',
-      'publishing',
-      'Background article generation',
-      ['CRON_SECRET'],
-      env,
-      'CRON_SECRET is present. The Netlify background function is in the repository; run one real article job to verify dispatch and completion.',
-      () => 'CRON_SECRET is missing. Article jobs may be queued but the Netlify background worker cannot authenticate and start them.',
-    ),
+    {
+      id: 'article-worker',
+      category: 'publishing',
+      name: 'Background article generation',
+      connected: (env.CRON_SECRET?.trim().length ?? 0) >= 16,
+      detail: (env.CRON_SECRET?.trim().length ?? 0) >= 16
+        ? 'CRON_SECRET meets the minimum length. The Netlify background function is in the repository; run one real article job to verify dispatch and completion.'
+        : present(env, 'CRON_SECRET')
+          ? 'CRON_SECRET must contain at least 16 characters before article generation can be dispatched safely.'
+          : 'CRON_SECRET is missing. Article generation will be blocked before a credit is reserved.',
+      lastSyncAt: null,
+      lastError: null,
+      setupLocation: 'server',
+    },
     {
       id: 'pagespeed-key',
       category: 'data',
