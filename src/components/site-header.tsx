@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils';
 
 const NAV_ITEMS = [
   { href: '/free-tools', label: 'Free Tools' },
-  { href: '/#pricing', label: 'Pricing' },
+  { href: '/pricing', label: 'Pricing' },
 ] as const;
 
 type HeaderUser = {

@@ -4,6 +4,7 @@ import { getCurrentUserId } from '@/lib/auth';
 import { checkRateLimit, RATE_LIMITS } from '@/lib/rate-limit';
 import { configuredProviders } from '@/lib/keywords/provider';
 import { getDataForSeoStatus } from '@/lib/keywords/dataforseo';
+import { getServerIntegrationReadiness, isSerperConfigured } from '@/lib/integrations/environment-readiness';
 
 export interface IntegrationStatus {
   id: string;
@@ -13,6 +14,7 @@ export interface IntegrationStatus {
   detail: string;
   lastSyncAt: string | null;
   lastError: string | null;
+  setupLocation?: 'server';
 }
 
 /**
@@ -49,7 +51,7 @@ export async function GET(req: Request) {
       select: { platform: true, isActive: true, status: true, updatedAt: true },
       take: 50,
     }),
-    Promise.resolve((process.env['SERPAPI_API_KEY'] ?? process.env['SERP_API_KEY'] ?? '').length > 0),
+    Promise.resolve(isSerperConfigured()),
   ]);
 
   const integrations: IntegrationStatus[] = [];
@@ -116,8 +118,9 @@ export async function GET(req: Request) {
     name: 'SERP provider',
     connected: serpConfigured,
     detail: serpConfigured
-      ? 'Provider key configured — competitor analysis uses live results'
-      : 'Not configured — competitor gaps use stored evidence only',
+      ? 'SERPER_API_KEY is present — keyword ideas and live Google SERP lookups are configured; provider availability still needs a live check.'
+      : 'SERPER_API_KEY is missing — Find ideas cannot call Serper. DuckDuckGo fallback may still support selected SERP workflows.',
+    setupLocation: 'server',
     lastSyncAt: null,
     lastError: null,
   });
@@ -156,6 +159,10 @@ export async function GET(req: Request) {
     lastSyncAt: null,
     lastError: null,
   });
+
+  // Server-managed launch settings. Presence is reported only; no secret
+  // values are returned and configured does not mean live-tested.
+  integrations.push(...getServerIntegrationReadiness());
 
   return NextResponse.json({
     ok: true,
