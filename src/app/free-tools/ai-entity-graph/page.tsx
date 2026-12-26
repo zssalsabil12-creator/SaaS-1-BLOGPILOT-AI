@@ -70,18 +70,27 @@ export default function AiEntityGraphPage() {
     if (mode === 'url' && !url.trim()) { setError('Please enter a URL to analyze.'); return; }
     trackToolEvent('ai-entity-graph', 'tool_run');
     setLoading(true);
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 60_000);
     try {
       const res = await fetch('/api/free-tools/ai-entity-graph', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(mode === 'text' ? { text: text.trim() } : { url: url.trim() }) });
+        body: JSON.stringify(mode === 'text' ? { text: text.trim() } : { url: url.trim() }),
+        signal: controller.signal,
+      });
       const data = await res.json();
       if (!res.ok) { setError(data?.error || 'Analysis failed.'); return; }
       setResult(data.result);
       trackToolEvent('ai-entity-graph', 'result_generated');
     } catch (err) {
-      setError(getErrorMessage(err, 'Network error. Please try again.'));
-    } finally { setLoading(false); }
+      setError(controller.signal.aborted
+        ? 'Entity graph generation timed out. Try shorter text or retry when the AI provider responds.'
+        : getErrorMessage(err, 'Network error. Please try again.'));
+    } finally {
+      window.clearTimeout(timeoutId);
+      setLoading(false);
+    }
   }
 
   function reset() { setText(''); setUrl(''); setResult(null); setError(null); setActiveEntity(null); }

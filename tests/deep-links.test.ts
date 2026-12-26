@@ -68,11 +68,11 @@ describe('tab registry', () => {
 describe('session restore preserves deep links (Phase 13 regression)', () => {
   it('restoreSession keeps the requested tab; login resets to command', () => {
     const store = useAppStore.getState();
-    store.navigateDeep({ tab: 'autopilot' });
-    expect(useAppStore.getState().currentDashboardTab).toBe('autopilot');
-    // Boot-time session restore must not clobber the deep link.
+    store.navigateDeep({ tab: 'billing' });
+    expect(useAppStore.getState().currentDashboardTab).toBe('billing');
+    // Boot-time and Billing-page profile refreshes must not clobber the active tab.
     useAppStore.getState().restoreSession({ id: 'u', email: 'e@x.dev', name: null, subscription: null });
-    expect(useAppStore.getState().currentDashboardTab).toBe('autopilot');
+    expect(useAppStore.getState().currentDashboardTab).toBe('billing');
     expect(useAppStore.getState().isAuthenticated).toBe(true);
     // Real logins still land on the home tab.
     useAppStore.getState().login({ id: 'u', email: 'e@x.dev', name: null, subscription: null });

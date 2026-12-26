@@ -64,7 +64,7 @@ function humanizeReason(reason?: string | null): string {
 
 export default function BillingPage() {
   const user = useAppStore(s => s.user)
-  const login = useAppStore(s => s.login)
+  const restoreSession = useAppStore(s => s.restoreSession)
 
   const [plans, setPlans] = useState<Plan[]>([])
   const [loading, setLoading] = useState(true)
@@ -135,8 +135,8 @@ export default function BillingPage() {
       )
     }).catch(() => {})
 
-    // Reconcile after returning from Polar. Webhooks are authoritative, but
-    // delivery can complete just after the browser redirect.
+    // Only reconcile after a successful Polar redirect. Calling login() here
+    // would reset the active Billing tab to Growth overview.
     let pollTimer: ReturnType<typeof setTimeout> | undefined
     const query = new URLSearchParams(window.location.search)
     const shouldPollForPayment = query.get('payment') === 'success'
@@ -145,11 +145,11 @@ export default function BillingPage() {
     const refreshUser = async () => {
       attempts += 1
       try {
-        const res = await fetch('/api/auth/me')
+        const res = await fetch('/api/auth/me', { cache: 'no-store' })
         if (res.ok) {
           const json = await res.json()
           if (json?.user) {
-            login(json.user)
+            restoreSession(json.user)
             const planActivated = json.user.subscription?.plan
               && json.user.subscription.plan !== 'free'
               && ['active', 'trialing'].includes(String(json.user.subscription.status).toLowerCase())
@@ -160,16 +160,16 @@ export default function BillingPage() {
         // Keep polling briefly after a successful checkout redirect.
       }
 
-      if (shouldPollForPayment && attempts < 10) {
-        pollTimer = setTimeout(refreshUser, 1500)
+      if (attempts < 6) {
+        pollTimer = setTimeout(refreshUser, 2500)
       }
     }
 
-    void refreshUser()
+    if (shouldPollForPayment) void refreshUser()
     return () => {
       if (pollTimer) clearTimeout(pollTimer)
     }
-  }, [loadPlans, login])
+  }, [loadPlans, restoreSession])
 
   const handleUpgrade = async (planId: string) => {
     if (planId === currentPlanId) return
@@ -218,7 +218,7 @@ export default function BillingPage() {
         const me = await fetch('/api/auth/me')
         if (me.ok) {
           const current = await me.json()
-          if (current?.user) login(current.user)
+          if (current?.user) restoreSession(current.user)
         }
         return
       }

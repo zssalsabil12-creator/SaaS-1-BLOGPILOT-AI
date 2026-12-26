@@ -143,7 +143,7 @@ export default function GenerateArticle({ opportunityParam }: { opportunityParam
       setArticle(generated);
       toast.success('Article generated!');
       // Refresh credits silently after the background job is finalized.
-      fetch('/api/auth/me').then(r => r.ok ? r.json() : null).then(j => { if (j?.user) useAppStore.getState().login(j.user) }).catch(() => {});
+      fetch('/api/auth/me').then(r => r.ok ? r.json() : null).then(j => { if (j?.user) useAppStore.getState().restoreSession(j.user) }).catch(() => {});
     } catch (err) {
       setError(getErrorMessage(err, 'Network error.'));
       toast.error(getErrorMessage(err, 'Network error'));

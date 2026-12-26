@@ -25,18 +25,24 @@ export function DistributePage() {
     setLoading(true);
     setError(null);
     setVariants(null);
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 45_000);
     try {
       const res = await fetch('/api/growth/distribute', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ title: title.trim(), excerpt, channels: selected }),
+        signal: controller.signal,
       });
       const json = await res.json();
       if (!res.ok || !json.ok) throw new Error(json?.error || 'Repurpose failed');
       setVariants(json.data.variants as Record<string, string>);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Repurpose failed');
+      setError(controller.signal.aborted
+        ? 'AI distribution timed out. Check the AI provider and retry.'
+        : err instanceof Error ? err.message : 'Repurpose failed');
     } finally {
+      window.clearTimeout(timeoutId);
       setLoading(false);
     }
   };

@@ -22,6 +22,16 @@ describe('checkRateLimit (memory driver)', () => {
     expect(blocked.remaining).toBe(0);
   });
 
+  it('allows bounded dashboard session checks without weakening auth mutation limits', async () => {
+    expect(RATE_LIMITS.sessionRead.maxRequests).toBeGreaterThan(RATE_LIMITS.auth.maxRequests);
+    const key = freshKey('rl:session-read');
+    for (let i = 0; i < RATE_LIMITS.sessionRead.maxRequests; i++) {
+      expect((await checkRateLimit(key, RATE_LIMITS.sessionRead)).allowed).toBe(true);
+    }
+    expect((await checkRateLimit(key, RATE_LIMITS.sessionRead)).allowed).toBe(false);
+    expect(RATE_LIMITS.auth.maxRequests).toBe(10);
+  });
+
   it('excises distinct identifiers independently', async () => {
     const keyA = freshKey('rl:a');
     const keyB = freshKey('rl:b');

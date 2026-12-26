@@ -184,11 +184,14 @@ export default function ContentBriefPage() {
     setBriefLoading(true);
     setBriefError(null);
     setBrief(null);
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 45_000);
     try {
       const res = await fetch('/api/content-brief', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ keyword: keyword.trim(), language }),
+        signal: controller.signal,
       });
       const json = await res.json();
       if (!res.ok || !json.ok) throw new Error(json?.error || 'Brief analysis failed');
@@ -199,8 +202,11 @@ export default function ContentBriefPage() {
       setSelectedCampaigns(new Set(data.affiliateMatches.filter((m) => m.score >= 2).map((m) => m.campaignId)));
       setStep(1);
     } catch (err) {
-      setBriefError(getErrorMessage(err, 'Brief analysis failed'));
+      setBriefError(controller.signal.aborted
+        ? 'Content brief analysis timed out. Check SERP and AI provider availability, then retry.'
+        : getErrorMessage(err, 'Brief analysis failed'));
     } finally {
+      window.clearTimeout(timeoutId);
       setBriefLoading(false);
     }
   }
@@ -257,7 +263,7 @@ export default function ContentBriefPage() {
       } else {
         toast.error(saved?.error || 'Draft save failed — affiliate & scheduling need a saved article.');
       }
-      fetch('/api/auth/me').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j?.user) useAppStore.getState().login(j.user); }).catch(() => {});
+      fetch('/api/auth/me').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j?.user) useAppStore.getState().restoreSession(j.user); }).catch(() => {});
     } catch (err) {
       setGenError(getErrorMessage(err, 'Generation failed'));
     } finally {
