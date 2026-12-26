@@ -7,7 +7,7 @@ import { getProviderConfigs } from '@/lib/ai/config';
  *
  * Reports only presence/reachability and provider names — never secret values,
  * connection strings, account data, or tokens. PageSpeed and cron are optional;
- * database, session signing, encryption and at least one AI provider are core.
+ * database, session signing, encryption, at least one AI provider, and the article-generation queue are core.
  */
 export async function GET() {
   const checks: Record<string, { ok: boolean; detail: string }> = {};
@@ -42,6 +42,22 @@ export async function GET() {
     checks['databaseSchema'] = {
       ok: false,
       detail: 'database is reachable but the application schema is missing or outdated — run npm run db:migrate:deploy',
+    };
+  }
+
+  // Article generation depends on a queue row that both the request API and
+  // the private Netlify background worker must be able to read. This check
+  // catches missing table grants/RLS policy before users can lose credits.
+  try {
+    await prisma.aiGenerationJob.findFirst({ select: { id: true } });
+    checks['articleGenerationQueue'] = {
+      ok: true,
+      detail: 'article-generation queue is reachable by the application runtime',
+    };
+  } catch {
+    checks['articleGenerationQueue'] = {
+      ok: false,
+      detail: 'article-generation queue is unavailable to the application runtime — verify AiGenerationJob grants and RLS policy',
     };
   }
 
@@ -93,7 +109,7 @@ export async function GET() {
       : 'CRON_SECRET not configured — scheduled jobs are disabled',
   };
 
-  const coreKeys = ['databaseProvider', 'database', 'databaseSchema', 'auth', 'encryption', 'ai'];
+  const coreKeys = ['databaseProvider', 'database', 'databaseSchema', 'articleGenerationQueue', 'auth', 'encryption', 'ai'];
   const ready = coreKeys.every((key) => checks[key].ok);
   return NextResponse.json(
     {
