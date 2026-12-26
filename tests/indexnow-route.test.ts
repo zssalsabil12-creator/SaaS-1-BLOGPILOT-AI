@@ -98,7 +98,7 @@ describe('IndexNow submission route', () => {
 
   it('can submit the current public sitemap in one request', async () => {
     vi.stubEnv('CRON_SECRET', 'a-valid-cron-secret-123');
-    vi.stubEnv('INDEXNOW_KEY', 'ab12cd34-ef56');
+    vi.stubEnv('INDEXNOW_KEY', '');
     vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://example.com');
     vi.stubEnv('APP_URL', '');
 
