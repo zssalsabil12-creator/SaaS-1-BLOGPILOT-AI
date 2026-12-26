@@ -4,6 +4,7 @@ import { apiError } from '@/lib/api-error';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 import { checkTextLength, checkBodySize } from '@/lib/input-limits';
 import { generateText, isGeminiConfigured, isOpenRouterConfigured } from '@/lib/gemini';
+import { countTextWords } from '@/lib/free-tools/text-analysis';
 
 const bodySchema = z.object({
   text: z.string().trim().min(20).max(50000),
@@ -37,6 +38,9 @@ export interface RewriteResult {
 }
 
 function readingLevel(text: string): string {
+  // The Flesch formula is designed for Latin-script prose; avoid inventing
+  // reading levels for Arabic, CJK, and other non-Latin writing systems.
+  if (/[^\p{Script=Latin}\p{M}\p{N}\s'’—–-]/u.test(text)) return 'N/A';
   const sentences = text.split(/(?<=[.!?])\s+/).filter((s) => s.length > 1);
   if (sentences.length === 0) return 'N/A';
   const words = text.split(/\s+/).filter(Boolean);
@@ -99,8 +103,8 @@ export async function POST(req: Request) {
       freeAiRateLimitKey: `free-ai:${ip}`,
     });
 
-    const wordsIn = parse.data.text.split(/\s+/).filter(Boolean).length;
-    const wordsOut = output.split(/\s+/).filter(Boolean).length;
+    const wordsIn = countTextWords(parse.data.text);
+    const wordsOut = countTextWords(output);
 
     return NextResponse.json({
       ok: true,

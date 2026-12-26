@@ -81,8 +81,8 @@ export async function POST(req: Request) {
     const casualMatches = countPatternMatches(normalizedText, CASUAL_TERMS);
     const hedges = countPatternMatches(normalizedText, HEDGES);
     const powerWords = countPatternMatches(normalizedText, POWER_WORDS);
-    const exclamations = countPatternMatches(text, /!/u);
-    const questions = countPatternMatches(text, /[?؟]/u);
+    const exclamations = countPatternMatches(text, /[!！]/u);
+    const questions = countPatternMatches(text, /[?؟？]/u);
     const emojiPresent = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(text);
     const allCaps = extractAllCapsWords(text);
 

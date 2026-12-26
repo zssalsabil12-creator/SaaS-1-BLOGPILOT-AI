@@ -1,3 +1,5 @@
+import { countTextWords } from '@/lib/free-tools/text-analysis';
+
 export type SummaryLength = 'short' | 'medium' | 'long';
 
 const RANGES: Record<SummaryLength, { min: number; max: number }> = {
@@ -16,7 +18,7 @@ export function getSummaryWordRange(inputWords: number, length: SummaryLength): 
 }
 
 export function countSummaryWords(value: string): number {
-  return value.trim().split(/\s+/).filter(Boolean).length;
+  return countTextWords(value);
 }
 
 
