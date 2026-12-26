@@ -5,6 +5,7 @@ import { ALL_TOOLS } from '@/lib/free-tools/tool-registry';
 import { COMPARISONS } from '@/lib/compare/competitors';
 import { TOOL_CATEGORY_PAGES } from '@/components/free-tools/free-tool-category-page';
 import { absoluteUrl } from '@/lib/site';
+import { GUIDES } from '@/lib/guides';
 import { PageMasthead } from '@/components/site/page-masthead';
 
 export const metadata: Metadata = {
@@ -21,14 +22,10 @@ const coreRoutes: Array<[string, string, string]> = [
   ['/contact', 'Contact', 'Reach support for product, billing, privacy, or security questions.'],
 ];
 
-const guideRoutes: Array<[string, string]> = [
+const guideRoutes = [
   ['/guides', 'SEO & GEO guides'],
-  ['/guides/seo-page-audit-guide', 'SEO page audit guide'],
-  ['/guides/generative-engine-optimization-guide', 'GEO framework guide'],
-  ['/guides/how-to-get-cited-in-ai-search', 'AI citation guide'],
-  ['/guides/keyword-gap-analysis-guide', 'Keyword gap analysis guide'],
-  ['/guides/technical-seo-launch-checklist', 'Technical SEO launch checklist'],
-];
+  ...GUIDES.map((guide) => [`/guides/${guide.slug}`, guide.title] as const),
+] as const;
 
 const legalRoutes: Array<[string, string]> = [
   ['/privacy', 'Privacy policy'],

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getSiteUrl } from '@/lib/site';
 
-const PRIVATE_PATHS = ['/api/', '/dashboard', '/admin', '/login', '/signup', '/invite/'];
+const PRIVATE_PATHS = ['/api/', '/dashboard', '/admin', '/invite/'];
 const PUBLIC_BOT_RULES = [
   { userAgent: 'Googlebot', allow: '/', disallow: PRIVATE_PATHS },
   { userAgent: 'Bingbot', allow: '/', disallow: PRIVATE_PATHS },

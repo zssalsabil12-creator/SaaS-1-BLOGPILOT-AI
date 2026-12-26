@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, Plus, HelpCircle } from 'lucide-react';
 import { absoluteUrl } from '@/lib/site';
 import { PLANS } from '@/lib/billing';
+import { ALL_TOOLS } from '@/lib/free-tools/tool-registry';
 import { PageMasthead } from '@/components/site/page-masthead';
 
 export const metadata: Metadata = {
@@ -13,16 +14,16 @@ export const metadata: Metadata = {
 
 const faqs = [
   ['What is BlogPilot?', 'An AI SEO and content platform. BlogPilot runs keyword research, competitor analysis, AI article writing, on-page SEO, GEO and AI-citation audits, WordPress publishing, content decay detection, and revenue tracking in one loop.'],
-  ['Can I use BlogPilot without paying?', 'Yes. All 49 SEO and GEO tools are free with no account, and the Free plan ($0) includes 10 credits and 1 connected site to try the full workflow.'],
+  ['Can I use BlogPilot without paying?', `Yes. All ${ALL_TOOLS.length} SEO and GEO tools are free with no account, and the Free plan ($0) includes 10 credits and 1 connected site to try the full workflow.`],
   ['What are credits?', 'Credits are the AI capacity your plan includes for writing, briefs, and analysis: 10 on Free ($0), 50 on Starter ($29), 200 on Pro ($79), and 2,000 on Agency ($199) per month. Your account balance shows what is left.'],
   ['How much do the plans cost?', 'Free is $0 with 10 credits and 1 site. Starter is $29/month with 50 credits and 3 sites, Pro is $79/month with 200 credits, 15 sites, and auto-publish, and Agency is $199/month with 2,000 credits and unlimited sites.'],
   ['Do you guarantee rankings or AI citations?', 'No. BlogPilot reports observed evidence and diagnostic signals. Search engines and AI-answer systems use proprietary, query-dependent signals, so no page-level tool can honestly guarantee rankings, traffic, revenue, or citations.'],
   ['Can I publish to my own site?', 'Yes. Connect a supported integration such as WordPress and publish from BlogPilot. Autopilot auto-publish is included on Pro and Agency, and the actions you get depend on the permissions you grant.'],
   ['Does BlogPilot replace Google Search Console?', 'No. Search Console remains a first-party source of performance data. BlogPilot uses connected evidence to turn that data into analysis, opportunities, and follow-up workflows.'],
   ['How are credentials protected?', 'Server-side encryption. Sensitive integration credentials are encrypted with AES-256-GCM, authentication sessions are signed, and sensitive authenticated operations are verified again on the server.'],
-  ['Can I cancel?', 'Yes. You can request cancellation from Billing & Subscription in your BlogPilot workspace. An active Paddle subscription is scheduled to stop renewing at the end of the current billing period. Deleting your BlogPilot account alone does not cancel the recurring payment.'],
+  ['Can I cancel?', 'Yes. You can request cancellation from Billing & Subscription in your BlogPilot workspace and the Polar customer portal. Deleting your BlogPilot account alone does not cancel a recurring Polar subscription; cancel it separately before deleting your account.'],
   ['Where can I compare BlogPilot with other SEO tools?', 'On the comparisons hub. Structured pages cover Surfer, Semrush, Frase, and Jasper, including each competitor’s strengths and BlogPilot’s stated limitations.'],
-  ['How do I request a refund?', 'Paddle.com is the Merchant of Record for paid BlogPilot orders. Request a refund through the Paddle link in your transaction receipt or at paddle.net. Paddle reviews refund requests under its Buyer Terms and Refund Policy, subject to mandatory consumer rights. For product-access or account problems, contact support@blogpilot.ai.'],
+  ['How do I request a refund?', 'For new paid orders, Polar is the Merchant of Record. Follow the buyer-support instructions in your Polar order confirmation or contact support@polar.sh for billing or refund requests. Older Paddle transactions, if any, remain subject to the provider and terms shown on the original receipt. For product-access or account problems, contact support@blogpilot.ai.'],
   ['Can I request a copy or deletion of my data?', 'Yes. Email support@blogpilot.ai from the address associated with your account for an export, correction, or deletion request. We may need to verify ownership, and some records may need to be retained for security, legal, accounting, or dispute-resolution reasons.'],
 ];
 

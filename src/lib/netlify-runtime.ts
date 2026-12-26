@@ -13,3 +13,13 @@ export function isNetlifyFunctionRuntime(
 ): boolean {
   return env.NETLIFY === 'true' || Boolean(env.SITE_ID?.trim());
 }
+
+/**
+ * Article generation in Netlify is dispatched to a background function that
+ * authenticates with CRON_SECRET. Check this before reserving a user credit.
+ */
+export function isArticleGenerationWorkerDispatchConfigured(
+  env: NetlifyRuntimeEnv = process.env,
+): boolean {
+  return (env.CRON_SECRET?.trim().length ?? 0) >= 16;
+}

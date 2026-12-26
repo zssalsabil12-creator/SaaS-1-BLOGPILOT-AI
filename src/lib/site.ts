@@ -5,7 +5,7 @@ export function getSiteUrl(): string {
   const raw =
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.APP_URL as string | undefined) ||
-    'https://blogpilot.ai';
+    'https://blogpilotai.netlify.app';
   return raw.replace(/\/+$/, '');
 }
 

@@ -13,6 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { MinusCircle } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import { cn } from '@/lib/utils';
+import { mapCoreHealthToIntegration } from '@/lib/integrations/environment-readiness';
 import { EmptyState, InlineError, ListSkeleton, PageHeader, IntelligenceLoopBreadCrumb } from './dashboard-primitives';
 
 interface Integration {
@@ -23,6 +24,7 @@ interface Integration {
   detail: string;
   lastSyncAt: string | null;
   lastError: string | null;
+  setupLocation?: 'server';
 }
 
 interface SiteRow {
@@ -38,6 +40,7 @@ const CATEGORY_LABEL: Record<string, string> = {
   payments: 'Payments',
   data: 'Data providers',
   monetization: 'Monetization',
+  application: 'Application health',
 };
 
 function ageLabel(iso: string | null): string {
@@ -60,10 +63,22 @@ export function IntegrationsPage() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('/api/integrations', { signal });
+      const [res, healthResult] = await Promise.all([
+        fetch('/api/integrations', { signal }),
+        fetch('/api/health', { signal })
+          .then(async (healthResponse) => ({
+            httpOk: healthResponse.ok,
+            payload: await healthResponse.json().catch(() => null),
+          }))
+          .catch((healthError: unknown) => {
+            if (signal?.aborted) throw healthError;
+            return { httpOk: false, payload: null };
+          }),
+      ]);
       const json = await res.json();
       if (!res.ok || !json.ok) throw new Error(json?.error || 'Failed to load integrations');
-      setIntegrations(json.data.integrations as Integration[]);
+      const coreHealth = mapCoreHealthToIntegration(healthResult.payload, healthResult.httpOk);
+      setIntegrations([...(json.data.integrations as Integration[]), coreHealth]);
       setSites(json.data.sites as SiteRow[]);
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') return;
@@ -131,13 +146,15 @@ export function IntegrationsPage() {
                         {i.lastError && (
                           <p className="mt-0.5 text-[11px] text-red-500 dark:text-red-400">Last error: {i.lastError}</p>
                         )}
-                        <p className="mt-0.5 text-[11px] text-muted-foreground">Last sync: {ageLabel(i.lastSyncAt)}</p>
+                        {!i.setupLocation && <p className="mt-0.5 text-[11px] text-muted-foreground">Last sync: {ageLabel(i.lastSyncAt)}</p>}
                       </div>
-                      {!i.connected && (
-                        <Button size="sm" variant="outline" className="shrink-0" onClick={() => setDashboardTab(i.category === 'monetization' ? 'affiliate-campaigns' : 'connected-sites')}>
+                      {!i.connected && (i.setupLocation === 'server' ? (
+                        <Badge variant="outline" className="shrink-0 text-[10px]">Netlify environment</Badge>
+                      ) : (
+                        <Button size="sm" variant="outline" className="shrink-0" onClick={() => setDashboardTab(i.category === 'monetization' ? 'affiliate-campaigns' : i.category === 'payments' ? 'billing' : 'connected-sites')}>
                           Fix connection
                         </Button>
-                      )}
+                      ))}
                     </CardContent>
                   </Card>
                 ))}
