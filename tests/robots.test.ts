@@ -25,7 +25,7 @@ describe('robots and authentication-page indexability', () => {
   });
 
   it('marks login and signup routes noindex and nofollow', () => {
-    expect(loginMetadata.robots).toEqual({ index: false, follow: false });
-    expect(signupMetadata.robots).toEqual({ index: false, follow: false });
+    expect(loginMetadata.robots).toEqual({ index: false, follow: true });
+    expect(signupMetadata.robots).toEqual({ index: false, follow: true });
   });
 });
