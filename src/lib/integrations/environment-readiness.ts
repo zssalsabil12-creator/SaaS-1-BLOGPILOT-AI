@@ -1,4 +1,4 @@
-export type ServerIntegrationCategory = 'search' | 'payments' | 'data' | 'publishing';
+export type ServerIntegrationCategory = 'search' | 'payments' | 'data' | 'publishing' | 'application';
 
 export interface ServerIntegrationReadiness {
   id: string;
@@ -133,4 +133,67 @@ export function getServerIntegrationReadiness(
       setupLocation: 'server',
     },
   ];
+}
+
+
+type HealthCheckPayload = {
+  ok?: unknown;
+  data?: {
+    status?: unknown;
+    checks?: Record<string, unknown>;
+  };
+};
+
+const CORE_HEALTH_LABELS: Record<string, string> = {
+  databaseProvider: 'Database configuration',
+  database: 'Database connection',
+  databaseSchema: 'Database schema',
+  auth: 'Session authentication',
+  encryption: 'Credential encryption',
+  ai: 'AI generation',
+};
+
+/**
+ * Convert the existing /api/health response into one safe Integrations row.
+ * The health endpoint itself only emits presence/reachability details, never
+ * secrets. This mapper also treats malformed or unreachable health responses
+ * as Attention rather than accidentally reporting a green state.
+ */
+export function mapCoreHealthToIntegration(
+  payload: unknown,
+  httpOk: boolean,
+): ServerIntegrationReadiness {
+  const root = payload && typeof payload === 'object'
+    ? payload as HealthCheckPayload
+    : null;
+  const rawChecks = root?.data?.checks;
+  const checks = rawChecks && typeof rawChecks === 'object'
+    ? Object.entries(rawChecks).filter((entry): entry is [string, { ok?: unknown; detail?: unknown }] =>
+        Boolean(entry[1]) && typeof entry[1] === 'object')
+    : [];
+  const failures = checks
+    .filter(([, check]) => check.ok !== true)
+    .map(([key, check]) => {
+      const label = CORE_HEALTH_LABELS[key] ?? key;
+      const detail = typeof check.detail === 'string' && check.detail.trim()
+        ? check.detail.trim()
+        : 'not ready';
+      return `${label}: ${detail}`;
+    });
+  const ready = httpOk && root?.ok === true && checks.length > 0 && failures.length === 0;
+
+  return {
+    id: 'application-core',
+    category: 'application',
+    name: 'Core application readiness',
+    connected: ready,
+    detail: ready
+      ? 'Database, application schema, session authentication, credential encryption, and AI generation are ready.'
+      : failures.length > 0
+        ? failures.join(' · ')
+        : 'The production readiness endpoint could not confirm that all core application services are ready. Check /api/health and the Netlify environment.',
+    lastSyncAt: null,
+    lastError: null,
+    setupLocation: 'server',
+  };
 }
