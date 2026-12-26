@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { isDeployPreviewDashboardNavigation } from '@/lib/deploy-preview-access';
+import { isPublicPagePath } from '@/lib/public-page-paths';
 
 // Next.js 16 proxy convention (formerly middleware.ts). Runs in the same edge
 // runtime; this implementation only uses Web-standard APIs (crypto.subtle,
@@ -41,38 +42,6 @@ const PUBLIC_API_PATHS = [
   '/api/growth/opportunities/cron',
   '/api/growth/autopilot/cron',
   '/api/maintenance/prune',
-];
-
-const PUBLIC_PAGE_PATHS = [
-  '/',
-  '/login',
-  '/signup',
-  '/free-tools',
-  // Public marketing, comparison, and legal surfaces must
-  // remain crawlable without an authenticated session.
-  '/features',
-  '/pricing',
-  '/guides',
-  '/about',
-  '/methodology',
-  '/compare',
-  '/faq',
-  '/cookies',
-  '/contact',
-  '/privacy',
-  '/terms',
-  '/site-map',
-  '/llms.txt',
-  '/invite',
-  // SEO infrastructure must be crawlable by search engines and social
-  // scrapers: sitemap, robots, PWA manifest, and generated OG/icon images.
-  '/sitemap.xml',
-  '/robots.txt',
-  '/manifest.webmanifest',
-  '/opengraph-image',
-  '/twitter-image',
-  '/icon',
-  '/apple-icon',
 ];
 
 async function verifySessionToken(token: string): Promise<boolean> {
@@ -148,7 +117,7 @@ export default async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  if (PUBLIC_PAGE_PATHS.some(p => pathname === p || pathname.startsWith(p + '/'))) {
+  if (isPublicPagePath(pathname)) {
     return NextResponse.next();
   }
 
