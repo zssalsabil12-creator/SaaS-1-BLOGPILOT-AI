@@ -94,8 +94,8 @@ export async function POST(req: Request) {
 
     // Formality score: start at 50, shift with signals.
     let formality = 50;
-    formality += formalMatches.length * 4;
-    formality -= casualMatches.length * 4;
+    formality += formalMatches * 4;
+    formality -= casualMatches * 4;
     formality -= contractionsPerSentence * 2.5;
     formality += (/\b(pursuant|herein|hereinafter|whereas|witnesseth)\b/i.test(text) ? 12 : 0);
     formality += emojiPresent ? -8 : 0;
