@@ -25,6 +25,11 @@ const PSI_ENDPOINT =
   process.env.PAGESPEED_API_BASE_URL ||
   'https://www.googleapis.com/pagespeedonline/v5/runPagespeed';
 
+// PageSpeed quotas apply to the Google project, not an individual URL. Keep
+// a short shared-cache cooldown after a 429 so different URLs and strategies
+// do not immediately repeat requests against an already-throttled project.
+const PSI_RATE_LIMIT_CACHE_KEY = 'pagespeed-insights:quota-cooldown:v1';
+
 export type PageSpeedStrategy = 'mobile' | 'desktop';
 
 export interface PageSpeedMetric {
@@ -82,6 +87,23 @@ export function isPageSpeedConfigured(): boolean {
   return !!env('PAGESPEED_API_KEY') || !!env('GOOGLE_PAGESPEED_API_KEY');
 }
 
+/** Parse both Retry-After formats: delta-seconds and an HTTP date. */
+function getRetryAfterSeconds(header: string | null): number {
+  if (!header?.trim()) return 60;
+
+  const seconds = Number(header);
+  if (Number.isFinite(seconds)) {
+    return Math.max(1, Math.min(3600, Math.ceil(seconds)));
+  }
+
+  const retryAt = Date.parse(header);
+  if (Number.isFinite(retryAt)) {
+    return Math.max(1, Math.min(3600, Math.ceil((retryAt - Date.now()) / 1000)));
+  }
+
+  return 60;
+}
+
 /**
  * Run a real PageSpeed Insights analysis for a URL + strategy.
  *
@@ -111,6 +133,25 @@ export async function measurePageSpeed(
     stale
       ? { ...stale, configured: Boolean(key), cacheStatus: 'stale', cacheNotice: notice }
       : null;
+
+  // A recent Google 429 is project-wide. Honor its Retry-After window before
+  // making another billable/quota-consuming request, even for a different URL.
+  const quotaCooldown = await cacheGet<{ retryAt: number }>(PSI_RATE_LIMIT_CACHE_KEY);
+  const cooldownSeconds = quotaCooldown && Number.isFinite(quotaCooldown.retryAt)
+    ? Math.ceil((quotaCooldown.retryAt - Date.now()) / 1000)
+    : 0;
+  if (cooldownSeconds > 0) {
+    const retryAfterSeconds = Math.min(3600, cooldownSeconds);
+    const fallback = staleFallback(
+      `Google PageSpeed recently rate-limited this project. Showing the last successful measurement; retry in about ${retryAfterSeconds} seconds. This is not a new test.`,
+    );
+    if (fallback) return fallback;
+    throw new PageSpeedUnavailableError(
+      `Google PageSpeed is still rate-limiting this project. Please retry in about ${retryAfterSeconds} seconds.`,
+      429,
+      retryAfterSeconds,
+    );
+  }
 
   const params = new URLSearchParams({ url, strategy });
   // Google accepts a limited number of PageSpeed requests without a key.
@@ -155,15 +196,18 @@ export async function measurePageSpeed(
     );
   }
   if (res.status === 429) {
-    const fallback = staleFallback('Google rate-limited this request. Showing the last successful measurement from the date shown below; this is not a new test.');
+    const retryAfterSeconds = getRetryAfterSeconds(res.headers.get('retry-after'));
+    await cacheSet(
+      PSI_RATE_LIMIT_CACHE_KEY,
+      { retryAt: Date.now() + retryAfterSeconds * 1000 },
+      retryAfterSeconds,
+    );
+    const fallback = staleFallback(
+      `Google rate-limited this request. Showing the last successful measurement from the date shown below; this is not a new test. Retry in about ${retryAfterSeconds} seconds.`,
+    );
     if (fallback) return fallback;
-    const retryAfterHeader = res.headers.get('retry-after');
-    const retryAfterValue = retryAfterHeader ? Number(retryAfterHeader) : NaN;
-    const retryAfterSeconds = Number.isFinite(retryAfterValue)
-      ? Math.max(1, Math.min(3600, Math.ceil(retryAfterValue)))
-      : 60;
     throw new PageSpeedUnavailableError(
-      'PageSpeed Insights rate limit reached. Please wait before retrying; successful results are cached to reduce repeated Google requests.',
+      'PageSpeed Insights rate limit reached. The retry window is being respected to avoid repeated requests against Google. Please wait before trying again.',
       429,
       retryAfterSeconds,
     );
