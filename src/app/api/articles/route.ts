@@ -3,6 +3,8 @@ import { z } from 'zod';
 import prisma from '@/lib/prisma';
 import { checkBodySize } from '@/lib/input-limits';
 import { computeSeoScore } from '@/lib/seo-score';
+import { buildArticleListWhere } from '@/lib/articles/query';
+import { slugifyArticleTitle } from '@/lib/articles/slug';
 import { getErrorMessage, getErrorStatus, getPrismaCode } from '@/lib/catch-unknown';
 
 const createArticleSchema = z.object({
@@ -62,23 +64,13 @@ export async function GET(req: Request) {
     return NextResponse.json({ ok: false, error: getErrorMessage(e, 'Access denied') }, { status: code });
   }
 
-  const where: any = { userId };
-  if (siteId) {
-    where.siteId = siteId;
-  } else if (memberSiteIds) {
-    // Members see their own rows plus workspace sites' rows (which belong
-    // to workspace owners). Site ids are membership-verified above.
-    delete where.userId;
-    where.OR = [{ userId }, { siteId: { in: memberSiteIds } }];
-  }
-  if (status) where.status = status;
-  if (q) {
-    where.OR = [
-      { title: { contains: q } },
-      { content: { contains: q } },
-      { targetKeyword: { contains: q } },
-    ];
-  }
+  const where = buildArticleListWhere({
+    userId,
+    memberSiteIds,
+    siteId,
+    status,
+    query: q,
+  });
 
   try {
     const articles = await prisma.article.findMany({
@@ -129,7 +121,7 @@ export async function POST(req: Request) {
     const code = getErrorStatus(e) === 401 ? 401 : 403;
     return NextResponse.json({ ok: false, error: getErrorMessage(e, 'Access denied') }, { status: code });
   }
-  const slug = data.slug || data.title.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]+/g, '');
+  const slug = data.slug || slugifyArticleTitle(data.title);
 
   try {
     // Ownership validation for optional site binding.

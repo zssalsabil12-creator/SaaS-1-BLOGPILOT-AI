@@ -5,6 +5,7 @@ import { getCurrentUserId } from '@/lib/auth';
 import { publishArticle } from '@/lib/wordpress';
 import { runQualityGate, type QualityGateResult } from '@/lib/quality-gate';
 import { getErrorMessage, getErrorStatus } from '@/lib/catch-unknown';
+import { slugifyArticleTitle } from '@/lib/articles/slug';
 
 const publishSchema = z.object({
   siteId: z.string().min(1).optional(),
@@ -21,14 +22,6 @@ const publishSchema = z.object({
   tags: z.array(z.number().int()).max(30).optional(),
 });
 
-function slugify(title: string): string {
-  return title
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .slice(0, 200);
-}
 
 /**
  * Builds Article + Person JSON-LD for E-E-A-T signals. Injected at the top of
@@ -201,8 +194,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
       }
     }
 
-    const slug = article.slug || slugify(article.title);
-    const eeatBlock = buildEeatBlock(article, site.url);
+    const slug = article.slug || slugifyArticleTitle(article.title);
+    const eeatBlock = buildEeatBlock({ ...article, slug }, site.url);
     const finalContent = eeatBlock + article.content;
 
     let publish;
