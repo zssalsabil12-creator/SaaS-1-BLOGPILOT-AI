@@ -1,5 +1,7 @@
 # BlogPilot AI — Public Launch Checklist
 
+> **Current release status (2026-12-26):** This file is the historical phase checklist, not the current production go/no-go. Use [the dated production launch gate](./PRODUCTION_LAUNCH_2026-12-26.md) for live infrastructure evidence and remaining requirements. The connected Supabase project is healthy and the production database is PostgreSQL, but Netlify production secrets, live signup/AI-worker checks, Polar sandbox webhooks, and the post-deploy public-route smoke test still need confirmation. Do not treat the historical `[x]` entries below as proof that those external production gates passed.
+
 Evidence-backed. An item is complete only with the cited proof. Last review:
 Phase 13 (see worklog).
 

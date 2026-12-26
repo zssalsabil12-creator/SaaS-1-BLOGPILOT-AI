@@ -73,6 +73,8 @@ describe('health endpoint safety', () => {
     expect(dump).not.toContain('prisma');
     expect(Object.keys(body.data.checks).sort()).toEqual([
       'ai',
+      'articleGenerationQueue',
+      'articleWorkerSecret',
       'auth',
       'cron',
       'database',
