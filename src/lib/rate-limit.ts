@@ -234,6 +234,9 @@ export const RATE_LIMITS = {
   publicApi: { windowMs: 60 * 1000, maxRequests: 30 },
   publicAnalyzer: { windowMs: 60 * 1000, maxRequests: 6 },
   auth: { windowMs: 60 * 1000, maxRequests: 10 },
+  // Session profile checks happen during workspace boot and payment reconciliation.
+  // Keep them bounded, but separate from the stricter auth-action bucket.
+  sessionRead: { windowMs: 60 * 1000, maxRequests: 60 },
   // Agency console: one user action fans out to ~3 calls (mutate + reloads),
   // so the shared `auth` bucket (10/min) false-positives real setup flows.
   agency: { windowMs: 60 * 1000, maxRequests: 30 },

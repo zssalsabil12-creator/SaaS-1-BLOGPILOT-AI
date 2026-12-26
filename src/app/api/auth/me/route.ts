@@ -3,7 +3,7 @@ import { getCurrentUser } from '@/lib/auth';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 
 export async function GET(req: Request) {
-  const rl = await checkRateLimit(`me:${getClientIp(req)}`, RATE_LIMITS.auth);
+  const rl = await checkRateLimit(`me:${getClientIp(req)}`, RATE_LIMITS.sessionRead);
   if (!rl.allowed) {
     return NextResponse.json({ ok: false, user: null }, { status: 429 });
   }

@@ -37,7 +37,7 @@ const sections: LegalSection[] = [
       },
       {
         title: '1.5 Payment and Subscription Information',
-        body: 'Paid subscriptions are purchased through Paddle-hosted checkout. Paddle.com acts as the Merchant of Record and processes payment details. BlogPilot receives the transaction and subscription information needed to provide account access and manage the plan, such as customer and subscription identifiers, plan, status, billing-period dates, and transaction references. BlogPilot does not receive or store full payment-card numbers.',
+        body: 'New paid subscriptions are purchased through Polar-hosted checkout. Polar acts as the Merchant of Record and processes checkout and payment details. BlogPilot receives the transaction and subscription information needed to provide account access and manage the plan, such as customer and subscription identifiers, plan, status, billing-period dates, order references, and webhook events. BlogPilot does not receive or store full payment-card numbers. Any older Paddle transaction, if applicable, remains subject to Paddle’s own privacy and retention practices.',
       },
       {
         title: '1.6 Cookies and Similar Technologies',
@@ -51,7 +51,7 @@ const sections: LegalSection[] = [
   },
   {
     title: '3. AI-Assisted Features and External Service Providers',
-    body: 'BlogPilot uses external service providers to operate the website and deliver selected features. When you request AI-assisted writing or analysis, the prompts, keywords, URLs, and relevant page content needed for that request are sent to the AI service configured for the feature. When you connect a supported Google service, such as Google Search Console, relevant authorisation and requested performance data are processed to provide the connection. When you connect a publishing service such as WordPress, the information and credentials needed to publish or manage content are processed for that action.\n\nHosting and database providers process information needed to run the Service and store account and workspace records. Paddle processes checkout, payment, subscription, and buyer-support information for paid orders.\n\nEach provider processes information under its own privacy notice and applicable service terms. You should review those notices before connecting an external service or using a feature that sends information to that provider.',
+    body: 'BlogPilot uses external service providers to operate the website and deliver selected features. When you request AI-assisted writing or analysis, the prompts, keywords, URLs, and relevant page content needed for that request are sent to the AI service configured for the feature. When you connect a supported Google service, such as Google Search Console, relevant authorisation and requested performance data are processed to provide the connection. When you connect a publishing service such as WordPress, the information and credentials needed to publish or manage content are processed for that action.\n\nHosting and database providers process information needed to run the Service and store account and workspace records. Polar processes checkout, payment, subscription, and buyer-support information for new paid orders. Paddle may continue to process information relating to historical transactions or subscriptions created before the payment-provider migration.\n\nEach provider processes information under its own privacy notice and applicable service terms. You should review those notices before connecting an external service or using a feature that sends information to that provider.',
   },
   {
     title: '4. How We Share Information',
@@ -89,7 +89,7 @@ const sections: LegalSection[] = [
   },
   {
     title: '5. Cookies, Analytics, and Advertising',
-    body: 'BlogPilot uses an essential authentication cookie to keep signed-in sessions working. The site also uses first-party browser storage for display preferences, a short tool handoff, and your saved cookie choice. Optional first-party analytics are disabled unless you select “Allow analytics” in Cookie Settings. You can change or withdraw that choice at any time using the Cookie Settings control in the website footer.\n\nBlogPilot does not currently use third-party advertising pixels or targeted-advertising cookies. When you leave BlogPilot for Paddle-hosted checkout, Paddle may use its own technologies under Paddle’s policies.\n\nFor the storage inventory and details, please review our Cookie Policy.',
+    body: 'BlogPilot uses an essential authentication cookie to keep signed-in sessions working. The site also uses first-party browser storage for display preferences, a short tool handoff, and your saved cookie choice. Optional first-party analytics are disabled unless you select “Allow analytics” in Cookie Settings. You can change or withdraw that choice at any time using the Cookie Settings control in the website footer.\n\nBlogPilot does not currently use third-party advertising pixels or targeted-advertising cookies. When you leave BlogPilot for Polar-hosted checkout, Polar may use its own technologies under its privacy and cookie policies.\n\nFor the storage inventory and details, please review our Cookie Policy.',
   },
   {
     title: '6. Legal Bases for Processing',
@@ -97,7 +97,7 @@ const sections: LegalSection[] = [
   },
   {
     title: '7. Data Retention',
-    body: 'We keep account and workspace information while your account is active and for as long as it is reasonably needed for the purposes described in this Policy. You can delete your account from the Settings area of your workspace. Account deletion removes account-linked records from BlogPilot, subject to records that must or may be retained for legal, security, billing, or dispute-resolution reasons.\n\nPublic-tool usage events collected after you allow analytics are retained for up to 90 days. Google Search Console performance snapshots are retained for up to 120 days per connected site. Certain payment-processing and webhook records may remain where needed for accounting, security, or duplicate-event prevention. Paddle may retain transaction records under its own legal and contractual obligations.',
+    body: 'We keep account and workspace information while your account is active and for as long as it is reasonably needed for the purposes described in this Policy. You can delete your account from the Settings area of your workspace. Account deletion removes account-linked records from BlogPilot, subject to records that must or may be retained for legal, security, billing, or dispute-resolution reasons.\n\nPublic-tool usage events collected after you allow analytics are retained for up to 90 days. Google Search Console performance snapshots are retained for up to 120 days per connected site. Certain payment-processing and webhook records may remain where needed for accounting, security, or duplicate-event prevention. Polar may retain transaction records under its own legal and contractual obligations; Paddle may retain records relating to older transactions created before the provider migration.',
   },
   {
     title: '8. International Data Transfers',
@@ -113,7 +113,7 @@ const sections: LegalSection[] = [
   },
   {
     title: '11. Account Deletion',
-    body: 'You can delete your account from Settings in your BlogPilot workspace. The deletion process removes account-linked information and workspace records from BlogPilot, subject to records that must or may be retained for legal, accounting, security, or dispute-resolution purposes. Some pseudonymous public-tool event records and payment-webhook records are not linked to your account and may remain for the retention periods described above.\n\nDeleting your BlogPilot account does not cancel a recurring Paddle subscription. Cancel the subscription separately through the Billing & Subscription controls or through Paddle’s customer portal before deleting the account.',
+    body: 'You can delete your account from Settings in your BlogPilot workspace. The deletion process removes account-linked information and workspace records from BlogPilot, subject to records that must or may be retained for legal, accounting, security, or dispute-resolution purposes. Some pseudonymous public-tool event records and payment-webhook records are not linked to your account and may remain for the retention periods described above.\n\nDeleting your BlogPilot account does not cancel a recurring Polar subscription. Cancel the subscription separately through Billing & Subscription and the Polar customer portal before deleting the account. Any older Paddle subscription, if applicable, must be managed using the instructions on its original Paddle receipt.',
   },
   {
     title: '12. Children’s Privacy',
@@ -137,7 +137,7 @@ export default function PrivacyPage() {
       kicker="Legal"
       title="Privacy Policy"
       lede="This Privacy Policy explains how we collect, use, store, disclose, and protect information when you visit our website or use our tools and services"
-      updated="Last Updated: December 22, 2026"
+      updated="Last Updated: December 26, 2026"
       jsonLdName="Privacy Policy"
       description="BlogPilot privacy policy"
       intro={

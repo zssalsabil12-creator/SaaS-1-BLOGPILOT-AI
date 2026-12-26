@@ -32,7 +32,7 @@ export default function ContactPage() {
         <p className="site-kicker text-[#1D4B37]">Support email</p>
         <a href="mailto:support@blogpilot.ai" className="font-story mt-3 inline-block text-[clamp(1.5rem,3vw,2rem)] tracking-[-0.03em] text-[#111614] transition-colors hover:text-[#1D4B37]">support@blogpilot.ai</a>
         <p className="site-meta mt-3 text-muted-foreground">For faster help, include the account email, the page or workflow involved, and a short description of what happened. Never send passwords, API keys, or payment-card details.</p>
-        <p className="site-meta mt-4 text-muted-foreground">For a Paddle order, receipt, or refund request, use the Paddle link in your transaction email or visit <a href="https://paddle.net" className="font-semibold text-[#1D4B37] underline underline-offset-4">paddle.net</a>. Paddle is the Merchant of Record for paid BlogPilot orders.</p>
+        <p className="site-meta mt-4 text-muted-foreground">For a new Polar order, receipt, or refund request, follow the support link in your Polar transaction email or contact <a href="mailto:support@polar.sh" className="font-semibold text-[#1D4B37] underline underline-offset-4">support@polar.sh</a>. Polar is the Merchant of Record for new paid BlogPilot orders. Any older Paddle transaction, if applicable, remains subject to the provider details on its original receipt.</p>
         <p className="site-meta mt-3 text-muted-foreground">Read our <Link href="/refund-policy" className="font-semibold text-[#1D4B37] underline underline-offset-4">Refund Policy</Link> for the process and applicable terms.</p>
       </section>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
