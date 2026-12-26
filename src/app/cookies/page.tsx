@@ -31,13 +31,13 @@ const sections: LegalSection[] = [
       },
       {
         title: '2.4 Advertising Technologies',
-        body: 'BlogPilot does not currently use third-party advertising pixels, targeted-advertising cookies, or retargeting technologies. When you leave BlogPilot for Paddle-hosted checkout, Paddle may use its own cookies or similar technologies under Paddle’s policies.',
+        body: 'BlogPilot does not currently use third-party advertising pixels, targeted-advertising cookies, or retargeting technologies. When you leave BlogPilot for Polar-hosted checkout, Polar may use its own cookies or similar technologies under its own privacy and cookie policies.',
       },
     ],
   },
   {
     title: '3. First-Party and Third-Party Technologies',
-    body: 'The storage items listed in this policy are first-party BlogPilot technologies. BlogPilot’s optional public-tool analytics are recorded by BlogPilot and are not provided to an advertising network. Paddle-hosted checkout is operated on Paddle’s platform; any cookies or storage used on Paddle’s pages are controlled by Paddle and described in Paddle’s own policies.',
+    body: 'The storage items listed in this policy are first-party BlogPilot technologies. BlogPilot’s optional public-tool analytics are recorded by BlogPilot and are not provided to an advertising network. Polar-hosted checkout is operated on Polar’s platform; any cookies or storage used on Polar’s pages are controlled by Polar and described in Polar’s own policies.',
   },
   {
     title: '4. Your Choices and Consent',
@@ -49,7 +49,7 @@ const sections: LegalSection[] = [
   },
   {
     title: '6. How Long Do Cookies Remain?',
-    body: 'The auth_session cookie is set for up to 30 days. Local-storage items remain in your browser until the application changes or removes them, or you clear your site data. Public-tool analytics events are retained for up to 90 days. Paddle controls the retention periods for information stored on its own checkout pages.',
+    body: 'The auth_session cookie is set for up to 30 days. Local-storage items remain in your browser until the application changes or removes them, or you clear your site data. Public-tool analytics events are retained for up to 90 days. Polar controls the retention periods for information stored on its own checkout pages.',
   },
   {
     title: '7. Changes to This Policy',
@@ -65,14 +65,14 @@ export default function CookiesPage() {
       kicker="Legal"
       title="Cookie Policy"
       lede="This Cookie Policy explains how BlogPilot may use cookies and similar technologies when you visit our website or use our tools and services"
-      updated="Last Updated: December 22, 2026"
+      updated="Last Updated: December 26, 2026"
       jsonLdName="Cookie Policy"
       description="BlogPilot cookie policy"
       intro={
         <>
           <p>This Cookie Policy explains how BlogPilot may use cookies and similar technologies when you visit our website or use our tools and services</p>
           <p>BlogPilot (“we,” “us,” or “our”) provides SEO, content optimisation, technical website analysis, and AI-search readiness tools. This policy should be read alongside our Privacy Policy and Terms of Service</p>
-          <p>This policy describes the first-party browser storage used by the current BlogPilot website and identifies Paddle as a separate third-party checkout provider.</p>
+          <p>This policy describes the first-party browser storage used by the current BlogPilot website and identifies Polar as the checkout provider for new paid orders. Polar may apply its own policies on hosted checkout pages.</p>
         </>
       }
       sections={sections}
