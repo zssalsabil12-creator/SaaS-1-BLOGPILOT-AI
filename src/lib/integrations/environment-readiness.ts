@@ -89,16 +89,25 @@ export function getServerIntegrationReadiness(
     'POLAR_WEBHOOK_SECRET',
     ...polarProducts,
   ];
+  const polarMode = env.POLAR_ENV?.trim().toLowerCase() || 'production';
+  const polarModeValid = polarMode === 'production' || polarMode === 'sandbox';
+  const polarMissing = missingNames(env, polarRequired);
 
   return [
-    readiness(
-      'polar-checkout',
-      'payments',
-      'Polar checkout & webhooks',
-      polarRequired,
-      env,
-      `Access token, webhook secret, and all three plan product IDs are present (${(env.POLAR_ENV || 'production').trim() || 'production'} mode). Live checkout and webhook delivery still need an end-to-end test.`,
-    ),
+    {
+      id: 'polar-checkout',
+      category: 'payments',
+      name: 'Polar checkout & webhooks',
+      connected: polarModeValid && polarMissing.length === 0,
+      detail: !polarModeValid
+        ? 'POLAR_ENV must be either production or sandbox.'
+        : polarMissing.length > 0
+          ? `Missing server settings: ${polarMissing.join(', ')}`
+          : `Access token, webhook secret, and all three plan product IDs are present (${polarMode} mode). Live checkout and webhook delivery still need an end-to-end test.`,
+      lastSyncAt: null,
+      lastError: null,
+      setupLocation: 'server',
+    },
     readiness(
       'google-oauth',
       'search',
