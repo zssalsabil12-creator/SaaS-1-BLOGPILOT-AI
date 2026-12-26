@@ -219,7 +219,8 @@ const CORE_HEALTH_LABELS: Record<string, string> = {
   databaseProvider: 'Database configuration',
   database: 'Database connection',
   databaseSchema: 'Database schema',
-  articleGenerationQueue: 'Article-generation queue and worker permissions',
+  articleGenerationQueue: 'Article-generation queue and database permissions',
+  articleWorkerSecret: 'Article background worker authentication',
   auth: 'Session authentication',
   encryption: 'Credential encryption',
   ai: 'AI generation',
@@ -260,7 +261,7 @@ export function mapCoreHealthToIntegration(
     name: 'Core application readiness',
     connected: ready,
     detail: ready
-      ? 'Database, application schema, article-generation queue, session authentication, credential encryption, and AI generation are ready.'
+      ? 'Database, application schema, article-generation queue, worker authentication, session authentication, credential encryption, and AI generation are ready.'
       : failures.length > 0
         ? failures.join(' · ')
         : 'The production readiness endpoint could not confirm that all core application services are ready. Check /api/health and the Netlify environment.',
