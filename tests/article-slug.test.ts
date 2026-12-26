@@ -26,6 +26,6 @@ describe('slugifyArticleTitle', () => {
   });
 
   it('limits by Unicode code points without leaving a trailing separator', () => {
-    expect(slugifyArticleTitle('ابجد هوز كلمن', 5)).toBe('ابجد-ه');
+    expect(slugifyArticleTitle('ابجد هوز كلمن', 5)).toBe('ابجد');
   });
 });
