@@ -31,6 +31,17 @@ function providerIsEnabled(env: Environment, provider: string, configured: boole
   return ['1', 'true', 'yes', 'on'].includes(override.trim().toLowerCase());
 }
 
+function normalizedOrigin(value: string | undefined): string | null {
+  if (!value?.trim()) return null;
+  try {
+    const url = new URL(value.trim());
+    if (url.pathname !== '/' || url.search || url.hash || url.username || url.password) return null;
+    return url.origin;
+  } catch {
+    return null;
+  }
+}
+
 function missingNames(env: Environment, names: string[]): string[] {
   return names.filter((name) => !present(env, name));
 }
@@ -106,6 +117,21 @@ export function getServerIntegrationReadiness(
         : polarMissing.length > 0
           ? `Missing server settings: ${polarMissing.join(', ')}`
           : `Access token, webhook secret, and all three plan product IDs are present (${polarMode} mode). Live checkout and webhook delivery still need an end-to-end test.`,
+      lastSyncAt: null,
+      lastError: null,
+      setupLocation: 'server',
+    },
+    {
+      id: 'canonical-origin',
+      category: 'search',
+      name: 'Canonical host alignment',
+      connected: Boolean(normalizedOrigin(env.APP_URL)) &&
+        normalizedOrigin(env.APP_URL) === normalizedOrigin(env.NEXT_PUBLIC_SITE_URL),
+      detail: !normalizedOrigin(env.APP_URL) || !normalizedOrigin(env.NEXT_PUBLIC_SITE_URL)
+        ? 'Set both APP_URL and NEXT_PUBLIC_SITE_URL to the same public HTTPS origin before production launch.'
+        : normalizedOrigin(env.APP_URL) !== normalizedOrigin(env.NEXT_PUBLIC_SITE_URL)
+          ? 'APP_URL and NEXT_PUBLIC_SITE_URL point to different origins. Align them so OAuth redirects, canonical URLs, robots.txt, sitemap.xml, and JSON-LD use the same host.'
+          : 'APP_URL and NEXT_PUBLIC_SITE_URL use the same canonical origin.',
       lastSyncAt: null,
       lastError: null,
       setupLocation: 'server',
