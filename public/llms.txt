@@ -17,7 +17,6 @@
 - Terms of Use: https://blogpilotai.netlify.app/terms
 - Privacy Policy: https://blogpilotai.netlify.app/privacy
 - Cookie Policy: https://blogpilotai.netlify.app/cookies
-- Acceptable Use: https://blogpilotai.netlify.app/acceptable-use
 
 ## High-value topic clusters
 
