@@ -51,6 +51,14 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: 'IndexNow submissions are rate limited.' }, { status: 429 });
   }
 
+  const contentLengthHeader = req.headers.get('content-length');
+  if (contentLengthHeader) {
+    const contentLength = Number(contentLengthHeader);
+    if (!Number.isFinite(contentLength) || contentLength < 0 || contentLength > 2_000_000) {
+      return NextResponse.json({ ok: false, error: 'Request body is too large.' }, { status: 413 });
+    }
+  }
+
   let rawBody: string;
   try {
     rawBody = await req.text();
