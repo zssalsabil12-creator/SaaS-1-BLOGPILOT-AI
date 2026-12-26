@@ -123,9 +123,11 @@ export function getServerIntegrationReadiness(
       category: 'data',
       name: 'Google PageSpeed Insights',
       connected: present(env, 'PAGESPEED_API_KEY') || present(env, 'GOOGLE_PAGESPEED_API_KEY'),
-      detail: present(env, 'PAGESPEED_API_KEY') || present(env, 'GOOGLE_PAGESPEED_API_KEY')
+      detail: present(env, 'PAGESPEED_API_KEY')
         ? 'API key is present. Google quota and live response still need verification.'
-        : 'Missing PAGESPEED_API_KEY (or the supported legacy alias GOOGLE_PAGESPEED_API_KEY).',
+        : present(env, 'GOOGLE_PAGESPEED_API_KEY')
+          ? 'Legacy Google PageSpeed key is present and supported; quota and live response still need verification.'
+          : 'Missing PAGESPEED_API_KEY (or the supported legacy alias GOOGLE_PAGESPEED_API_KEY).',
       lastSyncAt: null,
       lastError: null,
       setupLocation: 'server',
