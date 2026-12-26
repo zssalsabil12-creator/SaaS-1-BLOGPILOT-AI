@@ -4,7 +4,7 @@ import { getCurrentUserId } from '@/lib/auth';
 import { checkRateLimit, RATE_LIMITS } from '@/lib/rate-limit';
 import { configuredProviders } from '@/lib/keywords/provider';
 import { getDataForSeoStatus } from '@/lib/keywords/dataforseo';
-import { getServerIntegrationReadiness } from '@/lib/integrations/environment-readiness';
+import { getServerIntegrationReadiness, isSerperConfigured } from '@/lib/integrations/environment-readiness';
 
 export interface IntegrationStatus {
   id: string;
@@ -51,7 +51,7 @@ export async function GET(req: Request) {
       select: { platform: true, isActive: true, status: true, updatedAt: true },
       take: 50,
     }),
-    Promise.resolve(Boolean(process.env['SERPER_API_KEY']?.trim())),
+    Promise.resolve(isSerperConfigured()),
   ]);
 
   const integrations: IntegrationStatus[] = [];
