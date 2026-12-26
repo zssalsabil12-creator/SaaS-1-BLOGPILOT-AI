@@ -4,7 +4,7 @@ const INDEXNOW_KEY_PATTERN = /^[A-Za-z0-9-]{8,128}$/;
 // /indexnow-key.txt; it is not an authentication secret.
 export const DEFAULT_INDEXNOW_KEY = '2e153b1186398e90aa619f7f88555188';
 
-type IndexNowEnvironment = { INDEXNOW_KEY?: string };
+type IndexNowEnvironment = Record<string, string | undefined>;
 
 /** Use the Netlify override when present, otherwise use the built-in public key. */
 export function getIndexNowKey(env: IndexNowEnvironment = process.env): string {
