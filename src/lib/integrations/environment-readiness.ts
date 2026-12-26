@@ -17,6 +17,11 @@ function present(env: Environment, name: string): boolean {
   return Boolean(env[name]?.trim());
 }
 
+export function isSerperConfigured(env: Environment = process.env): boolean {
+  // Keyword Suggestions calls Serper directly; SERPAPI_API_KEY is not an alias.
+  return present(env, 'SERPER_API_KEY');
+}
+
 function missingNames(env: Environment, names: string[]): string[] {
   return names.filter((name) => !present(env, name));
 }
