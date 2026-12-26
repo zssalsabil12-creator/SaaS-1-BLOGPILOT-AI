@@ -9,7 +9,7 @@ import { apiError } from '@/lib/api-error';
 import { checkBodySize, checkTextLength } from '@/lib/input-limits';
 import { logError } from '@/lib/observability';
 import { dispatchArticleGenerationJob } from '@/lib/ai-generation-jobs';
-import { isNetlifyFunctionRuntime } from '@/lib/netlify-runtime';
+import { isArticleGenerationWorkerDispatchConfigured, isNetlifyFunctionRuntime } from '@/lib/netlify-runtime';
 
 const bodySchema = z.object({
   title: z.string().min(5).max(250),
@@ -97,6 +97,18 @@ export async function POST(req: Request) {
   const titleSizeCheck = checkTextLength(parse.data.title, 500);
   if (!titleSizeCheck.ok) {
     return NextResponse.json({ ok: false, error: titleSizeCheck.error }, { status: 413 });
+  }
+
+  // In Netlify, article generation must start through the authenticated
+  // background function. Fail before reserving a credit when its shared
+  // dispatch secret is missing; otherwise the UI would poll a job that can
+  // never start and the user would wait for a delayed refund.
+  if (isNetlifyFunctionRuntime() && !isArticleGenerationWorkerDispatchConfigured()) {
+    return NextResponse.json({
+      ok: false,
+      error: 'Article generation is not configured on this server yet. The Netlify background worker needs CRON_SECRET. No credits were charged.',
+      code: 'article_worker_not_configured',
+    }, { status: 503 });
   }
 
   let creditReserved = false;
