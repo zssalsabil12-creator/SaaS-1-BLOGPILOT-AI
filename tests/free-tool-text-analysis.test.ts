@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   countPatternMatches,
+  countTextWords,
   extractAllCapsWords,
   splitTextSentences,
   tokenizeText,
@@ -13,12 +14,21 @@ describe('Unicode-aware free-tool text analysis', () => {
     ]);
   });
 
-  it('recognizes Arabic and full-width sentence punctuation', () => {
+  it('recognizes Arabic and full-width sentence punctuation without spaces', () => {
     expect(splitTextSentences('هذه جملة. وهذه أخرى؟ نعم！')).toEqual([
       'هذه جملة.',
       'وهذه أخرى؟',
       'نعم！',
     ]);
+    expect(splitTextSentences('这是一句。下一句！')).toEqual([
+      '这是一句。',
+      '下一句！',
+    ]);
+  });
+
+  it('segments Chinese and Japanese words without whitespace', () => {
+    expect(countTextWords('人工智能工具用于内容总结')).toBeGreaterThan(1);
+    expect(countTextWords('検索エンジン最適化ツールを使います')).toBeGreaterThan(1);
   });
 
   it('counts every keyword occurrence, not only the first', () => {
