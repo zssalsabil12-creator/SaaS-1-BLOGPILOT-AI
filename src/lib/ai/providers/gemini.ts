@@ -150,16 +150,26 @@ export class GeminiProvider implements AIProvider {
       },
     });
 
-    return Promise.race([
-      model.generateContent(prompt).then((result) => ({
-        text: extractText(result),
-        finishReason: extractFinishReason(result),
-        usage: extractGeminiUsage(result),
-      })),
-      new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error(`Gemini request timed out after ${timeoutMs}ms`)), timeoutMs),
-      ),
-    ]);
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+    try {
+      return await Promise.race([
+        model.generateContent(prompt).then((result) => ({
+          text: extractText(result),
+          finishReason: extractFinishReason(result),
+          usage: extractGeminiUsage(result),
+        })),
+        new Promise<never>((_, reject) => {
+          timeoutId = setTimeout(
+            () => reject(new Error(`Gemini request timed out after ${timeoutMs}ms`)),
+            timeoutMs,
+          );
+        }),
+      ]);
+    } finally {
+      // Successful Gemini responses should not leave a live timer keeping a
+      // Netlify function warm for the full 15s/60s request timeout.
+      if (timeoutId !== undefined) clearTimeout(timeoutId);
+    }
   }
 
   async generateText(request: GenerateRequest): Promise<GenerateResult> {

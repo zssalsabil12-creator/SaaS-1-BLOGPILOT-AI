@@ -40,6 +40,7 @@ describe('Gemini provider JSON mode', () => {
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllEnvs();
   });
 
@@ -64,6 +65,47 @@ describe('Gemini provider JSON mode', () => {
         responseMimeType: 'application/json',
       },
     });
+  });
+
+  it('clears the timeout timer immediately after a successful response', async () => {
+    vi.useFakeTimers();
+    const provider = new GeminiProvider();
+
+    await provider.generateText({
+      model: 'gemini-3.5-flash-lite',
+      prompt: 'Rewrite this paragraph.',
+      maxOutputTokens: 400,
+      usageContext: {
+        operation: 'free_tool_ai_rewriter',
+        source: 'free-tool',
+      },
+    });
+
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('still rejects when Gemini does not respond before the request timeout', async () => {
+    vi.useFakeTimers();
+    mocks.generateContent.mockReturnValue(new Promise(() => undefined));
+    const provider = new GeminiProvider();
+
+    const pending = provider.generateText({
+      model: 'gemini-3.5-flash-lite',
+      prompt: 'Rewrite this paragraph.',
+      maxOutputTokens: 400,
+      usageContext: {
+        operation: 'free_tool_ai_rewriter',
+        source: 'free-tool',
+      },
+    });
+
+    const assertion = expect(pending).rejects.toMatchObject({
+      name: 'AIUnavailableError',
+      kind: 'transient',
+    });
+    await vi.advanceTimersByTimeAsync(15_000);
+    await assertion;
+    expect(vi.getTimerCount()).toBe(0);
   });
 
   it('does not force JSON output for ordinary text-generation operations', async () => {
