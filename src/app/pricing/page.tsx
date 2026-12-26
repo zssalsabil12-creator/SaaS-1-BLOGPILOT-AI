@@ -19,7 +19,7 @@ const extras: Record<string, string[]> = {
 };
 
 const faqs = [
-  ['Is there a free plan?', 'Yes. New accounts start on the Free plan with 10 AI credits and one connected site — plus the full library of 49 free SEO and GEO tools, no card required.'],
+  ['Is there a free plan?', 'Yes. New accounts start on the Free plan with 10 AI credits and one connected site — plus the full library of 50 free SEO and GEO tools, no card required.'],
   ['Do credits reset?', 'Paid plans include a fresh monthly credit allocation. The balance shown in your workspace is always the authoritative number for usage.'],
   ['Can I connect more than one site?', 'Yes. Starter covers 3 sites, Pro covers 15, and Agency is unlimited — with auto-publish support on Pro and Agency.'],
   ['Can I upgrade or downgrade later?', 'Yes. Change plans whenever your publishing volume or site count changes — upgrades take effect immediately, with credit limits updated to match.'],
@@ -166,7 +166,7 @@ export default function PricingPage() {
         <div data-reveal>
           <p className="site-eyebrow text-[#8F5A14]">Start with the free layer</p>
            <h2 className="site-h2 mx-auto mt-3 max-w-3xl text-[#111614]">Try the tools before you pay a cent</h2>
-          <p className="site-body mx-auto mt-4 max-w-2xl text-[#666B66]">49 free SEO and GEO tools, no account needed. When you are ready for the full workflow, your first site connects in minutes</p>
+          <p className="site-body mx-auto mt-4 max-w-2xl text-[#666B66]">50 free SEO and GEO tools, no account needed. When you are ready for the full workflow, your first site connects in minutes</p>
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/free-tools" className="inline-flex items-center justify-center rounded-[3px] border border-[#E2E3DE] bg-white px-6 py-3 text-sm font-bold text-[#111614] transition hover:-translate-y-0.5 hover:bg-[#F7F7F4]">Explore free tools</Link>
             <Link href="/signup" className="inline-flex items-center justify-center rounded-[3px] bg-[#111614] px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#1D4B37]">Create your account</Link>
