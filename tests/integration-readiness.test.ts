@@ -60,6 +60,16 @@ describe('server integration readiness', () => {
     expect(google?.detail).toContain('GOOGLE_CLIENT_SECRET');
   });
 
+  it('respects explicit AI provider disable flags', () => {
+    const rows = getServerIntegrationReadiness({
+      ...completeEnvironment,
+      AI_CLOUDFLARE_ENABLED: 'false',
+      GROQ_API_KEY: 'groq-key',
+      AI_GROQ_ENABLED: '0',
+    });
+    expect(rows.find((row) => row.id === 'ai-providers')?.connected).toBe(false);
+  });
+
   it('accepts Gemini legacy key names and marks AI unavailable when no provider exists', () => {
     const rows = getServerIntegrationReadiness({
       ...completeEnvironment,
@@ -74,6 +84,13 @@ describe('server integration readiness', () => {
 
     const noAi = getServerIntegrationReadiness({});
     expect(noAi.find((row) => row.id === 'ai-providers')?.connected).toBe(false);
+  });
+
+  it('requires a 16-character CRON_SECRET before marking article dispatch ready', () => {
+    const short = getServerIntegrationReadiness({ ...completeEnvironment, CRON_SECRET: 'short' })
+      .find((row) => row.id === 'article-worker');
+    expect(short?.connected).toBe(false);
+    expect(short?.detail).toContain('at least 16 characters');
   });
 
   it('flags background article dispatch when CRON_SECRET is absent', () => {
