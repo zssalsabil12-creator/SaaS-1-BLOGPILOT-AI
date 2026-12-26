@@ -1,3 +1,5 @@
+import { ALL_TOOLS } from '@/lib/free-tools/tool-registry';
+
 /**
  * Comparison page data (Phase 12 §19–20). Every competitor claim must be
  * high-level, widely documented positioning — never a fabricated weakness,
@@ -27,7 +29,7 @@ export const BLOGPILOT_FACTS = {
   credits: '50 / 200 / 2,000 AI credits per month',
   sites: '3 / 15 / unlimited connected sites',
   languages: '9 article generation languages',
-  freeTools: '49 free SEO tools, no signup required',
+  freeTools: `${ALL_TOOLS.length} free SEO tools, no signup required`,
   trial: '10 free credits, no card required',
 } as const;
 
@@ -54,7 +56,7 @@ export const COMPARISONS: Record<string, CompetitorFacts> = {
       'Affiliate monetization engine with verified revenue attribution (Surfer has no revenue tracking)',
       'AI visibility readiness scoring for AI-answer citations',
       'Autonomous execution with guardrails (Autopilot), not manual editing only',
-      '49 free tools included; the public toolkit can be used before connecting a paid workspace',
+      `${ALL_TOOLS.length} free tools included; the public toolkit can be used before connecting a paid workspace`,
     ],
     bestForThem: 'Teams whose bottleneck is line-level on-page tuning by human editors.',
     bestForUs: 'Operators who want the engine to find, write, publish, and monetize — then prove revenue.',
@@ -69,7 +71,7 @@ export const COMPARISONS: Record<string, CompetitorFacts> = {
       },
       {
         q: 'How is pricing different?',
-        a: 'BlogPilot plans are Starter $29, Pro $79, Agency $199 with monthly AI credits included and 49 free tools. Surfer now uses plan-based Content Editor limits rather than a separate AI-credit add-on; check Surfer’s current plan limits before comparing.',
+        a: `BlogPilot plans are Starter $29, Pro $79, Agency $199 with monthly AI credits included and ${ALL_TOOLS.length} free tools. Surfer now uses plan-based Content Editor limits rather than a separate AI-credit add-on; check Surfer’s current plan limits before comparing.`,
       },
     ],
   },
@@ -94,7 +96,7 @@ export const COMPARISONS: Record<string, CompetitorFacts> = {
       'Acts on the data: finds opportunities, writes, publishes, and monetizes — Semrush reports, you execute',
       'Verified affiliate revenue attribution per article and campaign',
       'AI visibility readiness for AI-answer citations (outside classic rank tracking)',
-      '49 free tools with no signup; transparent per-plan pricing from $29',
+      `${ALL_TOOLS.length} free tools with no signup; transparent per-plan pricing from $29`,
     ],
     bestForThem: 'Teams that need third-party keyword/backlink market data at scale.',
     bestForUs: 'Operators who already have (or will connect) Search Console and want execution + revenue proof.',
@@ -149,7 +151,7 @@ export const COMPARISONS: Record<string, CompetitorFacts> = {
       },
       {
         q: 'How is pricing different?',
-        a: 'BlogPilot plans are Starter $29, Pro $79, Agency $199 with monthly AI credits included and 49 free tools. Check Frase’s site for current pricing before comparing.',
+        a: `BlogPilot plans are Starter $29, Pro $79, Agency $199 with monthly AI credits included and ${ALL_TOOLS.length} free tools. Check Frase’s site for current pricing before comparing.`,
       },
     ],
   },
@@ -174,7 +176,7 @@ export const COMPARISONS: Record<string, CompetitorFacts> = {
       'SEO-native loop: keyword research → brief → draft → publish → decay recovery, not just generation',
       'Verified affiliate revenue attribution per article — Jasper has no revenue tracking',
       'AI-search (GEO) citation readiness and tracking for Google AI Overviews, ChatGPT, Perplexity',
-      'Autopilot publishing to WordPress plus 49 free tools, with plans from $29/mo',
+      `Autopilot publishing to WordPress plus ${ALL_TOOLS.length} free tools, with plans from $29/mo`,
     ],
     bestForThem: 'Marketing teams producing high-volume campaign copy across many formats with strict brand voice.',
     bestForUs: 'Publishers and SEO teams who need articles that rank, get cited by AI answers, and earn revenue.',
@@ -189,7 +191,7 @@ export const COMPARISONS: Record<string, CompetitorFacts> = {
       },
       {
         q: 'How is pricing different?',
-        a: 'BlogPilot plans are Starter $29, Pro $79, Agency $199 with monthly AI credits included and 49 free tools. Jasper prices by seat and usage — check their site for current plans before comparing.',
+        a: `BlogPilot plans are Starter $29, Pro $79, Agency $199 with monthly AI credits included and ${ALL_TOOLS.length} free tools. Jasper prices by seat and usage — check their site for current plans before comparing.`,
       },
     ],
   },
