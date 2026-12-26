@@ -42,6 +42,8 @@ const PUBLIC_API_PATHS = [
   '/api/growth/opportunities/cron',
   '/api/growth/autopilot/cron',
   '/api/maintenance/prune',
+  // IndexNow notifications use a dedicated CRON_SECRET bearer check in the route.
+  '/api/indexnow/submit',
 ];
 
 async function verifySessionToken(token: string): Promise<boolean> {
