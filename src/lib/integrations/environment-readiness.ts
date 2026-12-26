@@ -1,3 +1,5 @@
+import { isValidIndexNowKey } from '@/lib/indexnow';
+
 export type ServerIntegrationCategory = 'search' | 'payments' | 'data' | 'publishing' | 'application';
 
 export interface ServerIntegrationReadiness {
@@ -104,6 +106,20 @@ export function getServerIntegrationReadiness(
         : polarMissing.length > 0
           ? `Missing server settings: ${polarMissing.join(', ')}`
           : `Access token, webhook secret, and all three plan product IDs are present (${polarMode} mode). Live checkout and webhook delivery still need an end-to-end test.`,
+      lastSyncAt: null,
+      lastError: null,
+      setupLocation: 'server',
+    },
+    {
+      id: 'indexnow',
+      category: 'search',
+      name: 'IndexNow URL notifications',
+      connected: isValidIndexNowKey(env.INDEXNOW_KEY) && (env.CRON_SECRET?.trim().length ?? 0) >= 16,
+      detail: !isValidIndexNowKey(env.INDEXNOW_KEY)
+        ? 'INDEXNOW_KEY is missing or invalid. Use an 8–128 character key containing only letters, numbers, and hyphens.'
+        : (env.CRON_SECRET?.trim().length ?? 0) < 16
+          ? 'INDEXNOW_KEY is valid, but CRON_SECRET (at least 16 characters) is required to submit URLs securely.'
+          : 'IndexNow key and server-to-server authorization are configured. Verify the public /indexnow-key.txt file and submit changed URLs; notifications do not guarantee indexing.',
       lastSyncAt: null,
       lastError: null,
       setupLocation: 'server',
