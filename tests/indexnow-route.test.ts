@@ -53,7 +53,7 @@ describe('IndexNow submission route', () => {
 
   it('submits only deduplicated canonical same-host public URLs', async () => {
     vi.stubEnv('CRON_SECRET', 'a-valid-cron-secret-123');
-    vi.stubEnv('INDEXNOW_KEY', '');
+    vi.stubEnv('INDEXNOW_KEY', 'ab12cd34-ef56');
     vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://example.com');
     vi.stubEnv('APP_URL', '');
 
