@@ -114,8 +114,8 @@ export function getServerIntegrationReadiness(
       'Google OAuth configuration',
       ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'APP_URL'],
       env,
-      'OAuth credentials and APP_URL are present. Confirm both callback URLs in Google Cloud and test sign-in / Search Console authorization.',
-      (missing) => `Missing server settings: ${missing.join(', ')}. Both callback URLs must also be registered in Google Cloud.`,
+      'OAuth credentials and APP_URL are present. Register both Google Cloud callback paths: /api/auth/google/callback for sign-in and /api/google/auth/callback for Search Console/Blogger.',
+      (missing) => `Missing server settings: ${missing.join(', ')}. Register /api/auth/google/callback (sign-in) and /api/google/auth/callback (Search Console/Blogger) in Google Cloud.`,
     ),
     {
       id: 'ai-providers',
