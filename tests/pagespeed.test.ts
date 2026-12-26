@@ -117,7 +117,12 @@ describe('PageSpeed Insights client', () => {
     expect(result.fetchedAt).toBe(stale.fetchedAt);
     expect(result.scores.performance).toBe(91);
     expect(result.cacheNotice).toContain('rate-limited');
-    expect(cache.set).not.toHaveBeenCalled();
+    expect(cache.set).toHaveBeenCalledTimes(1);
+    expect(cache.set).toHaveBeenCalledWith(
+      'pagespeed-insights:quota-cooldown:v1',
+      expect.objectContaining({ retryAt: expect.any(Number) }),
+      42,
+    );
   });
 
   it('preserves Google retry timing when it rate limits a request', async () => {
@@ -131,6 +136,56 @@ describe('PageSpeed Insights client', () => {
         status: 429,
         retryAfterSeconds: 42,
       });
-    expect(cache.set).not.toHaveBeenCalled();
+    expect(cache.set).toHaveBeenCalledWith(
+      'pagespeed-insights:quota-cooldown:v1',
+      expect.objectContaining({ retryAt: expect.any(Number) }),
+      42,
+    );
+  });
+
+  it('does not call Google again for a different URL during a project-wide quota cooldown', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({
+      error: { message: 'Rate limit exceeded' },
+    }), { status: 429, headers: { 'retry-after': '42' } }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(measurePageSpeed('https://example.org/first', 'mobile'))
+      .rejects.toMatchObject({ status: 429, retryAfterSeconds: 42 });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    const cooldownCall = cache.set.mock.calls.find(([key]) => key === 'pagespeed-insights:quota-cooldown:v1');
+    expect(cooldownCall).toBeDefined();
+    const cooldown = cooldownCall?.[1] as { retryAt: number };
+    cache.get.mockImplementation(async (key: string) =>
+      key === 'pagespeed-insights:quota-cooldown:v1' ? cooldown : null,
+    );
+
+    await expect(measurePageSpeed('https://example.org/second', 'desktop'))
+      .rejects.toMatchObject({ status: 429, retryAfterSeconds: expect.any(Number) });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('parses an HTTP-date Retry-After header instead of falling back to a fixed delay', async () => {
+    const retryAfter = new Date(Date.now() + 75_000).toUTCString();
+    vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify({
+      error: { message: 'Rate limit exceeded' },
+    }), { status: 429, headers: { 'retry-after': retryAfter } }));
+
+    let caught: unknown;
+    try {
+      await measurePageSpeed('https://example.org/date-retry', 'mobile');
+    } catch (error) {
+      caught = error;
+    }
+
+    expect(caught).toBeInstanceOf(PageSpeedUnavailableError);
+    const retryAfterSeconds = (caught as PageSpeedUnavailableError).retryAfterSeconds;
+    expect(retryAfterSeconds).toBeGreaterThan(0);
+    expect(retryAfterSeconds).toBeLessThanOrEqual(75);
+    expect(cache.set).toHaveBeenCalledWith(
+      'pagespeed-insights:quota-cooldown:v1',
+      expect.objectContaining({ retryAt: expect.any(Number) }),
+      retryAfterSeconds,
+    );
   });
 });
