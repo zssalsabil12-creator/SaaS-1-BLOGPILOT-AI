@@ -4,6 +4,7 @@ import { apiError } from '@/lib/api-error';
 import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 import { checkTextLength, checkBodySize } from '@/lib/input-limits';
 import { countSummaryWords, getSummaryWordRange, prepareSummaryInput } from '@/lib/free-tools/summary-length';
+import { tokenizeText } from '@/lib/free-tools/text-analysis';
 import { generateText, isGeminiConfigured, isOpenRouterConfigured } from '@/lib/gemini';
 
 const bodySchema = z.object({
@@ -111,10 +112,15 @@ export async function POST(req: Request) {
     }
 
     // Extract key noun phrases via a simple heuristic (top frequent meaningful words).
-    const words = preparedInput.text.toLowerCase().replace(/[^a-z0-9'\s]/g, ' ').split(/\s+/).filter(Boolean);
-    const stop = new Set(['the','a','an','and','or','but','of','to','in','on','for','with','is','are','was','were','it','this','that','as','at','by','from','be','been','being','not','no','so','if','then','than','too','very','can','will','just','also','more','most','about','into','over','after','before','their','there','they','which','what','when','where','who','how','your','you','our','we','has','have','had','do','does','did']);
+    const words = tokenizeText(preparedInput.text);
+    const stop = new Set([
+      'the','a','an','and','or','but','of','to','in','on','for','with','is','are','was','were','it','this','that','as','at','by','from','be','been','being','not','no','so','if','then','than','too','very','can','will','just','also','more','most','about','into','over','after','before','their','there','they','which','what','when','where','who','how','your','you','our','we','has','have','had','do','does','did',
+      'من','في','على','إلى','عن','هذا','هذه','ذلك','التي','الذي','مع','كان','كانت','هو','هي','أن','إن','ما','لا','لم','لن','قد','كل','بين','بعد','قبل','و','أو',
+      '的','了','和','是','在','与','及','这','那','一个','我们','可以','通过','对于','如果','因为','所以',
+      'これ','それ','ため','こと','です','ます','する','いる','ある','もの','そして','また','から','まで',
+    ]);
     const freq = new Map<string, number>();
-    for (const w of words) if (!stop.has(w) && w.length > 3) freq.set(w, (freq.get(w) || 0) + 1);
+    for (const w of words) if (!stop.has(w) && Array.from(w).length > 2) freq.set(w, (freq.get(w) || 0) + 1);
     const keyPhrases = [...freq.entries()]
       .sort((a, b) => b[1] - a[1])
       .slice(0, 8)
