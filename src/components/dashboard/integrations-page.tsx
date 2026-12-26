@@ -146,7 +146,7 @@ export function IntegrationsPage() {
                         {i.lastError && (
                           <p className="mt-0.5 text-[11px] text-red-500 dark:text-red-400">Last error: {i.lastError}</p>
                         )}
-                        <p className="mt-0.5 text-[11px] text-muted-foreground">Last sync: {ageLabel(i.lastSyncAt)}</p>
+                        {!i.setupLocation && <p className="mt-0.5 text-[11px] text-muted-foreground">Last sync: {ageLabel(i.lastSyncAt)}</p>}
                       </div>
                       {!i.connected && (i.setupLocation === 'server' ? (
                         <Badge variant="outline" className="shrink-0 text-[10px]">Netlify environment</Badge>
