@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { getServerIntegrationReadiness } from '@/lib/integrations/environment-readiness';
 
 const completeEnvironment = {
