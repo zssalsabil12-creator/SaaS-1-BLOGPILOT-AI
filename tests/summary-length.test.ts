@@ -15,6 +15,11 @@ describe('AI summarizer length targets', () => {
     expect(countSummaryWords('  One\n two   three ')).toBe(3);
   });
 
+  it('counts Chinese and Japanese word segments without spaces', () => {
+    expect(countSummaryWords('人工智能工具用于内容总结')).toBeGreaterThan(1);
+    expect(prepareSummaryInput('検索エンジン最適化ツールを使います').wordsIn).toBeGreaterThan(1);
+  });
+
 
   it('calculates summary targets from the exact portion sent to the model', () => {
     const source = 'word '.repeat(6000);
