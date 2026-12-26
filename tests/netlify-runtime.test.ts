@@ -22,6 +22,7 @@ describe('article generation background dispatch configuration', () => {
     expect(isArticleGenerationWorkerDispatchConfigured({})).toBe(false);
     expect(isArticleGenerationWorkerDispatchConfigured({ CRON_SECRET: '' })).toBe(false);
     expect(isArticleGenerationWorkerDispatchConfigured({ CRON_SECRET: '   ' })).toBe(false);
-    expect(isArticleGenerationWorkerDispatchConfigured({ CRON_SECRET: 'configured-secret' })).toBe(true);
+    expect(isArticleGenerationWorkerDispatchConfigured({ CRON_SECRET: 'too-short' })).toBe(false);
+    expect(isArticleGenerationWorkerDispatchConfigured({ CRON_SECRET: 'configured-secret-16+' })).toBe(true);
   });
 });
