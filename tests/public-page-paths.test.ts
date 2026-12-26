@@ -9,6 +9,7 @@ describe('public page access', () => {
       '/cookies',
       '/contact',
       '/refund-policy',
+      '/indexnow-key.txt',
     ]) {
       expect(isPublicPagePath(pathname)).toBe(true);
     }
