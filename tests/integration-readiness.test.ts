@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getServerIntegrationReadiness } from '@/lib/integrations/environment-readiness';
+import { getServerIntegrationReadiness, isSerperConfigured } from '@/lib/integrations/environment-readiness';
 
 const completeEnvironment = {
   POLAR_ACCESS_TOKEN: 'redacted-token',
@@ -18,6 +18,13 @@ const completeEnvironment = {
 };
 
 describe('server integration readiness', () => {
+  it('requires SERPER_API_KEY for keyword ideas, not the unused SERPAPI alias', () => {
+    expect(isSerperConfigured({ SERPER_API_KEY: 'serper-key' })).toBe(true);
+    expect(isSerperConfigured({ SERPAPI_API_KEY: 'serpapi-key' })).toBe(false);
+    expect(isSerperConfigured({ SERP_API_KEY: 'legacy-generic-key' })).toBe(false);
+    expect(isSerperConfigured({ SERPER_API_KEY: '   ' })).toBe(false);
+  });
+
   it('reports configured services without returning any credential values', () => {
     const rows = getServerIntegrationReadiness(completeEnvironment);
     expect(rows.every((row) => row.connected)).toBe(true);
