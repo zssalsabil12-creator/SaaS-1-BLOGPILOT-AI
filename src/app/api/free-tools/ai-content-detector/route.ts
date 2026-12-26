@@ -5,6 +5,7 @@ import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 import { checkTextLength, checkBodySize } from '@/lib/input-limits';
 import { generateText } from '@/lib/gemini';
 import { isGeminiConfigured, isOpenRouterConfigured } from '@/lib/gemini';
+import { splitTextSentences, tokenizeText } from '@/lib/free-tools/text-analysis';
 
 const bodySchema = z.object({
   text: z.string().trim().min(20).max(50000),
@@ -40,22 +41,14 @@ export interface DetectionResult {
   method: string;
 }
 
-function tokenize(text: string): string[] {
-  return text.toLowerCase().replace(/[^a-z0-9'\s]/gi, ' ').split(/\s+/).filter(Boolean);
-}
-
-function splitSentences(text: string): string[] {
-  return text.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter((s) => s.length > 1);
-}
-
 function normalizeScore(raw: number): number {
   return Math.max(5, Math.min(98, Math.round(raw)));
 }
 
 /** Heuristic detector used even when no AI key is configured. */
 function analyzeHeuristic(text: string) {
-  const words = tokenize(text);
-  const sentences = splitSentences(text);
+  const words = tokenizeText(text);
+  const sentences = splitTextSentences(text);
   const totalWords = words.length;
   const totalSentences = sentences.length;
 
@@ -88,10 +81,10 @@ function analyzeHeuristic(text: string) {
   }
   let repeated = 0;
   bigrams.forEach((c) => { if (c > 1) repeated += c - 1; });
-  const repetitiveRate = totalWords ? repeated / (totalWords - 1) : 0;
+  const repetitiveRate = totalWords > 1 ? repeated / (totalWords - 1) : 0;
 
   // Punctuation rate — AI text tends to be punctuationally even.
-  const punctuationCount = (text.match(/[,.!?;:]/g) || []).length;
+  const punctuationCount = (text.match(/[,.!?;:،؛؟。！？]/gu) || []).length;
   const punctuationRate = totalWords ? punctuationCount / totalWords : 0;
 
   // Filler / hedge words often stripped from polished AI text.
@@ -107,11 +100,9 @@ function analyzeHeuristic(text: string) {
     const reasons: string[] = [];
     if (sWords === 0) return null;
     // Uniform-length sentences (very low variance) push toward AI.
-    if (sWords <= 18 && sWords >= 8 && sentenceVar < 2) { score += 14; reasons.push('near-uniform sentence length'); }
+    if (sentences.length >= 3 && sWords <= 18 && sWords >= 8 && sentenceVar < 2) { score += 14; reasons.push('near-uniform sentence length'); }
     if (sChars > 140) { score += 10; reasons.push('long, flowing sentence'); }
     else if (sChars < 25) { score -= 12; reasons.push('short, punchy sentence'); }
-    const localRep = (sentence.toLowerCase().split(/\s+/).filter(Boolean).length);
-    if (localRep > 30 && sWords < 12) { score += 8; }
     if (reasons.length === 0) reasons.push('neutral sentence profile');
     return {
       text: sentence,
@@ -123,11 +114,15 @@ function analyzeHeuristic(text: string) {
 
   // Composite score.
   let score = 50;
-  score += (1 - vocabularyRichness) * 30;           // low lexical diversity => AI
-  score += burstiness > 0.55 ? -18 : (burstiness < 0.3 ? 16 : 0); // low burstiness => AI
-  score += repetitiveRate > 0.12 ? 10 : 0;
-  score += punctuationRate > 0.14 ? 6 : -4;
-  if (avgSentenceChars >= 90 && avgSentenceChars <= 180) score += 8;
+  if (totalWords > 0) {
+    score += (1 - vocabularyRichness) * 30;
+    if (sentences.length >= 3) {
+      score += burstiness > 0.55 ? -18 : (burstiness < 0.3 ? 16 : 0);
+    }
+    score += repetitiveRate > 0.12 ? 10 : 0;
+    score += punctuationRate > 0.14 ? 6 : -4;
+    if (avgSentenceChars >= 90 && avgSentenceChars <= 180) score += 8;
+  }
   score = normalizeScore(score);
 
   let label: DetectionResult['overall']['label'];
@@ -138,12 +133,16 @@ function analyzeHeuristic(text: string) {
   else label = 'Human';
 
   const recommendations: string[] = [];
-  if (vocabularyRichness < 0.35) recommendations.push('Add more varied vocabulary and natural, specific details to increase lexical diversity.');
-  if (burstiness < 0.3) recommendations.push('Mix short and long sentences to create a more natural, human rhythm.');
-  if (repetitiveRate > 0.12) recommendations.push('Reduce repeated phrasing and transitional clichés like "it is important to note".');
-  if (avgSentenceChars > 160) recommendations.push('Break up very long sentences into shorter, varied ones.');
-  if (punctuationRate > 0.16) recommendations.push('Vary punctuation usage and sentence openings to feel less mechanical.');
-  if (recommendations.length === 0) recommendations.push('Your text shows strong signs of natural, human writing style.');
+  if (totalWords === 0) {
+    recommendations.push('This text contains too few recognizable words for a meaningful style analysis.');
+  } else {
+    if (vocabularyRichness < 0.35) recommendations.push('Add more varied vocabulary and natural, specific details to increase lexical diversity.');
+    if (sentences.length >= 3 && burstiness < 0.3) recommendations.push('Mix short and long sentences to create a more natural, human rhythm.');
+    if (repetitiveRate > 0.12) recommendations.push('Reduce repeated phrasing and transitional clichés like "it is important to note".');
+    if (avgSentenceChars > 160) recommendations.push('Break up very long sentences into shorter, varied ones.');
+    if (punctuationRate > 0.16) recommendations.push('Vary punctuation usage and sentence openings to feel less mechanical.');
+    if (recommendations.length === 0) recommendations.push('The available writing signals do not show a strong pattern either way.');
+  }
 
   return {
     overall: { score, label, verdict: `This text scores ${score}/100 toward machine-generated origin.` },
