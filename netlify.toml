@@ -10,6 +10,15 @@
   # DATABASE_URL remains a secret in Netlify's UI; do not put it in this file.
   DATABASE_PROVIDER = "postgresql"
 
+# Production only: reconcile the PostgreSQL migration history before building.
+# Deploy Previews keep the default build command and never migrate the live DB.
+[context.production]
+  command = "npm run db:migrate:deploy && npm run build"
+
+# Canonical public origin used at build time for metadata, canonical URLs, and SEO.
+[context.production.environment]
+  NEXT_PUBLIC_SITE_URL = "https://blogpilotai.netlify.app"
+
 # Free, read-only dashboard design review, limited to Netlify Deploy Previews.
 # Uses clearly labelled sample metrics and never reads Production accounts or data.
 [context.deploy-preview.environment]
