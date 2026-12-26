@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getServerIntegrationReadiness, isSerperConfigured } from '@/lib/integrations/environment-readiness';
+import { getServerIntegrationReadiness, isSerperConfigured, mapCoreHealthToIntegration } from '@/lib/integrations/environment-readiness';
 
 const completeEnvironment = {
   POLAR_ACCESS_TOKEN: 'redacted-token',
@@ -82,5 +82,57 @@ describe('server integration readiness', () => {
     const worker = getServerIntegrationReadiness(env).find((row) => row.id === 'article-worker');
     expect(worker?.connected).toBe(false);
     expect(worker?.detail).toContain('CRON_SECRET is missing');
+  });
+});
+
+describe('core application health mapping', () => {
+  it('reports all required services ready only when the health endpoint confirms success', () => {
+    const row = mapCoreHealthToIntegration({
+      ok: true,
+      data: {
+        status: 'ready',
+        checks: {
+          databaseProvider: { ok: true, detail: 'PostgreSQL configured' },
+          database: { ok: true, detail: 'reachable' },
+          databaseSchema: { ok: true, detail: 'application tables are ready' },
+          auth: { ok: true, detail: 'session signing secret configured' },
+          encryption: { ok: true, detail: 'credential encryption key configured' },
+          ai: { ok: true, detail: 'configured providers: cloudflare, groq' },
+          pageSpeed: { ok: true, detail: 'API key configured' },
+          cron: { ok: true, detail: 'scheduled jobs authenticated' },
+        },
+      },
+    }, true);
+    expect(row.connected).toBe(true);
+    expect(row.category).toBe('application');
+    expect(row.detail).toContain('application schema');
+  });
+
+  it('surfaces database, schema, auth and encryption failures without leaking secrets', () => {
+    const row = mapCoreHealthToIntegration({
+      ok: false,
+      data: {
+        status: 'degraded',
+        checks: {
+          databaseProvider: { ok: true, detail: 'PostgreSQL configured' },
+          database: { ok: false, detail: 'unreachable — check DATABASE_URL and database access' },
+          databaseSchema: { ok: false, detail: 'database is reachable but the application schema is missing or outdated — run npm run db:migrate:deploy' },
+          auth: { ok: false, detail: 'AUTH_SECRET is missing' },
+          encryption: { ok: false, detail: 'ENCRYPTION_KEY must be base64 that decodes to exactly 32 bytes' },
+          ai: { ok: true, detail: 'configured providers: groq' },
+        },
+      },
+    }, false);
+    expect(row.connected).toBe(false);
+    expect(row.detail).toContain('DATABASE_URL');
+    expect(row.detail).toContain('db:migrate:deploy');
+    expect(row.detail).toContain('AUTH_SECRET');
+    expect(row.detail).toContain('ENCRYPTION_KEY');
+    expect(row.detail).not.toContain('secret-value');
+  });
+
+  it('fails closed for an unreachable or malformed health response', () => {
+    expect(mapCoreHealthToIntegration(null, false).connected).toBe(false);
+    expect(mapCoreHealthToIntegration({ ok: true, data: { checks: {} } }, true).connected).toBe(false);
   });
 });
