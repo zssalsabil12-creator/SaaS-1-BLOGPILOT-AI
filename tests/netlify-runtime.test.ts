@@ -18,7 +18,7 @@ describe('isNetlifyFunctionRuntime', () => {
 });
 
 describe('article generation background dispatch configuration', () => {
-  it('requires a non-empty CRON_SECRET', () => {
+  it('requires a CRON_SECRET of at least 16 non-whitespace characters', () => {
     expect(isArticleGenerationWorkerDispatchConfigured({})).toBe(false);
     expect(isArticleGenerationWorkerDispatchConfigured({ CRON_SECRET: '' })).toBe(false);
     expect(isArticleGenerationWorkerDispatchConfigured({ CRON_SECRET: '   ' })).toBe(false);
