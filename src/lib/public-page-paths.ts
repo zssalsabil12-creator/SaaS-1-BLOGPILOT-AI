@@ -18,6 +18,8 @@ export const PUBLIC_PAGE_PATHS = [
   '/refund-policy',
   '/site-map',
   '/llms.txt',
+  // Public ownership-verification file; the response is explicitly noindex.
+  '/indexnow-key.txt',
   '/invite',
   // SEO infrastructure must be crawlable by search engines and social scrapers.
   '/sitemap.xml',
