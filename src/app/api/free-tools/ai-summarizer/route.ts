@@ -120,7 +120,7 @@ export async function POST(req: Request) {
       'これ','それ','ため','こと','です','ます','する','いる','ある','もの','そして','また','から','まで',
     ]);
     const freq = new Map<string, number>();
-    for (const w of words) if (!stop.has(w) && Array.from(w).length > 2) freq.set(w, (freq.get(w) || 0) + 1);
+    for (const w of words) if (!stop.has(w) && Array.from(w).length > 1) freq.set(w, (freq.get(w) || 0) + 1);
     const keyPhrases = [...freq.entries()]
       .sort((a, b) => b[1] - a[1])
       .slice(0, 8)
