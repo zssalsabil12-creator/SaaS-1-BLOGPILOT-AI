@@ -26,7 +26,7 @@ describe('buildArticleListWhere', () => {
     });
   });
 
-  it('keeps a personal user's scope when a search term is supplied', () => {
+  it("keeps a personal user's scope when a search term is supplied", () => {
     expect(buildArticleListWhere({
       userId: 'user-1',
       query: 'SEO',
