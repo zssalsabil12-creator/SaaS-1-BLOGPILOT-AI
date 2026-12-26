@@ -170,6 +170,7 @@ describe('core application health mapping', () => {
           databaseProvider: { ok: true, detail: 'PostgreSQL configured' },
           database: { ok: true, detail: 'reachable' },
           databaseSchema: { ok: true, detail: 'application tables are ready' },
+          articleGenerationQueue: { ok: true, detail: 'article-generation queue is reachable by the application runtime' },
           auth: { ok: true, detail: 'session signing secret configured' },
           encryption: { ok: true, detail: 'credential encryption key configured' },
           ai: { ok: true, detail: 'configured providers: cloudflare, groq' },
@@ -192,6 +193,7 @@ describe('core application health mapping', () => {
           databaseProvider: { ok: true, detail: 'PostgreSQL configured' },
           database: { ok: false, detail: 'unreachable — check DATABASE_URL and database access' },
           databaseSchema: { ok: false, detail: 'database is reachable but the application schema is missing or outdated — run npm run db:migrate:deploy' },
+          articleGenerationQueue: { ok: false, detail: 'article-generation queue is unavailable to the application runtime — verify AiGenerationJob grants and RLS policy' },
           auth: { ok: false, detail: 'AUTH_SECRET is missing' },
           encryption: { ok: false, detail: 'ENCRYPTION_KEY must be base64 that decodes to exactly 32 bytes' },
           ai: { ok: true, detail: 'configured providers: groq' },
@@ -201,6 +203,7 @@ describe('core application health mapping', () => {
     expect(row.connected).toBe(false);
     expect(row.detail).toContain('DATABASE_URL');
     expect(row.detail).toContain('db:migrate:deploy');
+    expect(row.detail).toContain('Article-generation queue and worker permissions');
     expect(row.detail).toContain('AUTH_SECRET');
     expect(row.detail).toContain('ENCRYPTION_KEY');
     expect(row.detail).not.toContain('secret-value');
