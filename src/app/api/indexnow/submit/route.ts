@@ -3,13 +3,15 @@ import { z } from 'zod';
 import { getSiteUrl } from '@/lib/site';
 import { filterIndexNowUrls, isValidIndexNowKey } from '@/lib/indexnow';
 import { checkRateLimit } from '@/lib/rate-limit';
+import sitemap from '@/app/sitemap';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-const bodySchema = z.object({
-  urls: z.array(z.string().url()).min(1).max(10_000),
-});
+const bodySchema = z.union([
+  z.object({ urls: z.array(z.string().url()).min(1).max(10_000) }),
+  z.object({ source: z.literal('sitemap') }),
+]);
 
 function getCronSecret(): string | null {
   const secret = process.env.CRON_SECRET?.trim();
@@ -79,7 +81,7 @@ export async function POST(req: Request) {
   const parsed = bodySchema.safeParse(parsedBody);
   if (!parsed.success) {
     return NextResponse.json(
-      { ok: false, error: 'Provide between 1 and 10,000 valid page URLs.' },
+      { ok: false, error: 'Provide either { urls: [...] } or { source: \'sitemap\' }.' },
       { status: 400 },
     );
   }
@@ -91,7 +93,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: 'The canonical site URL is not configured correctly.' }, { status: 503 });
   }
 
-  const filtered = filterIndexNowUrls(parsed.data.urls, siteOrigin);
+  const candidateUrls = 'source' in parsed.data
+    ? sitemap().map((entry) => entry.url)
+    : parsed.data.urls;
+  const filtered = filterIndexNowUrls(candidateUrls, siteOrigin);
   if (filtered.urls.length === 0) {
     return NextResponse.json(
       { ok: false, error: 'No eligible public HTTPS URLs belong to the configured canonical host.', rejected: filtered.rejected },
