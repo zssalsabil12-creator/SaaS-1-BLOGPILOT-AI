@@ -14,6 +14,7 @@ const completeEnvironment = {
   AI_CLOUDFLARE_WORKER_URL: 'https://worker.example.workers.dev',
   AI_CLOUDFLARE_WORKER_TOKEN: 'redacted-worker-token',
   CRON_SECRET: 'redacted-cron-secret',
+  INDEXNOW_KEY: 'a1b2c3d4-ef567890',
   PAGESPEED_API_KEY: 'redacted-pagespeed-key',
 };
 
@@ -31,6 +32,7 @@ describe('server integration readiness', () => {
     expect(JSON.stringify(rows)).not.toContain('redacted-');
     expect(rows.find((row) => row.id === 'polar-checkout')?.detail).toContain('all three plan product IDs');
     expect(rows.find((row) => row.id === 'article-worker')?.detail).toContain('run one real article job');
+    expect(rows.find((row) => row.id === 'indexnow')?.connected).toBe(true);
   });
 
   it('rejects an invalid Polar environment instead of marking billing ready', () => {
@@ -109,6 +111,22 @@ describe('server integration readiness', () => {
     expect(worker?.connected).toBe(false);
     expect(worker?.detail).toContain('CRON_SECRET is missing');
   });
+  it('marks IndexNow not ready for missing/invalid key or missing cron authorization', () => {
+    const missingKey = getServerIntegrationReadiness({
+      ...completeEnvironment,
+      INDEXNOW_KEY: 'invalid_key',
+    }).find((row) => row.id === 'indexnow');
+    expect(missingKey?.connected).toBe(false);
+    expect(missingKey?.detail).toContain('INDEXNOW_KEY');
+
+    const missingCron = getServerIntegrationReadiness({
+      ...completeEnvironment,
+      CRON_SECRET: 'short',
+    }).find((row) => row.id === 'indexnow');
+    expect(missingCron?.connected).toBe(false);
+    expect(missingCron?.detail).toContain('CRON_SECRET');
+  });
+
 });
 
 describe('core application health mapping', () => {
