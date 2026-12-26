@@ -143,7 +143,7 @@ describe('PageSpeed Insights client', () => {
     );
   });
 
-  it('does not call Google again for a different URL during a project-wide quota cooldown', async () => {
+  it('does not call Google again for a different URL during the cached quota cooldown', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({
       error: { message: 'Rate limit exceeded' },
     }), { status: 429, headers: { 'retry-after': '42' } }));
