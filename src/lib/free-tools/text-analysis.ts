@@ -28,7 +28,7 @@ export function countTextWords(text: string): number {
 
 export function splitTextSentences(text: string): string[] {
   return text
-    .split(/(?<=[.!?؟。！？])(?:\s+|(?=[\p{L}\p{N}]))/u)
+    .split(/(?:(?<=[.!?؟。！？])\s+|(?<!\p{N})(?<=[.!?؟。！？])(?=[\p{L}\p{N}]))/u)
     .map((sentence) => sentence.trim())
     .filter((sentence) => sentence.length > 1);
 }
