@@ -21,5 +21,5 @@ export function isNetlifyFunctionRuntime(
 export function isArticleGenerationWorkerDispatchConfigured(
   env: NetlifyRuntimeEnv = process.env,
 ): boolean {
-  return Boolean(env.CRON_SECRET?.trim());
+  return (env.CRON_SECRET?.trim().length ?? 0) >= 16;
 }
