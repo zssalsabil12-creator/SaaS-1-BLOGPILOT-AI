@@ -26,8 +26,9 @@ const PSI_ENDPOINT =
   'https://www.googleapis.com/pagespeedonline/v5/runPagespeed';
 
 // PageSpeed quotas apply to the Google project, not an individual URL. Keep
-// a short shared-cache cooldown after a 429 so different URLs and strategies
-// do not immediately repeat requests against an already-throttled project.
+// a short cache-backed cooldown after a 429. It is shared across instances
+// when the configured cache driver is Redis, and still protects warm instances
+// when the cache driver is in-memory.
 const PSI_RATE_LIMIT_CACHE_KEY = 'pagespeed-insights:quota-cooldown:v1';
 
 export type PageSpeedStrategy = 'mobile' | 'desktop';
