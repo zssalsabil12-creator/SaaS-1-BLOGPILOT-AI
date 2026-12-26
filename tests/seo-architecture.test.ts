@@ -19,14 +19,14 @@ describe('SEO architecture', () => {
 
   it('creates canonical metadata for tool routes', () => {
     const metadata = toolPageMetadata('geo-audit');
-    expect(metadata.alternates?.canonical).toBe('https://blogpilot.ai/free-tools/geo-audit');
+    expect(metadata.alternates?.canonical).toBe('https://blogpilotai.netlify.app/free-tools/geo-audit');
   });
 
   it('keeps public tool descriptions search-snippet friendly', () => {
     for (const tool of ALL_TOOLS) {
       const metadata = toolPageMetadata(tool.slug);
       expect(String(metadata.description || '').length).toBeLessThanOrEqual(158);
-      expect(metadata.alternates?.canonical).toBe(`https://blogpilot.ai${tool.href}`);
+      expect(metadata.alternates?.canonical).toBe(`https://blogpilotai.netlify.app${tool.href}`);
     }
   });
 
@@ -34,13 +34,13 @@ describe('SEO architecture', () => {
     const schema = toolJsonLd({
       name: 'SEO Page Audit',
       description: 'Audit a page for technical and on-page SEO signals.',
-      url: 'https://blogpilot.ai/free-tools/seo-page-audit',
+      url: 'https://blogpilotai.netlify.app/free-tools/seo-page-audit',
     });
     expect(schema['@type']).toBe('SoftwareApplication');
     expect(schema.isAccessibleForFree).toBe(true);
     expect(schema.mainEntityOfPage).toEqual({
       '@type': 'WebPage',
-      '@id': 'https://blogpilot.ai/free-tools/seo-page-audit',
+      '@id': 'https://blogpilotai.netlify.app/free-tools/seo-page-audit',
     });
   });
 
@@ -207,7 +207,7 @@ describe('SEO architecture', () => {
     expect(tool?.seoTitle).toBe('Free llms.txt Generator & Validator');
     expect(tool?.seoDescription?.toLowerCase()).toContain('no ranking');
     expect(searchTools('llms txt validator').some((candidate) => candidate.slug === 'llms-txt-generator')).toBe(true);
-    expect(toolPageMetadata('llms-txt-generator').alternates?.canonical).toBe('https://blogpilot.ai/free-tools/llms-txt-generator');
+    expect(toolPageMetadata('llms-txt-generator').alternates?.canonical).toBe('https://blogpilotai.netlify.app/free-tools/llms-txt-generator');
   });
 
   it('keeps SEO and GEO hubs aligned to the highest-priority keyword clusters', () => {
