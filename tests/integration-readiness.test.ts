@@ -33,6 +33,15 @@ describe('server integration readiness', () => {
     expect(rows.find((row) => row.id === 'article-worker')?.detail).toContain('run one real article job');
   });
 
+  it('rejects an invalid Polar environment instead of marking billing ready', () => {
+    const polar = getServerIntegrationReadiness({
+      ...completeEnvironment,
+      POLAR_ENV: 'staging',
+    }).find((row) => row.id === 'polar-checkout');
+    expect(polar?.connected).toBe(false);
+    expect(polar?.detail).toContain('POLAR_ENV must be either production or sandbox');
+  });
+
   it('identifies missing Polar product mappings individually', () => {
     const env = { ...completeEnvironment };
     delete (env as Record<string, string | undefined>).POLAR_PRODUCT_ID_AGENCY;
