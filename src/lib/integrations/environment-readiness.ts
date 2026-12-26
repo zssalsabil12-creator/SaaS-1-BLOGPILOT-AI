@@ -113,16 +113,17 @@ export function getServerIntegrationReadiness(
       'CRON_SECRET is present. The Netlify background function is in the repository; run one real article job to verify dispatch and completion.',
       () => 'CRON_SECRET is missing. Article jobs may be queued but the Netlify background worker cannot authenticate and start them.',
     ),
-    readiness(
-      'pagespeed-key',
-      'data',
-      'Google PageSpeed Insights',
-      ['PAGESPEED_API_KEY'],
-      env,
-      'PageSpeed API key is present. Google quota and live response still need verification.',
-      (missing) => present(env, 'GOOGLE_PAGESPEED_API_KEY')
-        ? 'Legacy Google PageSpeed key is present and supported.'
-        : `Missing ${missing.join(', ')} (or the supported legacy alias GOOGLE_PAGESPEED_API_KEY).`,
-    ),
+    {
+      id: 'pagespeed-key',
+      category: 'data',
+      name: 'Google PageSpeed Insights',
+      connected: present(env, 'PAGESPEED_API_KEY') || present(env, 'GOOGLE_PAGESPEED_API_KEY'),
+      detail: present(env, 'PAGESPEED_API_KEY') || present(env, 'GOOGLE_PAGESPEED_API_KEY')
+        ? 'API key is present. Google quota and live response still need verification.'
+        : 'Missing PAGESPEED_API_KEY (or the supported legacy alias GOOGLE_PAGESPEED_API_KEY).',
+      lastSyncAt: null,
+      lastError: null,
+      setupLocation: 'server',
+    },
   ];
 }
