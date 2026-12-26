@@ -24,6 +24,10 @@ describe('Unicode-aware free-tool text analysis', () => {
       '这是一句。',
       '下一句！',
     ]);
+    expect(splitTextSentences('The value is 3.14. Next sentence.')).toEqual([
+      'The value is 3.14.',
+      'Next sentence.',
+    ]);
   });
 
   it('segments Chinese and Japanese words without whitespace', () => {
