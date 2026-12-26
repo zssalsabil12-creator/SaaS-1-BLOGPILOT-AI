@@ -8,7 +8,7 @@ import { getServerIntegrationReadiness, isSerperConfigured } from '@/lib/integra
 
 export interface IntegrationStatus {
   id: string;
-  category: 'search' | 'publishing' | 'payments' | 'data' | 'monetization';
+  category: 'search' | 'publishing' | 'payments' | 'data' | 'monetization' | 'application';
   name: string;
   connected: boolean;
   detail: string;
