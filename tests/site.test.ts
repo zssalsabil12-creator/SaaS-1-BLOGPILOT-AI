@@ -21,7 +21,7 @@ describe('getSiteUrl', () => {
   it('falls back to the hardcoded default', () => {
     vi.stubEnv('NEXT_PUBLIC_SITE_URL', '');
     vi.stubEnv('APP_URL', '');
-    expect(getSiteUrl()).toBe('https://blogpilot.ai');
+    expect(getSiteUrl()).toBe('https://blogpilotai.netlify.app');
   });
 
   it('strips trailing slashes from the configured value', () => {
