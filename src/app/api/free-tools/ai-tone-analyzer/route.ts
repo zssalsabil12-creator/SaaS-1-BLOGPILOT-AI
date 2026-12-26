@@ -5,6 +5,7 @@ import { checkRateLimit, RATE_LIMITS, getClientIp } from '@/lib/rate-limit';
 import { checkTextLength, checkBodySize } from '@/lib/input-limits';
 import { generateText } from '@/lib/gemini';
 import { isGeminiConfigured, isOpenRouterConfigured } from '@/lib/gemini';
+import { countPatternMatches, extractAllCapsWords, splitTextSentences, tokenizeText } from '@/lib/free-tools/text-analysis';
 
 const bodySchema = z.object({
   text: z.string().trim().min(20).max(50000),
@@ -40,14 +41,6 @@ export interface ToneResult {
   method: string;
 }
 
-function tokenize(text: string): string[] {
-  return text.toLowerCase().replace(/[^a-z0-9'\s]/gi, ' ').split(/\s+/).filter(Boolean);
-}
-
-function splitSentences(text: string): string[] {
-  return text.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter((s) => s.length > 1);
-}
-
 const CONTRACTIONS = /\b(im|i'm|you're|we're|they're|that's|it's|dont|don't|can't|cannot|isn't|aren't|wasn't|weren't|didn't|doesn't|there's|let's|wanna|gonna|u|ya)\b/i;
 const FORMAL_TERMS = /\b(however|therefore|nevertheless|furthermore|accordingly|thus|hence|consequently|regarding|pursuant|subsequent|hereby|herein|utilize|demonstrate|approximately|establish|commence|terminate|request|require|assist|obtain|regarding)\b/i;
 const CASUAL_TERMS = /\b(hey|cool|awesome|guys|stuff|things|basically|actually|just|like|pretty|super|totally|kinda|sorta|gonna|wanna|ok|okay|yeah|nope|yep)\b/i;
@@ -77,26 +70,26 @@ export async function POST(req: Request) {
 
   try {
     const text = parse.data.text;
-    const words = tokenize(text);
-    const sentences = splitSentences(text) as string[];
+    const words = tokenizeText(text);
+    const sentences = splitTextSentences(text);
     const totalWords = words.length;
     const totalSentences = sentences.length || 1;
 
-    const contractions = text.match(CONTRACTIONS) || [];
-    const formalMatches = text.toLowerCase().match(FORMAL_TERMS) || [];
-    const casualMatches = text.toLowerCase().match(CASUAL_TERMS) || [];
-    const hedges = text.match(HEDGES) || [];
-    const power = text.match(POWER_WORDS) || [];
-    const exclamations = (text.match(/!/g) || []).length;
-    const questions = (text.match(/\?/g) || []).length;
+    const normalizedText = text.toLowerCase();
+    const contractions = countPatternMatches(text, CONTRACTIONS);
+    const formalMatches = countPatternMatches(normalizedText, FORMAL_TERMS);
+    const casualMatches = countPatternMatches(normalizedText, CASUAL_TERMS);
+    const hedges = countPatternMatches(normalizedText, HEDGES);
+    const powerWords = countPatternMatches(normalizedText, POWER_WORDS);
+    const exclamations = countPatternMatches(text, /!/u);
+    const questions = countPatternMatches(text, /[?؟]/u);
     const emojiPresent = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(text);
-    const allCaps = words.filter((w) => /^[A-Z]{2,}$/.test(w) && w.length > 1);
+    const allCaps = extractAllCapsWords(text);
 
-    const contractionsPerSentence = contractions.length / totalSentences;
+    const contractionsPerSentence = contractions / totalSentences;
     const exclamationRate = exclamations / totalSentences;
     const questionRate = questions / totalSentences;
-    const hedgingRate = hedges.length / totalWords;
-    const powerWords = power.length;
+    const hedgingRate = totalWords > 0 ? hedges / totalWords : 0;
     const avgSentenceLen = totalWords / totalSentences;
 
     // Formality score: start at 50, shift with signals.
@@ -110,7 +103,7 @@ export async function POST(req: Request) {
     formality = Math.max(0, Math.min(100, Math.round(formality)));
 
     let tone: ToneLabel;
-    if (formality >= 78 && calm(formalMatches, casualMatches)) tone = 'Formal';
+    if (formality >= 78 && formalMatches >= casualMatches) tone = 'Formal';
     else if (formality >= 62) tone = 'Professional';
     else if (formality <= 30) tone = exclamations > 0 ? 'Playful' : 'Casual';
     else tone = exclamationRate + questionRate > 0.6 ? 'Urgent' : 'Conversational';
@@ -130,8 +123,8 @@ export async function POST(req: Request) {
     // Personality / voice signals.
     const personalitySignals: Array<{ label: string; detail: string }> = [];
     if (contractionsPerSentence > 0.6) personalitySignals.push({ label: 'Warm & direct', detail: 'Heavy use of contractions gives a friendly, approachable voice.' });
-    if (formalMatches.length >= 3) personalitySignals.push({ label: 'Authoritative', detail: 'Formal vocabulary signals expertise and corporate tone.' });
-    if (casualMatches.length >= 3) personalitySignals.push({ label: 'Conversational', detail: 'Casual words make the copy feel like everyday chat.' });
+    if (formalMatches >= 3) personalitySignals.push({ label: 'Authoritative', detail: 'Formal vocabulary signals expertise and corporate tone.' });
+    if (casualMatches >= 3) personalitySignals.push({ label: 'Conversational', detail: 'Casual words make the copy feel like everyday chat.' });
     if (hedgingRate > 0.02) personalitySignals.push({ label: 'Cautious', detail: 'Frequent hedging words soften claims and reduce assertiveness.' });
     if (powerWords > 3) personalitySignals.push({ label: 'Persuasive', detail: 'Power words give the text a marketing/CTA flavor.' });
     if (exclamationRate > 0.5) personalitySignals.push({ label: 'Enthusiastic', detail: 'High exclamation rate signals excitement or urgency.' });
@@ -214,8 +207,4 @@ export async function POST(req: Request) {
   } catch (err) {
     return apiError('free-tools/ai-tone-analyzer', err);
   }
-}
-
-function calm(a: string[], b: string[]): boolean {
-  return a.length >= b.length;
 }
