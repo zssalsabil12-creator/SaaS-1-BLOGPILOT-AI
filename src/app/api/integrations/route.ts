@@ -14,6 +14,7 @@ export interface IntegrationStatus {
   detail: string;
   lastSyncAt: string | null;
   lastError: string | null;
+  setupLocation?: 'server';
 }
 
 /**
