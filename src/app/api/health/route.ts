@@ -61,6 +61,14 @@ export async function GET() {
     };
   }
 
+  const articleWorkerSecretValid = (process.env.CRON_SECRET?.trim().length ?? 0) >= 16;
+  checks['articleWorkerSecret'] = {
+    ok: articleWorkerSecretValid,
+    detail: articleWorkerSecretValid
+      ? 'background worker authentication secret configured'
+      : 'CRON_SECRET is missing or shorter than 16 characters; background article generation cannot be authenticated',
+  };
+
   const authSecret = process.env.AUTH_SECRET?.trim() || '';
   checks['auth'] = {
     ok: authSecret.length >= 32,
@@ -109,7 +117,7 @@ export async function GET() {
       : 'CRON_SECRET not configured — scheduled jobs are disabled',
   };
 
-  const coreKeys = ['databaseProvider', 'database', 'databaseSchema', 'articleGenerationQueue', 'auth', 'encryption', 'ai'];
+  const coreKeys = ['databaseProvider', 'database', 'databaseSchema', 'articleGenerationQueue', 'articleWorkerSecret', 'auth', 'encryption', 'ai'];
   const ready = coreKeys.every((key) => checks[key].ok);
   return NextResponse.json(
     {
