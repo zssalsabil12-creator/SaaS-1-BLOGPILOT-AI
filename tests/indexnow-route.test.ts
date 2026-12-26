@@ -5,6 +5,35 @@ import { POST as submitIndexNow } from '@/app/api/indexnow/submit/route';
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
+  it('can submit the current public sitemap in one request', async () => {
+    vi.stubEnv('CRON_SECRET', 'a-valid-cron-secret-123');
+    vi.stubEnv('INDEXNOW_KEY', 'ab12cd34-ef56');
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://example.com');
+    vi.stubEnv('APP_URL', '');
+
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const request = new Request('https://example.com/api/indexnow/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer a-valid-cron-secret-123',
+      },
+      body: JSON.stringify({ source: 'sitemap' }),
+    });
+
+    const response = await submitIndexNow(request);
+    const payload = await response.json();
+    expect(response.status).toBe(200);
+    expect(payload.data.submitted).toBeGreaterThan(20);
+    expect(payload.data.rejected).toBe(0);
+
+    const sent = JSON.parse(String((fetchMock.mock.calls[0] as [string, RequestInit])[1].body));
+    expect(sent.urlList.every((url: string) => url.startsWith('https://example.com/'))).toBe(true);
+    expect(sent.urlList.some((url: string) => /\/api\/|\/dashboard|\/admin|\/login|\/signup/.test(url))).toBe(false);
+  });
+
 });
 
 describe('IndexNow verification key route', () => {
