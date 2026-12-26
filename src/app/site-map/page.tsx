@@ -22,7 +22,10 @@ const coreRoutes: Array<[string, string, string]> = [
   ['/contact', 'Contact', 'Reach support for product, billing, privacy, or security questions.'],
 ];
 
-const guideRoutes = GUIDES.map((guide) => [`/guides/${guide.slug}`, guide.title] as const);
+const guideRoutes = [
+  ['/guides', 'SEO & GEO guides'],
+  ...GUIDES.map((guide) => [`/guides/${guide.slug}`, guide.title] as const),
+] as const;
 
 const legalRoutes: Array<[string, string]> = [
   ['/privacy', 'Privacy policy'],
