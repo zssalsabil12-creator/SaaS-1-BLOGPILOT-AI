@@ -11,6 +11,7 @@ const completeEnvironment = {
   GOOGLE_CLIENT_ID: 'client-id',
   GOOGLE_CLIENT_SECRET: 'redacted-client-secret',
   APP_URL: 'https://blogpilotai.netlify.app',
+  NEXT_PUBLIC_SITE_URL: 'https://blogpilotai.netlify.app',
   AI_CLOUDFLARE_WORKER_URL: 'https://worker.example.workers.dev',
   AI_CLOUDFLARE_WORKER_TOKEN: 'redacted-worker-token',
   CRON_SECRET: 'redacted-cron-secret',
@@ -33,6 +34,27 @@ describe('server integration readiness', () => {
     expect(rows.find((row) => row.id === 'polar-checkout')?.detail).toContain('all three plan product IDs');
     expect(rows.find((row) => row.id === 'article-worker')?.detail).toContain('run one real article job');
     expect(rows.find((row) => row.id === 'indexnow')?.connected).toBe(true);
+  });
+
+
+  it('flags mismatched canonical origins and accepts matching HTTPS origins', () => {
+    const good = getServerIntegrationReadiness(completeEnvironment)
+      .find((row) => row.id === 'canonical-origin');
+    expect(good?.connected).toBe(true);
+
+    const mismatch = getServerIntegrationReadiness({
+      ...completeEnvironment,
+      NEXT_PUBLIC_SITE_URL: 'https://other.example',
+    }).find((row) => row.id === 'canonical-origin');
+    expect(mismatch?.connected).toBe(false);
+    expect(mismatch?.detail).toContain('different origins');
+
+    const missing = getServerIntegrationReadiness({
+      ...completeEnvironment,
+      NEXT_PUBLIC_SITE_URL: '',
+    }).find((row) => row.id === 'canonical-origin');
+    expect(missing?.connected).toBe(false);
+    expect(missing?.detail).toContain('Set both APP_URL and NEXT_PUBLIC_SITE_URL');
   });
 
   it('rejects an invalid Polar environment instead of marking billing ready', () => {
