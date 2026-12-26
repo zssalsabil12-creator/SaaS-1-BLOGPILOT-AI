@@ -133,7 +133,16 @@ describe('server integration readiness', () => {
     expect(worker?.connected).toBe(false);
     expect(worker?.detail).toContain('CRON_SECRET is missing');
   });
-  it('marks IndexNow not ready for missing/invalid key or missing cron authorization', () => {
+  it('marks IndexNow ready with the built-in public key when no override is present', () => {
+    const indexNow = getServerIntegrationReadiness({
+      ...completeEnvironment,
+      INDEXNOW_KEY: '',
+    }).find((row) => row.id === 'indexnow');
+    expect(indexNow?.connected).toBe(true);
+    expect(indexNow?.detail).toContain('Built-in public verification key is active');
+  });
+
+  it('marks IndexNow not ready for an invalid override or missing cron authorization', () => {
     const missingKey = getServerIntegrationReadiness({
       ...completeEnvironment,
       INDEXNOW_KEY: 'invalid_key',

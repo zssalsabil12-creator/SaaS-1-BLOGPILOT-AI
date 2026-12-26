@@ -1,4 +1,4 @@
-import { isValidIndexNowKey } from '@/lib/indexnow';
+import { getIndexNowKey, isValidIndexNowKey } from '@/lib/indexnow';
 
 export type ServerIntegrationCategory = 'search' | 'payments' | 'data' | 'publishing' | 'application';
 
@@ -105,6 +105,8 @@ export function getServerIntegrationReadiness(
   const polarMode = env.POLAR_ENV?.trim().toLowerCase() || 'production';
   const polarModeValid = polarMode === 'production' || polarMode === 'sandbox';
   const polarMissing = missingNames(env, polarRequired);
+  const indexNowKey = getIndexNowKey(env);
+  const usesBuiltInIndexNowKey = !env.INDEXNOW_KEY?.trim();
 
   return [
     {
@@ -140,12 +142,14 @@ export function getServerIntegrationReadiness(
       id: 'indexnow',
       category: 'search',
       name: 'IndexNow URL notifications',
-      connected: isValidIndexNowKey(env.INDEXNOW_KEY) && (env.CRON_SECRET?.trim().length ?? 0) >= 16,
-      detail: !isValidIndexNowKey(env.INDEXNOW_KEY)
+      connected: isValidIndexNowKey(indexNowKey) && (env.CRON_SECRET?.trim().length ?? 0) >= 16,
+      detail: !isValidIndexNowKey(indexNowKey)
         ? 'INDEXNOW_KEY is missing or invalid. Use an 8–128 character key containing only letters, numbers, and hyphens.'
         : (env.CRON_SECRET?.trim().length ?? 0) < 16
           ? 'INDEXNOW_KEY is valid, but CRON_SECRET (at least 16 characters) is required to submit URLs securely.'
-          : 'IndexNow key and server-to-server authorization are configured. Verify the public /indexnow-key.txt file and submit changed URLs; notifications do not guarantee indexing.',
+          : usesBuiltInIndexNowKey
+            ? 'Built-in public verification key is active; no Netlify variable is required. You can set INDEXNOW_KEY to rotate it. Verify /indexnow-key.txt before submitting URLs.'
+            : 'IndexNow key and server-to-server authorization are configured. Verify the public /indexnow-key.txt file and submit changed URLs; notifications do not guarantee indexing.',
       lastSyncAt: null,
       lastError: null,
       setupLocation: 'server',

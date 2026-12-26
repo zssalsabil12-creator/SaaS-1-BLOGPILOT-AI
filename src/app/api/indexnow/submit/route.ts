@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getSiteUrl } from '@/lib/site';
-import { filterIndexNowUrls, isValidIndexNowKey } from '@/lib/indexnow';
+import { filterIndexNowUrls, getIndexNowKey, isValidIndexNowKey } from '@/lib/indexnow';
 import { checkRateLimit } from '@/lib/rate-limit';
 import sitemap from '@/app/sitemap';
 
@@ -35,10 +35,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: 'Forbidden' }, { status: 403 });
   }
 
-  const key = process.env.INDEXNOW_KEY?.trim();
+  const key = getIndexNowKey();
   if (!isValidIndexNowKey(key)) {
     return NextResponse.json(
-      { ok: false, error: 'IndexNow is not configured. Add a valid INDEXNOW_KEY in the server environment.' },
+      { ok: false, error: 'The built-in IndexNow key is invalid. Set a valid INDEXNOW_KEY override in the server environment.' },
       { status: 503 },
     );
   }

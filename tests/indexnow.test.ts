@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { filterIndexNowUrls, isValidIndexNowKey } from '@/lib/indexnow';
+import { DEFAULT_INDEXNOW_KEY, filterIndexNowUrls, getIndexNowKey, isValidIndexNowKey } from '@/lib/indexnow';
 
 describe('IndexNow key validation', () => {
+  it('uses the built-in public key when no Netlify override is set', () => {
+    expect(getIndexNowKey({})).toBe(DEFAULT_INDEXNOW_KEY);
+    expect(getIndexNowKey({ INDEXNOW_KEY: '' })).toBe(DEFAULT_INDEXNOW_KEY);
+    expect(getIndexNowKey({ INDEXNOW_KEY: ' custom-key-123 ' })).toBe('custom-key-123');
+  });
   it('accepts protocol-compatible key strings', () => {
     expect(isValidIndexNowKey('a1b2c3d4')).toBe(true);
     expect(isValidIndexNowKey('abc-DEF-1234')).toBe(true);
