@@ -23,6 +23,7 @@ interface Integration {
   detail: string;
   lastSyncAt: string | null;
   lastError: string | null;
+  setupLocation?: 'server';
 }
 
 interface SiteRow {
@@ -133,11 +134,13 @@ export function IntegrationsPage() {
                         )}
                         <p className="mt-0.5 text-[11px] text-muted-foreground">Last sync: {ageLabel(i.lastSyncAt)}</p>
                       </div>
-                      {!i.connected && (
-                        <Button size="sm" variant="outline" className="shrink-0" onClick={() => setDashboardTab(i.category === 'monetization' ? 'affiliate-campaigns' : 'connected-sites')}>
+                      {!i.connected && (i.setupLocation === 'server' ? (
+                        <Badge variant="outline" className="shrink-0 text-[10px]">Netlify environment</Badge>
+                      ) : (
+                        <Button size="sm" variant="outline" className="shrink-0" onClick={() => setDashboardTab(i.category === 'monetization' ? 'affiliate-campaigns' : i.category === 'payments' ? 'billing' : 'connected-sites')}>
                           Fix connection
                         </Button>
-                      )}
+                      ))}
                     </CardContent>
                   </Card>
                 ))}
