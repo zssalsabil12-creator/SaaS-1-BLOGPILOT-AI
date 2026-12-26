@@ -15,21 +15,21 @@ const TOOL_SUB_PAGES = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl();
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${base}/`, lastModified, changeFrequency: 'weekly', priority: 1 },
-    { url: `${base}/features`, lastModified, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${base}/free-tools`, lastModified, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${base}/pricing`, lastModified, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${base}/guides`, lastModified, changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${base}/compare`, lastModified, changeFrequency: 'monthly', priority: 0.75 },
-    { url: `${base}/faq`, lastModified, changeFrequency: 'monthly', priority: 0.65 },
-    { url: `${base}/contact`, lastModified, changeFrequency: 'yearly', priority: 0.45 },
-    { url: `${base}/about`, lastModified, changeFrequency: 'yearly', priority: 0.5 },
-    { url: `${base}/methodology`, lastModified, changeFrequency: 'yearly', priority: 0.7 },
-    { url: `${base}/site-map`, lastModified, changeFrequency: 'monthly', priority: 0.35 },
-    { url: `${base}/cookies`, lastModified, changeFrequency: 'yearly', priority: 0.2 },
-    { url: `${base}/privacy`, lastModified, changeFrequency: 'yearly', priority: 0.2 },
-    { url: `${base}/terms`, lastModified, changeFrequency: 'yearly', priority: 0.2 },
-    { url: `${base}/refund-policy`, lastModified, changeFrequency: 'yearly', priority: 0.2 },
+    { url: `${base}/`, changeFrequency: 'weekly', priority: 1 },
+    { url: `${base}/features`, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${base}/free-tools`, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${base}/pricing`, changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${base}/guides`, changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${base}/compare`, changeFrequency: 'monthly', priority: 0.75 },
+    { url: `${base}/faq`, changeFrequency: 'monthly', priority: 0.65 },
+    { url: `${base}/contact`, changeFrequency: 'yearly', priority: 0.45 },
+    { url: `${base}/about`, changeFrequency: 'yearly', priority: 0.5 },
+    { url: `${base}/methodology`, changeFrequency: 'yearly', priority: 0.7 },
+    { url: `${base}/site-map`, changeFrequency: 'monthly', priority: 0.35 },
+    { url: `${base}/cookies`, changeFrequency: 'yearly', priority: 0.2 },
+    { url: `${base}/privacy`, changeFrequency: 'yearly', priority: 0.2 },
+    { url: `${base}/terms`, changeFrequency: 'yearly', priority: 0.2 },
+    { url: `${base}/refund-policy`, changeFrequency: 'yearly', priority: 0.2 },
   ];
 
   const toolRoutes: MetadataRoute.Sitemap = ALL_TOOLS.map((tool) => ({
