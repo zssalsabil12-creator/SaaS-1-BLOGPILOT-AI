@@ -263,6 +263,50 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
       { question: 'Do meta descriptions directly improve rankings?', answer: 'Meta descriptions are not a direct ranking factor, but a relevant description can help users understand the page in search results. Search engines may choose another snippet for a query.' }
     ],
   },
+
+  {
+    slug: 'affiliate-marketing-tools',
+    title: 'Free Affiliate Marketing Tools & Commission Calculators',
+    seoTitle: 'Free Affiliate Marketing Tools',
+    description: 'Explore free affiliate marketing tools to estimate commissions, compare CPS, CPL, CPA, CPI, CPC, recurring and hybrid offers, and understand EPC and RPM.',
+    intro: 'Compare affiliate program economics using transparent assumptions. Model different payout structures and review the metrics that help publishers evaluate an offer before investing in traffic or content.',
+    keywords: ['affiliate marketing tools', 'affiliate commission calculator', 'affiliate earnings calculator', 'affiliate EPC calculator', 'recurring affiliate commission calculator', 'affiliate revenue calculator'],
+    categories: ['affiliate'],
+    eyebrow: 'Affiliate Growth Toolkit',
+    howTo: ['Enter traffic and affiliate-link click assumptions using analytics data where available.', 'Select the commission model and use the exact payout terms provided by the affiliate program.', 'Compare offers, then check attribution rules, approval rates, refunds, and geographic restrictions before committing resources.'],
+    highlights: ['Eight commission models', 'EPC and RPM scenarios', 'Recurring and hybrid estimates', 'Three-offer comparison'],
+    sections: [
+      {
+        heading: 'Compare more than product-sale commissions',
+        paragraphs: [
+          'Affiliate programs can pay for sales (CPS), qualified leads (CPL), approved actions (CPA), app installs (CPI), or eligible clicks (CPC). Software and subscription programs may add recurring commissions, while some partnerships use revenue share or a hybrid bounty plus recurring payout. Choose the model that matches the program contract rather than treating every referral as a product sale.',
+          'The same traffic can produce different outcomes under different payout rules. Compare the event that triggers payment, the commission amount, approval conditions, and whether a payout repeats over time.'
+        ],
+        bullets: ['One-time sales and fixed action payouts', 'Recurring subscriptions and revenue share', 'Hybrid bounty plus ongoing commission']
+      },
+      {
+        heading: 'Understand EPC, RPM, and break-even click cost',
+        paragraphs: [
+          'Earnings per click (EPC) divides estimated commission by affiliate-link clicks. Revenue per thousand visits (RPM) relates commission to website traffic. Break-even cost per click estimates the maximum average acquisition cost the scenario could support before other operating expenses. These metrics use different denominators, so compare like with like.',
+          'For recurring payouts, the calculator applies a selected projection horizon and a constant monthly churn assumption to one month of referrals. The result is a scenario based on the inputs, not a prediction of approved commissions.'
+        ]
+      },
+      {
+        heading: 'Verify program terms before choosing an offer',
+        paragraphs: [
+          'A commission percentage alone does not establish that a program is more valuable. Review attribution windows, eligible countries, lead qualification, approval rates, payment thresholds, refund and reversal rules, recurring-payment conditions, and promotion restrictions. Use actual analytics and approved network reports to replace estimates as soon as they are available.',
+          'Keep a record of the source and date for payout information. Disclose affiliate relationships clearly near recommendations and links, and follow the requirements that apply to the markets and platforms where you publish.'
+        ]
+      }
+    ],
+    faqs: [
+      { question: 'What is an affiliate commission calculator?', answer: 'It estimates commissions from traffic, affiliate-link clicks, conversion assumptions, and a program’s payout terms. It can model sales, leads, actions, installs, clicks, recurring commissions, revenue share, and hybrid offers.' },
+      { question: 'What is the difference between EPC and RPM?', answer: 'EPC is estimated commission divided by affiliate-link clicks. RPM is estimated commission per 1,000 website visits or another stated traffic denominator. Always check which denominator a report uses.' },
+      { question: 'Can I calculate recurring SaaS affiliate commissions?', answer: 'Yes. Enter monthly customer value, commission rate, projection period, and estimated monthly churn. The result is a simplified cohort scenario; actual recurring commissions depend on retention and program rules.' },
+      { question: 'Does this calculator guarantee affiliate earnings?', answer: 'No. It uses the values you enter and does not access affiliate networks, approve leads, verify sales, or know future traffic. Actual commissions can differ because of attribution, reversals, refunds, caps, and program terms.' }
+    ],
+  },
+
 ];
 
 export function getToolCategoryPage(slug: string) {

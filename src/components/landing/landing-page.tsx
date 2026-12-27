@@ -48,6 +48,7 @@ const CATEGORY_LABEL: Record<ToolCategory, string> = {
   analysis: 'Analysis',
   ai: 'AI',
   geo: 'GEO',
+  affiliate: 'Affiliate',
 }
 
 const TOOL_SPOTLIGHT = [

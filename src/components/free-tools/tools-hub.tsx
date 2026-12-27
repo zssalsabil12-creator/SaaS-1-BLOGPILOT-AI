@@ -28,6 +28,7 @@ import {
   Percent,
   KeyRound,
   Gauge,
+  Calculator,
   Zap,
   ArrowRight,
   ArrowUpRight,
@@ -80,6 +81,7 @@ const iconMap: Record<string, React.ElementType> = {
   Percent,
   KeyRound,
   Gauge,
+  Calculator,
   ScanSearch,
   WandSparkles,
   ListTree,
@@ -105,6 +107,7 @@ const categoryStyles: Record<string, { dot: string; badge: string }> = {
   keywords: { dot: 'bg-slate-500', badge: 'text-muted-foreground bg-muted' },
   'internal-linking': { dot: 'bg-amber-500', badge: 'text-muted-foreground bg-muted' },
   analysis: { dot: 'bg-slate-500', badge: 'text-muted-foreground bg-muted' },
+  affiliate: { dot: 'bg-blue-500', badge: 'text-blue-700 dark:text-blue-300 bg-blue-500/10' },
   'technical-seo': { dot: 'bg-slate-400', badge: 'text-muted-foreground bg-muted' },
   geo: { dot: 'bg-cyan-500', badge: 'text-cyan-700 dark:text-cyan-300 bg-cyan-500/10' },
   'structured-data': { dot: 'bg-slate-400', badge: 'text-muted-foreground bg-muted' },
@@ -296,10 +299,10 @@ export function ToolsHub() {
             <span>The instruments</span>
           </div>
           <h1 className="masthead__title">
-            Free SEO Tools for Website Audits, Keywords &amp; AI Search
+            Free SEO, GEO &amp; Affiliate Marketing Tools
           </h1>
           <p className="masthead__lede">
-            Explore 50 free SEO, GEO, technical SEO, keyword research, and AI-search tools.
+            Explore 51 free SEO, GEO, affiliate marketing, technical SEO, keyword research, and AI-search tools.
             Audit pages, find content opportunities, and inspect readiness signals — no signup required for basic use.
           </p>
           <div className="masthead__actions">
