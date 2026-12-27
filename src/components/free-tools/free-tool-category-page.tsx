@@ -270,11 +270,11 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
     seoTitle: 'Free Affiliate Marketing Tools',
     description: 'Use free affiliate marketing tools to estimate commissions, measure campaign ROI and profit, compare payout models, and understand EPC, RPM, ROAS, and break-even costs.',
     intro: 'Plan affiliate offers and measure campaign performance with transparent calculations. Estimate potential commissions, then assess campaign results after approvals, reversals, traffic spend, and operating costs.',
-    keywords: ['affiliate marketing tools', 'affiliate commission calculator', 'affiliate ROI calculator', 'affiliate marketing ROI calculator', 'affiliate campaign profit calculator', 'affiliate earnings calculator', 'affiliate EPC calculator', 'affiliate ROAS calculator', 'recurring affiliate commission calculator', 'affiliate revenue calculator'],
+    keywords: ['affiliate marketing tools', 'affiliate commission calculator', 'affiliate ROI calculator', 'affiliate link checker', 'affiliate URL checker', 'affiliate link testing tool', 'affiliate marketing ROI calculator', 'affiliate campaign profit calculator', 'affiliate earnings calculator', 'affiliate EPC calculator', 'affiliate ROAS calculator', 'recurring affiliate commission calculator', 'affiliate revenue calculator'],
     categories: ['affiliate'],
     eyebrow: 'Affiliate Growth Toolkit',
     howTo: ['Use traffic, affiliate-click, and conversion assumptions to compare offer payout models.', 'For campaign analysis, enter clicks, tracked conversions, network approval rate, and commission reversals from one reporting period.', 'Include paid acquisition, content production, and operating costs before evaluating net profit, ROI, and break-even CPC.'],
-    highlights: ['Eight commission payout models', 'EPC, RPM, and offer comparison', 'Campaign profit and ROI', 'Approval and reversal adjustments', 'Break-even CPC and cost per approved conversion'],
+    highlights: ['Eight commission payout models', 'EPC, RPM, and offer comparison', 'Campaign profit and ROI', 'Approval and reversal adjustments', 'Affiliate URL and redirect checks', 'Break-even CPC and cost per approved conversion'],
     sections: [
       {
         heading: 'Compare more than product-sale commissions',
@@ -299,7 +299,19 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
         ]
       }
     ],
+    sections: [
+      {
+        heading: 'Check affiliate links before publishing',
+        paragraphs: [
+          'Affiliate links often pass through tracking domains and redirect services before reaching a merchant. A link can look correct in an article but still fail because a campaign has expired, a redirect is broken, or the destination no longer exists. Check important links before publishing and after changing a campaign or affiliate network.',
+          'The Affiliate Link Checker reviews a small batch of URLs, traces their HTTP redirect chains, and reports the final destination, response status, HTTPS use, and common affiliate-style query parameters. A changed destination or a long redirect chain is a reason to review the link, not proof that the program is unsafe.'
+        ],
+        bullets: ['Check up to six affiliate URLs in one run', 'Review HTTP status codes and redirect hops', 'Inspect final destinations and HTTPS', 'Look for common attribution parameter names']
+      }
+    ],
     faqs: [
+      { question: 'What does an affiliate link checker test?', answer: 'It checks whether a supplied URL can be reached, records its HTTP redirect chain and final destination, and flags HTTP rather than HTTPS links, long redirect paths, and common affiliate-style tracking parameter names.' },
+      { question: 'Does a successful check guarantee affiliate tracking or commission?', answer: 'No. A reachable link does not prove that a network will attribute a click, accept a conversion, or pay a commission. Attribution cookies, account status, geographic eligibility, offer terms, and network reporting must be checked with the affiliate program.' },
       { question: 'What is an affiliate commission calculator?', answer: 'It estimates commissions from traffic, affiliate-link clicks, conversion assumptions, and a program’s payout terms. It can model sales, leads, actions, installs, clicks, recurring commissions, revenue share, and hybrid offers.' },
       { question: 'What is the difference between EPC and RPM?', answer: 'EPC is estimated commission divided by affiliate-link clicks. RPM is estimated commission per 1,000 website visits or another stated traffic denominator. Always check which denominator a report uses.' },
       { question: 'Can I calculate recurring SaaS affiliate commissions?', answer: 'Yes. Enter monthly customer value, commission rate, projection period, and estimated monthly churn. The result is a simplified cohort scenario; actual recurring commissions depend on retention and program rules.' },
