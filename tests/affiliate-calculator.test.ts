@@ -45,4 +45,35 @@ describe('affiliate commission calculations', () => {
     expect(r.projectionMonths).toBe(60);
     expect(r.expectedPaidMonths).toBe(1);
   });
+  it('calculates fixed payouts for CPL, CPA, and CPI action models', () => {
+    for (const model of ['cpl', 'cpa', 'cpi'] as const) {
+      const r = calculateAffiliateOffer({
+        model,
+        monthlyVisits: 1000,
+        affiliateClickRatePercent: 10,
+        conversionRatePercent: 2,
+        fixedPayout: 15,
+      });
+      expect(r.eligibleActions).toBe(2);
+      expect(r.firstMonthCommission).toBe(30);
+      expect(r.projectedCommission).toBe(30);
+    }
+  });
+
+  it('calculates recurring revenue-share commissions over the cohort horizon', () => {
+    const r = calculateAffiliateOffer({
+      model: 'revenue-share',
+      monthlyVisits: 2000,
+      affiliateClickRatePercent: 10,
+      conversionRatePercent: 2,
+      averageMonthlyCustomerRevenue: 150,
+      commissionRatePercent: 10,
+      projectionMonths: 3,
+      monthlyChurnPercent: 0,
+    });
+    expect(r.eligibleActions).toBe(4);
+    expect(r.firstMonthCommission).toBe(60);
+    expect(r.projectedCommission).toBe(180);
+  });
+
 });
