@@ -70,7 +70,7 @@ export async function chatCompletions(
         temperature: req.temperature ?? 0.2,
         messages: [{ role: 'user', content: req.prompt }],
       }),
-      signal: AbortSignal.timeout(opts.timeoutMs ?? DEFAULT_TIMEOUT_MS),
+      signal: AbortSignal.timeout(opts.timeoutMs ?? req.timeoutMs ?? DEFAULT_TIMEOUT_MS),
     });
   } catch (err) {
     throw new AIUnavailableError(
