@@ -804,6 +804,21 @@ export const ALL_TOOLS: ToolDefinition[] = [
     popular: true,
     isNew: true,
   },
+  {
+    slug: 'affiliate-link-checker',
+    seoTitle: 'Affiliate Link Checker',
+    seoDescription: 'Check affiliate URLs, redirect chains, final destinations, HTTPS, and common tracking parameters before publishing links.',
+    searchTerms: ['affiliate link checker', 'affiliate URL checker', 'check affiliate links', 'test affiliate links', 'affiliate redirect checker', 'affiliate link tester', 'affiliate link validation'],
+    title: 'Affiliate Link Checker',
+    description: 'Check affiliate URLs for reachability, redirect chains, final destinations, HTTPS, and common attribution parameters before publishing.',
+    category: 'affiliate',
+    icon: 'Link2',
+    cta: 'Check Affiliate Links',
+    href: '/free-tools/affiliate-link-checker',
+    benefit: 'Bulk link health check',
+    popular: true,
+    isNew: true,
+  },
 
 ];
 
