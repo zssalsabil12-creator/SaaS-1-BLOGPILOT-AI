@@ -187,9 +187,9 @@ export class GeminiProvider implements AIProvider {
     }
 
     try {
-      const timeoutMs = request.usageContext?.source === 'free-tool'
+      const timeoutMs = request.timeoutMs ?? (request.usageContext?.source === 'free-tool'
         ? (Number(process.env.AI_FREE_TOOL_REQUEST_TIMEOUT_MS) || 15_000)
-        : CALL_TIMEOUT_MS;
+        : CALL_TIMEOUT_MS);
       const out = await this.callModelOnce(
         modelName,
         request.prompt,

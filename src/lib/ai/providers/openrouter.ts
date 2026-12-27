@@ -60,9 +60,11 @@ export class OpenRouterProvider implements AIProvider {
       apiKey,
       model,
       providerLabel: 'OpenRouter',
-      ...(request.usageContext?.source === 'free-tool'
-        ? { timeoutMs: Number(process.env.AI_FREE_TOOL_REQUEST_TIMEOUT_MS) || 15_000 }
-        : {}),
+      timeoutMs: request.timeoutMs ?? (
+        request.usageContext?.source === 'free-tool'
+          ? (Number(process.env.AI_FREE_TOOL_REQUEST_TIMEOUT_MS) || 15_000)
+          : undefined
+      ),
     });
 
     return {

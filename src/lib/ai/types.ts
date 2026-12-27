@@ -65,6 +65,8 @@ export interface GenerateRequest {
   temperature?: number;
   /** Optional concrete model override (the orchestrator drives the ladder). */
   model?: string;
+  /** Per-attempt deadline supplied by the orchestrator; never forwarded to prompts. */
+  timeoutMs?: number;
   /** Attribution metadata consumed by the orchestrator, not sent in prompts. */
   usageContext?: AiUsageContext;
 }
