@@ -47,6 +47,7 @@ export function AffiliateLinkChecker() {
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState('');
+  const [acknowledgeTestClick, setAcknowledgeTestClick] = useState(false);
 
   async function runCheck(url: string): Promise<RedirectResponse> {
     const response = await fetch('/api/free-tools/redirect-checker', {
@@ -69,6 +70,10 @@ export function AffiliateLinkChecker() {
     setError('');
     setChecks([]);
     setProgress(0);
+    if (!acknowledgeTestClick) {
+      setError('Please confirm that test requests may be recorded as affiliate clicks before continuing.');
+      return;
+    }
     const parsed = parseAffiliateLinkInput(rawLinks);
     if (parsed.invalid.length > 0) {
       setError(`Please correct ${parsed.invalid.length} invalid or unsupported URL line(s) before checking.`);
@@ -121,6 +126,7 @@ export function AffiliateLinkChecker() {
     setChecks([]);
     setError('');
     setProgress(0);
+    setAcknowledgeTestClick(false);
     setLoading(false);
   }
 
@@ -166,8 +172,20 @@ export function AffiliateLinkChecker() {
               <p className="text-xs text-muted-foreground">{rawLinks.length.toLocaleString()} / 16,000 characters</p>
             </div>
             {error && <p role="alert" className="rounded-xl border border-rose-500/20 bg-rose-500/5 px-4 py-3 text-sm text-rose-700 dark:text-rose-300">{error}</p>}
+            <label className="flex items-start gap-3 rounded-xl border border-amber-500/20 bg-amber-500/5 p-3 text-xs leading-5 text-muted-foreground">
+              <input
+                type="checkbox"
+                checked={acknowledgeTestClick}
+                onChange={(event) => setAcknowledgeTestClick(event.target.checked)}
+                disabled={loading}
+                className="mt-0.5 h-4 w-4 shrink-0 accent-amber-600"
+              />
+              <span>
+                I understand that checking an affiliate tracking URL sends a real request. Some networks or merchants may record it as a test click or affect attribution/cookie data. I will use test links or accept that possibility before continuing.
+              </span>
+            </label>
             <div className="flex flex-wrap gap-3">
-              <button type="submit" disabled={loading || !rawLinks.trim()} className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">
+              <button type="submit" disabled={loading || !rawLinks.trim() || !acknowledgeTestClick} className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">
                 {loading ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />}
                 {loading ? `Checking ${progress} of ${checks.length}…` : 'Check affiliate links'}
               </button>
@@ -177,7 +195,7 @@ export function AffiliateLinkChecker() {
             </div>
           </form>
           <p className="mt-5 rounded-xl border border-blue-500/15 bg-blue-500/5 px-4 py-3 text-xs leading-6 text-muted-foreground">
-            Checks use BlogPilot's existing redirect-checking endpoint. URLs are requested only when you start a check; results are shown in this session and are not saved to your account.
+            Checks use BlogPilot's existing redirect-checking endpoint. URLs are requested only after your confirmation; results are shown in this session and are not saved to your account.
           </p>
         </section>
 

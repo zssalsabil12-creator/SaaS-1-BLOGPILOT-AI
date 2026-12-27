@@ -297,9 +297,7 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
           'A commission percentage alone does not establish that a program is more valuable. Review attribution windows, eligible countries, lead qualification, approval rates, payment thresholds, refund and reversal rules, recurring-payment conditions, and promotion restrictions. Use actual analytics and approved network reports to replace estimates as soon as they are available.',
           'Keep a record of the source and date for payout information. Disclose affiliate relationships clearly near recommendations and links, and follow the requirements that apply to the markets and platforms where you publish.'
         ]
-      }
-    ],
-    sections: [
+      },
       {
         heading: 'Check affiliate links before publishing',
         paragraphs: [
