@@ -59,6 +59,7 @@ export class GroqProvider implements AIProvider {
       apiKey,
       model,
       providerLabel: 'Groq',
+      ...(request.timeoutMs ? { timeoutMs: request.timeoutMs } : {}),
     });
 
     return {
