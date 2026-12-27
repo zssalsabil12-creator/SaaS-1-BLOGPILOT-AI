@@ -47,7 +47,7 @@ function boundedPercent(value: number | undefined): number {
 function boundedMonths(value: number | undefined): number {
   return Math.min(60, Math.max(1, Math.round(nonNegative(value) || 1)));
 }
-function retainedMonths(months: number, churnPercent: number): number {
+function retainedMonths(months: number, churnPercent: number | undefined): number {
   const retentionRate = 1 - boundedPercent(churnPercent) / 100;
   let total = 0;
   for (let month = 0; month < months; month += 1) total += retentionRate ** month;
