@@ -3,11 +3,11 @@
  * deployments that already hold a GEMINI_API_KEY). This is NOT the default —
  * it is the final fallback behind Cloudflare (primary), Groq and OpenRouter.
  *
- * Uses the @google/generative-ai SDK. The orchestrator owns model selection,
+ * Uses Google's current @google/genai SDK. The orchestrator owns model selection,
  * retries and provider fallback so each network call is metered exactly once.
  */
 
-import { GoogleGenerativeAI } from '@google/generative-ai';
+import { GoogleGenAI } from '@google/genai';
 import { AIUnavailableError, classifyNetworkError } from '@/lib/ai/errors';
 import { getProviderConfigs } from '@/lib/ai/config';
 import { isDown, recordOutcome } from '@/lib/ai/health';
@@ -67,7 +67,7 @@ function extractFinishReason(result: unknown): string | undefined {
  */
 export function extractGeminiUsage(result: unknown): AiTokenUsage | undefined {
   const r = result as any;
-  const usage = r?.response?.usageMetadata ?? r?.usageMetadata;
+  const usage = r?.usageMetadata ?? r?.response?.usageMetadata;
   if (!usage || typeof usage !== 'object') return undefined;
 
   const promptTokens = usage.promptTokenCount ?? usage.prompt_token_count;
@@ -126,9 +126,9 @@ export class GeminiProvider implements AIProvider {
     }
   }
 
-  private getClient(): GoogleGenerativeAI | null {
+  private getClient(): GoogleGenAI | null {
     const apiKey = key();
-    return apiKey ? new GoogleGenerativeAI(apiKey) : null;
+    return apiKey ? new GoogleGenAI({ apiKey, vertexai: false }) : null;
   }
 
   private async callModelOnce(
@@ -141,35 +141,29 @@ export class GeminiProvider implements AIProvider {
     const client = this.getClient();
     if (!client) throw new AIUnavailableError('not_configured', 'Gemini API key is not configured');
 
-    const model = client.getGenerativeModel({
+    const result = await client.models.generateContent({
       model: modelName,
-      generationConfig: {
+      contents: prompt,
+      config: {
         temperature: 0.2,
         maxOutputTokens,
         ...(responseMimeType ? { responseMimeType } : {}),
+        // The orchestrator accounts for every provider attempt. Disable the
+        // SDK's implicit retries so quota usage and fallback remain visible
+        // in the provider-call ledger, and apply the orchestrator's deadline
+        // directly to the HTTP request.
+        httpOptions: {
+          timeout: timeoutMs,
+          retryOptions: { attempts: 1 },
+        },
       },
     });
 
-    let timeoutId: ReturnType<typeof setTimeout> | undefined;
-    try {
-      return await Promise.race([
-        model.generateContent(prompt).then((result) => ({
-          text: extractText(result),
-          finishReason: extractFinishReason(result),
-          usage: extractGeminiUsage(result),
-        })),
-        new Promise<never>((_, reject) => {
-          timeoutId = setTimeout(
-            () => reject(new Error(`Gemini request timed out after ${timeoutMs}ms`)),
-            timeoutMs,
-          );
-        }),
-      ]);
-    } finally {
-      // Successful Gemini responses should not leave a live timer keeping a
-      // Netlify function warm for the full 15s/60s request timeout.
-      if (timeoutId !== undefined) clearTimeout(timeoutId);
-    }
+    return {
+      text: extractText(result),
+      finishReason: extractFinishReason(result),
+      usage: extractGeminiUsage(result),
+    };
   }
 
   async generateText(request: GenerateRequest): Promise<GenerateResult> {
