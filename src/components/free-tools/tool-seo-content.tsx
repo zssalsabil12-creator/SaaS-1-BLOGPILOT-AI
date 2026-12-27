@@ -23,6 +23,12 @@ type ToolGuide = {
 };
 
 const TOOL_GUIDES: Record<string, ToolGuide> = {
+  'affiliate-roi-calculator': {
+    intro: 'Evaluate a completed or planned affiliate campaign using reported clicks, tracked conversions, approval rates, commission reversals, and the full cost of acquiring and producing the traffic.',
+    checks: ['Approved versus rejected conversions', 'Gross commission less refunds and reversals', 'Net profit, ROI, commission ROAS, and EPC', 'Cost per approved conversion and break-even CPC'],
+    steps: ['Use affiliate clicks and tracked conversions from the same reporting period.', 'Enter the network approval rate and an estimate of refunds or commission reversals.', 'Choose percentage-of-sale or fixed payout, then enter paid traffic and operating costs.', 'Review ROI and break-even metrics; replace assumptions with finalized network figures when available.'],
+    limitation: 'This calculator does not connect to affiliate networks or verify transactions. It evaluates the figures you provide; final approval, attribution, currency conversion, tax, and payout rules remain with the relevant program.'
+  },
   'affiliate-commission-calculator': {
     intro: 'Estimate the economics of a referred-traffic cohort using your own visits, outbound click rate, conversion assumptions, and the affiliate program’s published payout terms.',
     checks: ['CPS, CPL, CPA, CPI, and CPC payout structures', 'Recurring subscription and revenue-share scenarios', 'Hybrid one-time bounty plus recurring commission', 'Estimated EPC, RPM, net scenario, and break-even CPC'],

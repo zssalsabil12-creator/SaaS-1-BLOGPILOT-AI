@@ -789,6 +789,22 @@ export const ALL_TOOLS: ToolDefinition[] = [
     isNew: true,
   },
 
+  {
+    slug: 'affiliate-roi-calculator',
+    seoTitle: 'Affiliate Campaign ROI Calculator',
+    seoDescription: 'Calculate affiliate campaign profit, ROI, commission ROAS, EPC, approved conversions, and break-even CPC using your campaign results and actual costs.',
+    searchTerms: ['affiliate ROI calculator', 'affiliate marketing ROI calculator', 'affiliate campaign ROI', 'affiliate profit calculator', 'affiliate campaign profit calculator', 'affiliate CPA calculator', 'affiliate break even calculator', 'affiliate commission ROI', 'affiliate advertising ROI calculator'],
+    title: 'Affiliate Campaign ROI Calculator',
+    description: 'Measure affiliate campaign profit, ROI, commission ROAS, EPC, approved conversions, and break-even CPC using your campaign results and actual costs.',
+    category: 'affiliate',
+    icon: 'BarChart3',
+    cta: 'Calculate Campaign ROI',
+    href: '/free-tools/affiliate-roi-calculator',
+    benefit: 'Profit + ROI',
+    popular: true,
+    isNew: true,
+  },
+
 ];
 
 export function getToolsByCategory(category: string): ToolDefinition[] {
