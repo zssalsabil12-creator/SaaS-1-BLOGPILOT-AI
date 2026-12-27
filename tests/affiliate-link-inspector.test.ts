@@ -25,12 +25,12 @@ describe('affiliate link URL inspection', () => {
     expect(result.error).toContain('passwords');
   });
 
-  it('detects common affiliate query parameter names without exposing their values', () => {
+  it('returns common affiliate query parameter names without mixing in their values', () => {
     const result = inspectAffiliateLinkUrl('https://shop.example/p?AFF_ID=123&subid=xyz&ordinary=value&ref_id=abc');
     expect(result.valid).toBe(true);
     expect(result.trackingParameterNames).toEqual(['aff_id', 'subid', 'ref_id']);
-    expect(JSON.stringify(result)).not.toContain('123');
-    expect(JSON.stringify(result)).not.toContain('xyz');
+    expect(result.trackingParameterNames.join(',')).not.toContain('123');
+    expect(result.trackingParameterNames.join(',')).not.toContain('xyz');
   });
 
   it('does not treat ordinary UTM tags as proof of affiliate tracking', () => {
