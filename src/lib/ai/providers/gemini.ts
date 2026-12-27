@@ -216,10 +216,18 @@ export class GeminiProvider implements AIProvider {
       if (error instanceof AIUnavailableError) throw error;
 
       const message = getErrorMessage(error, 'Gemini generation failed');
-      if (/429|quota|resource.?exhausted|insufficient/i.test(message)) {
-        throw new AIUnavailableError('quota', 'Gemini usage quota exhausted', getErrorStatus(error));
+      const status = getErrorStatus(error);
+      if (/429|quota|resource.?exhausted|insufficient/i.test(message) || status === 429 || status === 402) {
+        throw new AIUnavailableError('quota', 'Gemini usage quota exhausted', status);
       }
-      throw new AIUnavailableError(classifyNetworkError(error), message, getErrorStatus(error));
+      // Match the health probe: Google 400/401/403 responses indicate that
+      // the configured key or request configuration is not accepted. Treat
+      // these as provider failures so the orchestrator immediately skips
+      // Gemini instead of trying every model with the same rejected request.
+      if (status === 400 || status === 401 || status === 403) {
+        throw new AIUnavailableError('invalid', 'Gemini rejected the configured API request', status);
+      }
+      throw new AIUnavailableError(classifyNetworkError(error), message, status);
     }
   }
 }
