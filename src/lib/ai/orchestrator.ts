@@ -262,11 +262,13 @@ export async function generate(
 
           // Transient/quota: retry (with backoff) then break out to the next
           // model/provider.
-          if (attempt < maxRetries) {
+          const retryDelayMs = PRIMARY_RETRY_DELAY_MS * (attempt + 1);
+          const remainingBudgetMs = Math.min(perProviderDeadline, deadline) - Date.now();
+          if (attempt < maxRetries && remainingBudgetMs > retryDelayMs + 250) {
             console.warn(
               `[ai-orchestrator] ${cfg.id}/${model} transient failure (attempt ${attempt + 1}/${maxRetries + 1}); retrying.`,
             );
-            await new Promise((r) => setTimeout(r, PRIMARY_RETRY_DELAY_MS * (attempt + 1)));
+            await new Promise((r) => setTimeout(r, retryDelayMs));
             continue;
           }
           break;
