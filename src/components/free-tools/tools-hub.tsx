@@ -302,7 +302,7 @@ export function ToolsHub() {
             Free SEO, GEO &amp; Affiliate Marketing Tools
           </h1>
           <p className="masthead__lede">
-            Explore 52 free SEO, GEO, affiliate marketing, technical SEO, keyword research, and AI-search tools.
+            Explore 53 free SEO, GEO, affiliate marketing, technical SEO, keyword research, and AI-search tools.
             Audit pages, find content opportunities, and inspect readiness signals — no signup required for basic use.
           </p>
           <div className="masthead__actions">

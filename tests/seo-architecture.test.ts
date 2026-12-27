@@ -91,6 +91,7 @@ describe('SEO architecture', () => {
       'llms-txt-generator',
       'affiliate-commission-calculator',
       'affiliate-roi-calculator',
+      'affiliate-link-checker',
     ];
     const priorityTools = slugs.map((slug) => ALL_TOOLS.find((tool) => tool.slug === slug));
     expect(priorityTools.every((tool) => Boolean(tool?.seoTitle?.trim()))).toBe(true);
@@ -118,6 +119,7 @@ describe('SEO architecture', () => {
       ['schema-validator', 'json ld validator'],
       ['affiliate-commission-calculator', 'affiliate commission calculator'],
       ['affiliate-roi-calculator', 'affiliate ROI calculator'],
+      ['affiliate-link-checker', 'affiliate link checker'],
     ] as const;
 
     for (const [slug, primaryTerm] of targets) {
@@ -139,6 +141,7 @@ describe('SEO architecture', () => {
     expect(searchTools('internal link building tool').some((tool) => tool.slug === 'internal-link-finder')).toBe(true);
     expect(searchTools('recurring affiliate commission calculator').some((tool) => tool.slug === 'affiliate-commission-calculator')).toBe(true);
     expect(searchTools('affiliate marketing ROI calculator').some((tool) => tool.slug === 'affiliate-roi-calculator')).toBe(true);
+    expect(searchTools('affiliate redirect checker').some((tool) => tool.slug === 'affiliate-link-checker')).toBe(true);
   });
 
   it('matches precise aliases for AI crawler and internal-link tools', () => {
