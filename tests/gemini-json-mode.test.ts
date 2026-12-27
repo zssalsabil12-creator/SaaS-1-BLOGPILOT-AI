@@ -1,16 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
-  getGenerativeModel: vi.fn(),
+  clientOptions: vi.fn(),
   generateContent: vi.fn(),
   recordOutcome: vi.fn(),
 }));
 
-vi.mock('@google/generative-ai', () => ({
-  GoogleGenerativeAI: class {
-    getGenerativeModel(options: unknown) {
-      mocks.getGenerativeModel(options);
-      return { generateContent: mocks.generateContent };
+vi.mock('@google/genai', () => ({
+  GoogleGenAI: class {
+    models = { generateContent: mocks.generateContent };
+    constructor(options: unknown) {
+      mocks.clientOptions(options);
     }
   },
 }));
@@ -29,11 +29,14 @@ import { GeminiProvider } from '@/lib/ai/providers/gemini';
 describe('Gemini provider JSON mode', () => {
   beforeEach(() => {
     vi.stubEnv('GEMINI_API_KEY', 'test-gemini-key');
-    mocks.getGenerativeModel.mockReset();
+    mocks.clientOptions.mockReset();
     mocks.generateContent.mockReset().mockResolvedValue({
-      response: {
-        text: () => '{"triples":[{"source":"OpenAI","relation":"develops","target":"GPT"}]}',
-        candidates: [{ finishReason: 'STOP' }],
+      text: '{"triples":[{"source":"OpenAI","relation":"develops","target":"GPT"}]}',
+      candidates: [{ finishReason: 'STOP' }],
+      usageMetadata: {
+        promptTokenCount: 25,
+        candidatesTokenCount: 40,
+        totalTokenCount: 65,
       },
     });
     mocks.recordOutcome.mockReset();
@@ -57,55 +60,65 @@ describe('Gemini provider JSON mode', () => {
     });
 
     expect(result.text).toContain('"triples"');
-    expect(mocks.getGenerativeModel).toHaveBeenCalledWith({
+    expect(mocks.clientOptions).toHaveBeenCalledWith({
+      apiKey: 'test-gemini-key',
+      vertexai: false,
+    });
+    expect(mocks.generateContent).toHaveBeenCalledWith({
       model: 'gemini-3.5-flash-lite',
-      generationConfig: {
+      contents: 'Extract explicit entity relationships.',
+      config: {
         temperature: 0.2,
         maxOutputTokens: 900,
         responseMimeType: 'application/json',
+        httpOptions: {
+          timeout: 15_000,
+          retryOptions: { attempts: 1 },
+        },
       },
     });
   });
 
-  it('clears the timeout timer immediately after a successful response', async () => {
-    vi.useFakeTimers();
+  it('passes the orchestrator timeout to the SDK HTTP client and disables hidden retries', async () => {
     const provider = new GeminiProvider();
 
     await provider.generateText({
       model: 'gemini-3.5-flash-lite',
       prompt: 'Rewrite this paragraph.',
       maxOutputTokens: 400,
+      timeoutMs: 4321,
       usageContext: {
-        operation: 'free_tool_ai_rewriter',
-        source: 'free-tool',
+        operation: 'article_generation_section',
+        source: 'background',
       },
     });
 
-    expect(vi.getTimerCount()).toBe(0);
+    expect(mocks.generateContent).toHaveBeenCalledWith(expect.objectContaining({
+      config: expect.objectContaining({
+        httpOptions: {
+          timeout: 4321,
+          retryOptions: { attempts: 1 },
+        },
+      }),
+    }));
   });
 
-  it('still rejects when Gemini does not respond before the request timeout', async () => {
-    vi.useFakeTimers();
-    mocks.generateContent.mockReturnValue(new Promise(() => undefined));
+  it('classifies rejected API requests as an invalid provider for failover', async () => {
     const provider = new GeminiProvider();
+    const error = Object.assign(new Error('Bad Request'), { status: 400 });
+    mocks.generateContent.mockRejectedValue(error);
 
-    const pending = provider.generateText({
+    await expect(provider.generateText({
       model: 'gemini-3.5-flash-lite',
-      prompt: 'Rewrite this paragraph.',
+      prompt: 'Generate one section.',
       maxOutputTokens: 400,
-      usageContext: {
-        operation: 'free_tool_ai_rewriter',
-        source: 'free-tool',
-      },
+    })).rejects.toMatchObject({
+      name: 'AIUnavailableError',
+      kind: 'invalid',
+      status: 400,
     });
 
-    const assertion = expect(pending).rejects.toMatchObject({
-      name: 'AIUnavailableError',
-      kind: 'transient',
-    });
-    await vi.advanceTimersByTimeAsync(15_000);
-    await assertion;
-    expect(vi.getTimerCount()).toBe(0);
+    expect(mocks.recordOutcome).toHaveBeenCalledWith('gemini', false);
   });
 
   it('does not force JSON output for ordinary text-generation operations', async () => {
@@ -120,12 +133,14 @@ describe('Gemini provider JSON mode', () => {
       },
     });
 
-    expect(mocks.getGenerativeModel).toHaveBeenCalledWith({
+    expect(mocks.generateContent).toHaveBeenCalledWith(expect.objectContaining({
       model: 'gemini-3.5-flash-lite',
-      generationConfig: {
+      config: expect.objectContaining({
         temperature: 0.2,
         maxOutputTokens: 400,
-      },
-    });
+      }),
+    }));
+    const request = mocks.generateContent.mock.calls[0][0];
+    expect(request.config.responseMimeType).toBeUndefined();
   });
 });
