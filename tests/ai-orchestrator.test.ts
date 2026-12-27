@@ -100,6 +100,7 @@ describe('AI orchestrator model attribution', () => {
   it('prefers the dynamic OpenRouter free router in the default model ladder', () => {
     for (const key of envKeys) savedEnv.set(key, process.env[key]);
     process.env.OPENROUTER_API_KEY = 'test-openrouter-key';
+    delete process.env.AI_PROVIDER_ORDER;
     delete process.env.AI_OPENROUTER_MODELS;
     delete process.env.AI_OPENROUTER_ENABLED;
 
@@ -146,8 +147,8 @@ describe('AI orchestrator model attribution', () => {
     expect(result.provider).toBe('cloudflare');
     expect(result.text).toBe('Fallback provider completed the request.');
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(fetchMock.mock.calls[0][0]).toContain('openrouter.ai');
-    expect(fetchMock.mock.calls[1][0]).toContain('worker.example.test');
+    expect(String(fetchMock.mock.calls[0][0])).toContain('openrouter.ai');
+    expect(String(fetchMock.mock.calls[1][0])).toContain('worker.example.test');
   });
 
   it('preserves the concrete model returned by a model router', async () => {
