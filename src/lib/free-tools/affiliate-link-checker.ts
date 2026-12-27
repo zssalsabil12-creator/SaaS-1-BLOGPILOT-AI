@@ -30,9 +30,13 @@ export function parseAffiliateLinkInput(raw: string): ParsedAffiliateLinks {
     let parsed: URL;
 
     try {
-      const scheme = candidate.match(/^([a-z][a-z\d+.-]*):/i)?.[1]?.toLowerCase();
-      if (scheme && !['http', 'https'].includes(scheme)) throw new Error('Unsupported protocol');
-      parsed = new URL(/^https?:\/\//i.test(candidate) ? candidate : `https://${candidate}`);
+      const hasWebScheme = /^https?:\/\//i.test(candidate);
+      const explicitScheme = candidate.match(/^([a-z][a-z\d+.-]*):/i)?.[1]?.toLowerCase();
+      const looksLikeHostWithPort = /^[a-z0-9.-]+:\d+(?:[/?#]|$)/i.test(candidate);
+      if (explicitScheme && !hasWebScheme && !looksLikeHostWithPort) {
+        throw new Error('Unsupported protocol');
+      }
+      parsed = new URL(hasWebScheme ? candidate : `https://${candidate}`);
     } catch {
       invalid.push(originalLine);
       continue;

@@ -33,6 +33,12 @@ describe('affiliate link checker input parsing', () => {
     expect(parsed.invalid).toHaveLength(5);
   });
 
+  it('accepts protocol-less domain names with explicit ports', () => {
+    const parsed = parseAffiliateLinkInput('tracking.example:8443/click?id=abc');
+    expect(parsed.urls).toEqual(['https://tracking.example:8443/click?id=abc']);
+    expect(parsed.invalid).toEqual([]);
+  });
+
   it('limits a batch to six unique valid URLs and reports overflow', () => {
     const parsed = parseAffiliateLinkInput(Array.from({ length: 8 }, (_, i) => `https://example.com/${i}`).join('\n'));
     expect(parsed.urls).toHaveLength(MAX_AFFILIATE_LINKS);
