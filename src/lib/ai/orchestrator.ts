@@ -47,6 +47,8 @@ const TOTAL_DEADLINE_MS = Number(process.env.AI_TOTAL_DEADLINE_MS) || 150_000;
 // application budget across slow free-tier providers.
 const FREE_TOOL_DEADLINE_MS = Number(process.env.AI_FREE_TOOL_DEADLINE_MS) || 40_000;
 const FREE_TOOL_PROVIDER_BUDGET_MS = Number(process.env.AI_FREE_TOOL_PROVIDER_BUDGET_MS) || 17_000;
+// Keep bounded retries for the configured primary provider, but do not replay
+// OpenRouter free-model requests: those retries consume the same daily quota.
 const PRIMARY_RETRIES = 2;
 const PRIMARY_RETRY_DELAY_MS = 700;
 
@@ -167,7 +169,7 @@ export async function generate(
 
       // Retry this model attempt a bounded number of times on transient failures
       // (primary provider only to keep latency reasonable) before moving on.
-      const maxRetries = !isFreeTool && fallbackDepth === 0 && primarySkipped === 0
+      const maxRetries = cfg.id !== 'openrouter' && !isFreeTool && fallbackDepth === 0 && primarySkipped === 0
         ? PRIMARY_RETRIES
         : 0;
       let skipProvider = false;

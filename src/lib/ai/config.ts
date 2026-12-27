@@ -45,12 +45,13 @@ const MODEL_LADDERS: Record<ProviderId, string[]> = {
   // Groq OpenAI-compatible API. The retired Llama 3.3 70B model is replaced
   // by the currently supported GPT-OSS 120B model.
   groq: ['openai/gpt-oss-120b'],
-  // Prefer OpenRouter's live free-model router so a retired or throttled
-  // single upstream model cannot disable all text generation. Keep explicit
-  // zero-price free models as fallbacks when the router is unavailable.
+  // Prefer the live OpenRouter free-model router: it selects among
+  // currently available free models instead of repeatedly targeting one
+  // upstream that may be throttled or slow. Keep explicit free variants as
+  // fallbacks; never add a paid model to this default ladder.
   openrouter: [
-    'recursive/flint-v1.1:free',
     'openrouter/free',
+    'recursive/flint-v1.1:free',
     'nvidia/nemotron-3.5-lightning:free',
     'google/gemma-4-31b-it:free',
   ],

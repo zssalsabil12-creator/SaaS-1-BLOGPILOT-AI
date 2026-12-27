@@ -14,6 +14,7 @@ vi.mock('@/lib/ai/spend-budget', () => ({
 import { generate, generateStream } from '@/lib/ai/orchestrator';
 import { reserveAiSpend, settleAiSpend } from '@/lib/ai/spend-budget';
 import { setHealth } from '@/lib/ai/health';
+import { getProviderConfigs } from '@/lib/ai/config';
 
 const envKeys = [
   'AI_PROVIDER_ORDER',
@@ -94,6 +95,60 @@ describe('AI orchestrator model attribution', () => {
     })).rejects.toMatchObject({ name: 'AIUnavailableError' });
 
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('prefers the dynamic OpenRouter free router in the default model ladder', () => {
+    for (const key of envKeys) savedEnv.set(key, process.env[key]);
+    process.env.OPENROUTER_API_KEY = 'test-openrouter-key';
+    delete process.env.AI_PROVIDER_ORDER;
+    delete process.env.AI_OPENROUTER_MODELS;
+    delete process.env.AI_OPENROUTER_ENABLED;
+
+    const openRouter = getProviderConfigs().find((provider) => provider.id === 'openrouter');
+    expect(openRouter?.models[0]).toBe('openrouter/free');
+  });
+
+  it('moves to the next provider after one transient OpenRouter failure', async () => {
+    for (const key of envKeys) savedEnv.set(key, process.env[key]);
+    process.env.AI_PROVIDER_ORDER = 'openrouter,cloudflare';
+    process.env.OPENROUTER_API_KEY = 'test-openrouter-key';
+    process.env.AI_OPENROUTER_MODELS = 'openrouter/free';
+    process.env.AI_OPENROUTER_ENABLED = 'true';
+    process.env.AI_CLOUDFLARE_WORKER_URL = 'https://worker.example.test';
+    process.env.AI_CLOUDFLARE_WORKER_TOKEN = 'test-worker-token';
+    process.env.AI_CLOUDFLARE_MODELS = '@cf/zai-org/glm-4.7-flash';
+    process.env.AI_CLOUDFLARE_ENABLED = 'true';
+    process.env.AI_PROVIDER_BUDGET_MS = '1500';
+    process.env.AI_PROVIDER_REQUEST_TIMEOUT_MS = '5000';
+    process.env.AI_TOTAL_DEADLINE_MS = '3000';
+    delete process.env.GROQ_API_KEY;
+    delete process.env.GEMINI_API_KEY;
+    delete process.env.GOOGLE_GENERATIVE_API_KEY;
+    setHealth('openrouter', 'configured');
+    setHealth('cloudflare', 'configured');
+
+    const fetchMock = vi.fn((input: RequestInfo | URL) => {
+      if (String(input).includes('openrouter.ai')) {
+        return Promise.resolve(new Response(
+          JSON.stringify({ error: { message: 'Temporary upstream failure' } }),
+          { status: 503, headers: { 'content-type': 'application/json' } },
+        ));
+      }
+      return Promise.resolve(new Response(JSON.stringify({
+        ok: true,
+        text: 'Fallback provider completed the request.',
+        model: '@cf/zai-org/glm-4.7-flash',
+      }), { status: 200, headers: { 'content-type': 'application/json' } }));
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const result = await generate({ prompt: 'Create a concise response.' });
+
+    expect(result.provider).toBe('cloudflare');
+    expect(result.text).toBe('Fallback provider completed the request.');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(String(fetchMock.mock.calls[0][0])).toContain('openrouter.ai');
+    expect(String(fetchMock.mock.calls[1][0])).toContain('worker.example.test');
   });
 
   it('preserves the concrete model returned by a model router', async () => {
