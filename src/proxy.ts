@@ -10,6 +10,10 @@ import { isPublicPagePath } from '@/lib/public-page-paths';
 
 const AUTH_COOKIE = 'auth_session';
 
+// This worker is server-to-server only. Its handler enforces CRON_SECRET with
+// a timing-safe comparison, so it must bypass the browser-session redirect.
+const NETLIFY_ARTICLE_WORKER_PATH = '/.netlify/functions/ai-generation-background';
+
 const STATIC_EXTENSIONS = ['.ico', '.svg', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.woff', '.woff2', '.ttf', '.eot', '.css', '.js', '.map'];
 
 const PUBLIC_API_PATHS = [
@@ -116,6 +120,13 @@ export default async function proxy(request: NextRequest) {
 
   const isStaticAsset = pathname.startsWith('/_next') || pathname.startsWith('/favicon') || STATIC_EXTENSIONS.some(ext => pathname.endsWith(ext));
   if (isStaticAsset) {
+    return NextResponse.next();
+  }
+
+  // Do not redirect Netlify's authenticated background invocation to /login.
+  // Keep this exact path allowlisted; the function itself rejects missing or
+  // invalid worker secrets before reading or changing any job state.
+  if (pathname === NETLIFY_ARTICLE_WORKER_PATH) {
     return NextResponse.next();
   }
 

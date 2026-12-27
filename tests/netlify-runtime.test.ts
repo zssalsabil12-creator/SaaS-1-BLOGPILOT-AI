@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { NextRequest } from 'next/server';
+import proxy from '@/proxy';
 import { isArticleGenerationWorkerDispatchConfigured, isNetlifyFunctionRuntime } from '@/lib/netlify-runtime';
 
 describe('isNetlifyFunctionRuntime', () => {
@@ -24,5 +26,31 @@ describe('article generation background dispatch configuration', () => {
     expect(isArticleGenerationWorkerDispatchConfigured({ CRON_SECRET: '   ' })).toBe(false);
     expect(isArticleGenerationWorkerDispatchConfigured({ CRON_SECRET: 'too-short' })).toBe(false);
     expect(isArticleGenerationWorkerDispatchConfigured({ CRON_SECRET: 'configured-secret-16+' })).toBe(true);
+  });
+});
+
+
+describe('Netlify article generation worker proxy access', () => {
+  it('lets only the exact background worker path reach its CRON_SECRET guard', async () => {
+    const request = new NextRequest(
+      'https://blogpilot.example/.netlify/functions/ai-generation-background',
+      { method: 'POST' },
+    );
+
+    const response = await proxy(request);
+
+    expect(response.headers.get('x-middleware-next')).toBe('1');
+  });
+
+  it('keeps unrelated Netlify function paths behind the browser session gate', async () => {
+    const request = new NextRequest(
+      'https://blogpilot.example/.netlify/functions/unrelated-worker',
+      { method: 'POST' },
+    );
+
+    const response = await proxy(request);
+
+    expect(response.status).toBe(307);
+    expect(response.headers.get('location')).toContain('/login?redirect=%2F.netlify%2Ffunctions%2Funrelated-worker');
   });
 });
