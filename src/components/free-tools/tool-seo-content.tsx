@@ -23,6 +23,12 @@ type ToolGuide = {
 };
 
 const TOOL_GUIDES: Record<string, ToolGuide> = {
+  'affiliate-link-checker': {
+    intro: 'Check whether submitted affiliate URLs return a usable HTTP response, where their redirects finish, and whether common referral parameter names are visible in the URL.',
+    checks: ['HTTP response status and basic reachability', 'Final destination after safe redirects', 'Common referral and publisher parameter names', 'Potential blocked redirects and unreachable destinations'],
+    steps: ['Paste up to five complete HTTP or HTTPS affiliate URLs, one per line.', 'Run the scan and review each response status and final destination.', 'Compare the input and destination parameter names, then test the link through the affiliate program’s own reporting tools.'],
+    limitation: 'An HTTP success only confirms that a URL responded. Parameter names are clues, not proof of affiliate attribution; opaque, path-based, cookie, or server-side tracking may not be visible. The checker cannot verify commissions or account status.'
+  },
   'affiliate-roi-calculator': {
     intro: 'Evaluate a completed or planned affiliate campaign using reported clicks, tracked conversions, approval rates, commission reversals, and the full cost of acquiring and producing the traffic.',
     checks: ['Approved versus rejected conversions', 'Gross commission less refunds and reversals', 'Net profit, ROI, commission ROAS, and EPC', 'Cost per approved conversion and break-even CPC'],

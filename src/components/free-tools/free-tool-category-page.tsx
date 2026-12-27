@@ -266,15 +266,15 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
 
   {
     slug: 'affiliate-marketing-tools',
-    title: 'Free Affiliate Marketing Tools & Commission Calculators',
+    title: 'Free Affiliate Marketing Tools, Link Checkers & Calculators',
     seoTitle: 'Free Affiliate Marketing Tools',
-    description: 'Use free affiliate marketing tools to estimate commissions, measure campaign ROI and profit, compare payout models, and understand EPC, RPM, ROAS, and break-even costs.',
-    intro: 'Plan affiliate offers and measure campaign performance with transparent calculations. Estimate potential commissions, then assess campaign results after approvals, reversals, traffic spend, and operating costs.',
-    keywords: ['affiliate marketing tools', 'affiliate commission calculator', 'affiliate ROI calculator', 'affiliate marketing ROI calculator', 'affiliate campaign profit calculator', 'affiliate earnings calculator', 'affiliate EPC calculator', 'affiliate ROAS calculator', 'recurring affiliate commission calculator', 'affiliate revenue calculator'],
+    description: 'Use free affiliate marketing tools to estimate commissions, measure campaign ROI, check affiliate URLs and redirects, and understand EPC, RPM, ROAS, and break-even costs.',
+    intro: 'Plan affiliate offers and measure campaign performance with transparent calculations. Estimate commissions, check referral URLs, then assess campaign results after approvals, reversals, traffic spend, and operating costs.',
+    keywords: ['affiliate marketing tools', 'affiliate commission calculator', 'affiliate ROI calculator', 'affiliate marketing ROI calculator', 'affiliate campaign profit calculator', 'affiliate link checker', 'affiliate URL checker', 'affiliate redirect checker', 'affiliate earnings calculator', 'affiliate EPC calculator', 'affiliate ROAS calculator', 'recurring affiliate commission calculator', 'affiliate revenue calculator'],
     categories: ['affiliate'],
     eyebrow: 'Affiliate Growth Toolkit',
-    howTo: ['Use traffic, affiliate-click, and conversion assumptions to compare offer payout models.', 'For campaign analysis, enter clicks, tracked conversions, network approval rate, and commission reversals from one reporting period.', 'Include paid acquisition, content production, and operating costs before evaluating net profit, ROI, and break-even CPC.'],
-    highlights: ['Eight commission payout models', 'EPC, RPM, and offer comparison', 'Campaign profit and ROI', 'Approval and reversal adjustments', 'Break-even CPC and cost per approved conversion'],
+    howTo: ['Use traffic, affiliate-click, and conversion assumptions to compare offer payout models.', 'For campaign analysis, enter clicks, tracked conversions, network approval rate, and commission reversals from one reporting period.', 'Include paid acquisition, content production, and operating costs before evaluating net profit, ROI, and break-even CPC.', 'Check referral URLs for HTTP responses and redirect destinations, then confirm attribution with the affiliate network.'],
+    highlights: ['Eight commission payout models', 'Campaign profit and ROI', 'Affiliate URL and redirect checks', 'Tracking parameter hints', 'Approval and reversal adjustments', 'Break-even CPC and EPC metrics'],
     sections: [
       {
         heading: 'Compare more than product-sale commissions',
@@ -292,6 +292,14 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
         ]
       },
       {
+        heading: 'Check affiliate link health and redirects',
+        paragraphs: [
+          'Affiliate URLs often pass through a network or partner redirect before reaching a merchant page. Check whether the submitted URL responds, inspect the final destination, and review whether visible referral parameter names remain present after the redirect.',
+          'A healthy HTTP response does not prove that tracking is configured or that a commission will be approved. Affiliate programs may use opaque path tokens, cookies, server-side click records, or account-specific rules that a public URL checker cannot inspect.'
+        ],
+        bullets: ['HTTP response and destination checks', 'Redirect behavior and destination changes', 'Visible referral parameter names without exposing their values']
+      },
+      {
         heading: 'Verify program terms before choosing an offer',
         paragraphs: [
           'A commission percentage alone does not establish that a program is more valuable. Review attribution windows, eligible countries, lead qualification, approval rates, payment thresholds, refund and reversal rules, recurring-payment conditions, and promotion restrictions. Use actual analytics and approved network reports to replace estimates as soon as they are available.',
@@ -305,6 +313,8 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
       { question: 'Can I calculate recurring SaaS affiliate commissions?', answer: 'Yes. Enter monthly customer value, commission rate, projection period, and estimated monthly churn. The result is a simplified cohort scenario; actual recurring commissions depend on retention and program rules.' },
       { question: 'Does this calculator guarantee affiliate earnings?', answer: 'No. It uses the values you enter and does not access affiliate networks, approve leads, verify sales, or know future traffic. Actual commissions can differ because of attribution, reversals, refunds, caps, and program terms.' },
       { question: 'How do I calculate affiliate campaign ROI?', answer: 'Subtract all campaign costs from net approved commission, then divide the result by total campaign costs and multiply by 100. Net commission should account for expected refunds or commission reversals.' },
+      { question: 'Can an HTTP 200 response prove that an affiliate link tracks commissions?', answer: 'No. It only confirms that the URL returned a successful HTTP response. Attribution can depend on network-side configuration, cookies, click identifiers, account status, geographic rules, and later conversion approval.' },
+      { question: 'Does the affiliate link checker guarantee that a referral will be attributed?', answer: 'No. It checks URL reachability, redirects, and visible query parameter names. Some programs use opaque path tokens, cookies, or server-side attribution that cannot be verified by a public URL check.' },
       { question: 'What is the difference between affiliate ROI and ROAS?', answer: 'ROI compares net profit with the full campaign cost, including paid traffic and allocated operating costs. Commission ROAS compares net commission with paid traffic spend only, so the metrics answer different questions.' },
       { question: 'How do approval rates and reversals affect affiliate profit?', answer: 'Approval rates reduce tracked conversions to the portion expected to qualify for payment. Refunds and reversals then reduce gross commission. Using both assumptions gives a more cautious net commission estimate.' }
     ],

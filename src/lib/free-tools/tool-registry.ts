@@ -805,6 +805,22 @@ export const ALL_TOOLS: ToolDefinition[] = [
     isNew: true,
   },
 
+  {
+    slug: 'affiliate-link-checker',
+    seoTitle: 'Free Affiliate Link Checker & Validator',
+    seoDescription: 'Check affiliate URLs for HTTP status, redirect destinations, and common tracking parameters. Inspect up to five links without saving your inputs.',
+    searchTerms: ['affiliate link checker', 'affiliate URL checker', 'affiliate link validator', 'affiliate redirect checker', 'affiliate tracking link checker', 'check affiliate links', 'affiliate link status checker', 'affiliate destination checker'],
+    title: 'Affiliate Link Checker',
+    description: 'Check affiliate URL status, final redirect destinations, and common referral-parameter hints for up to five links at once.',
+    category: 'affiliate',
+    icon: 'Link2',
+    cta: 'Check Affiliate Links',
+    href: '/free-tools/affiliate-link-checker',
+    benefit: '5 links per scan',
+    popular: true,
+    isNew: true,
+  },
+
 ];
 
 export function getToolsByCategory(category: string): ToolDefinition[] {

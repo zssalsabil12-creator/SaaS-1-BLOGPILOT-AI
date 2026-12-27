@@ -149,6 +149,12 @@ export const TOOL_CTAS: Record<string, ToolCta> = {
     button: 'Monitor my headers',
     tab: 'connected-sites',
   },
+  'affiliate-link-checker': {
+    headline: 'Keep referral links healthy',
+    body: 'Review link reachability and redirect destinations before sharing campaigns, then verify attribution in your affiliate network.',
+    button: 'Review affiliate links',
+    tab: 'affiliate-campaigns',
+  },
   'broken-link-checker': {
     headline: 'Fix broken links before Google sees them',
     body: 'Broken links become ranked recovery opportunities with replacement suggestions',
