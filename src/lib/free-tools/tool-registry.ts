@@ -9,6 +9,7 @@ export const TOOL_CATEGORIES: { key: string; label: string }[] = [
   { key: 'technical-seo', label: 'Technical SEO' },
   { key: 'structured-data', label: 'Structured Data' },
   { key: 'keywords', label: 'Keywords' },
+  { key: 'affiliate', label: 'Affiliate Marketing' },
   { key: 'internal-linking', label: 'Internal Links' },
   { key: 'text', label: 'Text' },
   { key: 'developer', label: 'Developer' },
@@ -769,6 +770,25 @@ export const ALL_TOOLS: ToolDefinition[] = [
     benefit: 'Campaign tracking',
     popular: true,
   },
+
+  // ── Affiliate Marketing ──
+  {
+    slug: 'affiliate-commission-calculator',
+    seoTitle: 'Free Affiliate Commission Calculator',
+    seoDescription: 'Calculate commissions for CPS, CPL, CPA, CPI, CPC, recurring, revenue-share, and hybrid programs. Compare EPC, RPM, and estimated payouts.',
+    searchTerms: ['affiliate commission calculator', 'affiliate earnings calculator', 'affiliate payout calculator', 'affiliate EPC calculator', 'earnings per click calculator', 'recurring affiliate commission calculator', 'affiliate revenue calculator', 'CPS commission calculator', 'CPL calculator', 'CPA commission calculator', 'CPI payout calculator', 'affiliate offer comparison', 'affiliate marketing calculator'],
+    title: 'Affiliate Commission Calculator',
+    description: 'Estimate and compare affiliate payouts across product sales, leads, actions, installs, clicks, recurring subscriptions, revenue share, and hybrid commission models.',
+    category: 'affiliate',
+    icon: 'Calculator',
+    cta: 'Calculate Commissions',
+    href: '/free-tools/affiliate-commission-calculator',
+    benefit: '8 commission models',
+    featured: true,
+    popular: true,
+    isNew: true,
+  },
+
 ];
 
 export function getToolsByCategory(category: string): ToolDefinition[] {

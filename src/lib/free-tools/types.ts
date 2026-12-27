@@ -59,7 +59,7 @@ export interface OpportunityReport {
   serpError?: string;
 }
 
-export type ToolCategory = 'seo' | 'content' | 'technical-seo' | 'structured-data' | 'developer' | 'text' | 'keywords' | 'internal-linking' | 'analysis' | 'ai' | 'geo';
+export type ToolCategory = 'seo' | 'content' | 'technical-seo' | 'structured-data' | 'developer' | 'text' | 'keywords' | 'internal-linking' | 'analysis' | 'ai' | 'geo' | 'affiliate';
 
 export interface ToolDefinition {
   slug: string;

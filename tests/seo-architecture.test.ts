@@ -54,6 +54,9 @@ describe('SEO architecture', () => {
     }
 
     const geo = getToolCategoryPage('geo-tools');
+    const affiliate = getToolCategoryPage('affiliate-marketing-tools');
+    expect(affiliate?.categories).toContain('affiliate');
+    expect(affiliate?.faqs?.some((faq) => faq.question.includes('recurring'))).toBe(true);
     expect(geo?.seoTitle).toContain('GEO');
     expect(geo?.keywords).toContain('best GEO tools');
     expect(geo?.faqs?.length).toBeGreaterThanOrEqual(3);
@@ -85,6 +88,7 @@ describe('SEO architecture', () => {
       'seo-title-analyzer',
       'broken-link-checker',
       'llms-txt-generator',
+      'affiliate-commission-calculator',
     ];
     const priorityTools = slugs.map((slug) => ALL_TOOLS.find((tool) => tool.slug === slug));
     expect(priorityTools.every((tool) => Boolean(tool?.seoTitle?.trim()))).toBe(true);
@@ -110,6 +114,7 @@ describe('SEO architecture', () => {
       ['sitemap-analyzer', 'xml sitemap checker'],
       ['robots-txt-generator', 'robots txt generator'],
       ['schema-validator', 'json ld validator'],
+      ['affiliate-commission-calculator', 'affiliate commission calculator'],
     ] as const;
 
     for (const [slug, primaryTerm] of targets) {
@@ -129,6 +134,7 @@ describe('SEO architecture', () => {
   it('matches natural-language aliases in the free-tools search helper', () => {
     expect(searchTools('xml sitemap checker').some((tool) => tool.slug === 'sitemap-analyzer')).toBe(true);
     expect(searchTools('internal link building tool').some((tool) => tool.slug === 'internal-link-finder')).toBe(true);
+    expect(searchTools('recurring affiliate commission calculator').some((tool) => tool.slug === 'affiliate-commission-calculator')).toBe(true);
   });
 
   it('matches precise aliases for AI crawler and internal-link tools', () => {

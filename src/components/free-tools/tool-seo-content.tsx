@@ -3,6 +3,7 @@ import { ALL_TOOLS } from '@/lib/free-tools/tool-registry';
 import type { ToolCategory } from '@/lib/free-tools/types';
 
 const CATEGORY_HUBS: Partial<Record<ToolCategory, { slug: string; label: string; focus: string }>> = {
+  affiliate: { slug: 'affiliate-marketing-tools', label: 'Affiliate Marketing Tools', focus: 'commission models, offer economics, publisher growth, and conversion measurement' },
   seo: { slug: 'seo-tools', label: 'Free SEO Tools', focus: 'on-page SEO, keyword opportunities, and search visibility' },
   geo: { slug: 'geo-tools', label: 'GEO & AI Search Tools', focus: 'AI-search readiness, citations, entities, and answer structure' },
   'technical-seo': { slug: 'technical-seo-tools', label: 'Technical SEO Tools', focus: 'crawlability, indexability, speed, redirects, and technical health' },
@@ -22,6 +23,12 @@ type ToolGuide = {
 };
 
 const TOOL_GUIDES: Record<string, ToolGuide> = {
+  'affiliate-commission-calculator': {
+    intro: 'Estimate the economics of a referred-traffic cohort using your own visits, outbound click rate, conversion assumptions, and the affiliate program’s published payout terms.',
+    checks: ['CPS, CPL, CPA, CPI, and CPC payout structures', 'Recurring subscription and revenue-share scenarios', 'Hybrid one-time bounty plus recurring commission', 'Estimated EPC, RPM, net scenario, and break-even CPC'],
+    steps: ['Enter monthly visits and the share of visitors who click an affiliate link.', 'Choose the program’s actual commission model and enter its payout terms.', 'For recurring offers, set a projection period and a realistic monthly churn assumption.', 'Compare up to three offers, then verify assumptions against approved network reports and the program contract.'],
+    limitation: 'This is a scenario calculator, not a revenue forecast. Actual commissions depend on attribution, approval, reversals, refunds, caps, eligibility, and program terms. Recurring estimates use a simplified constant-churn assumption.'
+  },
   'geo-audit': {
     intro: 'A GEO audit reviews observable page signals that affect whether an AI-powered search or answer system can fetch, interpret, and verify a public page.',
     checks: ['Public fetch and indexability signals', 'Answer structure and visible page text', 'Entity clarity and structured data', 'Source links and citation-readiness signals'],
@@ -145,6 +152,7 @@ const TOOL_GUIDES: Record<string, ToolGuide> = {
 };
 
 const CATEGORY_GUIDANCE: Record<string, { why: string; checks: string[] }> = {
+  affiliate: { why: 'It helps publishers model different affiliate payout structures before comparing programs or planning campaigns.', checks: ['Traffic-to-click and click-to-action assumptions', 'One-time, recurring, revenue-share, and hybrid payouts', 'EPC, RPM, traffic cost, and break-even click economics'] },
   seo: {
     why: 'It helps identify practical on-page and search-visibility issues before you publish or refresh a page.',
     checks: ['Search intent alignment', 'Titles, descriptions, and headings', 'Content and internal-link opportunities'],
