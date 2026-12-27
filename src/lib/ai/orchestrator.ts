@@ -191,9 +191,21 @@ export async function generate(
           promptChars: request.prompt.length,
           maxOutputTokens: request.maxOutputTokens,
         });
+        const remainingAttemptMs = Math.floor(Math.min(perProviderDeadline, deadline) - Date.now());
+        if (remainingAttemptMs <= 0) {
+          await settleAiSpend(spendReservation, { errorKind: 'transient' });
+          break;
+        }
+        const requestTimeoutMs = Math.max(
+          1,
+          Math.min(
+            Number(process.env.AI_PROVIDER_REQUEST_TIMEOUT_MS) || 15_000,
+            remainingAttemptMs,
+          ),
+        );
         const callStartedAt = Date.now();
         try {
-          const result = await provider.generateText({ ...request, model });
+          const result = await provider.generateText({ ...request, model, timeoutMs: requestTimeoutMs });
           const normalizedResult = {
             ...result,
             // Router-based providers can select a concrete model different
@@ -225,7 +237,8 @@ export async function generate(
             promptChars: request.prompt.length,
             durationMs: Date.now() - callStartedAt,
             success: false,
-            errorCode: aiError.name || aiError.kind,
+            // Keep diagnostics actionable without persisting provider messages or secrets.
+            errorCode: `${aiError.kind}${aiError.status ? `_http_${aiError.status}` : ''}`,
           });
           lastError = aiError;
 
@@ -333,10 +346,22 @@ export async function* generateStream(
         promptChars: request.prompt.length,
         maxOutputTokens: request.maxOutputTokens,
       });
+      const remainingAttemptMs = Math.floor(Math.min(perProviderDeadline, deadline) - Date.now());
+      if (remainingAttemptMs <= 0) {
+        await settleAiSpend(spendReservation, { errorKind: 'transient' });
+        break;
+      }
+      const requestTimeoutMs = Math.max(
+        1,
+        Math.min(
+          Number(process.env.AI_PROVIDER_REQUEST_TIMEOUT_MS) || 15_000,
+          remainingAttemptMs,
+        ),
+      );
       const callStartedAt = Date.now();
       let output = '';
       try {
-        const stream = provider.generateStream({ ...request, model });
+        const stream = provider.generateStream({ ...request, model, timeoutMs: requestTimeoutMs });
         for await (const chunk of stream) {
           output += chunk.text;
           yield chunk;
