@@ -47,7 +47,9 @@ const TOTAL_DEADLINE_MS = Number(process.env.AI_TOTAL_DEADLINE_MS) || 150_000;
 // application budget across slow free-tier providers.
 const FREE_TOOL_DEADLINE_MS = Number(process.env.AI_FREE_TOOL_DEADLINE_MS) || 40_000;
 const FREE_TOOL_PROVIDER_BUDGET_MS = Number(process.env.AI_FREE_TOOL_PROVIDER_BUDGET_MS) || 17_000;
-const PRIMARY_RETRIES = 2;
+// Do not replay the same model request: free-tier retries consume quota
+// without improving resilience when the next free model/provider can be tried.
+const PRIMARY_RETRIES = 0;
 const PRIMARY_RETRY_DELAY_MS = 700;
 
 // The free public tools may use low-cost Cloudflare models, explicit
