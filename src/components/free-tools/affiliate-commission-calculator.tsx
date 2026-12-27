@@ -106,7 +106,13 @@ export function AffiliateCommissionCalculator() {
 
   function calculateCurrent(): SavedOffer | null {
     setError('');
-    if (numberValue(clickRate) > 100 || numberValue(conversionRate) > 100 || numberValue(commissionRate) > 100 || numberValue(churn) > 100) {
+    const percentagesToValidate = [
+      numberValue(clickRate),
+      ...(model !== 'cpc' ? [numberValue(conversionRate)] : []),
+      ...(['cps', 'recurring', 'revenue-share', 'hybrid'].includes(model) ? [numberValue(commissionRate)] : []),
+      ...(recurring ? [numberValue(churn)] : []),
+    ];
+    if (percentagesToValidate.some((value) => value > 100)) {
       setError('Percentage values must be between 0 and 100.');
       return null;
     }

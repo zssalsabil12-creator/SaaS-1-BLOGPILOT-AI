@@ -9,7 +9,7 @@ export const metadata: Metadata = freeToolMetadata({
   description: 'Explore 51 free SEO, GEO, and affiliate marketing tools for website audits, keyword research, commission estimates, and AI-search readiness. No signup for basic use.',
   path: '/free-tools',
   openGraphTitle: '51 Free SEO, GEO & Affiliate Marketing Tools — BlogPilot AI',
-  openGraphDescription: 'Audit pages, find keyword gaps, inspect technical SEO, and review AI-search readiness with BlogPilot’s free tool collection.',
+  openGraphDescription: 'Audit pages, find keyword gaps, compare affiliate commissions, and review technical SEO and AI-search readiness with BlogPilot’s free tool collection.',
 });
 
 const breadcrumbs = breadcrumbJsonLd([
