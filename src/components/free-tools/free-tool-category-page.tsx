@@ -268,13 +268,13 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
     slug: 'affiliate-marketing-tools',
     title: 'Free Affiliate Marketing Tools & Commission Calculators',
     seoTitle: 'Free Affiliate Marketing Tools',
-    description: 'Explore free affiliate marketing tools to estimate commissions, compare CPS, CPL, CPA, CPI, CPC, recurring and hybrid offers, and understand EPC and RPM.',
-    intro: 'Compare affiliate program economics using transparent assumptions. Model different payout structures and review the metrics that help publishers evaluate an offer before investing in traffic or content.',
-    keywords: ['affiliate marketing tools', 'affiliate commission calculator', 'affiliate earnings calculator', 'affiliate EPC calculator', 'recurring affiliate commission calculator', 'affiliate revenue calculator'],
+    description: 'Use free affiliate marketing tools to estimate commissions, measure campaign ROI and profit, compare payout models, and understand EPC, RPM, ROAS, and break-even costs.',
+    intro: 'Plan affiliate offers and measure campaign performance with transparent calculations. Estimate potential commissions, then assess campaign results after approvals, reversals, traffic spend, and operating costs.',
+    keywords: ['affiliate marketing tools', 'affiliate commission calculator', 'affiliate ROI calculator', 'affiliate marketing ROI calculator', 'affiliate campaign profit calculator', 'affiliate earnings calculator', 'affiliate EPC calculator', 'affiliate ROAS calculator', 'recurring affiliate commission calculator', 'affiliate revenue calculator'],
     categories: ['affiliate'],
     eyebrow: 'Affiliate Growth Toolkit',
-    howTo: ['Enter traffic and affiliate-link click assumptions using analytics data where available.', 'Select the commission model and use the exact payout terms provided by the affiliate program.', 'Compare offers, then check attribution rules, approval rates, refunds, and geographic restrictions before committing resources.'],
-    highlights: ['Eight commission models', 'EPC and RPM scenarios', 'Recurring and hybrid estimates', 'Three-offer comparison'],
+    howTo: ['Use traffic, affiliate-click, and conversion assumptions to compare offer payout models.', 'For campaign analysis, enter clicks, tracked conversions, network approval rate, and commission reversals from one reporting period.', 'Include paid acquisition, content production, and operating costs before evaluating net profit, ROI, and break-even CPC.'],
+    highlights: ['Eight commission payout models', 'EPC, RPM, and offer comparison', 'Campaign profit and ROI', 'Approval and reversal adjustments', 'Break-even CPC and cost per approved conversion'],
     sections: [
       {
         heading: 'Compare more than product-sale commissions',
@@ -303,7 +303,10 @@ export const TOOL_CATEGORY_PAGES: ToolCategoryPageConfig[] = [
       { question: 'What is an affiliate commission calculator?', answer: 'It estimates commissions from traffic, affiliate-link clicks, conversion assumptions, and a program’s payout terms. It can model sales, leads, actions, installs, clicks, recurring commissions, revenue share, and hybrid offers.' },
       { question: 'What is the difference between EPC and RPM?', answer: 'EPC is estimated commission divided by affiliate-link clicks. RPM is estimated commission per 1,000 website visits or another stated traffic denominator. Always check which denominator a report uses.' },
       { question: 'Can I calculate recurring SaaS affiliate commissions?', answer: 'Yes. Enter monthly customer value, commission rate, projection period, and estimated monthly churn. The result is a simplified cohort scenario; actual recurring commissions depend on retention and program rules.' },
-      { question: 'Does this calculator guarantee affiliate earnings?', answer: 'No. It uses the values you enter and does not access affiliate networks, approve leads, verify sales, or know future traffic. Actual commissions can differ because of attribution, reversals, refunds, caps, and program terms.' }
+      { question: 'Does this calculator guarantee affiliate earnings?', answer: 'No. It uses the values you enter and does not access affiliate networks, approve leads, verify sales, or know future traffic. Actual commissions can differ because of attribution, reversals, refunds, caps, and program terms.' },
+      { question: 'How do I calculate affiliate campaign ROI?', answer: 'Subtract all campaign costs from net approved commission, then divide the result by total campaign costs and multiply by 100. Net commission should account for expected refunds or commission reversals.' },
+      { question: 'What is the difference between affiliate ROI and ROAS?', answer: 'ROI compares net profit with the full campaign cost, including paid traffic and allocated operating costs. Commission ROAS compares net commission with paid traffic spend only, so the metrics answer different questions.' },
+      { question: 'How do approval rates and reversals affect affiliate profit?', answer: 'Approval rates reduce tracked conversions to the portion expected to qualify for payment. Refunds and reversals then reduce gross commission. Using both assumptions gives a more cautious net commission estimate.' }
     ],
   },
 

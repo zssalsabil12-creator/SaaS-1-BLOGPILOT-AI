@@ -6,10 +6,10 @@ import { ToolsHub } from '@/components/free-tools/tools-hub';
 export const metadata: Metadata = freeToolMetadata({
   title: 'Free SEO Tools for Websites & GEO',
   titleSuffix: '',
-  description: 'Explore 51 free SEO, GEO, and affiliate marketing tools for website audits, keyword research, commission estimates, and AI-search readiness. No signup for basic use.',
+  description: 'Explore 52 free SEO, GEO, and affiliate marketing tools for website audits, keyword research, commission estimates, and AI-search readiness. No signup for basic use.',
   path: '/free-tools',
-  openGraphTitle: '51 Free SEO, GEO & Affiliate Marketing Tools — BlogPilot AI',
-  openGraphDescription: 'Audit pages, find keyword gaps, compare affiliate commissions, and review technical SEO and AI-search readiness with BlogPilot’s free tool collection.',
+  openGraphTitle: '52 Free SEO, GEO & Affiliate Marketing Tools — BlogPilot AI',
+  openGraphDescription: 'Audit pages, find keyword gaps, compare affiliate commissions, measure campaign ROI, and review technical SEO and AI-search readiness with BlogPilot’s free tool collection.',
 });
 
 const breadcrumbs = breadcrumbJsonLd([
