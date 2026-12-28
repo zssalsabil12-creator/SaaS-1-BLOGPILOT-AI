@@ -14,7 +14,7 @@ if (!productionImages) {
 }
 if (previewImages !== productionImages) {
   throw new Error(
-    `wrangler.jsonc must define previews.images.binding as "${productionImages}".`,
+    "wrangler.jsonc must define previews.images.binding as " + JSON.stringify(productionImages) + ".",
   );
 }
 const workerName = config.name;
@@ -27,8 +27,8 @@ if (!workerName || selfReference?.service !== workerName) {
 
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
 const postgresSchema = fs.readFileSync(path.join(root, "prisma", "schema.postgres.prisma"), "utf8");
-const generatorBlock = postgresSchema.match(/generator\\s+client\\s*\\{[\\s\\S]*?\\}/)?.[0] ?? "";
-if (!/engineType\\s*=\\s*"client"/.test(generatorBlock)) {
+const generatorBlock = postgresSchema.match(/generator\s+client\s*\{[\s\S]*?\}/)?.[0] ?? "";
+if (!/engineType\s*=\s*"client"/.test(generatorBlock)) {
   throw new Error("The PostgreSQL Prisma client must use engineType = client for Cloudflare Workers.");
 }
 const prismaVersions = ["prisma", "@prisma/client", "@prisma/adapter-pg"].map(
