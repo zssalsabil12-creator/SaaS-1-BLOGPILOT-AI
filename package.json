@@ -22,8 +22,9 @@
     "db:migrate:deploy": "npm run db:pg:schema && prisma migrate deploy --schema prisma/schema.postgres.prisma",
     "db:migrate:status": "npm run db:pg:schema && prisma migrate status --schema prisma/schema.postgres.prisma",
     "db:reset": "prisma migrate reset",
-    "build:cloudflare": "opennextjs-cloudflare build",
-    "deploy:cloudflare": "wrangler deploy"
+    "build:cloudflare": "node scripts/build-cloudflare.mjs",
+    "deploy:cloudflare": "wrangler deploy",
+    "open-next:build": "opennextjs-cloudflare build"
   },
   "engines": {
     "node": ">=20.0.0",
