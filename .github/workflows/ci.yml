@@ -47,6 +47,6 @@ jobs:
       - name: Initialize SQLite build database
         run: npm run db:push
       - name: Build
-        run: npm run build
+        run: npm run build:cloudflare
       - name: Verify Cloudflare OpenNext Worker bundle
-        run: npx --yes --package=wrangler@4.177.0 wrangler deploy --dry-run
+        run: npm run deploy:cloudflare -- --dry-run
