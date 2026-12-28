@@ -183,9 +183,11 @@ export function getServerIntegrationReadiness(
       connected: isArticleGenerationWorkerDispatchConfigured(env),
       detail: isArticleGenerationWorkerDispatchConfigured(env)
         ? 'Authenticated Netlify background worker endpoint is configured. Run one real article job to verify dispatch and completion.'
-        : !present(env, 'CRON_SECRET') || (env.CRON_SECRET?.trim().length ?? 0) < 16
-          ? 'CRON_SECRET is missing or shorter than 16 characters.'
-          : 'This non-Netlify production host needs ARTICLE_WORKER_URL set to the HTTPS Netlify background function endpoint.',
+        : !present(env, 'CRON_SECRET')
+          ? 'CRON_SECRET is missing.'
+          : (env.CRON_SECRET?.trim().length ?? 0) < 16
+            ? 'CRON_SECRET must contain at least 16 characters.'
+            : 'This non-Netlify production host needs ARTICLE_WORKER_URL set to the HTTPS Netlify background function endpoint.',
       lastSyncAt: null,
       lastError: null,
       setupLocation: 'server',

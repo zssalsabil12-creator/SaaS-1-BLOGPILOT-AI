@@ -15,6 +15,7 @@ const completeEnvironment = {
   AI_CLOUDFLARE_WORKER_URL: 'https://worker.example.workers.dev',
   AI_CLOUDFLARE_WORKER_TOKEN: 'redacted-worker-token',
   CRON_SECRET: 'redacted-cron-secret',
+  NETLIFY: 'true',
   INDEXNOW_KEY: 'a1b2c3d4-ef567890',
   PAGESPEED_API_KEY: 'redacted-pagespeed-key',
 };
@@ -125,6 +126,24 @@ describe('server integration readiness', () => {
     expect(short?.connected).toBe(false);
     expect(short?.detail).toContain('at least 16 characters');
   });
+
+  it('requires an explicit Netlify background URL on non-Netlify production hosts', () => {
+    const cloudflareWithoutUrl = getServerIntegrationReadiness({
+      ...completeEnvironment,
+      NETLIFY: 'false',
+      CRON_SECRET: 'redacted-cron-secret',
+      ARTICLE_WORKER_URL: '',
+    }).find((row) => row.id === 'article-worker');
+    expect(cloudflareWithoutUrl?.connected).toBe(false);
+
+    const cloudflareWithUrl = getServerIntegrationReadiness({
+      ...completeEnvironment,
+      NETLIFY: 'false',
+      ARTICLE_WORKER_URL: 'https://blogpilotai.netlify.app/.netlify/functions/ai-generation-background',
+    }).find((row) => row.id === 'article-worker');
+    expect(cloudflareWithUrl?.connected).toBe(true);
+  });
+
 
   it('flags background article dispatch when CRON_SECRET is absent', () => {
     const env = { ...completeEnvironment };
