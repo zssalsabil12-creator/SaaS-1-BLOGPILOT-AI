@@ -44,6 +44,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Validate Cloudflare Worker configuration
+        run: node scripts/check-cloudflare-config.mjs
       - name: Initialize SQLite build database
         run: npm run db:push
       - name: Build
