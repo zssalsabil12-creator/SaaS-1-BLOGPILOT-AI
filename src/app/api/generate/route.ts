@@ -9,7 +9,7 @@ import { apiError } from '@/lib/api-error';
 import { checkBodySize, checkTextLength } from '@/lib/input-limits';
 import { logError } from '@/lib/observability';
 import { dispatchArticleGenerationJob } from '@/lib/ai-generation-jobs';
-import { isArticleGenerationWorkerDispatchConfigured, isNetlifyFunctionRuntime } from '@/lib/netlify-runtime';
+import { isArticleGenerationWorkerDispatchConfigured, requiresBackgroundArticleGeneration } from '@/lib/netlify-runtime';
 
 const bodySchema = z.object({
   title: z.string().min(5).max(250),
@@ -99,14 +99,14 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: titleSizeCheck.error }, { status: 413 });
   }
 
-  // In Netlify, article generation must start through the authenticated
-  // background function. Fail before reserving a credit when its shared
-  // dispatch secret is missing; otherwise the UI would poll a job that can
-  // never start and the user would wait for a delayed refund.
-  if (isNetlifyFunctionRuntime() && !isArticleGenerationWorkerDispatchConfigured()) {
+  // Production uses the authenticated Netlify Background Function for
+  // multi-step article generation. Cloudflare/other hosts must configure
+  // ARTICLE_WORKER_URL to that existing function before a credit is reserved.
+  const useBackgroundWorker = requiresBackgroundArticleGeneration();
+  if (useBackgroundWorker && !isArticleGenerationWorkerDispatchConfigured()) {
     return NextResponse.json({
       ok: false,
-      error: 'Article generation is not configured on this server yet. The Netlify background worker needs CRON_SECRET. No credits were charged.',
+      error: 'Article generation is not configured on this server yet. Set CRON_SECRET and, outside Netlify, ARTICLE_WORKER_URL. No credits were charged.',
       code: 'article_worker_not_configured',
     }, { status: 503 });
   }
@@ -146,10 +146,10 @@ export async function POST(req: Request) {
     creditReserved = true;
     generationStartedAt = Date.now();
 
-    // Netlify production uses a Background Function because article writing
-    // requires one outline call plus several sequential section calls. This
-    // keeps the browser-facing API request short and pollable.
-    if (isNetlifyFunctionRuntime()) {
+    // Production uses the Netlify Background Function because article writing
+    // requires one outline call plus several sequential section calls. On
+    // Cloudflare, ARTICLE_WORKER_URL points to that existing Netlify function.
+    if (useBackgroundWorker) {
       const generationRequest = {
         query: parse.data.query,
         title: parse.data.title,
