@@ -7,14 +7,19 @@ declare global {
 
 function createPrismaClient(): PrismaClient {
   const databaseUrl = process.env.DATABASE_URL?.trim() || '';
-  const isPostgres = /^postgres(?:ql)?:\\/\\//i.test(databaseUrl);
+  const isPostgres = /^postgres(?:ql)?:\/\//i.test(databaseUrl);
 
-  if (isPostgres) {
+  if (isPostgres || process.env.NODE_ENV === 'production') {
     // Cloudflare Workers supports pg TCP sockets through nodejs_compat.
     // In production, keep the connection URL in a Worker secret; never embed
     // database credentials in wrangler.jsonc or a NEXT_PUBLIC_ variable.
+    // The placeholder only keeps app startup/auth readiness checks alive;
+    // protected database operations still fail until DATABASE_URL is configured.
+    const connectionString = isPostgres
+      ? databaseUrl
+      : 'postgresql://unconfigured:unconfigured@127.0.0.1:5432/unconfigured';
     return new PrismaClient({
-      adapter: new PrismaPg({ connectionString: databaseUrl }),
+      adapter: new PrismaPg({ connectionString }),
     });
   }
 
