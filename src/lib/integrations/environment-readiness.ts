@@ -182,7 +182,7 @@ export function getServerIntegrationReadiness(
       name: 'Background article generation',
       connected: isArticleGenerationWorkerDispatchConfigured(env),
       detail: isArticleGenerationWorkerDispatchConfigured(env)
-        ? 'Authenticated Netlify background worker endpoint is configured. Run one real article job to verify dispatch and completion.'
+        ? 'Authenticated Netlify background worker endpoint is configured. run one real article job to verify dispatch and completion.'
         : !present(env, 'CRON_SECRET')
           ? 'CRON_SECRET is missing.'
           : (env.CRON_SECRET?.trim().length ?? 0) < 16
