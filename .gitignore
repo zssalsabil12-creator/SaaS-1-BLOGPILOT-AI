@@ -192,3 +192,6 @@ catch-sample.txt
 /scripts/tmp-wsp.js
 /scripts/scripts/qa-shots/*.png
 /.zscripts/.tmp-*
+
+# OpenNext Cloudflare build output
+.open-next/
