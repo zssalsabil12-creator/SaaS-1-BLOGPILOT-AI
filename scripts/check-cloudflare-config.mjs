@@ -25,4 +25,20 @@ if (!workerName || selfReference?.service !== workerName) {
   throw new Error("WORKER_SELF_REFERENCE must point to the Worker configured by name.");
 }
 
-console.log("Cloudflare config check passed: production/preview Images and self-reference bindings are aligned.");
+const packageJson = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
+const postgresSchema = fs.readFileSync(path.join(root, "prisma", "schema.postgres.prisma"), "utf8");
+const generatorBlock = postgresSchema.match(/generator\\s+client\\s*\\{[\\s\\S]*?\\}/)?.[0] ?? "";
+if (!/engineType\\s*=\\s*"client"/.test(generatorBlock)) {
+  throw new Error("The PostgreSQL Prisma client must use engineType = client for Cloudflare Workers.");
+}
+const prismaVersions = ["prisma", "@prisma/client", "@prisma/adapter-pg"].map(
+  (name) => packageJson.dependencies?.[name],
+);
+if (prismaVersions.some((version) => !version) || new Set(prismaVersions).size !== 1) {
+  throw new Error("prisma, @prisma/client, and @prisma/adapter-pg must use the same pinned version.");
+}
+if (!config.compatibility_flags?.includes("nodejs_compat")) {
+  throw new Error("wrangler.jsonc must enable nodejs_compat for the PostgreSQL pg driver.");
+}
+
+console.log("Cloudflare config check passed: bindings, Worker compatibility, and Prisma PostgreSQL runtime are aligned.");
