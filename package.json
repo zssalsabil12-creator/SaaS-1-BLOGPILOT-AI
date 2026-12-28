@@ -136,7 +136,8 @@
     "vitest": "^4.1.11",
     "wrangler": "4.177.0",
     "diff": "9.0.0",
-    "eslint-plugin-react-hooks": "7.0.1"
+    "eslint-plugin-react-hooks": "7.0.1",
+    "@types/pg": "^8.15.5"
   },
   "packageManager": "npm@10.9.2"
 }
