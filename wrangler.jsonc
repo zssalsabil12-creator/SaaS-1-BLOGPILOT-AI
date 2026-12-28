@@ -7,6 +7,9 @@
     "nodejs_compat",
     "global_fetch_strictly_public"
   ],
+  "build": {
+    "command": "npx --yes --package=@opennextjs/cloudflare@1.21.2 --package=wrangler@4.177.0 opennextjs-cloudflare build --skipNextBuild"
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
