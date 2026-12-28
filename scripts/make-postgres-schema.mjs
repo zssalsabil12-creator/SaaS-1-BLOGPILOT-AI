@@ -13,7 +13,7 @@ const target = path.join(root, 'prisma', 'schema.postgres.prisma');
 
 let content = fs.readFileSync(source, 'utf8');
 
-const datasource = /datasource\\s+db\\s*\\{[\\s\\S]*?\\}/;
+const datasource = /datasource\s+db\s*\{[\s\S]*?\}/;
 if (!datasource.test(content)) {
   console.error('make-postgres-schema: no datasource block found in schema.prisma');
   process.exit(1);
@@ -21,18 +21,21 @@ if (!datasource.test(content)) {
 
 content = content.replace(datasource, (match) =>
   match
-    .replace(/provider\\s*=\\s*"(sqlite|postgresql)"/, 'provider = "postgresql"')
-    .replace(/url\\s*=\\s*"[^"]*"/, 'url      = env("DATABASE_URL")'),
+    .replace(/provider\s*=\s*"(sqlite|postgresql)"/, 'provider = "postgresql"')
+    .replace(/url\s*=\s*"[^"]*"/, 'url      = env("DATABASE_URL")'),
 );
 
-const generator = /generator\\s+client\\s*\\{[\\s\\S]*?\\}/;
+const generator = /generator\s+client\s*\{[\s\S]*?\}/;
 if (!generator.test(content)) {
   console.error('make-postgres-schema: no client generator block found in schema.prisma');
   process.exit(1);
 }
 content = content.replace(generator, (match) => {
-  const withoutEngineType = match.replace(/^\\s*engineType\\s*=\\s*"[^"]+"\\s*\\r?\\n/gm, '');
-  return withoutEngineType.replace(/(provider\\s*=\\s*"prisma-client-js"\\s*\\r?\\n)/, '$1  engineType = "client"\\n');
+  const withoutEngineType = match.replace(/^\s*engineType\s*=\s*"[^"]+"\s*\r?\n/gm, '');
+  return withoutEngineType.replace(
+    /(provider\s*=\s*"prisma-client-js"\s*\r?\n)/,
+    '$1  engineType = "client"\n',
+  );
 });
 
 fs.writeFileSync(target, content, 'utf8');
