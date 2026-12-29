@@ -68,6 +68,31 @@ migrations separately against the production database with
 `npm run db:migrate:deploy`. Do not run database migrations as an automatic
 part of every Workers build.
 
+## Database security and migration gate
+
+The current Supabase project uses a server-side Prisma/PostgreSQL data path.
+The database audit found the application tables in `public` have RLS disabled,
+which Supabase flags for remediation. The same audit verified that the
+Supabase `anon` and `authenticated` roles currently have no direct
+`SELECT` or `INSERT` table privileges on those application tables. Treat the
+RLS finding as a defense-in-depth gap, not as proof that the tables are
+currently readable through the public Data API.
+
+Migration
+`20261228222257_blogpilot_runtime_rls_and_ai_ledger_access` enables RLS on
+the application tables and grants a policy only to the existing server-side
+BlogPilot runtime database roles. It deliberately adds no policy for
+`anon` or `authenticated`. The migration has **not** been applied to the
+production database yet. Before running it, confirm that all listed runtime
+roles remain server-only and that each deployed runtime uses one of those
+credentials. Never enable RLS on these tables without the corresponding
+server-role policies, because that would block the application.
+
+Keep Netlify as the active production host until the Cloudflare Worker has
+PostgreSQL, session signing, encryption, AI, and background-worker runtime
+settings configured and `/api/health` reports `ready`. The current Netlify
+deployment was live and healthy during the Cloudflare preview validation.
+
 ## Article-generation background worker
 
 The current article-generation pipeline still dispatches long-running jobs to
