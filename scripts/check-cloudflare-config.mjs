@@ -42,6 +42,9 @@ for (const [name, expected] of Object.entries(requiredScripts)) {
 if (config.main !== ".open-next/worker.js" || config.assets?.directory !== ".open-next/assets") {
   throw new Error("wrangler.jsonc must point to the OpenNext Worker and assets output.");
 }
+if (config.preview_urls !== true) {
+  throw new Error("wrangler.jsonc must explicitly enable Preview URLs with preview_urls = true.");
+}
 const postgresSchema = fs.readFileSync(path.join(root, "prisma", "schema.postgres.prisma"), "utf8");
 const generatorBlock = postgresSchema.match(/generator\s+client\s*\{[\s\S]*?\}/)?.[0] ?? "";
 if (!/engineType\s*=\s*"client"/.test(generatorBlock)) {
