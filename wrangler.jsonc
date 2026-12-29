@@ -28,5 +28,6 @@
     "images": {
       "binding": "IMAGES"
     }
-  }
+  },
+  "preview_urls": true
 }
