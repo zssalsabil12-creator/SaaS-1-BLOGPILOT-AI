@@ -50,5 +50,29 @@ jobs:
         run: npm run db:push
       - name: Build
         run: npm run build:cloudflare
-      - name: Verify Cloudflare OpenNext Worker bundle
+      - name: Smoke-test Cloudflare Worker preview and authentication proxy
+        shell: bash
+        run: |
+          npm run preview:cloudflare > /tmp/blogpilot-worker-preview.log 2>&1 &
+          PREVIEW_PID=$!
+          trap 'kill "$PREVIEW_PID" 2>/dev/null || true' EXIT
+          READY=0
+          for attempt in $(seq 1 60); do
+            if curl --silent --output /dev/null http://127.0.0.1:8787/login; then
+              READY=1
+              break
+            fi
+            if ! kill -0 "$PREVIEW_PID" 2>/dev/null; then
+              cat /tmp/blogpilot-worker-preview.log
+              exit 1
+            fi
+            sleep 2
+          done
+          if [ "$READY" -ne 1 ]; then
+            cat /tmp/blogpilot-worker-preview.log
+            exit 1
+          fi
+          node scripts/smoke-test-cloudflare-preview.mjs
+          cat /tmp/blogpilot-worker-preview.log
+      - name: Verify Cloudflare OpenNext Worker bundle without publishing
         run: npm run deploy:cloudflare -- --dry-run
