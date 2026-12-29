@@ -78,9 +78,11 @@ credit reservation.
    job with a test account.
 5. Only then promote the Cloudflare build to production.
 
-**Compatibility caution:** the application uses the Next.js 16 `src/proxy.ts`
-authentication gate. The current OpenNext build warns about Node.js middleware
-support, and Cloudflare's OpenNext compatibility table currently marks Node.js
-in Middleware as not yet supported. Verify that the auth gate actually runs in
-the Worker preview before production cutover; do not rely on a successful
-bundle build alone.
+**Compatibility caution:** the application uses Next.js 16 `src/proxy.ts`,
+which runs on the Node.js runtime. OpenNext Cloudflare 1.20.3+ documents
+experimental Node middleware support, and the installed 1.21.2 build emits a
+warning for this path; Cloudflare's maintained adapter guide still lists Node.js
+middleware as not yet supported. The CI preview smoke test therefore verifies
+that the proxy actually protects an otherwise non-existent private API path
+and redirects unauthenticated dashboard requests before production cutover.
+Do not rely on a successful bundle build alone.
