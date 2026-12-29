@@ -25,7 +25,8 @@
     "build:cloudflare": "node scripts/build-cloudflare.mjs",
     "deploy:cloudflare": "opennextjs-cloudflare deploy",
     "open-next:build": "opennextjs-cloudflare build",
-    "db:generate:postgres": "prisma generate --schema prisma/schema.postgres.prisma"
+    "db:generate:postgres": "prisma generate --schema prisma/schema.postgres.prisma",
+    "preview:cloudflare": "opennextjs-cloudflare preview"
   },
   "engines": {
     "node": ">=20.0.0",
