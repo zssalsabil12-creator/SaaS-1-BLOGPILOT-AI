@@ -26,6 +26,21 @@ if (!workerName || selfReference?.service !== workerName) {
 }
 
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
+
+const requiredScripts = {
+  "build:cloudflare": "node scripts/build-cloudflare.mjs",
+  "open-next:build": "opennextjs-cloudflare build",
+  "preview:cloudflare": "opennextjs-cloudflare preview",
+  "deploy:cloudflare": "opennextjs-cloudflare deploy",
+};
+for (const [name, expected] of Object.entries(requiredScripts)) {
+  if (packageJson.scripts?.[name] !== expected) {
+    throw new Error(`package.json script "${name}" must be ${JSON.stringify(expected)}.`);
+  }
+}
+if (config.main !== ".open-next/worker.js" || config.assets?.directory !== ".open-next/assets") {
+  throw new Error("wrangler.jsonc must point to the OpenNext Worker and assets output.");
+}
 const postgresSchema = fs.readFileSync(path.join(root, "prisma", "schema.postgres.prisma"), "utf8");
 const generatorBlock = postgresSchema.match(/generator\s+client\s*\{[\s\S]*?\}/)?.[0] ?? "";
 if (!/engineType\s*=\s*"client"/.test(generatorBlock)) {
