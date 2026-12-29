@@ -34,6 +34,20 @@ Workers Builds settings are stored in Cloudflare, not in `wrangler.jsonc`.
 A `build.command` entry in Wrangler configuration is not a substitute for the
 Workers Builds Build command.
 
+## Public Preview URL
+
+Worker Preview URLs are separate from the production `workers.dev` URL. The
+top-level `preview_urls: true` setting in `wrangler.jsonc` explicitly enables
+the Preview host; it does not enable or change the production Worker URL.
+Workers Builds creates/updates the Preview for the tracked branch using
+`npx wrangler preview`.
+
+The Preview URL has the form
+`<preview-name>-<worker-name>.<account-subdomain>.workers.dev`. Cloudflare
+adds `X-Robots-Tag: noindex` to `workers.dev` Preview responses. Keep Preview
+runtime variables isolated from production; the current preview intentionally
+has no production database or payment secrets.
+
 ## Environment variables and secrets
 
 Build variables and Worker runtime variables are separate scopes.
