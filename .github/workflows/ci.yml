@@ -53,7 +53,7 @@ jobs:
       - name: Smoke-test Cloudflare Worker preview and authentication proxy
         shell: bash
         run: |
-          npm run preview:cloudflare > /tmp/blogpilot-worker-preview.log 2>&1 &
+          npm run preview:cloudflare:local > /tmp/blogpilot-worker-preview.log 2>&1 &
           PREVIEW_PID=$!
           trap 'kill "$PREVIEW_PID" 2>/dev/null || true' EXIT
           READY=0
