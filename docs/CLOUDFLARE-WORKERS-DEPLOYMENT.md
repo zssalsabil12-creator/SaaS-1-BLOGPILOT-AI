@@ -1,0 +1,86 @@
+# Cloudflare Workers deployment (OpenNext)
+
+This is the Cloudflare deployment path for the existing Next.js application.
+It is separate from the Netlify standalone deployment described in
+`DEPLOYMENT.md`.
+
+## Workers Builds settings
+
+Connect this repository to the existing Worker and set the project root to the
+repository root. In **Workers & Pages → Worker → Settings → Build**, use:
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build:cloudflare` |
+| Deploy command | `npm run deploy:cloudflare` |
+| Preview command | `npm run preview:cloudflare` |
+| Node.js build version | `NODE_VERSION=22` |
+| Root directory | repository root |
+
+Do not use `bun run build`, `npm run build`, or `npx wrangler deploy` as the
+Workers Builds command pair. The normal `build` script generates the Next.js
+standalone Node bundle; Cloudflare needs the OpenNext adapter to transform the
+Next output into `.open-next/worker.js` and `.open-next/assets`.
+
+The `build:cloudflare` wrapper prepares an isolated build-time SQLite database,
+generates the PostgreSQL Prisma client for Workers, and then runs
+`opennextjs-cloudflare build`. The separate deploy command deploys that
+already-built OpenNext bundle.
+
+Workers Builds settings are stored in Cloudflare, not in `wrangler.jsonc`.
+A `build.command` entry in Wrangler configuration is not a substitute for the
+Workers Builds Build command.
+
+## Environment variables and secrets
+
+Build variables and Worker runtime variables are separate scopes.
+
+- **Build variables:** set `NODE_VERSION=22` and
+  `NEXT_PUBLIC_SITE_URL` to the eventual public Cloudflare origin. Add any
+  other non-secret values required during static generation.
+- **Worker runtime secrets/variables:** configure the production PostgreSQL
+  `DATABASE_URL`, `AUTH_SECRET`, `ENCRYPTION_KEY`, `CRON_SECRET`,
+  `APP_URL`, and the selected AI, payment, OAuth, publishing, and search
+  provider settings from `.env.example`. Keep secret values out of Git and
+  out of build logs. Set `APP_URL` and `NEXT_PUBLIC_SITE_URL` to the same
+  canonical public origin.
+
+The build wrapper uses temporary local database URLs for Prisma generation;
+the real PostgreSQL connection string is needed at runtime. Apply database
+migrations separately against the production database with
+`npm run db:migrate:deploy`. Do not run database migrations as an automatic
+part of every Workers build.
+
+## Article-generation background worker
+
+The current article-generation pipeline still dispatches long-running jobs to
+the existing Netlify Background Function. On a non-Netlify host, set
+`ARTICLE_WORKER_URL` to the full HTTPS endpoint of that function, for example:
+
+`https://blogpilotai.netlify.app/.netlify/functions/ai-generation-background`
+
+Also set the same production `CRON_SECRET` expected by that function. Keep the
+Netlify site and its Background Function deployed while this dependency remains.
+If Netlify is retired, replace this worker with a Cloudflare-native queue or
+workflow before moving article generation fully to Cloudflare. Without this
+endpoint, production article generation returns a configuration error before
+credit reservation.
+
+## Validation before production cutover
+
+1. Run `npm run db:check:schema` and
+   `node scripts/check-cloudflare-config.mjs`.
+2. Run `npm run typecheck` and the relevant Vitest suites.
+3. Run `npm run build:cloudflare` and confirm
+   `.open-next/worker.js` and `.open-next/assets` were created.
+4. Run `npm run preview:cloudflare` and test public pages, login, protected
+   dashboard/API routes, `/api/health`, and an end-to-end background article
+   job with a test account.
+5. Only then promote the Cloudflare build to production.
+
+**Compatibility caution:** the application uses the Next.js 16 `src/proxy.ts`
+authentication gate. The current OpenNext build warns about Node.js middleware
+support, and Cloudflare's OpenNext compatibility table currently marks Node.js
+in Middleware as not yet supported. Verify that the auth gate actually runs in
+the Worker preview before production cutover; do not rely on a successful
+bundle build alone.
