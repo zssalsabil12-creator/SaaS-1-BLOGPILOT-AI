@@ -13,7 +13,8 @@ repository root. In **Workers & Pages → Worker → Settings → Build**, use:
 | --- | --- |
 | Build command | `npm run build:cloudflare` |
 | Deploy command | `npm run deploy:cloudflare` |
-| Preview command | `npm run preview:cloudflare` |
+| Preview command (Workers Builds) | `npm run preview:cloudflare` |
+| Local preview command (development/CI smoke test) | `npm run preview:cloudflare:local` |
 | Node.js build version | `NODE_VERSION=22` |
 | Root directory | repository root |
 
@@ -25,7 +26,9 @@ Next output into `.open-next/worker.js` and `.open-next/assets`.
 The `build:cloudflare` wrapper prepares an isolated build-time SQLite database,
 generates the PostgreSQL Prisma client for Workers, and then runs
 `opennextjs-cloudflare build`. The separate deploy command deploys that
-already-built OpenNext bundle.
+already-built OpenNext bundle. For Workers Builds Preview Deployments, the
+Preview command must invoke Wrangler Preview (`npm run preview:cloudflare`);
+the local smoke-test server is intentionally a different script.
 
 Workers Builds settings are stored in Cloudflare, not in `wrangler.jsonc`.
 A `build.command` entry in Wrangler configuration is not a substitute for the
@@ -73,9 +76,9 @@ credit reservation.
 2. Run `npm run typecheck` and the relevant Vitest suites.
 3. Run `npm run build:cloudflare` and confirm
    `.open-next/worker.js` and `.open-next/assets` were created.
-4. Run `npm run preview:cloudflare` and test public pages, login, protected
-   dashboard/API routes, `/api/health`, and an end-to-end background article
-   job with a test account.
+4. Run `npm run preview:cloudflare:local` and test public pages, login,
+   protected dashboard/API routes, `/api/health`, and an end-to-end background
+   article job with a test account.
 5. Only then promote the Cloudflare build to production.
 
 **Compatibility caution:** the application uses Next.js 16 `src/proxy.ts`,
