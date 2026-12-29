@@ -30,7 +30,8 @@ const packageJson = JSON.parse(fs.readFileSync(path.join(root, "package.json"), 
 const requiredScripts = {
   "build:cloudflare": "node scripts/build-cloudflare.mjs",
   "open-next:build": "opennextjs-cloudflare build",
-  "preview:cloudflare": "opennextjs-cloudflare preview",
+  "preview:cloudflare": "wrangler preview",
+  "preview:cloudflare:local": "opennextjs-cloudflare preview",
   "deploy:cloudflare": "opennextjs-cloudflare deploy",
 };
 for (const [name, expected] of Object.entries(requiredScripts)) {
