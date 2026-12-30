@@ -1,15 +1,16 @@
 import prisma from '@/lib/prisma';
 import { logError } from '@/lib/observability';
+import { getArticleGenerationWorkerEndpoint } from '@/lib/netlify-runtime';
 
 export async function dispatchArticleGenerationJob(
   jobId: string,
   requestUrl: string,
 ): Promise<boolean> {
   const secret = process.env.CRON_SECRET?.trim();
-  if (!secret) return false;
+  const endpoint = getArticleGenerationWorkerEndpoint(requestUrl);
+  if (!secret || !endpoint) return false;
 
   try {
-    const endpoint = new URL('/.netlify/functions/ai-generation-background', requestUrl);
     const response = await fetch(endpoint, {
       method: 'POST',
       headers: {
@@ -73,10 +74,7 @@ export async function failQueuedArticleGenerationJob(
       data: {
         userId,
         operation: 'article_generation',
-        requestedChars:
-          (request.title?.length || 0) +
-          (request.query?.length || 0) +
-          (request.instructions?.length || 0),
+        requestedChars: (request.title?.length || 0) + (request.query?.length || 0) + (request.instructions?.length || 0),
         success: false,
         creditsCharged: 0,
         durationMs: job ? now.getTime() - job.createdAt.getTime() : 0,

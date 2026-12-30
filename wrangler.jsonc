@@ -5,11 +5,9 @@
   "compatibility_date": "2026-12-17",
   "compatibility_flags": [
     "nodejs_compat",
-    "global_fetch_strictly_public"
+    "global_fetch_strictly_public",
+    "nodejs_compat_populate_process_env"
   ],
-  "build": {
-    "command": "npx --yes --package=@opennextjs/cloudflare@1.21.2 --package=wrangler@4.177.0 opennextjs-cloudflare build --skipNextBuild"
-  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
@@ -25,5 +23,11 @@
   },
   "observability": {
     "enabled": true
-  }
+  },
+  "previews": {
+    "images": {
+      "binding": "IMAGES"
+    }
+  },
+  "preview_urls": true
 }

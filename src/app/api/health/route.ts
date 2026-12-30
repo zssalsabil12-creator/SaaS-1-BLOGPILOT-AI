@@ -1,6 +1,7 @@
 ﻿import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { getProviderConfigs } from '@/lib/ai/config';
+import { isArticleGenerationWorkerDispatchConfigured } from '@/lib/netlify-runtime';
 
 /**
  * Public production readiness check.
@@ -61,12 +62,12 @@ export async function GET() {
     };
   }
 
-  const articleWorkerSecretValid = (process.env.CRON_SECRET?.trim().length ?? 0) >= 16;
+  const articleWorkerDispatchReady = isArticleGenerationWorkerDispatchConfigured();
   checks['articleWorkerSecret'] = {
-    ok: articleWorkerSecretValid,
-    detail: articleWorkerSecretValid
-      ? 'background worker authentication secret configured'
-      : 'CRON_SECRET is missing or shorter than 16 characters; background article generation cannot be authenticated',
+    ok: articleWorkerDispatchReady,
+    detail: articleWorkerDispatchReady
+      ? 'authenticated background article worker endpoint configured'
+      : 'set CRON_SECRET (at least 16 characters); non-Netlify production also requires ARTICLE_WORKER_URL pointing to the HTTPS Netlify background function',
   };
 
   const authSecret = process.env.AUTH_SECRET?.trim() || '';

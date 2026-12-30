@@ -1,4 +1,5 @@
 import { getIndexNowKey, isValidIndexNowKey } from '@/lib/indexnow';
+import { isArticleGenerationWorkerDispatchConfigured } from '@/lib/netlify-runtime';
 
 export type ServerIntegrationCategory = 'search' | 'payments' | 'data' | 'publishing' | 'application';
 
@@ -179,12 +180,14 @@ export function getServerIntegrationReadiness(
       id: 'article-worker',
       category: 'publishing',
       name: 'Background article generation',
-      connected: (env.CRON_SECRET?.trim().length ?? 0) >= 16,
-      detail: (env.CRON_SECRET?.trim().length ?? 0) >= 16
-        ? 'CRON_SECRET meets the minimum length. The Netlify background function is in the repository; run one real article job to verify dispatch and completion.'
-        : present(env, 'CRON_SECRET')
-          ? 'CRON_SECRET must contain at least 16 characters before article generation can be dispatched safely.'
-          : 'CRON_SECRET is missing. Article generation will be blocked before a credit is reserved.',
+      connected: isArticleGenerationWorkerDispatchConfigured(env),
+      detail: isArticleGenerationWorkerDispatchConfigured(env)
+        ? 'Authenticated Netlify background worker endpoint is configured. run one real article job to verify dispatch and completion.'
+        : !present(env, 'CRON_SECRET')
+          ? 'CRON_SECRET is missing.'
+          : (env.CRON_SECRET?.trim().length ?? 0) < 16
+            ? 'CRON_SECRET must contain at least 16 characters.'
+            : 'This non-Netlify production host needs ARTICLE_WORKER_URL set to the HTTPS Netlify background function endpoint.',
       lastSyncAt: null,
       lastError: null,
       setupLocation: 'server',
